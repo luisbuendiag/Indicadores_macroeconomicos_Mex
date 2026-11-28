@@ -58,8 +58,28 @@ class SharedDataPilotTests(unittest.TestCase):
     def test_missing_query_coverage_is_rejected(self):
         self.health["queried_indicators"].remove("REMESAS")
         release = self.release()
+        requests = []
+        def get(path, *_):
+            requests.append(path)
+            return release[path]
+
         with self.assertRaisesRegex(ValueError, "consulta válida"):
-            pilot.load_release(lambda path, *_: release[path])
+            pilot.load_release(get)
+        self.assertEqual(requests, [pilot.RECEIPT, pilot.HEALTH])
+
+    def test_stale_receipt_skips_full_data_download(self):
+        release = self.release()
+        requests = []
+        def get(path, *_):
+            requests.append(path)
+            return release[path]
+
+        def expired(_):
+            raise ValueError("comprobante vencido")
+
+        with self.assertRaisesRegex(ValueError, "comprobante vencido"):
+            pilot.load_release(get, check_receipt=expired)
+        self.assertEqual(requests, [pilot.RECEIPT, pilot.HEALTH])
 
     def test_differences_are_rejected_before_staging(self):
         for field, value in (

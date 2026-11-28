@@ -14,14 +14,16 @@ KEY = "PIBSEC"
 
 def choose(payload, calendar, health_file=Path(HEALTH), *, now=None, loader=None):
     now = (now or datetime.now(ZONE)).astimezone(ZONE)
+    def check_receipt(receipt):
+        checked = checked_at(receipt["data_checked_at"]).astimezone(ZONE)
+        if checked.date() != now.date() or checked > now or checked.time() < time(12):
+            raise ValueError("la consulta comercial no cubre el corte local del mediodía")
+
     try:
         health = json.loads(health_file.read_bytes())
         if health.get("data_error") is not False:
             raise ValueError("sin comprobante institucional válido")
-        data, receipt = (loader or load_release)()
-        checked = checked_at(receipt["data_checked_at"]).astimezone(ZONE)
-        if checked.date() != now.date() or checked > now or checked.time() < time(12):
-            raise ValueError("la consulta comercial no cubre el corte local del mediodía")
+        data, receipt = (loader or load_release)(check_receipt=check_receipt)
         decision = simulate(payload, data, health["data_checked_at"], receipt["data_checked_at"],
                             keys=(KEY,))[KEY]
         if decision["decision"] != "equivalente":

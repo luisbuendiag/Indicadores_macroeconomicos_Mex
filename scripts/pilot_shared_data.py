@@ -42,7 +42,7 @@ def download(path, release_id=None):
     return content
 
 
-def load_release(get=download):
+def load_release(get=download, *, check_receipt=None):
     receipt = json.loads(get(RECEIPT))
     files = receipt["files"]
     canonical = json.dumps(files, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()
@@ -50,13 +50,13 @@ def load_release(get=download):
     if receipt.get("version") != 1 or receipt.get("release_id") != release_id:
         raise ValueError("El comprobante de publicación no es válido")
 
-    payloads = {}
-    for path in (HEALTH, DATA):
+    def verified_json(path):
         raw = get(path, release_id)
         if sha256(raw) != files.get(path):
             raise ValueError(f"No coincide el SHA-256 de {path}")
-        payloads[path] = json.loads(raw)
-    health = payloads[HEALTH]
+        return json.loads(raw)
+
+    health = verified_json(HEALTH)
     if (
         health.get("data_error") is not False
         or health.get("query_coverage") != "valid"
@@ -67,7 +67,9 @@ def load_release(get=download):
         or not SERIES_FIELDS.keys() <= set(health.get("queried_indicators", []))
     ):
         raise ValueError("La edición no acredita una consulta válida de los indicadores del piloto")
-    return payloads[DATA], receipt
+    if check_receipt is not None:
+        check_receipt(receipt)
+    return verified_json(DATA), receipt
 
 
 def stage(institutional, commercial):

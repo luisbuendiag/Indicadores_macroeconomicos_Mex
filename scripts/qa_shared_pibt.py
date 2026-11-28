@@ -17,8 +17,8 @@ def main():
     args = parser.parse_args()
     loader = shared_pibt.load_release
 
-    def late_release():
-        data, receipt = loader()
+    def late_release(**kwargs):
+        data, receipt = loader(**kwargs)
         indicator = data["indicators"]["PIBSEC"]
         indicator["observations"].pop()
         indicator["last_observation"] = indicator["observations"][-1]["period"]

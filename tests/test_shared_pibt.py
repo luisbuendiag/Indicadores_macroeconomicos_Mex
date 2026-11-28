@@ -26,7 +26,11 @@ def case(tmp_path):
 
 def test_accepts_equivalent_after_midday(tmp_path):
     local, public, receipt, path, now = case(tmp_path)
-    chosen, reference = choose(local, [], path, now=now, loader=lambda: (public, receipt))
+    def get(*, check_receipt):
+        check_receipt(receipt)
+        return public, receipt
+
+    chosen, reference = choose(local, [], path, now=now, loader=get)
     assert chosen is public["indicators"]["PIBSEC"]
     assert reference == "qa"
 
@@ -48,9 +52,10 @@ def test_returns_to_direct_source(tmp_path, condition):
     elif condition == "revision":
         indicator["observations"][-1]["values"] = [25]
 
-    def get():
+    def get(*, check_receipt):
         if condition == "red":
             raise OSError("fallo simulado")
+        check_receipt(receipt)
         return public, receipt
 
     chosen, reason = choose(local, calendar, path, now=now, loader=get)
