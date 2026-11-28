@@ -901,6 +901,14 @@ def compute_bcmm_metrics(payload: dict) -> list[str]:
             by_ym[ym] = o
     yoy_map = {3: 0, 4: 1, 5: 2, 10: 6, 11: 7, 12: 8, 13: 9, 17: 14, 18: 15, 19: 16, 23: 20, 24: 21, 25: 22}
     yoy_updated = saldo_updated = acum_updated = 0
+    # Complete every monthly balance before any annual or year-to-date lookup;
+    # the newly merged month may not yet carry a balance in its source row.
+    for o in by_ym.values():
+        vals = list(o["values"])
+        if vals[0] is not None and vals[1] is not None:
+            vals[2] = round(vals[0] - vals[1], 6)
+            o["values"] = vals
+            saldo_updated += 1
     for o in ind.get("observations", []):
         vals = list(o.get("values", []))
         if len(vals) < 29:
@@ -908,9 +916,6 @@ def compute_bcmm_metrics(payload: dict) -> list[str]:
         ym = inegi.label_to_ym(o.get("period", ""))
         if not ym:
             continue
-        if vals[0] is not None and vals[1] is not None:
-            vals[2] = round(vals[0] - vals[1], 6)
-            saldo_updated += 1
         prev_ym = inegi._ym_minus_months(ym, 12)
         prev_o = by_ym.get(prev_ym)
         if prev_o:
@@ -1272,7 +1277,14 @@ def compute_sic_metrics(payload: dict) -> list[str]:
     return changes
 
 
-def run(offline: bool = False, *, defer_product_validation: bool = False, pilot_keys=None, reuse_pibt=False) -> int:
+def run(
+    offline: bool = False,
+    *,
+    defer_product_validation: bool = False,
+    pilot_keys=None,
+    bulletin_archive: Path | None = None,
+    reuse_pibt: bool = False,
+) -> int:
     log = {"started_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "mode": "offline" if offline else "online",
            "network_calls": False,
@@ -1300,11 +1312,16 @@ def run(offline: bool = False, *, defer_product_validation: bool = False, pilot_
             config = shared_pibt.without_pibt(config)
             log["changes"].append("PIBSEC: se reutilizó el histórico público validado de MacroMéxico")
 
-    # Limpiar banderas de validación previas para permitir revalidar boletines
-    # con el periodo actual en cada ejecución.
+    # Limpiar banderas de validación previas para permitir revalidar boletines.
     for key, ind in payload.get("indicators", {}).items():
         if key != "PIBSEC" or pibt_source is None:
             ind.pop("boletin_validado", None)
+
+    bulletin_options = {}
+    if bulletin_archive is not None:
+        bulletin_options["archive_dir"] = bulletin_archive
+    if pibt_source is not None:
+        bulletin_options["include_pibt"] = False
 
     pibt_bulletins = []
     log["changes"].extend(prepare_pibsec_for_separated_rates(payload))
@@ -1334,8 +1351,8 @@ def run(offline: bool = False, *, defer_product_validation: bool = False, pilot_
         for name, mod in sources:
             log["network_calls"] = True
             try:
-                if pibt_source is not None and mod is inegi_bulletin:
-                    res = mod.fetch(config, include_pibt=False)
+                if mod is inegi_bulletin:
+                    res = mod.fetch(config, **bulletin_options)
                 else:
                     res = mod.fetch(config)
             except Exception as e:  # noqa: BLE001 - resiliencia total del pipeline
@@ -1515,10 +1532,10 @@ def apply_freshness_and_meta(payload: dict, log: dict, as_of: date | None = None
     calendario, calcula métricas y actualiza metadatos temporales."""
     changes: list[str] = []
     if as_of is None:
-        as_of = date.today()
+        as_of = build_calendar.mexico_calendar_date()
 
     # Calendario oficial con la fecha de referencia del pipeline.
-    cal = build_calendar.build(as_of=as_of, offline=offline)
+    cal = build_calendar.build(as_of=as_of, offline=offline, indicators=payload["indicators"])
     (L.DATA_DIR / "calendario_publicaciones.json").write_text(
         json.dumps(cal, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
@@ -1666,13 +1683,15 @@ def main():
     ap.add_argument("--defer-product-validation", action="store_true",
                     help="Validate data now; the isolated release must validate products after regeneration.")
     ap.add_argument("--pilot-key", choices=PILOT_KEYS, action="append")
+    ap.add_argument("--bulletin-archive", type=Path,
+                    help="Reuse validated historical IOAE and EOPIBT readings in this directory.")
     ap.add_argument("--shared-pibt", action="store_true",
                     help="Probar el histórico equivalente de MacroMéxico durante una corrida completa")
     args = ap.parse_args()
     raise SystemExit(run(offline=args.offline, defer_product_validation=args.defer_product_validation,
-                         pilot_keys=args.pilot_key, reuse_pibt=args.shared_pibt))
+                         pilot_keys=args.pilot_key, bulletin_archive=args.bulletin_archive,
+                         reuse_pibt=args.shared_pibt))
 
 
 if __name__ == "__main__":
     main()
-

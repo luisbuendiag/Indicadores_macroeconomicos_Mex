@@ -64,3 +64,25 @@ def test_keeps_unrelated_keys_and_pib_oportuno():
     config = {"inegi": {"PIB": [historic, unaffected], "PIBSEC": [{}], "IGAE": unaffected}}
     assert without_pibt(config) == {"inegi": {"PIB": [unaffected], "IGAE": unaffected}}
     assert config["inegi"]["PIB"] == [historic, unaffected]
+
+
+def test_shared_pibt_skips_only_pibt_with_bulletin_archive(monkeypatch, tmp_path):
+    from sources import inegi_bulletin as source
+
+    used = {}
+    monkeypatch.setattr(source, "open_archive", lambda _root, kind: kind)
+    def fetch(kind, *_args, archive=None):
+        used[kind] = archive
+        return []
+    monkeypatch.setattr(source, "_fetch_kind", fetch)
+
+    source.fetch(include_pibt=False, archive_dir=tmp_path)
+    assert used == {
+        "IOAE": "IOAE", "IGAE": None, "CONSUMO": None, "IMFBCF": None,
+        "IMAI": None, "EMIM": None, "EOPIBT": "EOPIBT",
+    }
+
+    used.clear()
+    source.fetch(archive_dir=tmp_path)
+    assert "PIBT" in used
+    assert used["EOPIBT"] == "EOPIBT"
