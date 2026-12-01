@@ -1,6 +1,8 @@
 # Cómo usar el tablero
 
-[Tablero de coordinación](tablero.csv) · Corte inicial: 25 de noviembre de 2026.
+[Tablero de coordinación](tablero.csv) · Rama canónica: `dot/tablero-coordinacion`.
+
+El [PR #28](https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/pull/28) se mantiene en borrador como referencia de la rama, no como pendiente de publicación. El tablero se usa directamente desde esa rama. Leer el estado real del PR y, si corresponde, la evidencia de despliegue; la marca histórica de borrador de un PR ya cerrado no sustituye su estado de fusión. El piloto de base compartida y la comprobación de caché conservan sus propios criterios de cierre.
 
 - **Antes de empezar:** revisar la última versión del tablero y los PRs e issues abiertos. Si existe un PR para el ticket, continuar o revisar en ese mismo PR; no abrir una rama paralela. Si una fila aún no tiene responsable, no asumir que otro agente está libre o que trabaja en ella.
 - **Al tomar trabajo:** registrar una sola persona o agente en «Quién», confirmar alcance y escribir la rama. Si dos agentes quieren el mismo ticket, confirmar el relevo antes de hacer cambios.
