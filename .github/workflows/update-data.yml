@@ -33,6 +33,7 @@ on:
       - main
 
 permissions:
+  actions: read
   contents: write
   pages: write
   id-token: write
@@ -63,36 +64,57 @@ jobs:
         if: ${{ github.event_name != 'push' || !contains(github.event.head_commit.message, '[notes-only]') }}
         env:
           ARCHIVO_ACTIVO: ${{ vars.INEGI_BULLETIN_ARCHIVE_ENABLED == 'true' }}
-          CORTE_PRUEBA: ${{ github.event_name == 'schedule' && github.run_attempt == 1 && (github.event.schedule == '17 7 * * 1-5' || github.event.schedule == '17 13 * * 1-5') }}
-          HORARIO_CRON: ${{ github.event.schedule }}
+          PROGRAMADO: ${{ github.event_name == 'schedule' && github.run_attempt == 1 && github.ref == 'refs/heads/main' }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          enabled="$ARCHIVO_ACTIVO"
-          cache_prefix=inegi-bulletin-archive-v1
-          if [[ "$CORTE_PRUEBA" == true && "$(date -u +%F)" == 2026-12-01 ]]; then
-            enabled=true
-            cache_prefix=inegi-bulletin-archive-v1-inst-013-20261201
-            echo "Piloto INST-013, corte programado: $HORARIO_CRON (UTC)."
+          echo "enabled=$ARCHIVO_ACTIVO" >> "$GITHUB_OUTPUT"
+          echo "cache_prefix=inegi-bulletin-archive-v1" >> "$GITHUB_OUTPUT"
+          fecha=$(TZ=America/Mexico_City date +%F)
+          if [[ "$PROGRAMADO" != true || "$fecha" < 2026-12-02 || "$fecha" > 2026-12-04 ]]; then
+            exit 0
           fi
-          echo "enabled=$enabled" >> "$GITHUB_OUTPUT"
-          echo "cache_prefix=$cache_prefix" >> "$GITHUB_OUTPUT"
+          # El job de actualización está serializado. Cada corte reserva su lugar
+          # antes de usar la caché, incluso si el pipeline falla posteriormente.
+          marcador=inst-013-corte-20261202
+          if ! usados=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=$marcador&per_page=1" --jq '.total_count'); then
+            echo "::warning::No se pudo comprobar el cupo de INST-013."
+            exit 0
+          fi
+          case "$usados" in
+            0|1)
+              echo "corte=$((usados + 1))" >> "$GITHUB_OUTPUT"
+              echo "$GITHUB_RUN_ID" > "$RUNNER_TEMP/$marcador.txt"
+              ;;
+          esac
+
+      - name: Registrar corte ordinario de INST-013
+        id: reserva
+        if: ${{ steps.boletines.outputs.corte != '' }}
+        uses: actions/upload-artifact@v4
+        continue-on-error: true
+        with:
+          name: inst-013-corte-20261202
+          path: ${{ runner.temp }}/inst-013-corte-20261202.txt
+          if-no-files-found: error
+          retention-days: 14
 
       # Cada corrida guarda con una llave nueva. La restauración usa la última
       # copia disponible; el conector verifica la vigencia de cada boletín.
       - name: Restaurar archivo de boletines históricos
-        if: ${{ steps.boletines.outputs.enabled == 'true' }}
+        if: ${{ steps.reserva.outcome == 'success' || steps.boletines.outputs.enabled == 'true' }}
         uses: actions/cache@v4
         continue-on-error: true
         with:
           path: ${{ runner.temp }}/inegi-bulletin-archive
-          key: ${{ steps.boletines.outputs.cache_prefix }}-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: ${{ steps.boletines.outputs.cache_prefix }}-${{ runner.os }}-
+          key: ${{ steps.reserva.outcome == 'success' && 'inegi-bulletin-archive-v1-inst-013-20261202' || steps.boletines.outputs.cache_prefix }}-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: ${{ steps.reserva.outcome == 'success' && 'inegi-bulletin-archive-v1-inst-013-20261202' || steps.boletines.outputs.cache_prefix }}-${{ runner.os }}-
 
       - name: Ejecutar pipeline de datos
         if: ${{ github.event_name != 'push' || !contains(github.event.head_commit.message, '[notes-only]') }}
         env:
           INEGI_TOKEN: ${{ secrets.INEGI_TOKEN }}
           BANXICO_TOKEN: ${{ secrets.BANXICO_TOKEN }}
-          INEGI_BULLETIN_ARCHIVE_ENABLED: ${{ steps.boletines.outputs.enabled }}
+          INEGI_BULLETIN_ARCHIVE_ENABLED: ${{ steps.reserva.outcome == 'success' && 'true' || steps.boletines.outputs.enabled }}
         run: |
           args=()
           if [[ "$INEGI_BULLETIN_ARCHIVE_ENABLED" == true ]]; then
