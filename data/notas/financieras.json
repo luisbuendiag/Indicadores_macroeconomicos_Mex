@@ -1,32 +1,32 @@
 {
   "TIPOCAMBIO": {
-    "period": "2026-11-30",
-    "docx_sha256": "e739a71beb07808e137bcf1b9b860850d8d0ba0012d1f5c017566a22aa901485",
+    "period": "2026-12-01",
+    "docx_sha256": "3f37bff211b1944ab721b38b7e956b2b2b6150996dd88786ef08ee449f4f534d",
     "source": "https://www.banxico.org.mx/tipcamb/tipCamMIAction.do",
-    "generated_at": "2026-12-01T06:06:14.864786+00:00"
+    "generated_at": "2026-12-02T04:42:42.615396+00:00"
   },
   "TASA": {
-    "period": "2026-12-01",
-    "docx_sha256": "626376738d6f8fbb9175a6ce206c2fecda079559e765faedef298b99bae0ccd3",
+    "period": "2026-12-02",
+    "docx_sha256": "8a3d57f9a1de095f2e023f203e5fc2920cd756328eff31a18a73f8e0f002f6d3",
     "source": "https://www.banxico.org.mx/mercados/tasas-de-referencia.html",
-    "generated_at": "2026-12-01T06:06:15.643408+00:00"
+    "generated_at": "2026-12-02T04:42:43.691451+00:00"
   },
   "RESERVAS": {
-    "period": "2026-11-20",
-    "docx_sha256": "b8f4a12eca73d742bc0d1b30a7ffae90267d563797f21e87c977719790afd4cb",
+    "period": "2026-11-27",
+    "docx_sha256": "44f3c92c61a10f8a790a4084c337d29649a89b3698592c9209d43e48a548f67a",
     "source": "https://www.banxico.org.mx/publicaciones-y-prensa/estado-de-cuenta-semanal/estado-cuenta-semanal-reserva.html",
-    "generated_at": "2026-12-01T06:06:16.469361+00:00"
+    "generated_at": "2026-12-02T04:42:44.686133+00:00"
   },
   "IED": {
     "period": "3T-26",
-    "docx_sha256": "38974751d8e5c08dd9a746f195897a2afe85248b7bbdfe7d07da9a1a2f2da736",
+    "docx_sha256": "2f01417eddfbd55733569f5c45b0c703859e76e012857ceac6ef5a88bb7f46ed",
     "source": "https://www.gob.mx/se/prensa/mexico-alcanza-un-maximo-historico-de-inversion-extranjera-directa-ied-entre-enero-y-septiembre-de-2026-43-mil-090-millones-de-dolares?idiom=es",
-    "generated_at": "2026-12-01T06:06:17.310846+00:00"
+    "generated_at": "2026-12-02T04:42:45.642518+00:00"
   },
   "REMESAS": {
-    "period": "Sep 26",
-    "docx_sha256": "15e82a3a9f4d9bb48d510c28e2d08289661b5a69694c274dfda1d24632071ca8",
+    "period": "Oct 26",
+    "docx_sha256": "1cbe89a58546957e6971eb05ceaeb664c80ea2ddaa05bef0eaca611617890065",
     "source": "https://www.banxico.org.mx/SieInternet/consultarDirectorioInternetAction.do?accion=consultarCuadro&idCuadro=CE81",
-    "generated_at": "2026-12-01T06:06:18.120716+00:00"
+    "generated_at": "2026-12-02T04:42:46.617781+00:00"
   }
 }

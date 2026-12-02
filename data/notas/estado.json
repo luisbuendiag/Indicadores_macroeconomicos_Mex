@@ -66,17 +66,17 @@
   "EMOE": {
     "status": "vigente",
     "message": "Nota generada y validada por reglas Python",
-    "target_period": "Oct 26",
+    "target_period": "Nov 26",
     "published": {
-      "periodo": "Oct 26",
-      "generated_at": "2026-11-03T15:08:22+00:00",
-      "source_sha256": "2cc2af253f7023ddcf0ab6b25b006a56cf128c0444dd9543c35eb44cd34722f0",
-      "fingerprint": "c081fb5165e18f11f1e0ba058f3dc446b0bab74c0eb332e4b43e9f0dc93e5f3f",
-      "docx_sha256": "abae089aa3be3b9c85ec9ed06845147bc5050b464039baada77c3b3438b5e79c",
-      "source_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ice/ice2026_11.pdf",
+      "periodo": "Nov 26",
+      "generated_at": "2026-12-02T04:42:24+00:00",
+      "source_sha256": "00490bc4948dc71828180aff70c8c7e6cc49c05289abbb0addeb9d840ca46453",
+      "fingerprint": "712bc1f90493daa75ee191b6788b9679f9b954abeb88b80bc6e7606b10bf9ed8",
+      "docx_sha256": "5a70fb58e7c54e8b7c3e2ff0a774a72fa36a402c86e5dbb6abed16d3938164c3",
+      "source_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ice/ice2026_12.pdf",
       "review_model": "encuestas-python-1",
       "review_kind": "reglas_python",
-      "archive": "data/notas/EMOE/c081fb5165e18f11f1e0ba058f3dc446b0bab74c0eb332e4b43e9f0dc93e5f3f-abae089aa3be"
+      "archive": "data/notas/EMOE/712bc1f90493daa75ee191b6788b9679f9b954abeb88b80bc6e7606b10bf9ed8-5a70fb58e7c5"
     }
   },
   "CONSUMO": {

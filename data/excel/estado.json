@@ -52,7 +52,7 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "52cceec346db79eb9006921e0ad0860b2056bc87d302dfd08fff6c9c91c5cd7d"
+    "sha256": "a11c7aee95d085bc31e4d6317f3f2e073dbb36ad49976dd74b99dcfd1cc6d3ff"
   },
   "PIBSEC": {
     "sheets": 2,
@@ -206,7 +206,7 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "520305c287b01f902c79a0e3aacd8e41dd326fe67d8050e8174dc6f7e730577e"
+    "sha256": "07d83e540afb040fb0d9edeefd563ee9a7a572a71054a2e747f3661ef5932849"
   },
   "SIC": {
     "sheets": 1,
@@ -378,7 +378,7 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "f564d1aeabae6977dda43e563b3e9ea1db7fdb8983a4ae9e00605a50d6a9787f"
+    "sha256": "e377aee5c9c030cf7766bcf38dd52ae7032985fdba697019cdda8503e99a15fd"
   },
   "IOAE": {
     "sheets": 1,
@@ -505,7 +505,7 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "85bb66172b21322ec55006fb1faa5d8bf4fc81ff5a5223592db06e211a4cb1d9"
+    "sha256": "687a320bca30edd802defedca827ec85ede7e5ec7dd2cd2fe7a6e21fbea53e01"
   },
   "IGAE": {
     "sheets": 1,
@@ -605,7 +605,7 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "f16e7a628625d3b9695a16e69d382b102728c844d39e42f95ac5419572c6e95c"
+    "sha256": "58e2cb6d6fbabcdca918bf60fff0b55004d55e85491991e319c770fa6b6a7235"
   },
   "IMAI": {
     "sheets": 3,
@@ -777,7 +777,7 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "2454e9042f515f45b55ff3d88c65b434d67c125d3e940e1bdbd8e094c9d2d151"
+    "sha256": "72b093d1c430494b79380999a4a6addb1788b43164b56c0d2d0a526a5ba21bef"
   },
   "IMOAM": {
     "sheets": 1,
@@ -841,7 +841,7 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "813bed77a788220149ffa294c57b3834bad79baf53ecfd3e695435d6be954d41"
+    "sha256": "a86f0e21f496fff64343f779fa764f82c1eddc139260d5e2a29ae0113b454f65"
   },
   "EMIM": {
     "sheets": 2,
@@ -1013,7 +1013,7 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "06ab8a60119cf7487909aebdcf4641432989dca5961df44d8ed16a765629ba05"
+    "sha256": "71440f3e026868a834ff1aa189b9ab2c3a3538571f228f19e8384f12ce5e0925"
   },
   "EMOE": {
     "sheets": 1,
@@ -1026,8 +1026,8 @@
         "column": 0,
         "label": "IGOEC (desest.)",
         "first": "2018-01-01",
-        "last": "2026-10-01",
-        "count": 106
+        "last": "2026-11-01",
+        "count": 107
       },
       {
         "key": "EMOE",
@@ -1035,8 +1035,8 @@
         "column": 1,
         "label": "Cambio mensual IGOEC desest. (puntos)",
         "first": "2018-01-01",
-        "last": "2026-10-01",
-        "count": 106
+        "last": "2026-11-01",
+        "count": 107
       },
       {
         "key": "EMOE",
@@ -1044,8 +1044,8 @@
         "column": 2,
         "label": "Cambio anual IGOEC desest. (puntos)",
         "first": "2018-01-01",
-        "last": "2026-10-01",
-        "count": 106
+        "last": "2026-11-01",
+        "count": 107
       },
       {
         "key": "EMOE",
@@ -1053,8 +1053,8 @@
         "column": 3,
         "label": "Manufacturas (desest.)",
         "first": "2018-01-01",
-        "last": "2026-10-01",
-        "count": 106
+        "last": "2026-11-01",
+        "count": 107
       },
       {
         "key": "EMOE",
@@ -1062,8 +1062,8 @@
         "column": 4,
         "label": "Construcción (original)",
         "first": "2018-01-01",
-        "last": "2026-10-01",
-        "count": 106
+        "last": "2026-11-01",
+        "count": 107
       },
       {
         "key": "EMOE",
@@ -1071,8 +1071,8 @@
         "column": 5,
         "label": "Comercio (original)",
         "first": "2018-01-01",
-        "last": "2026-10-01",
-        "count": 106
+        "last": "2026-11-01",
+        "count": 107
       },
       {
         "key": "EMOE",
@@ -1080,13 +1080,13 @@
         "column": 6,
         "label": "Servicios privados no financieros (original)",
         "first": "2018-01-01",
-        "last": "2026-10-01",
-        "count": 106
+        "last": "2026-11-01",
+        "count": 107
       }
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "887fade50fd85c1f87fdcc943000143e4cdc1a0e8a98820f1594ae356c690fdb"
+    "sha256": "a104958cb4d2a3023c4c9b891b863d6de640db2ec5c48858dfdf90606094f4e8"
   },
   "DESOCUP": {
     "sheets": 2,
@@ -1143,7 +1143,7 @@
       "4": "Misma población expresada en millones; se conserva la serie en personas."
     },
     "data_variant": null,
-    "sha256": "e4f1b860bb3bce33817f02ebfd497eb8e53ab68ab385016cea47cc734353c2ed"
+    "sha256": "ad9593a072b885465c6d07381bd65d9611dc9d6e12bb980c2f29fae586617e9c"
   },
   "INPC": {
     "sheets": 1,
@@ -1315,7 +1315,7 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "792f1b82cb8d6a51ecb11fb3a8bae794d4517c719dad072d8b9a4ba2978c5bd0"
+    "sha256": "f3893a651d680a373aac99fead60f4ae2cba2c1f8b32c2fd82c9ae0cc12dc5f6"
   },
   "INPP": {
     "sheets": 1,
@@ -1460,7 +1460,7 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "956275d0035f3f42fefeb361d17398e3b6d5aa806b5490226de876102a1d809c"
+    "sha256": "7d010ebf15c208d1d1cd689f779473d6dba4be903f60a5340c8f1f05a71b5028"
   },
   "CONSUMO": {
     "sheets": 2,
@@ -1803,7 +1803,7 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "1ebfb47fa87e49f6338867f50ee0fde978c166e10e92b7ea93b1a29bd29387b1"
+    "sha256": "98dc48d2fa6342eb87ea05797597051000126ee08f34972ba3228c1f482f3de3"
   },
   "IMFBCF": {
     "sheets": 3,
@@ -2173,7 +2173,7 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "45f72af8b40478c621ea3b671d3da21762d732801cbd41baa759373074eceeea"
+    "sha256": "5060fbfd08cf7ad8c6fd987ca6a5885a5cc6076a0e24debe8bd43ac0601ae63a"
   },
   "BCMM": {
     "sheets": 3,
@@ -2437,7 +2437,7 @@
       "5": "Se evita la tasa porcentual del saldo; no es interpretable al cambiar de signo."
     },
     "data_variant": null,
-    "sha256": "560fd07862f7f04b570abbe406781e4ede98377c88b0d5db740a653203426b8d"
+    "sha256": "8b54e025db2156780e80300f366c8b8141839641ef1f6a1e8dc691c9f9504ada"
   },
   "IED": {
     "sheets": 6,
@@ -2539,7 +2539,7 @@
     "data_variant": null,
     "state_source_sha256": "7db4a5ee6a470c62bf0b20ba12761fd422f2e32d9e244288f3461aadc3ed6bf2",
     "state_period": "3T-2026",
-    "sha256": "afca7274a6d5ad2b8294b2b625ffa73ccddb5951bc2d3115c4e9d57fda78f410"
+    "sha256": "5941fb97b1dde626182aea8ec89a35fcc8eec9e12ce71ca5ebab138c39bae0e0"
   },
   "TIPOCAMBIO": {
     "sheets": 1,
@@ -2552,13 +2552,13 @@
         "column": 0,
         "label": "Tipo de cambio FIX",
         "first": "1991-11-12",
-        "last": "2026-11-30",
-        "count": 8809
+        "last": "2026-12-01",
+        "count": 8810
       }
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "d9608c82a6a02fac892858cc8c5a50c6dcdab6ed371859ad6cdff574618c5053"
+    "sha256": "1c1227fd4c392980cf4bb63e8f3410b3e012e91f7f4ec717fb84d2253f3ff010"
   },
   "TASA": {
     "sheets": 2,
@@ -2571,8 +2571,8 @@
         "column": 0,
         "label": "Tasa objetivo (%)",
         "first": "2008-01-21",
-        "last": "2026-12-01",
-        "count": 6794
+        "last": "2026-12-02",
+        "count": 6795
       },
       {
         "key": "TASA_Decisiones",
@@ -2622,7 +2622,7 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "0133f54ac48334eb78201af71f8996bfd67bc580acb880a9b579a922eae7ed4c"
+    "sha256": "2e343ff9b655cbe776153cdc3e32395a9e8726c5d27fbd0252d5beb2316c5eea"
   },
   "RESERVAS": {
     "sheets": 1,
@@ -2635,8 +2635,8 @@
         "column": 0,
         "label": "Reserva internacional",
         "first": "1995-12-29",
-        "last": "2026-11-20",
-        "count": 1613
+        "last": "2026-11-27",
+        "count": 1614
       },
       {
         "key": "RESERVAS",
@@ -2644,8 +2644,8 @@
         "column": 1,
         "label": "Cambio semanal",
         "first": "1996-01-05",
-        "last": "2026-11-20",
-        "count": 1612
+        "last": "2026-11-27",
+        "count": 1613
       },
       {
         "key": "RESERVAS",
@@ -2653,8 +2653,8 @@
         "column": 2,
         "label": "Cambio YTD",
         "first": "1996-01-05",
-        "last": "2026-11-20",
-        "count": 1612
+        "last": "2026-11-27",
+        "count": 1613
       },
       {
         "key": "RESERVAS",
@@ -2662,13 +2662,13 @@
         "column": 3,
         "label": "Variación anual",
         "first": "1996-12-27",
-        "last": "2026-11-20",
-        "count": 1561
+        "last": "2026-11-27",
+        "count": 1562
       }
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "80376c1df1927fdab438db728d7c3c00e26b038a83eb48246a97a8e626f0f065"
+    "sha256": "06bf500bbcf9c20e4f3e3ee8a662b5325398155db675e5784887fe1249e1902f"
   },
   "REMESAS": {
     "sheets": 1,
@@ -2681,8 +2681,8 @@
         "column": 0,
         "label": "Remesas totales (mdd)",
         "first": "1995-01-01",
-        "last": "2026-09-01",
-        "count": 381
+        "last": "2026-10-01",
+        "count": 382
       },
       {
         "key": "REMESAS",
@@ -2690,8 +2690,8 @@
         "column": 1,
         "label": "Variación anual original (%)",
         "first": "1996-01-01",
-        "last": "2026-09-01",
-        "count": 369
+        "last": "2026-10-01",
+        "count": 370
       },
       {
         "key": "REMESAS",
@@ -2699,8 +2699,8 @@
         "column": 2,
         "label": "Acumulado enero–mes (mdd)",
         "first": "1995-01-01",
-        "last": "2026-09-01",
-        "count": 381
+        "last": "2026-10-01",
+        "count": 382
       },
       {
         "key": "REMESAS",
@@ -2708,21 +2708,21 @@
         "column": 3,
         "label": "Variación anual del acumulado (%)",
         "first": "1996-01-01",
-        "last": "2026-09-01",
-        "count": 369
+        "last": "2026-10-01",
+        "count": 370
       }
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "1e639a4706a4227571114cefebfe7f28fa5048a9095a21a839c3c6f89f8faada"
+    "sha256": "fc9c10f02122749d045443afaa3d9960b27f5328660b0f750fb98f374fdcecaa"
   },
   "general": {
     "sheets": 27,
     "charts": 40,
     "formulas": 3441,
-    "input_sha256": "8d4f1c7d2d67ff4b78370bf9aeed2c4d9a64aa7136aab956ce025ceb913bee7d",
+    "input_sha256": "403d33e2da81a392b1d2021594981f21b1409542ae283a3962c36fcda71d2782",
     "state_source_sha256": "7db4a5ee6a470c62bf0b20ba12761fd422f2e32d9e244288f3461aadc3ed6bf2",
     "state_period": "3T-2026",
-    "sha256": "38de3a7b1af10aedc529a7036c026a00b246a3e8d21840f26fd773af75785552"
+    "sha256": "b914dfb19231a882c79eca7a713fec2453ee4b26249bb3e79a5f39fdc80f7646"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T06:02:01+00:00",
+  "generated_at": "2026-12-02T04:38:35+00:00",
   "as_of": "2026-12-01",
   "fuente": "Calendario oficial de difusión",
   "sources": {
@@ -7,14 +7,14 @@
       "status": "ok",
       "count": 1488,
       "message": "1488 eventos consultados del INEGI",
-      "consulted_at": "2026-12-01",
+      "consulted_at": "2026-12-02",
       "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/"
     },
     "Banco de México calendario": {
       "status": "ok",
       "count": 216,
       "message": "216 eventos consultados de Banxico",
-      "consulted_at": "2026-12-01",
+      "consulted_at": "2026-12-02",
       "url": "https://www.banxico.org.mx/publicaciones-y-prensa/calendario-de-publicaciones-banco-de-mexico/"
     },
     "Secretaría de Economía (manual)": {
@@ -17851,21 +17851,37 @@
       "category": "Confianza empresarial",
       "sigla": "EMOE",
       "type": "event",
-      "url": "https://www.inegi.org.mx/temas/opinion/",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ice/ice2026_12.pdf",
       "deliverables": [
         {
           "type": "comunicado",
-          "format": "html",
-          "url": "https://www.inegi.org.mx/temas/opinion/",
-          "label": "Boletín / página oficial",
-          "size": null
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ice/ice2026_12.pdf",
+          "label": "Boletín PDF",
+          "size": "0.27 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ice/ice2026_12.docx",
+          "label": "Boletín Word",
+          "size": "0.27 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "excel",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ice/ice2026_12.xlsx",
+          "label": "Boletín Excel",
+          "size": "0.03 MB"
         }
       ],
       "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
       "anio": 2026,
       "mes": 12,
       "fecha_iso": "2026-12-01",
-      "publication_confirmed": false
+      "publication_confirmed": true,
+      "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ice/ice2026_12.pdf",
+      "publication_evidence_date": "2026-12-01"
     },
     {
       "indicator": "REMESAS",
@@ -17881,13 +17897,13 @@
       "category": "Sector externo",
       "sigla": "REMESAS",
       "type": "event",
-      "url": "https://www.banxico.org.mx/publicaciones-y-prensa/remesas/",
+      "url": "https://www.banxico.org.mx/publicaciones-y-prensa/remesas/{FF43A2D7-52B6-3024-8A37-2649704DE7C0}.pdf",
       "deliverables": [
         {
           "type": "comunicado",
-          "format": "html",
-          "url": "https://www.banxico.org.mx/publicaciones-y-prensa/remesas/",
-          "label": "Boletín / página oficial",
+          "format": "pdf",
+          "url": "https://www.banxico.org.mx/publicaciones-y-prensa/remesas/{FF43A2D7-52B6-3024-8A37-2649704DE7C0}.pdf",
+          "label": "Remesas con el exterior, octubre 2026",
           "size": null
         }
       ],
@@ -17899,7 +17915,7 @@
     },
     {
       "indicator": "RESERVAS",
-      "program": "Estado de cuenta del Banco de México",
+      "program": "Estado de cuenta del Banco de México de la semana al 27 de noviembre de 2026",
       "product": "Estado de cuenta del Banco de México",
       "publication_date": "2026-12-01",
       "publication_date_display": "1 de diciembre de 2026",
@@ -17911,13 +17927,13 @@
       "category": "Financiero",
       "sigla": "RESERVAS",
       "type": "event",
-      "url": "https://www.banxico.org.mx/publicaciones-y-prensa/reservas-internacionales/",
+      "url": "https://www.banxico.org.mx/publicaciones-y-prensa/estado-de-cuenta-semanal/{FADE0CC2-A16F-98F6-9661-6D25DE9947C4}.pdf",
       "deliverables": [
         {
           "type": "comunicado",
-          "format": "html",
-          "url": "https://www.banxico.org.mx/publicaciones-y-prensa/reservas-internacionales/",
-          "label": "Boletín / página oficial",
+          "format": "pdf",
+          "url": "https://www.banxico.org.mx/publicaciones-y-prensa/estado-de-cuenta-semanal/{FADE0CC2-A16F-98F6-9661-6D25DE9947C4}.pdf",
+          "label": "Estado de cuenta del Banco de México de la semana al 27 de noviembre de 2026",
           "size": null
         }
       ],
@@ -23558,7 +23574,7 @@
   "recent": [
     {
       "indicator": "RESERVAS",
-      "program": "Estado de cuenta del Banco de México",
+      "program": "Estado de cuenta del Banco de México de la semana al 27 de noviembre de 2026",
       "product": "Estado de cuenta del Banco de México",
       "publication_date": "2026-12-01",
       "publication_date_display": "1 de diciembre de 2026",
@@ -23570,13 +23586,13 @@
       "category": "Financiero",
       "sigla": "RESERVAS",
       "type": "event",
-      "url": "https://www.banxico.org.mx/publicaciones-y-prensa/reservas-internacionales/",
+      "url": "https://www.banxico.org.mx/publicaciones-y-prensa/estado-de-cuenta-semanal/{FADE0CC2-A16F-98F6-9661-6D25DE9947C4}.pdf",
       "deliverables": [
         {
           "type": "comunicado",
-          "format": "html",
-          "url": "https://www.banxico.org.mx/publicaciones-y-prensa/reservas-internacionales/",
-          "label": "Boletín / página oficial",
+          "format": "pdf",
+          "url": "https://www.banxico.org.mx/publicaciones-y-prensa/estado-de-cuenta-semanal/{FADE0CC2-A16F-98F6-9661-6D25DE9947C4}.pdf",
+          "label": "Estado de cuenta del Banco de México de la semana al 27 de noviembre de 2026",
           "size": null
         }
       ],
@@ -23600,13 +23616,13 @@
       "category": "Sector externo",
       "sigla": "REMESAS",
       "type": "event",
-      "url": "https://www.banxico.org.mx/publicaciones-y-prensa/remesas/",
+      "url": "https://www.banxico.org.mx/publicaciones-y-prensa/remesas/{FF43A2D7-52B6-3024-8A37-2649704DE7C0}.pdf",
       "deliverables": [
         {
           "type": "comunicado",
-          "format": "html",
-          "url": "https://www.banxico.org.mx/publicaciones-y-prensa/remesas/",
-          "label": "Boletín / página oficial",
+          "format": "pdf",
+          "url": "https://www.banxico.org.mx/publicaciones-y-prensa/remesas/{FF43A2D7-52B6-3024-8A37-2649704DE7C0}.pdf",
+          "label": "Remesas con el exterior, octubre 2026",
           "size": null
         }
       ],
@@ -23615,6 +23631,52 @@
       "mes": 12,
       "fecha_iso": "2026-12-01",
       "publication_verification": "fuera_de_alcance"
+    },
+    {
+      "indicator": "EMOE",
+      "program": "Encuesta Mensual de Opinión Empresarial (EMOE). Serie 2018. Indicadores de Confianza Empresarial",
+      "product": "Encuesta Mensual de Opinión Empresarial / Indicadores de Confianza Empresarial",
+      "publication_date": "2026-12-01",
+      "publication_date_display": "1 de diciembre de 2026",
+      "reference_period": "Noviembre de 2026",
+      "frequency": "Mensual",
+      "status": "publicado",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Confianza empresarial",
+      "sigla": "EMOE",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ice/ice2026_12.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ice/ice2026_12.pdf",
+          "label": "Boletín PDF",
+          "size": "0.27 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ice/ice2026_12.docx",
+          "label": "Boletín Word",
+          "size": "0.27 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "excel",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ice/ice2026_12.xlsx",
+          "label": "Boletín Excel",
+          "size": "0.03 MB"
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2026,
+      "mes": 12,
+      "fecha_iso": "2026-12-01",
+      "publication_confirmed": true,
+      "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ice/ice2026_12.pdf",
+      "publication_evidence_date": "2026-12-01"
     },
     {
       "indicator": "BCMM",
@@ -24246,49 +24308,6 @@
         }
       ],
       "comentario": null,
-      "anio": 2026,
-      "mes": 11,
-      "fecha_iso": "2026-11-05"
-    },
-    {
-      "indicator": "IMFBCF",
-      "program": "Indicador Mensual de la Formación Bruta de Capital Fijo (IMFBCF). Año base 2018. Cifras preliminares",
-      "product": "Indicador Mensual de la Formación Bruta de Capital Fijo",
-      "publication_date": "2026-11-05",
-      "publication_date_display": "5 de noviembre de 2026",
-      "reference_period": "Agosto de 2026",
-      "frequency": "Mensual",
-      "status": "publicado",
-      "source": "INEGI Sala de Prensa",
-      "institution": "INEGI",
-      "category": "Consumo e inversión",
-      "sigla": "IMFBCF",
-      "type": "event",
-      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ifb/imfbcf2026_11.pdf",
-      "deliverables": [
-        {
-          "type": "comunicado",
-          "format": "pdf",
-          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ifb/imfbcf2026_11.pdf",
-          "label": "Boletín PDF",
-          "size": "0.26 MB"
-        },
-        {
-          "type": "comunicado",
-          "format": "word",
-          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ifb/imfbcf2026_11.docx",
-          "label": "Boletín Word",
-          "size": "0.22 MB"
-        },
-        {
-          "type": "comunicado",
-          "format": "excel",
-          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ifb/imfbcf2026_11.xlsx",
-          "label": "Boletín Excel",
-          "size": "0.03 MB"
-        }
-      ],
-      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
       "anio": 2026,
       "mes": 11,
       "fecha_iso": "2026-11-05"
