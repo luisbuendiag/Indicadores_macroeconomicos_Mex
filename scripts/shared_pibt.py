@@ -6,7 +6,7 @@ from datetime import datetime, time
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from lib_format import period_to_date
+from lib_freshness import _period_to_ym
 from pilot_shared_data import HEALTH, checked_at, load_release, simulate
 
 ZONE = ZoneInfo("America/Mexico_City")
@@ -35,12 +35,16 @@ def choose(payload, calendar, health_file=Path(HEALTH), *, now=None, loader=None
 
         institutional = payload["indicators"][KEY]
         commercial = data["indicators"][KEY]
-        cut = period_to_date(commercial["last_observation"])
+        cut = _period_to_ym(commercial["last_observation"])
         for item in calendar:
             if item.get("clave") != KEY or not item.get("usar_para_frescura", True):
                 continue
-            expected = period_to_date(item.get("periodo_referencia"))
-            if expected and expected > cut and item["fecha_iso"] <= now.date().isoformat():
+            if item["fecha_iso"] > now.date().isoformat():
+                continue
+            expected = _period_to_ym(item.get("periodo_referencia"))
+            if not expected or not cut:
+                raise ValueError("no se puede cotejar el trimestre con el calendario institucional")
+            if expected > cut:
                 raise ValueError("el calendario institucional ya espera un trimestre posterior")
         for field in ("periodo_boletin", "url_boletin_oficial", "subsectores"):
             if institutional.get(field) != commercial.get(field):
