@@ -1,5 +1,5 @@
 {
-  "started_at": "2026-12-02T04:22:50+00:00",
+  "started_at": "2026-12-02T11:49:54+00:00",
   "mode": "online",
   "network_calls": true,
   "warnings": [
@@ -32,8 +32,8 @@
     "INEGI SIC: 275 observaciones (serie 214311, base BIE-BISE); última Nov 26 = 99.556903; actualización BIE 03/12/2026 12:00:00 a. m..",
     "INEGI SIC: 550 observaciones (serie 214313, base BIE-BISE); última Oct 26 = 100.355287; actualización BIE 10/11/2026 12:00:00 a. m..",
     "INEGI SIC: 562 observaciones (serie 214315, base BIE-BISE); última Oct 26 = 100.229716; actualización BIE 12/11/2026 12:00:00 a. m..",
-    "INEGI SIC: 562 observaciones (serie 214317, base BIE-BISE); última Oct 26 = 98.776853; actualización BIE 04/11/2026 12:00:00 a. m..",
-    "INEGI SIC: 562 observaciones (serie 214319, base BIE-BISE); última Oct 26 = 100.636749; actualización BIE 04/11/2026 12:00:00 a. m..",
+    "INEGI SIC: 563 observaciones (serie 214317, base BIE-BISE); última Nov 26 = 98.831505; actualización BIE 02/12/2026 12:00:00 a. m..",
+    "INEGI SIC: 563 observaciones (serie 214319, base BIE-BISE); última Nov 26 = 100.180439; actualización BIE 02/12/2026 12:00:00 a. m..",
     "INEGI IGAE: 405 observaciones (serie 737121, base BIE-BISE); última Sep 26 = 106.843744; actualización BIE 23/11/2026 12:00:00 a. m..",
     "INEGI IGAE: 405 observaciones (serie 737122, base BIE-BISE); última Sep 26 = 91.413682; actualización BIE 23/11/2026 12:00:00 a. m..",
     "INEGI IGAE: 405 observaciones (serie 737125, base BIE-BISE); última Sep 26 = 100.648794; actualización BIE 23/11/2026 12:00:00 a. m..",
@@ -323,10 +323,10 @@
     "imoam: actualizado IMOAM (última obs Oct 26, sin cambio de periodo)",
     "imoam: actualizado IMOAM (última obs Oct 26, sin cambio de periodo)",
     "imoam: actualizado IMOAM (última obs Oct 26, sin cambio de periodo)",
-    "banxico: actualizado TIPOCAMBIO (última obs 2026-12-01, dato nuevo)",
-    "banxico: actualizado TASA (última obs 2026-12-02, dato nuevo)",
-    "banxico: actualizado RESERVAS (última obs 2026-11-27, dato nuevo)",
-    "banxico: actualizado REMESAS (última obs Oct 26, dato nuevo)",
+    "banxico: actualizado TIPOCAMBIO (última obs 2026-12-01, sin cambio de periodo)",
+    "banxico: actualizado TASA (última obs 2026-12-02, sin cambio de periodo)",
+    "banxico: actualizado RESERVAS (última obs 2026-11-27, sin cambio de periodo)",
+    "banxico: actualizado REMESAS (última obs Oct 26, sin cambio de periodo)",
     "inegi: actualizado PIB (última obs 3T-26, dato nuevo)",
     "inegi: actualizado PIBSEC (última obs 3T-26, sin cambio de periodo)",
     "inegi: actualizado PIBSEC (última obs 3T-26, sin cambio de periodo)",
@@ -393,13 +393,13 @@
     "inegi: actualizado EMIM (última obs Sep 26, sin cambio de periodo)",
     "inegi: actualizado EMIM (última obs Sep 26, sin cambio de periodo)",
     "inegi: actualizado EMIM (última obs Sep 26, sin cambio de periodo)",
-    "inegi: actualizado EMOE (última obs Nov 26, dato nuevo)",
-    "inegi: actualizado EMOE (última obs Nov 26, dato nuevo)",
-    "inegi: actualizado EMOE (última obs Nov 26, dato nuevo)",
-    "inegi: actualizado EMOE (última obs Nov 26, dato nuevo)",
-    "inegi: actualizado EMOE (última obs Nov 26, dato nuevo)",
-    "inegi: actualizado EMOE (última obs Nov 26, dato nuevo)",
-    "inegi: actualizado EMOE (última obs Nov 26, dato nuevo)",
+    "inegi: actualizado EMOE (última obs Nov 26, sin cambio de periodo)",
+    "inegi: actualizado EMOE (última obs Nov 26, sin cambio de periodo)",
+    "inegi: actualizado EMOE (última obs Nov 26, sin cambio de periodo)",
+    "inegi: actualizado EMOE (última obs Nov 26, sin cambio de periodo)",
+    "inegi: actualizado EMOE (última obs Nov 26, sin cambio de periodo)",
+    "inegi: actualizado EMOE (última obs Nov 26, sin cambio de periodo)",
+    "inegi: actualizado EMOE (última obs Nov 26, sin cambio de periodo)",
     "inegi: actualizado BCMM (última obs Oct 26, sin cambio de periodo)",
     "inegi: actualizado BCMM (última obs Oct 26, sin cambio de periodo)",
     "inegi: actualizado BCMM (última obs Oct 26, sin cambio de periodo)",
@@ -520,7 +520,7 @@
     "TASA: 15 decisiones de politica monetaria construidas",
     "TASA: 73 regímenes detectados",
     "SIC: 2 periodo(s) finales sin cifra de los indicadores compuestos; se conservan sólo dentro del periodo de referencia del boletín oficial",
-    "calendario: regenerado con as_of=2026-12-01",
+    "calendario: regenerado con as_of=2026-12-02",
     "frescura: PIB -> ACTUALIZADO",
     "frescura: PIBSEC -> ACTUALIZADO",
     "frescura: IGAE -> ACTUALIZADO",
@@ -546,7 +546,7 @@
     "frescura: IMOAM -> ACTUALIZADO",
     "frescura: REMESAS -> ACTUALIZADO",
     "métricas: data/metrics.json regenerado",
-    "meta: last_update_ct=2026-12-01T22:38:13-06:00",
+    "meta: last_update_ct=2026-12-02T06:04:58-06:00",
     "notas: 15 vigentes (0 provisionadas desde machote)"
   ],
   "consultas": [
@@ -2417,9 +2417,9 @@
       "observaciones": 8810,
       "ultima_observacion": "2026-12-01",
       "ultimo_valor": 19.6533,
-      "observacion_previa": "2026-11-30",
+      "observacion_previa": "2026-12-01",
       "actualizacion_fuente": null,
-      "dato_nuevo": true,
+      "dato_nuevo": false,
       "resultado": "consulta válida"
     },
     {
@@ -2429,9 +2429,9 @@
       "observaciones": 6795,
       "ultima_observacion": "2026-12-02",
       "ultimo_valor": 6.25,
-      "observacion_previa": "2026-12-01",
+      "observacion_previa": "2026-12-02",
       "actualizacion_fuente": null,
-      "dato_nuevo": true,
+      "dato_nuevo": false,
       "resultado": "consulta válida"
     },
     {
@@ -2441,9 +2441,9 @@
       "observaciones": 1614,
       "ultima_observacion": "2026-11-27",
       "ultimo_valor": 256112.8,
-      "observacion_previa": "2026-11-20",
+      "observacion_previa": "2026-11-27",
       "actualizacion_fuente": null,
-      "dato_nuevo": true,
+      "dato_nuevo": false,
       "resultado": "consulta válida"
     },
     {
@@ -2453,9 +2453,9 @@
       "observaciones": 382,
       "ultima_observacion": "Oct 26",
       "ultimo_valor": 6068.6605,
-      "observacion_previa": "Sep 26",
+      "observacion_previa": "Oct 26",
       "actualizacion_fuente": null,
-      "dato_nuevo": true,
+      "dato_nuevo": false,
       "resultado": "consulta válida"
     },
     {
@@ -2810,11 +2810,11 @@
       "fuente": "inegi",
       "indicador": "SIC",
       "serie": "214317",
-      "observaciones": 562,
+      "observaciones": 563,
       "ultima_observacion": "Nov 26",
-      "ultimo_valor": 98.776853,
+      "ultimo_valor": 98.831505,
       "observacion_previa": "Ago 26",
-      "actualizacion_fuente": "04/11/2026 12:00:00 a. m.",
+      "actualizacion_fuente": "02/12/2026 12:00:00 a. m.",
       "dato_nuevo": true,
       "resultado": "consulta válida"
     },
@@ -2822,11 +2822,11 @@
       "fuente": "inegi",
       "indicador": "SIC",
       "serie": "214319",
-      "observaciones": 562,
+      "observaciones": 563,
       "ultima_observacion": "Nov 26",
-      "ultimo_valor": 100.636749,
+      "ultimo_valor": 100.180439,
       "observacion_previa": "Ago 26",
-      "actualizacion_fuente": "04/11/2026 12:00:00 a. m.",
+      "actualizacion_fuente": "02/12/2026 12:00:00 a. m.",
       "dato_nuevo": true,
       "resultado": "consulta válida"
     },
@@ -3257,9 +3257,9 @@
       "observaciones": 107,
       "ultima_observacion": "Nov 26",
       "ultimo_valor": 47.522114,
-      "observacion_previa": "Oct 26",
+      "observacion_previa": "Nov 26",
       "actualizacion_fuente": "01/12/2026 12:00:00 a. m.",
-      "dato_nuevo": true,
+      "dato_nuevo": false,
       "resultado": "consulta válida"
     },
     {
@@ -3269,9 +3269,9 @@
       "observaciones": 107,
       "ultima_observacion": "Nov 26",
       "ultimo_valor": -0.624343,
-      "observacion_previa": "Oct 26",
+      "observacion_previa": "Nov 26",
       "actualizacion_fuente": "01/12/2026 12:00:00 a. m.",
-      "dato_nuevo": true,
+      "dato_nuevo": false,
       "resultado": "consulta válida"
     },
     {
@@ -3281,9 +3281,9 @@
       "observaciones": 107,
       "ultima_observacion": "Nov 26",
       "ultimo_valor": -0.780999,
-      "observacion_previa": "Oct 26",
+      "observacion_previa": "Nov 26",
       "actualizacion_fuente": "01/12/2026 12:00:00 a. m.",
-      "dato_nuevo": true,
+      "dato_nuevo": false,
       "resultado": "consulta válida"
     },
     {
@@ -3293,9 +3293,9 @@
       "observaciones": 107,
       "ultima_observacion": "Nov 26",
       "ultimo_valor": 48.111926,
-      "observacion_previa": "Oct 26",
+      "observacion_previa": "Nov 26",
       "actualizacion_fuente": "01/12/2026 12:00:00 a. m.",
-      "dato_nuevo": true,
+      "dato_nuevo": false,
       "resultado": "consulta válida"
     },
     {
@@ -3305,9 +3305,9 @@
       "observaciones": 107,
       "ultima_observacion": "Nov 26",
       "ultimo_valor": 46.472368,
-      "observacion_previa": "Oct 26",
+      "observacion_previa": "Nov 26",
       "actualizacion_fuente": "01/12/2026 12:00:00 a. m.",
-      "dato_nuevo": true,
+      "dato_nuevo": false,
       "resultado": "consulta válida"
     },
     {
@@ -3317,9 +3317,9 @@
       "observaciones": 107,
       "ultima_observacion": "Nov 26",
       "ultimo_valor": 48.000411,
-      "observacion_previa": "Oct 26",
+      "observacion_previa": "Nov 26",
       "actualizacion_fuente": "01/12/2026 12:00:00 a. m.",
-      "dato_nuevo": true,
+      "dato_nuevo": false,
       "resultado": "consulta válida"
     },
     {
@@ -3329,9 +3329,9 @@
       "observaciones": 107,
       "ultima_observacion": "Nov 26",
       "ultimo_valor": 47.218644,
-      "observacion_previa": "Oct 26",
+      "observacion_previa": "Nov 26",
       "actualizacion_fuente": "01/12/2026 12:00:00 a. m.",
-      "dato_nuevo": true,
+      "dato_nuevo": false,
       "resultado": "consulta válida"
     },
     {
@@ -4165,5 +4165,5 @@
   ],
   "critical": [],
   "result": "OK",
-  "finished_at": "2026-12-02T04:38:21+00:00"
+  "finished_at": "2026-12-02T12:05:07+00:00"
 }
