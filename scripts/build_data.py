@@ -1243,9 +1243,7 @@ def compute_sic_metrics(payload: dict) -> list[str]:
     ind = payload["indicators"].get("SIC")
     if not ind:
         return changes
-    obs = ind.get("observations", [])
-    if not obs:
-        return changes
+    obs = ind.get("observations") or []
 
     def _headline_missing(o: dict) -> bool:
         vals = o.get("values", [])
@@ -1263,16 +1261,14 @@ def compute_sic_metrics(payload: dict) -> list[str]:
             f"SIC: {trimmed} periodo(s) finales sin cifra de los indicadores compuestos; "
             "se conservan sólo dentro del periodo de referencia del boletín oficial"
         )
-    # El periodo de referencia oficial del boletín es el del Indicador
-    # Coincidente; el Adelantado puede ir un mes adelante. `last_observation`
-    # usa el último mes con cifra del Coincidente para que la frescura compare
-    # contra el calendario oficial sin señalar un adelanto espurio.
-    last_coinc = next(
-        (o for o in reversed(obs) if (o.get("values") or [None])[0] is not None),
-        obs[-1] if obs else None,
+    # El Coincidente fecha la ficha y el manifiesto. El Adelantado conserva
+    # su propio mes en las observaciones, incluso si llega antes.
+    periodo_coincidente = next(
+        (o["period"] for o in reversed(obs) if o.get("values") and o["values"][0] is not None),
+        None,
     )
-    if last_coinc:
-        ind["last_observation"] = last_coinc["period"]
+    ind["last_observation"] = periodo_coincidente
+    ind["periodo_referencia"] = periodo_coincidente
     return changes
 
 

@@ -172,6 +172,43 @@ def test_sic_periodo_referencia(sic):
     assert obs[-1]["period"] >= sic["last_observation"] or obs[-1]["values"][1] is not None
 
 
+@pytest.mark.parametrize("coincidente_agosto,coincidente_septiembre,esperado", [
+    (100.2, None, "Ago 26"),
+    (100.2, 100.3, "Sep 26"),
+    (None, None, None),
+])
+def test_sic_periodo_publicado_en_ficha_y_manifiesto(
+    coincidente_agosto, coincidente_septiembre, esperado, tmp_path, monkeypatch
+):
+    import build_data
+    import lib_data
+
+    agosto = {"period": "Ago 26", "values": [coincidente_agosto, 100.7]}
+    septiembre = {"period": "Sep 26", "values": [coincidente_septiembre, 100.8]}
+    componente = {"period": "Oct 26", "values": [None, None, None, 100.9]}
+    sic = {"observations": [agosto, septiembre, componente],
+           "last_observation": "Oct 26", "periodo_referencia": "Oct 26"}
+    payload = {"indicators": {"SIC": sic}}
+    build_data.compute_sic_metrics(payload)
+    monkeypatch.setattr(lib_data, "DATA_DIR", tmp_path)
+    lib_data.write_manifest(payload)
+    fila = json.loads((tmp_path / "manifest.json").read_text())["indicadores"][0]
+
+    assert sic["periodo_referencia"] == sic["last_observation"] == esperado
+    assert fila["periodo_referencia"] == fila["ultima_observacion"] == esperado
+    assert sic["observations"] == [agosto, septiembre]
+    assert septiembre["values"][1] == 100.8
+
+
+def test_sic_sin_observaciones_descarta_periodo_heredado():
+    import build_data
+
+    sic = {"observations": [], "last_observation": "Oct 26", "periodo_referencia": "Oct 26"}
+    build_data.compute_sic_metrics({"indicators": {"SIC": sic}})
+    assert sic["last_observation"] is None
+    assert sic["periodo_referencia"] is None
+
+
 def test_sic_fuente_y_unidad(sic):
     assert sic.get("unidad") == "Puntos"
     assert sic.get("frecuencia") == "Mensual"
