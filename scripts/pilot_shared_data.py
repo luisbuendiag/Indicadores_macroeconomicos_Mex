@@ -149,6 +149,18 @@ def compare_series(current, shared, field, baseline, published):
     }
 
 
+def check_fix_monthly(indicator, edition_date):
+    """El FIX auxiliar mensual conserva el último valor diario disponible de cada mes."""
+    daily = indexed_rows(indicator["observations"], 1, edition_date)
+    monthly = indexed_rows(indicator["observations_mensual"], 1, edition_date)
+    expected = {}
+    for day, row in daily.items():
+        expected[day.year, day.month] = row["values"][0]
+    reported = {(month.year, month.month): row["values"][0] for month, row in monthly.items()}
+    if len(reported) != len(monthly) or reported != expected:
+        raise ValueError("el FIX mensual no concilia con el último dato diario de cada mes")
+
+
 def simulate(institutional, commercial, institutional_checked_at, commercial_checked_at, *, keys=SERIES_FIELDS):
     """Evalúa actualizaciones sin escribir datos ni productos institucionales."""
     baseline = checked_at(institutional_checked_at)
@@ -168,6 +180,8 @@ def simulate(institutional, commercial, institutional_checked_at, commercial_che
                 if indicator["last_observation"] != last["period"] or last["values"][0] is None:
                     raise ValueError("último periodo incongruente con la serie")
             series = {field: compare_series(current, shared, field, baseline.date(), published.date()) for field in fields}
+            if key == "TIPOCAMBIO":
+                check_fix_monthly(shared, published.date())
             changed = any(counts["nuevos"] or counts["revisados"] for counts in series.values())
             if changed and published <= baseline:
                 raise ValueError("consulta comercial anterior o igual a la consulta institucional")
