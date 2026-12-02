@@ -52,7 +52,7 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "6eea59a1ffffa0d2c135da01ea91ec930f0e0a8461dec6e320e5addf9c08f4dc"
+    "sha256": "4918c72780ff7adcba4d44c7978f867f2f712d20129c7305f65e50679922764d"
   },
   "PIBSEC": {
     "sheets": 2,
@@ -206,7 +206,7 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "ddf46a9cfd58ce17ccf07383d0cd776475e92de8f1c34d6ade3ae168d7606761"
+    "sha256": "07201f2468b895a5c9f2fca799d931580ce9a92c2c9305ff23bb8ab6e5872ee4"
   },
   "SIC": {
     "sheets": 1,
@@ -378,7 +378,7 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "2c8c1c3893a565424bd9fe2d322cec581e5906c6567704c2464fcd1cda8e27e7"
+    "sha256": "b41f1d5029a74a12a987d148dc353996b1994514689922434e7ebe355cd8efd2"
   },
   "IOAE": {
     "sheets": 1,
@@ -505,7 +505,7 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "f2865ebc56e8477ee65f610425cb15498656ce8e4696c250dde5863c7df9f881"
+    "sha256": "6d7ef5fdc143c86a7bdae824a9022d999ba3db29934a6799c47d024aba701995"
   },
   "IGAE": {
     "sheets": 1,
@@ -605,7 +605,7 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "29748d771feaea12f3e941c5988e22c16614aa201826d2d60819aefa73c74060"
+    "sha256": "ffbb6a90de8c04ad8a2635096d27d70ccaf8b59f36a8fe0c7a329c86f3312d43"
   },
   "IMAI": {
     "sheets": 3,
@@ -777,7 +777,7 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "1052079873b0754fe4ff8fe8a73a0565883a39a025f8520cccd3ebeac4e6fe0f"
+    "sha256": "69cfd0b54947fa3a205b45278c4a250cc63872be8e075688ad9f6d001d561f44"
   },
   "IMOAM": {
     "sheets": 1,
@@ -841,7 +841,7 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "ba0f27158cd35e27f18872477e4f56bc14dcfff995f18af5e5e1c5924df73cdf"
+    "sha256": "a73837e9929d83db6132e2f8d4fdca1a9048f11d299d095275bbdb02ea182c63"
   },
   "EMIM": {
     "sheets": 2,
@@ -1013,7 +1013,7 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "784e081830b14303c9f14ba2fc5056cd05b475ec495024fc8a6847d0eb0770b9"
+    "sha256": "c07cac5583ccce0726bf7b1f5d08fe73dd1d07cd807dba58a1db2e6f349578e0"
   },
   "EMOE": {
     "sheets": 1,
@@ -1086,7 +1086,7 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "7721f3f2bf0cd4dc59180b594740bfe0289ee6713fedde9b69e97fc973ae75fb"
+    "sha256": "ee7b91501470530a688391a350e9dc1a0470c72c503269030757fddbb525056d"
   },
   "DESOCUP": {
     "sheets": 2,
@@ -1143,7 +1143,7 @@
       "4": "Misma población expresada en millones; se conserva la serie en personas."
     },
     "data_variant": null,
-    "sha256": "29b9e905e67001c14fe44825861132527859038d67e740efd91a7f7ef590cf89"
+    "sha256": "70b1bf04116c2f0c0dcd2b13d1cc8d63a5bb1b189fc494d7d503f1a481690375"
   },
   "INPC": {
     "sheets": 1,
@@ -1315,7 +1315,7 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "a741c438f800e53ba6f93e4f61b6043969a19cecd67c178831163f7b8782c85d"
+    "sha256": "983750d634146ff4b8e8b52602eb29ca6b6fdeb24a942c3ac64c0881af5db6fd"
   },
   "INPP": {
     "sheets": 1,
@@ -1460,7 +1460,7 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "0f59ca1b95fa34f3000605c577052c4c3c8204fbf8611d76b923936fa4941698"
+    "sha256": "85d6c2ae9b8828aea768a7438e196b787392b857aad3d100c26733a5f1506f10"
   },
   "CONSUMO": {
     "sheets": 2,
@@ -1803,7 +1803,7 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "565b4d259c632479d15a43d4b160b5d07bfc3f0e41f203b2e650cc21bae0f8e7"
+    "sha256": "ba7fd7d78064a873c7549fadebdb332fe2202dd21ca2b0d7e5effa039f5fe3b6"
   },
   "IMFBCF": {
     "sheets": 3,
@@ -2173,7 +2173,7 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "cb1c9cd06558baf0b4cbb28b1fc9194156c5c9200aa0c256b69d87ee05a4eabe"
+    "sha256": "76ea002bbe83e114493059b37d65eccdb812a13cd042e21229460ba0e4e81165"
   },
   "BCMM": {
     "sheets": 3,
@@ -2437,7 +2437,7 @@
       "5": "Se evita la tasa porcentual del saldo; no es interpretable al cambiar de signo."
     },
     "data_variant": null,
-    "sha256": "24ed98a55895a7afe22886236f1a9d8af23b8d117baa539e7187018560b01d1b"
+    "sha256": "d68584f5f018e1a5e8373ef28d8435132fdd387c37a185f27a374d56dd02b473"
   },
   "IED": {
     "sheets": 6,
@@ -2539,7 +2539,7 @@
     "data_variant": null,
     "state_source_sha256": "7db4a5ee6a470c62bf0b20ba12761fd422f2e32d9e244288f3461aadc3ed6bf2",
     "state_period": "3T-2026",
-    "sha256": "980f1f0d261f881730757844ff63053ced851f3d72b7d276f273ade82bb52b10"
+    "sha256": "80b95884fbaaf296aa525a34a7ffe5d140317cbdff88466442491a156d8c2c06"
   },
   "TIPOCAMBIO": {
     "sheets": 1,
@@ -2558,7 +2558,7 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "62c125e0538797ea64086f0a8ed888080fe14a5fae74ae4ce2014172dadb5e20"
+    "sha256": "fc884520cd861174f49e713da19c31fc4e95608234d2fa788d65ea8d982fd351"
   },
   "TASA": {
     "sheets": 2,
@@ -2622,7 +2622,7 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "8d5e7ee691f82c0bdfa3dd145c2b3f6aeb7e3a853c33a5fb3d5f4256f6796bfe"
+    "sha256": "b995797f2938703b4721515ae8343ef1ec112dd5bed2a76bf880458dd4d4f993"
   },
   "RESERVAS": {
     "sheets": 1,
@@ -2668,7 +2668,7 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "f88b070ff062c5f2da0da6a77e3b84d6600913e77adc7bff553273237a535762"
+    "sha256": "98bb3c2b837817256c02ee8c96901d2bda79cc389dd17dda58024321b7bbc4e4"
   },
   "REMESAS": {
     "sheets": 1,
@@ -2714,7 +2714,7 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "30782060c148cf2bb89c49a2dde8ecc0d42a1850fdfa52b4bddd2a0cf5e90ac6"
+    "sha256": "eb2831a4a1fe25c24c2db05c681dce46c73b4d68f63507e28449ce05131ac267"
   },
   "general": {
     "sheets": 27,
@@ -2723,6 +2723,6 @@
     "input_sha256": "bbb54a8e71c1aa45bebaa91af537e698399afa5024be46051d7bdc63a6296f2c",
     "state_source_sha256": "7db4a5ee6a470c62bf0b20ba12761fd422f2e32d9e244288f3461aadc3ed6bf2",
     "state_period": "3T-2026",
-    "sha256": "d278c53de2073d66b7ed9fe15ab6ab5deccc15bcc6db151870792fc222b42165"
+    "sha256": "c520dce3e0a3b9735c8f36a395b9e658442b4d6ae24f7dc777be3932f77333c5"
   }
 }

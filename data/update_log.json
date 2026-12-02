@@ -1,5 +1,5 @@
 {
-  "started_at": "2026-12-02T11:49:54+00:00",
+  "started_at": "2026-12-02T13:07:30+00:00",
   "mode": "online",
   "network_calls": true,
   "warnings": [
@@ -546,7 +546,7 @@
     "frescura: IMOAM -> ACTUALIZADO",
     "frescura: REMESAS -> ACTUALIZADO",
     "métricas: data/metrics.json regenerado",
-    "meta: last_update_ct=2026-12-02T06:04:58-06:00",
+    "meta: last_update_ct=2026-12-02T07:17:42-06:00",
     "notas: 15 vigentes (0 provisionadas desde machote)"
   ],
   "consultas": [
@@ -4165,5 +4165,5 @@
   ],
   "critical": [],
   "result": "OK",
-  "finished_at": "2026-12-02T12:05:07+00:00"
+  "finished_at": "2026-12-02T13:17:48+00:00"
 }
