@@ -160,8 +160,25 @@ class SharedDataSimulationTests(unittest.TestCase):
         report = self.simulate()
         self.assertIn("repetidos", report["TIPOCAMBIO"]["motivo"])
 
+    def test_new_fix_day_requires_consistent_monthly_auxiliary(self):
+        fix = self.shared["indicators"]["TIPOCAMBIO"]
+        fix["last_observation"] = "2026-12-01"
+        fix["observations"].append({"period": "2026-12-01", "values": [22]})
+        for monthly in ([], [{"period": "Dic 26", "values": [21]}]):
+            with self.subTest(monthly=monthly):
+                fix["observations_mensual"] = [{"period": "Nov 26", "values": [20]}] + monthly
+                report = self.simulate()
+                self.assertEqual(report["TIPOCAMBIO"]["decision"], "conservar")
+                self.assertEqual(report["REMESAS"]["decision"], "equivalente")
+        fix["observations_mensual"][-1]["values"] = [22]
+        self.assertEqual(self.simulate()["TIPOCAMBIO"]["decision"], "adoptar")
+
     def test_real_fix_monthly_history_from_1991_keeps_its_order(self):
         rows = [{"period": label, "values": [10]} for label in ("Nov 91", "Dic 92", "Ene 93", "Nov 26")]
+        for edition in (self.current, self.shared):
+            fix = edition["indicators"]["TIPOCAMBIO"]
+            days = ("1991-11-29", "1992-12-31", "1993-01-29", "2026-11-25")
+            fix["observations"] = [{"period": day, "values": [10]} for day in days]
         self.current["indicators"]["TIPOCAMBIO"]["observations_mensual"] = deepcopy(rows)
         self.shared["indicators"]["TIPOCAMBIO"]["observations_mensual"] = deepcopy(rows)
         self.assertEqual(self.simulate()["TIPOCAMBIO"]["decision"], "equivalente")
