@@ -1,5 +1,6 @@
 """Decide si una corrida institucional puede reutilizar el PIBT público."""
 
+from http.client import HTTPException
 import json
 from datetime import datetime, time
 from pathlib import Path
@@ -14,6 +15,9 @@ KEY = "PIBSEC"
 
 def choose(payload, calendar, health_file=Path(HEALTH), *, now=None, loader=None):
     now = (now or datetime.now(ZONE)).astimezone(ZONE)
+    if now.time() < time(12):
+        return None, "INEGI directo: el piloto de PIBT requiere una captura del mediodía"
+
     def check_receipt(receipt):
         checked = checked_at(receipt["data_checked_at"]).astimezone(ZONE)
         if checked.date() != now.date() or checked > now or checked.time() < time(12):
@@ -21,7 +25,7 @@ def choose(payload, calendar, health_file=Path(HEALTH), *, now=None, loader=None
 
     try:
         health = json.loads(health_file.read_bytes())
-        if health.get("data_error") is not False:
+        if not isinstance(health, dict) or health.get("data_error") is not False:
             raise ValueError("sin comprobante institucional válido")
         data, receipt = (loader or load_release)(check_receipt=check_receipt)
         decision = simulate(payload, data, health["data_checked_at"], receipt["data_checked_at"],
@@ -46,7 +50,7 @@ def choose(payload, calendar, health_file=Path(HEALTH), *, now=None, loader=None
         if not (payload["indicators"]["PIB"]["pibt"]["observations"]
                 == data["indicators"]["PIB"]["pibt"]["observations"]):
             raise ValueError("diferencias en la serie de nivel agregado PIB.pibt")
-    except (OSError, ValueError, KeyError, TypeError):
+    except (HTTPException, OSError, ValueError, KeyError, TypeError):
         # El detalle de un error de descarga no es necesario para el registro de datos.
         return None, "INEGI directo: la edición compartida no acredita equivalencia y vigencia"
     return commercial, receipt["release_id"]
