@@ -56,9 +56,12 @@ def load_release(get=download, *, check_receipt=None):
             raise ValueError(f"No coincide el SHA-256 de {path}")
         return json.loads(raw)
 
+    if check_receipt is not None:
+        check_receipt(receipt)
     health = verified_json(HEALTH)
     if (
-        health.get("data_error") is not False
+        not isinstance(health, dict)
+        or health.get("data_error") is not False
         or health.get("query_coverage") != "valid"
         or health.get("pending_data")
         or health.get("isolated_failures")
@@ -67,8 +70,6 @@ def load_release(get=download, *, check_receipt=None):
         or not SERIES_FIELDS.keys() <= set(health.get("queried_indicators", []))
     ):
         raise ValueError("La edición no acredita una consulta válida de los indicadores del piloto")
-    if check_receipt is not None:
-        check_receipt(receipt)
     return verified_json(DATA), receipt
 
 
