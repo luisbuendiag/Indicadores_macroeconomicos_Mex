@@ -1571,8 +1571,16 @@ def apply_freshness_and_meta(payload: dict, log: dict, as_of: date | None = None
                 motivo += f" Nota: {col_label or f'componente {col_idx}'} del último periodo está pendiente de publicación ({q.get('reason', 'sin detalle')})."
         ind["motivo_frescura"] = motivo
         ind["url_fuente_oficial"] = ind.get("fuente", {}).get("link") or info.get("url_boletin")
-        ind["url_boletin_oficial"] = ind.get("url_boletin_oficial") or info.get("url_boletin") or ind.get("fuente", {}).get("link")
-        ind["fecha_publicacion"] = ind.get("fecha_publicacion") or info["fecha_publicacion_oficial"]
+        if key == "REMESAS":
+            boletin = info.get("url_boletin") or ""
+            ind["fecha_publicacion"] = info["fecha_publicacion_oficial"]
+            ind["url_boletin_oficial"] = (
+                boletin if boletin.split("?", 1)[0].lower().endswith(".pdf")
+                else ind["url_fuente_oficial"]
+            )
+        else:
+            ind["url_boletin_oficial"] = ind.get("url_boletin_oficial") or info.get("url_boletin") or ind.get("fuente", {}).get("link")
+            ind["fecha_publicacion"] = ind.get("fecha_publicacion") or info["fecha_publicacion_oficial"]
 
         # Descubrimiento automático del boletín oficial en el sitio de prensa del INEGI
         # cuando aún no se tiene una URL directa a un PDF de boletín.
