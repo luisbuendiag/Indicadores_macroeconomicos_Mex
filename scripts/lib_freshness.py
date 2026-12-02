@@ -745,6 +745,17 @@ def compute_state(
     else:
         prox_tipo = None
 
+    if key == "REMESAS":
+        # La fecha prevista sirve para el diagnóstico, pero la ficha cita la
+        # publicación confirmada que corresponde al mes observado en el SIE.
+        eventos_del_mes = [
+            item for item in calendar
+            if item.get("clave") == key and item.get("usar_para_frescura", True)
+            and item.get("fecha_iso") and dashboard_ym
+            and _period_to_ym_flexible(item.get("periodo_referencia")) == dashboard_ym
+        ]
+        pub = latest_published(eventos_del_mes, key, as_of)
+
     return {
         "estado": estado,
         "periodo_dashboard": dashboard_period_clean,
