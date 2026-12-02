@@ -79,7 +79,7 @@ class SharedDataPilotTests(unittest.TestCase):
 
         with self.assertRaisesRegex(ValueError, "comprobante vencido"):
             pilot.load_release(get, check_receipt=expired)
-        self.assertEqual(requests, [pilot.RECEIPT, pilot.HEALTH])
+        self.assertEqual(requests, [pilot.RECEIPT])
 
     def test_differences_are_rejected_before_staging(self):
         for field, value in (
