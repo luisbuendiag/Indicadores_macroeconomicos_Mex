@@ -175,8 +175,22 @@ export function renderEstatal(root, data, geo, opts = {}) {
     } else {
       const f = (v) => ind.formato === "mdp" ? milesMdp(v) + " mil" : nf(0).format(v);
       const edges = [Math.min(...vals.filter((v) => v != null)), ...cuts];
+      const swatches = cuts.length ? PAL.seq.map((color, i) => {
+        const lower = i > 0 ? cuts[i - 1] : null;
+        const upper = cuts[i];
+        let label;
+        if (ind.formato === "pct") {
+          if (lower === upper || (i === 0 && edges[0] === upper)) return null;
+          if (lower == null) label = `< ${fmt.pctPlain(upper)}`;
+          else if (upper == null) label = `≥ ${fmt.pctPlain(lower)}`;
+          else label = `${nf(1).format(lower)} a < ${fmt.pctPlain(upper)}`;
+        } else {
+          label = upper == null ? `≥ ${f(lower)}` : `${f(edges[i])}–${f(upper)}`;
+        }
+        return h("span", { class: "pe-leg-i" }, h("i", { style: `background:${color}` }), label);
+      }) : [];
       legend = h("div", { class: "pe-legend" }, h("span", { class: "pe-leg-t" }, `${ind.medida} · quintiles`),
-        h("div", { class: "pe-leg-row" }, ...PAL.seq.map((c, i) => h("span", { class: "pe-leg-i" }, h("i", { style: `background:${c}` }), i === 4 ? `≥ ${f(cuts[3])}` : `${f(edges[i])}–${f(cuts[i])}`))));
+        h("div", { class: "pe-leg-row" }, ...swatches));
     }
 
     // Tabla de 32
@@ -250,12 +264,15 @@ export function renderEstatal(root, data, geo, opts = {}) {
       h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "Indicador y periodo"), h("th", { scope: "col", class: "num" }, "Último dato"), h("th", { scope: "col" }, "Variación o participación"), h("th", { scope: "col", class: "num" }, "Lugar"))),
       h("tbody", {}, ...trs));
 
+    const blocks = [top, title];
     const products = data.descargas?.[clave];
-    const downloads = products && h("div", { class: "pe-f-nav pe-downloads" },
-      h("a", { class: "pe-btn", href: products.pdf, download: true }, "Descargar PDF"),
-      h("a", { class: "pe-btn ghost", href: products.xlsx, download: true }, "Descargar Excel"));
-    const blocks = [top, title, downloads, main, h("p", { class: "pe-src" },
-      "Lugar entre 32 entidades, de mayor a menor. En desocupación, el primer lugar corresponde a la tasa más alta.")];
+    if (products?.pdf || products?.xlsx) {
+      blocks.push(h("div", { class: "pe-f-nav pe-downloads" },
+        products.pdf ? h("a", { class: "pe-btn", href: products.pdf, download: true }, "Descargar PDF") : null,
+        products.xlsx ? h("a", { class: "pe-btn ghost", href: products.xlsx, download: true }, "Descargar Excel") : null));
+    }
+    blocks.push(main, h("p", { class: "pe-src" },
+      "Lugar entre 32 entidades, de mayor a menor. En desocupación, el primer lugar corresponde a la tasa más alta."));
     const rates = e.ind.ENOE?.tasas;
     if (rates) blocks.push(h("h4", { class: "pe-f-h4" }, `Mercado laboral · ${indOf("ENOE").periodo}`),
       h("table", { class: "pe-ftable" },
