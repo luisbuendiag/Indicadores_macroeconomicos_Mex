@@ -14,6 +14,7 @@ import json
 import math
 import os
 import re
+import shutil
 import tempfile
 import zipfile
 import xml.etree.ElementTree as ET
@@ -547,6 +548,28 @@ def can_reuse(target, previous, signature):
             and hashlib.sha256(target.read_bytes()).hexdigest() == previous.get('sha256'))
 
 
+def replace_preview_files(staged, stage):
+    """Restaura el lote anterior si falla un reemplazo, incluido el manifiesto."""
+    backups = {}
+    replaced = []
+    try:
+        for source, target in staged:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            if target.exists():
+                backup = stage / f'{len(backups)}.previous'
+                shutil.copy2(target, backup)
+                backups[target] = backup
+            os.replace(source, target)
+            replaced.append(target)
+    except OSError:
+        for target in reversed(replaced):
+            if target in backups:
+                os.replace(backups[target], target)
+            else:
+                target.unlink(missing_ok=True)
+        raise
+
+
 def generate(payload,out_dir=None, *, previous_edition=None):
     """Construye y valida todo en staging antes de reemplazar el conjunto vigente."""
     out_dir=Path(out_dir or OUT_DIR);out_dir.mkdir(parents=True,exist_ok=True)
@@ -555,6 +578,10 @@ def generate(payload,out_dir=None, *, previous_edition=None):
     if missing:raise ValueError('Sin historia para: '+', '.join(missing))
     indicators=[payload['indicators'][k] for k in order]
     selective = previous_edition is not None
+    if selective:
+        missing_books = previous_edition.keys() - set(order) - {'general'}
+        if missing_books:
+            raise ValueError('Faltan indicadores de la edición anterior: ' + ', '.join(sorted(missing_books)))
     signatures = workbook_signatures(indicators) if selective else {}
     report={};staged=[]
     with tempfile.TemporaryDirectory(prefix='.excel-',dir=out_dir) as tmp:
@@ -624,9 +651,18 @@ def generate(payload,out_dir=None, *, previous_edition=None):
                             continue
                         if c['first']>was['first'] or c['last']<was['last'] or c['count']<was['count']:
                             raise ValueError(f'{key}: se acortó la historia de {c["label"]}; se conserva la publicación anterior')
-        # Ningún archivo se sustituye si falló alguna generación o validación anterior.
-        for source,target in staged:
-            target.parent.mkdir(parents=True,exist_ok=True);os.replace(source,target)
+        if selective:
+            if report != previous_edition:
+                manifest = stage / 'estado_excel.json'
+                with manifest.open('w', encoding='utf-8') as stream:
+                    json.dump(report, stream, ensure_ascii=False)
+                    stream.flush()
+                    os.fsync(stream.fileno())
+                staged.append((manifest, out_dir / manifest.name))
+            replace_preview_files(staged, stage)
+        else:
+            for source,target in staged:
+                target.parent.mkdir(parents=True,exist_ok=True);os.replace(source,target)
     return report
 
 
@@ -657,15 +693,7 @@ def generate_selective_preview(payload, out_dir):
         if not isinstance(previous, dict):
             previous = {}
         previous = {key: entry for key, entry in previous.items() if isinstance(entry, dict)}
-        report = generate(payload, out_dir, previous_edition=previous)
-        if report == previous:
-            return report
-        with tempfile.NamedTemporaryFile(mode='w', dir=out_dir, encoding='utf-8', delete=False) as stream:
-            json.dump(report, stream, ensure_ascii=False)
-            stream.flush()
-            os.fsync(stream.fileno())
-        os.replace(stream.name, state)
-    return report
+        return generate(payload, out_dir, previous_edition=previous)
 
 
 def main(argv=None):

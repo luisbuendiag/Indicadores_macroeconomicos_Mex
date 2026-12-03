@@ -92,3 +92,45 @@ def test_preview_catches_loss_of_an_entire_series(tmp_path):
     with pytest.raises(ValueError, match="desapareció una serie completa"):
         excel.generate_selective_preview(payload, tmp_path)
     assert json.loads((tmp_path / "estado_excel.json").read_bytes()) == initial
+
+
+@pytest.mark.parametrize("failed_name", [excel.OUT_XLSX.name, "estado_excel.json"])
+def test_preview_replacement_failure_restores_edition_and_retries(tmp_path, monkeypatch, failed_name):
+    payload = sample()
+    initial = excel.generate_selective_preview(payload, tmp_path)
+    books = list(tmp_path.rglob("*.xlsx"))
+    manifest = tmp_path / "estado_excel.json"
+    expected = {p: p.read_bytes() for p in [*books, manifest]}
+    missing = next(p for p in books if p.name == "TIPOCAMBIO_datos.xlsx")
+    missing.unlink()
+    expected.pop(missing)
+    payload["indicators"]["REMESAS"]["observations"][-1]["values"][0] += 1
+    replace = excel.os.replace
+
+    def fail(source, target):
+        if target.name == failed_name:
+            raise OSError("Fallo de reemplazo controlado")
+        return replace(source, target)
+
+    with monkeypatch.context() as scoped:
+        scoped.setattr(excel.os, "replace", fail)
+        with pytest.raises(OSError, match="controlado"):
+            excel.generate_selective_preview(payload, tmp_path)
+    assert {p: p.read_bytes() for p in expected} == expected
+    assert not missing.exists()
+    assert {p for p in tmp_path.rglob("*") if p.is_file()} == set(expected) | {tmp_path / ".excel.lock"}
+    after = excel.generate_selective_preview(payload, tmp_path)
+    assert after == json.loads(manifest.read_bytes())
+    assert after["REMESAS"]["workbook_signature"] != initial["REMESAS"]["workbook_signature"]
+    assert missing.is_file()
+
+
+def test_preview_rejects_missing_indicator_and_retains_master(tmp_path):
+    payload = sample()
+    excel.generate_selective_preview(payload, tmp_path)
+    before = {p: p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()}
+    payload["order"].remove("REMESAS")
+    del payload["indicators"]["REMESAS"]
+    with pytest.raises(ValueError, match="Faltan indicadores.*REMESAS"):
+        excel.generate_selective_preview(payload, tmp_path)
+    assert {p: p.read_bytes() for p in before} == before
