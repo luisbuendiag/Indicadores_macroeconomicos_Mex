@@ -16,6 +16,10 @@ def save_snapshot(path, payload):
     output = json.dumps(payload, ensure_ascii=False, allow_nan=False, indent=2) + "\n"
     if path.exists():
         previous = load_json(path)
+        # Keep product signatures available to the downstream generator on refresh.
+        if previous.get("descargas") and "descargas" not in payload:
+            payload = {**payload, "descargas": previous["descargas"]}
+            output = json.dumps(payload, ensure_ascii=False, allow_nan=False, indent=2) + "\n"
         # A newer consultation timestamp does not change the published figures.
         if {**previous, "actualizado": payload["actualizado"]} == json.loads(output):
             return False

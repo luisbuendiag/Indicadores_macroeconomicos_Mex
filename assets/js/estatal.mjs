@@ -266,10 +266,11 @@ export function renderEstatal(root, data, geo, opts = {}) {
 
     const blocks = [top, title];
     const products = data.descargas?.[clave];
-    if (products?.pdf || products?.xlsx) {
+    if (products?.pdf || products?.xlsx || products?.png) {
       blocks.push(h("div", { class: "pe-f-nav pe-downloads" },
         products.pdf ? h("a", { class: "pe-btn", href: products.pdf, download: true }, "Descargar PDF") : null,
-        products.xlsx ? h("a", { class: "pe-btn ghost", href: products.xlsx, download: true }, "Descargar Excel") : null));
+        products.xlsx ? h("a", { class: "pe-btn ghost", href: products.xlsx, download: true }, "Descargar Excel") : null,
+        products.png ? h("a", { class: "pe-btn ghost", href: products.png, download: true }, "Tarjeta estatal (PNG)") : null));
     }
     blocks.push(main, h("p", { class: "pe-src" },
       "Lugar entre 32 entidades, de mayor a menor. En desocupación, el primer lugar corresponde a la tasa más alta."));

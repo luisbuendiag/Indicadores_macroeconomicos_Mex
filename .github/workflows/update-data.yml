@@ -253,6 +253,9 @@ jobs:
       - name: Registrar estado de consulta y productos
         run: python scripts/build_update_health.py
 
+      - name: Generar fichas, bases y tarjetas estatales
+        run: python scripts/build_state_products.py
+
       - name: Commit de artefactos actualizados
         run: |
           git config user.name "github-actions[bot]"
