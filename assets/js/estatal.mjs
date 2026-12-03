@@ -41,7 +41,7 @@ const fmt = {
   mdp: (v) => v == null ? "—" : `${milesMdp(v)} mil mdp`,
   num: (v) => v == null ? "—" : nf(0).format(v),
 };
-const fmtVal = (ind, v) => (ind.clave === "ENOE" ? fmt.pctPlain : fmt[ind.formato] || fmt.num)(v);
+const fmtVal = (ind, v) => ind.clave === "INPC" && v != null ? `${nf(2).format(v)} %` : (ind.clave === "ENOE" ? fmt.pctPlain : fmt[ind.formato] || fmt.num)(v);
 const fmtCelda = (ind, v) => v == null ? "—" : ind.formato === "mdp" ? milesMdp(v)
   : ind.formato === "mdd" ? nf(1).format(v) : fmtVal(ind, v);
 const labelValue = (ind) => ({pct: ind.clave === "ENOE" ? "Tasa %" : "Var. %", mdp: "Miles de mdp",
@@ -49,7 +49,7 @@ const labelValue = (ind) => ({pct: ind.clave === "ENOE" ? "Tasa %" : "Var. %", m
 const months = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
 function displayPeriod(ind) {
   const period = ind.periodo || "";
-  const match = ind.clave === "IMSS" && /^(\d{4})-(0[1-9]|1[0-2])$/.exec(period);
+  const match = ["IMSS", "INPC"].includes(ind.clave) && /^(\d{4})-(0[1-9]|1[0-2])$/.exec(period);
   return match ? `${months[Number(match[2]) - 1]} ${match[1]}` : period;
 }
 const ord = (n) => n == null ? "—" : `${n}°`;
@@ -73,6 +73,7 @@ function quintiles(vals) {
 // Línea "detalle" de un indicador para tarjeta y ficha.
 function detalle(ind, d, nac) {
   if (!d) return "";
+  if (ind.clave === "INPC") return `Mensual: ${nf(2).format(d.variacion_mensual)} % · Índice: ${nf(3).format(d.nivel_indice)}`;
   const parts = [];
   if (d.var != null && ind.clave !== "ITAEE") parts.push(`${fmt.pct(d.var)} anual`);
   if (ind.clave === "IED" && d.comparable != null) {
@@ -174,6 +175,8 @@ export function renderEstatal(root, data, geo, opts = {}) {
         h("div", { class: "pe-leg-row" }, ...PAL.div.map((c, i) => h("span", { class: "pe-leg-i" }, h("i", { style: `background:${c}` }), labels[i]))));
     } else {
       const f = (v) => ind.formato === "mdp" ? milesMdp(v) + " mil" : nf(0).format(v);
+      const precision = ind.clave === "INPC" ? 2 : 1;
+      const pctEdge = v => nf(precision).format(v) + " %";
       const edges = [Math.min(...vals.filter((v) => v != null)), ...cuts];
       const swatches = cuts.length ? PAL.seq.map((color, i) => {
         const lower = i > 0 ? cuts[i - 1] : null;
@@ -181,9 +184,9 @@ export function renderEstatal(root, data, geo, opts = {}) {
         let label;
         if (ind.formato === "pct") {
           if (lower === upper || (i === 0 && edges[0] === upper)) return null;
-          if (lower == null) label = `< ${fmt.pctPlain(upper)}`;
-          else if (upper == null) label = `≥ ${fmt.pctPlain(lower)}`;
-          else label = `${nf(1).format(lower)} a < ${fmt.pctPlain(upper)}`;
+          if (lower == null) label = `< ${pctEdge(upper)}`;
+          else if (upper == null) label = `≥ ${pctEdge(lower)}`;
+          else label = `${nf(precision).format(lower)} a < ${pctEdge(upper)}`;
         } else {
           label = upper == null ? `≥ ${f(lower)}` : `${f(edges[i])}–${f(upper)}`;
         }
@@ -194,25 +197,26 @@ export function renderEstatal(root, data, geo, opts = {}) {
     }
 
     // Tabla de 32
+    const ranked = ind.lugar_por !== "no_aplica";
     const rows = data.entidades.map((e) => ({ e, d: e.ind[ind.clave] || {} }));
     rows.sort((a, b) => (a.d.lugar ?? 99) - (b.d.lugar ?? 99));
-    if (st.sortAsc) rows.reverse();
+    if (ranked && st.sortAsc) rows.reverse();
     const nac = data.nacional?.[ind.clave];
     const hasShare = rows.some(({ d }) => d.part != null);
     const table = h("table", { class: "pe-table" },
       h("caption", {}, `${ind.nombre} · ${displayPeriod(ind)}`),
       h("thead", {}, h("tr", {},
-        h("th", { scope: "col" }, h("button", { type: "button", class: "pe-sort", onclick: () => { st.sortAsc = !st.sortAsc; draw(); }, "aria-label": "Invertir orden" }, `Lugar ${st.sortAsc ? "↑" : "↓"}`)),
+        ranked ? h("th", { scope: "col" }, h("button", { type: "button", class: "pe-sort", onclick: () => { st.sortAsc = !st.sortAsc; draw(); }, "aria-label": "Invertir orden" }, `Lugar ${st.sortAsc ? "↑" : "↓"}`)) : null,
         h("th", { scope: "col" }, "Entidad"),
         h("th", { scope: "col", class: "num" }, labelValue(ind)),
         hasShare ? h("th", { scope: "col", class: "num" }, "% nal.") : null)),
       h("tbody", {}, ...rows.map(({ e, d }) => h("tr", { tabindex: "0", onclick: () => openFicha(e.clave), onkeydown: (ev) => { if (ev.key === "Enter") openFicha(e.clave); } },
-        h("td", { class: "num" }, ord(d.lugar)), h("td", {}, e.nombre),
+        ranked ? h("td", { class: "num" }, ord(d.lugar)) : null, h("td", {}, e.nombre),
         h("td", { class: "num" }, fmtCelda(ind, d.valor)),
         hasShare ? h("td", { class: "num" }, d.part == null ? "—" : nf(1).format(d.part)) : null))),
-      nac ? h("tfoot", {}, h("tr", {}, h("td", {}), h("td", {}, "Nacional"), h("td", { class: "num" }, fmtCelda(ind, nac.valor)), hasShare ? h("td", { class: "num" }, "100.0") : null)) : null);
+      nac ? h("tfoot", {}, h("tr", {}, ranked ? h("td", {}) : null, h("td", {}, "Nacional"), h("td", { class: "num" }, fmtCelda(ind, nac.valor)), hasShare ? h("td", { class: "num" }, "100.0") : null)) : null);
 
-    const ranking = ind.clave === "ENOE"
+    const ranking = !ranked ? ind.aviso : ind.clave === "ENOE"
       ? "La primera posición corresponde a la mayor desocupación."
       : `Lugar por ${ind.lugar_por}.`;
     const src = h("p", { class: "pe-src" }, `Fuente: ${ind.fuente}. ${ind.medida}, ${displayPeriod(ind)}. ${ranking} ${geo.fuente}.`);
@@ -266,10 +270,11 @@ export function renderEstatal(root, data, geo, opts = {}) {
 
     const blocks = [top, title];
     const products = data.descargas?.[clave];
-    if (products?.pdf || products?.xlsx) {
+    if (products?.pdf || products?.xlsx || products?.png) {
       blocks.push(h("div", { class: "pe-f-nav pe-downloads" },
         products.pdf ? h("a", { class: "pe-btn", href: products.pdf, download: true }, "Descargar PDF") : null,
-        products.xlsx ? h("a", { class: "pe-btn ghost", href: products.xlsx, download: true }, "Descargar Excel") : null));
+        products.xlsx ? h("a", { class: "pe-btn ghost", href: products.xlsx, download: true }, "Descargar Excel") : null,
+        products.png ? h("a", { class: "pe-btn ghost", href: products.png, download: true }, "Tarjeta estatal (PNG)") : null));
     }
     blocks.push(main, h("p", { class: "pe-src" },
       "Lugar entre 32 entidades, de mayor a menor. En desocupación, el primer lugar corresponde a la tasa más alta."));
