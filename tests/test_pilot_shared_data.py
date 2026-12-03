@@ -112,6 +112,10 @@ class SharedDataSimulationTests(unittest.TestCase):
                     {"period": first, "values": [10]}, {"period": most_recent, "values": [20]},
                 ],
             }
+            if key == "REMESAS":
+                ind["columns"] = [{"index": i} for i in range(4)]
+                for row in ind["observations"]:
+                    row["values"].extend([None] * 3)
             if key == "TIPOCAMBIO":
                 ind["observations_mensual"] = [{"period": "Nov 26", "values": [20]}]
             self.current["indicators"][key] = ind
@@ -126,7 +130,7 @@ class SharedDataSimulationTests(unittest.TestCase):
         updated["observations"][-1]["values"] = [22]
         updated["last_observation"] = self.series[key][2]
         updated["observations"].append({"period": updated["last_observation"], "values": [30]})
-        self.shared["indicators"]["REMESAS"]["observations"][-1]["values"] = [25]
+        self.shared["indicators"]["REMESAS"]["observations"][-1]["values"][0] = 25
 
         report = self.simulate()
         self.assertEqual(report[key]["decision"], "adoptar")
@@ -148,8 +152,30 @@ class SharedDataSimulationTests(unittest.TestCase):
                 self.assertEqual(report[key]["decision"], "conservar")
                 self.assertIn(reason, report[key]["motivo"])
 
+    def test_remittance_revision_rechecks_all_derived_values(self):
+        from datetime import date
+        from sources.banxico import _remesas_monthly
+
+        periods = [date(2025, m, 1) for m in range(1, 13)] + [date(2026, m, 1) for m in range(1, 10)]
+        amounts = [{"period": month.isoformat(), "values": [100]} for month in periods]
+        original = _remesas_monthly(amounts)
+        for edition in (self.current, self.shared):
+            edition["indicators"]["REMESAS"]["observations"] = deepcopy(original)
+        amounts[12]["values"] = [101]
+        revised = _remesas_monthly(amounts)
+        self.shared["indicators"]["REMESAS"]["observations"] = revised
+        self.assertEqual(self.simulate()["REMESAS"]["decision"], "adoptar")
+        for col in (1, 2, 3):
+            with self.subTest(column=col):
+                stale = deepcopy(revised)
+                stale[12]["values"][col] = original[12]["values"][col]
+                self.shared["indicators"]["REMESAS"]["observations"] = stale
+                report = self.simulate()
+                self.assertIn("no concilia", report["REMESAS"]["motivo"])
+                self.assertEqual(report["TIPOCAMBIO"]["decision"], "equivalente")
+
     def test_old_edition_cannot_supersede_same_cut(self):
-        self.shared["indicators"]["REMESAS"]["observations"][-1]["values"] = [25]
+        self.shared["indicators"]["REMESAS"]["observations"][-1]["values"][0] = 25
         report = self.simulate("2026-11-25T20:00:00+00:00")
         self.assertEqual(report["REMESAS"]["decision"], "conservar")
         self.assertEqual(report["TIPOCAMBIO"]["decision"], "equivalente")

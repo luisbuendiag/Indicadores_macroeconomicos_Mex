@@ -2,20 +2,78 @@
 
 import argparse
 from collections import Counter
+from datetime import datetime
+from http.client import HTTPException
 import json
 from pathlib import Path
 from time import perf_counter
 from unittest.mock import patch
 from urllib.parse import urlsplit
 from urllib import request
+from zoneinfo import ZoneInfo
 
 import build_data
 import pilot_shared_data
-from pilot_shared_data import DATA, HEALTH, SERIES_FIELDS, load_release, simulate
+from pilot_shared_data import DATA, HEALTH, SERIES_FIELDS, checked_at, load_release, simulate
 from sources.base import SourceResult
 
 KEYS = ("TIPOCAMBIO", "REMESAS")
 LOG = Path("data/update_log.json")
+
+
+def shared_source(initial, config, direct_fetch, report, *, retrasar_fix=False):
+    """Selecciona la ruta por serie. Todo ocurre en la copia de QA."""
+    started = datetime.now(ZoneInfo("America/Mexico_City"))
+
+    def verify_time(receipt):
+        checked = checked_at(receipt["data_checked_at"]).astimezone(started.tzinfo)
+        if checked.date() != started.date():
+            raise ValueError("el comprobante corresponde a otro día de consulta")
+        if checked > started:
+            raise ValueError("el comprobante es posterior al inicio de la consulta")
+
+    try:
+        health = json.loads(Path(HEALTH).read_bytes())
+        if not isinstance(health, dict) or health.get("data_error") is not False:
+            raise ValueError("comprobante institucional inválido")
+        commercial, receipt = load_release(check_receipt=verify_time)
+        if retrasar_fix:
+            fix = commercial["indicators"]["TIPOCAMBIO"]
+            local_cut = initial["indicators"]["TIPOCAMBIO"]["last_observation"]
+            fix["observations"] = [row for row in fix["observations"] if row["period"] < local_cut]
+            fix["last_observation"] = fix["observations"][-1]["period"]
+            report["atraso_simulado"] = "TIPOCAMBIO"
+        decisions = simulate(initial, commercial, health["data_checked_at"], receipt["data_checked_at"], keys=KEYS)
+        report.update(release_id=receipt["release_id"], captura_consultada=receipt["data_checked_at"])
+    except (OSError, HTTPException, IndexError, KeyError, ValueError, TypeError):
+        decisions = {key: {"decision": "conservar", "motivo": "captura no acreditada"} for key in KEYS}
+
+    report["decisiones"] = decisions
+    report["rutas"] = {}
+    report["pendientes"] = []
+    result = {}
+    fallback = {}
+    for key in KEYS:
+        if decisions[key]["decision"] not in ("adoptar", "equivalente"):
+            fallback[key] = config["banxico"][key]
+            continue
+        indicator = commercial["indicators"][key]
+        result[key] = {field: indicator[field] for field in SERIES_FIELDS[key]}
+        result[key].update(last_observation=indicator["last_observation"],
+                           fecha_ultima_observacion=indicator["last_observation"])
+        report["rutas"][key] = "captura compartida"
+
+    if not fallback:
+        return SourceResult(True, result)
+    direct = direct_fetch({**config, "banxico": fallback})
+    for key in fallback:
+        if direct.ok and key in direct.data:
+            result[key] = direct.data[key]
+            report["rutas"][key] = "Banxico directo"
+        else:
+            report["rutas"][key] = "última edición institucional"
+            report["pendientes"].append(key)
+    return SourceResult(bool(result), result, direct.warnings)
 
 
 def measure(mode, *, retrasar_fix=False):
@@ -39,36 +97,8 @@ def measure(mode, *, retrasar_fix=False):
             if not response.ok or not set(KEYS) <= response.data.keys():
                 raise ValueError("La consulta directa no devolvió FIX y remesas")
         else:
-            commercial, receipt = load_release()
-            if retrasar_fix:
-                fix = commercial["indicators"]["TIPOCAMBIO"]
-                local_cut = initial["indicators"]["TIPOCAMBIO"]["last_observation"]
-                fix["observations"] = [row for row in fix["observations"] if row["period"] < local_cut]
-                fix["last_observation"] = fix["observations"][-1]["period"]
-                report["atraso_simulado"] = "TIPOCAMBIO"
-            health = json.loads(Path(HEALTH).read_bytes())
-            if health.get("data_error") is not False:
-                raise ValueError("El comprobante institucional no acredita una consulta válida")
-            decisions = simulate(initial, commercial, health["data_checked_at"], receipt["data_checked_at"])
-            report.update(release_id=receipt["release_id"], decisiones=decisions)
-            fallback = set(KEYS) - {key for key, decision in decisions.items()
-                                    if decision["decision"] in ("equivalente", "adoptar")}
-            result = {}
-            if fallback:
-                config = {**config, "banxico": {key: config["banxico"][key] for key in sorted(fallback)}}
-                direct = fetch_banxico(config, *args, **kwargs)
-                if not direct.ok or not fallback <= direct.data.keys():
-                    raise ValueError("El respaldo directo no devolvió todos los indicadores")
-                result.update(direct.data)
-            for key in set(KEYS) - fallback:
-                indicator = commercial["indicators"][key]
-                last = indicator["last_observation"]
-                result[key] = {
-                    **{field: indicator[field] for field in SERIES_FIELDS[key]},
-                    "last_observation": last,
-                    "fecha_ultima_observacion": last,
-                }
-            response = SourceResult(True, result)
+            response = shared_source(initial, config, lambda cfg: fetch_banxico(cfg, *args, **kwargs),
+                                     report, retrasar_fix=retrasar_fix)
         report["segundos_fuente"] = round(perf_counter() - start, 3)
         return response
 
@@ -83,6 +113,9 @@ def measure(mode, *, retrasar_fix=False):
     if status or "segundos_fuente" not in report:
         raise SystemExit(f"Corrida inválida: {mode}")
     log = json.loads(LOG.read_bytes())
+    if report.get("pendientes"):
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+        raise SystemExit("Hay series retenidas sin consulta válida; no se acredita paridad")
     if log.get("rejected_indicators"):
         raise SystemExit(f"La validación rechazó indicadores en la corrida {mode}")
     final = json.loads(Path(DATA).read_bytes())["indicators"]
@@ -120,7 +153,9 @@ def main():
     if args.command == "comparar":
         return compare(args)
     report = measure(args.command, retrasar_fix=getattr(args, "simular_atraso_fix", False))
-    if report.get("atraso_simulado"):
+    if getattr(args, "simular_atraso_fix", False):
+        if not report.get("atraso_simulado"):
+            raise SystemExit("La captura no estuvo disponible para simular el atraso del FIX")
         decisions = report["decisiones"]
         if (
             decisions["TIPOCAMBIO"]["decision"] != "conservar"

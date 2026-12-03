@@ -10,6 +10,7 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 
 from lib_format import period_to_date
+from sources.banxico import _remesas_monthly
 
 ORIGIN = "https://macromexico.com"
 RECEIPT = "data/release_receipt.json"
@@ -44,6 +45,8 @@ def download(path, release_id=None):
 
 def load_release(get=download, *, check_receipt=None):
     receipt = json.loads(get(RECEIPT))
+    if not isinstance(receipt, dict) or not isinstance(receipt.get("files"), dict):
+        raise ValueError("El comprobante de publicación no contiene el catálogo de archivos")
     files = receipt["files"]
     canonical = json.dumps(files, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()
     release_id = sha256(canonical)
@@ -162,6 +165,20 @@ def check_fix_monthly(indicator, edition_date):
         raise ValueError("el FIX mensual no concilia con el último dato diario de cada mes")
 
 
+def check_remittances(indicator, edition_date):
+    """Comprueba las tres columnas derivadas con el cálculo del conector SIE."""
+    rows = indexed_rows(indicator["observations"], 4, edition_date)
+    amounts = []
+    for month, row in rows.items():
+        value = row["values"][0]
+        if month.day != 1 or value is None or value < 0:
+            raise ValueError("monto mensual de remesas inválido")
+        amounts.append({"period": month.isoformat(), "values": [value]})
+    expected = _remesas_monthly(amounts)
+    if indicator["observations"] != expected:
+        raise ValueError("el histórico de remesas no concilia con sus montos mensuales")
+
+
 def simulate(institutional, commercial, institutional_checked_at, commercial_checked_at, *, keys=SERIES_FIELDS):
     """Evalúa actualizaciones sin escribir datos ni productos institucionales."""
     baseline = checked_at(institutional_checked_at)
@@ -183,6 +200,8 @@ def simulate(institutional, commercial, institutional_checked_at, commercial_che
             series = {field: compare_series(current, shared, field, baseline.date(), published.date()) for field in fields}
             if key == "TIPOCAMBIO":
                 check_fix_monthly(shared, published.date())
+            elif key == "REMESAS":
+                check_remittances(shared, published.date())
             changed = any(counts["nuevos"] or counts["revisados"] for counts in series.values())
             if changed and published <= baseline:
                 raise ValueError("consulta comercial anterior o igual a la consulta institucional")

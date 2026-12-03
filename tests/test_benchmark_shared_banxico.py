@@ -1,0 +1,77 @@
+import json
+from http.client import IncompleteRead
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest import TestCase
+from unittest.mock import Mock, patch
+
+import benchmark_shared_data as bench
+from sources.base import SourceResult
+
+
+class SharedBanxicoFallbackTests(TestCase):
+    def setUp(self):
+        self.temp = TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        health = Path(self.temp.name) / "health.json"
+        health.write_text(json.dumps({"data_error": False, "data_checked_at": "2026-12-01T18:00:00Z"}))
+        self.enterContext(patch.object(bench, "HEALTH", health))
+        self.config = {"banxico": {key: {"serie": key} for key in bench.KEYS}}
+        self.direct = Mock(return_value=SourceResult(True, {key: {"oficial": key} for key in bench.KEYS}))
+        self.report = {}
+
+    def call(self):
+        return bench.shared_source({}, self.config, self.direct, self.report)
+
+    def test_invalid_receipt_and_interrupted_download_use_official_routes(self):
+        for error in [ValueError("SHA-256"), IncompleteRead(b"")]:
+            with self.subTest(error=type(error).__name__), patch.object(bench, "load_release", side_effect=error):
+                self.direct.reset_mock()
+                result = self.call()
+                self.direct.assert_called_once_with(self.config)
+                self.assertEqual(result.data, self.direct.return_value.data)
+                self.assertEqual(self.report["rutas"], dict.fromkeys(bench.KEYS, "Banxico directo"))
+
+    def test_outdated_and_future_receipts_return_to_official_sources(self):
+        for stamp in ("2000-01-01T12:00:00Z", "2099-01-01T20:00:00Z"):
+            def invalid(*, check_receipt):
+                check_receipt({"data_checked_at": stamp})
+                self.fail("el recibo fuera del corte pasó la validación")
+            with self.subTest(stamp=stamp), patch.object(bench, "load_release", side_effect=invalid):
+                self.direct.reset_mock()
+                self.call()
+                self.direct.assert_called_once_with(self.config)
+
+    def test_partial_fallback_is_not_marked_as_confirmed(self):
+        self.direct.return_value = SourceResult(True, {"TIPOCAMBIO": {"oficial": True}}, ["remesas pendientes"])
+        with patch.object(bench, "load_release", side_effect=TimeoutError()):
+            result = self.call()
+        self.assertEqual(set(result.data), {"TIPOCAMBIO"})
+        self.assertEqual(self.report["pendientes"], ["REMESAS"])
+        self.assertEqual(self.report["rutas"]["REMESAS"], "última edición institucional")
+        self.assertEqual(result.warnings, ["remesas pendientes"])
+
+    def test_one_rejected_series_does_not_repeat_the_other_query(self):
+        snapshot = {"indicators": {"REMESAS": {"observations": [1], "last_observation": "Oct 26"}}}
+        receipt = {"release_id": "edición", "data_checked_at": "2026-12-02T18:00:00Z"}
+        decisions = {"TIPOCAMBIO": {"decision": "conservar"}, "REMESAS": {"decision": "adoptar"}}
+        with patch.object(bench, "load_release", return_value=(snapshot, receipt)), \
+             patch.object(bench, "simulate", return_value=decisions):
+            result = self.call()
+        self.direct.assert_called_once_with({"banxico": {"TIPOCAMBIO": {"serie": "TIPOCAMBIO"}}})
+        self.assertEqual(result.data["REMESAS"]["observations"], [1])
+        self.assertEqual(self.report["pendientes"], [])
+
+    def test_retry_after_an_outage_recovers_both_series(self):
+        snapshot = {"indicators": {key: {**dict.fromkeys(bench.SERIES_FIELDS[key], [1]),
+                                          "last_observation": "Oct 26"} for key in bench.KEYS}}
+        receipt = {"release_id": "recuperada", "data_checked_at": "2026-12-02T18:00:00Z"}
+        decisions = {k: {"decision": "equivalente"} for k in bench.KEYS}
+        with patch.object(bench, "load_release", side_effect=[TimeoutError(), (snapshot, receipt)]), \
+             patch.object(bench, "simulate", return_value=decisions):
+            self.call()
+            self.report = {}
+            self.call()
+        self.direct.assert_called_once()
+        self.assertEqual(self.report["rutas"], dict.fromkeys(bench.KEYS, "captura compartida"))
+        self.assertEqual(self.report["release_id"], "recuperada")
