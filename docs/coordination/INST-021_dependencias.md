@@ -19,3 +19,17 @@ Prueba integral del 2 de diciembre con la edición institucional de la mañana: 
 [Edición institucional](https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/commit/53fefb69) · [Generador de Excel](../../scripts/build_excel.py) · [Notas financieras](../../scripts/build_financial_notes.py) · [Nota de PIB](../../scripts/build_gdp_notes.py) · [Resumen](../../assets/js/resumen-general.mjs) · [Word de Panorama](../../assets/js/panorama-note.mjs)
 
 Verificación en GitHub Pages, 2-dic: el botón público de Panorama descargó el DOCX en Chromium a 1440 y 390 px. Los dos archivos pasaron la comprobación ZIP y contenían 20 indicadores y la gráfica PNG de 1400 × 440. Coincidieron el cuerpo XML y el PNG entre tamaños. El Word de escritorio se abrió con LibreOffice y se exportó en dos páginas carta. Edición pública comprobada: 07:17:48 CDMX. El alcance cubre Panorama; la generación selectiva de los archivos precalculados sigue pendiente.
+
+## Pruebas del 3 de diciembre de 2026
+
+La vía opcional de generación selectiva del PR #50 usa la fecha de consulta que se imprime en A4 y comprueba el archivo antes de reutilizarlo. Incluye los datos impresos, la configuración de hojas y gráficas, los insumos estatales del maestro y los recursos del generador. El piloto se ejecutó en un directorio de salida aislado.
+
+| Escenario | Resultado comprobado |
+|---|---|
+| Edición idéntica | 0 de 21 libros regenerados en 0.10 s. |
+| Revisión simulada de julio en remesas | Cambiaron cuatro filas mensuales. Se regeneraron el individual de remesas y el maestro en 40.81 s. |
+| Comparación con generación completa | Los 21 libros y sus 85 gráficas coincidieron por componente del paquete, salvo las dos marcas internas de tiempo. La construcción completa de referencia tomó 85.5 s. |
+| Descargas estatales públicas | Se cotejaron 96 archivos con el manifiesto de 10:30:51 CDMX. Se abrió y verificó el PDF de una página, el Excel y la tarjeta de 1080 × 1350 de cada entidad. |
+| Fallo en la quinta nota financiera | El piloto del PR #51 conservó los cinco Word vigentes y los dos JSON. El reintento validó cinco PDF de una página y cinco Word. |
+
+[Prueba de Excel nacional](https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/pull/50) · [Prueba de notas financieras](https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/pull/51) · [Comparación de fuentes para PIBT](https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/actions/runs/47175694255/job/144511339237).
