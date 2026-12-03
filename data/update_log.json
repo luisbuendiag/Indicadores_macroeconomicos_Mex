@@ -1,5 +1,5 @@
 {
-  "started_at": "2026-12-03T18:18:42+00:00",
+  "started_at": "2026-12-03T19:46:52+00:00",
   "mode": "online",
   "network_calls": true,
   "warnings": [
@@ -323,8 +323,8 @@
     "imoam: actualizado IMOAM (última obs Oct 26, sin cambio de periodo)",
     "imoam: actualizado IMOAM (última obs Oct 26, sin cambio de periodo)",
     "imoam: actualizado IMOAM (última obs Oct 26, sin cambio de periodo)",
-    "banxico: actualizado TIPOCAMBIO (última obs 2026-12-03, dato nuevo)",
-    "banxico: actualizado TASA (última obs 2026-12-03, sin cambio de periodo)",
+    "banxico: actualizado TIPOCAMBIO (última obs 2026-12-03, sin cambio de periodo)",
+    "banxico: actualizado TASA (última obs 2026-12-04, dato nuevo)",
     "banxico: actualizado RESERVAS (última obs 2026-11-27, sin cambio de periodo)",
     "banxico: actualizado REMESAS (última obs Oct 26, sin cambio de periodo)",
     "inegi: actualizado PIB (última obs 3T-26, dato nuevo)",
@@ -546,7 +546,7 @@
     "frescura: IMOAM -> ACTUALIZADO",
     "frescura: REMESAS -> ACTUALIZADO",
     "métricas: data/metrics.json regenerado",
-    "meta: last_update_ct=2026-12-03T12:34:25-06:00",
+    "meta: last_update_ct=2026-12-03T14:01:56-06:00",
     "notas: 15 vigentes (0 provisionadas desde machote)"
   ],
   "consultas": [
@@ -2417,21 +2417,21 @@
       "observaciones": 8812,
       "ultima_observacion": "2026-12-03",
       "ultimo_valor": 19.6772,
-      "observacion_previa": "2026-12-02",
+      "observacion_previa": "2026-12-03",
       "actualizacion_fuente": null,
-      "dato_nuevo": true,
+      "dato_nuevo": false,
       "resultado": "consulta válida"
     },
     {
       "fuente": "banxico",
       "indicador": "TASA",
       "serie": "SF61745",
-      "observaciones": 6796,
-      "ultima_observacion": "2026-12-03",
+      "observaciones": 6797,
+      "ultima_observacion": "2026-12-04",
       "ultimo_valor": 6.25,
       "observacion_previa": "2026-12-03",
       "actualizacion_fuente": null,
-      "dato_nuevo": false,
+      "dato_nuevo": true,
       "resultado": "consulta válida"
     },
     {
@@ -4165,5 +4165,5 @@
   ],
   "critical": [],
   "result": "OK",
-  "finished_at": "2026-12-03T18:34:36+00:00"
+  "finished_at": "2026-12-03T20:02:05+00:00"
 }
