@@ -19,17 +19,23 @@ def main():
     args = parser.parse_args()
     loader = shared_pibt.load_release
 
-    def late_release(**kwargs):
+    observed = {}
+
+    def observe_release(**kwargs):
         data, receipt = loader(**kwargs)
-        indicator = data["indicators"]["PIBSEC"]
-        indicator["observations"].pop()
-        indicator["last_observation"] = indicator["observations"][-1]["period"]
+        observed.update(release_id=receipt["release_id"], data_checked_at=receipt["data_checked_at"])
+        if args.mode == "atrasado":
+            indicator = data["indicators"]["PIBSEC"]
+            observed["corte_original"] = indicator["last_observation"]
+            indicator["observations"].pop()
+            indicator["last_observation"] = indicator["observations"][-1]["period"]
+            observed["corte_simulado"] = indicator["last_observation"]
         return data, receipt
 
     counts = install_counter(json.loads(build_data.CONFIG.read_bytes()))
     started_at = datetime.now(shared_pibt.ZONE)
     start = perf_counter()
-    with patch.object(shared_pibt, "load_release", late_release if args.mode == "atrasado" else loader):
+    with patch.object(shared_pibt, "load_release", observe_release):
         result = build_data.run(reuse_pibt=args.mode != "directo")
     elapsed = round(perf_counter() - start, 3)
     if result:
@@ -41,6 +47,7 @@ def main():
                  if row.get("indicador") == "PIBSEC" and row.get("fuente") == "inegi"]
     report = {
         "modo": args.mode,
+        "captura_verificada": observed or None,
         "inicio_cdmx": started_at.isoformat(),
         "solicitudes_urllib": dict(sorted(counts.items())),
         "procedencia": log.get("shared_pibt", {}).get("provenance"),
@@ -62,6 +69,9 @@ def main():
         raise SystemExit("La captura aceptada todavía consultó series exclusivas de PIBT")
     if not report["compartido"] and not exclusive:
         raise SystemExit("No se observó tráfico oficial de las series exclusivas de PIBT")
+    if args.mode == "atrasado" and not morning:
+        if not observed.get("corte_simulado") or observed["corte_simulado"] == observed["corte_original"]:
+            raise SystemExit("El ejercicio no llegó a inducir el atraso de PIBT en una captura verificada")
     if args.mode == "compartido" and not morning:
         if not report["compartido"] or consulted:
             raise SystemExit("Esta edición no acredita que el pipeline haya evitado INEGI para PIBT")

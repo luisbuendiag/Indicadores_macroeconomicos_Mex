@@ -64,6 +64,14 @@ jobs:
               raise SystemExit("Los historiales de PIBT difieren")
           direct, shared = records["directo"], records["compartido"]
           if shared["compartido"]:
+              late = records["atrasado"]["captura_verificada"] or {}
+              edition = shared["captura_verificada"] or {}
+              if not edition.get("release_id") or not (
+                  edition["release_id"] == shared["procedencia"] == late.get("release_id")
+                  and late.get("corte_original") == shared["corte"]
+                  and late.get("corte_simulado") != shared["corte"]
+              ):
+                  raise SystemExit("La prueba de atraso no corresponde a la misma edición y trimestre que la ruta compartida")
               key = "INEGI.PIBT_exclusiva"
               print("Solicitudes urllib exclusivas de PIBT evitadas:",
                     direct["solicitudes_urllib"].get(key, 0) - shared["solicitudes_urllib"].get(key, 0))
