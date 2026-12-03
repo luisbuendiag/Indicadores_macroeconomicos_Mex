@@ -1,0 +1,816 @@
+{
+  "actualizado": "2026-12-02",
+  "fuentes": {
+    "lista": {
+      "nombre": "Secretaría de Economía, Países con Tratados y Acuerdos firmados con México (1-jun-2026)",
+      "url": "https://www.gob.mx/se/acciones-y-programas/comercio-exterior-paises-con-tratados-y-acuerdos-firmados-con-mexico"
+    },
+    "fechas": {
+      "nombre": "OMC, Regional Trade Agreements Database, ficha de México (consulta 1-dic-2026)",
+      "url": "https://rtais.wto.org/UI/PublicSearchByMemberResult.aspx?MemberCode=484&lang=3&redirect=1"
+    },
+    "inversion": {
+      "nombre": "UNCTAD, International Investment Agreements Navigator, ficha de México (consulta 2-dic-2026): fecha de entrada en vigor de cada APPRI",
+      "url": "https://investmentpolicy.unctad.org/international-investment-agreements/countries/136/mexico"
+    },
+    "aladi": {
+      "nombre": "ALADI, fichas descriptivas de acuerdos e informe ALADI/SEC/di 3242 (2025); SICE/OEA para el ACE 54",
+      "url": "https://www2.aladi.org/biblioteca/Publicaciones/ALADI/Secretaria_General/SEC_di/3200/3242.pdf"
+    }
+  },
+  "resumen_oficial": "14 TLC con 52 países, 30 APPRI con 31 países o regiones administrativas y 9 acuerdos de alcance limitado en ALADI (SE, 1-jun-2026).",
+  "acuerdos": [
+    {
+      "id": "TMEC",
+      "corto": "T-MEC",
+      "nombre": "Tratado entre México, Estados Unidos y Canadá (T-MEC)",
+      "tipo": "TLC",
+      "vigor": "2020-07-01",
+      "paises": [
+        "USA",
+        "CAN"
+      ],
+      "estatus": "vigente",
+      "fuente": "https://rtais.wto.org/UI/PublicSearchByMemberResult.aspx?MemberCode=484&lang=3&redirect=1"
+    },
+    {
+      "id": "TLCUEM",
+      "corto": "TLCUEM",
+      "nombre": "Tratado de Libre Comercio México–Unión Europea (TLCUEM)",
+      "tipo": "TLC",
+      "vigor": "2000-07-01",
+      "paises": [
+        "AUT",
+        "BEL",
+        "BGR",
+        "HRV",
+        "CYP",
+        "CZE",
+        "DNK",
+        "EST",
+        "FIN",
+        "FRA",
+        "DEU",
+        "GRC",
+        "HUN",
+        "IRL",
+        "ITA",
+        "LVA",
+        "LTU",
+        "LUX",
+        "MLT",
+        "NLD",
+        "POL",
+        "PRT",
+        "ROU",
+        "SVK",
+        "SVN",
+        "ESP",
+        "SWE"
+      ],
+      "nota": "Bienes desde el 1-jul-2000 y servicios desde el 1-oct-2000. Los países que entraron después a la UE lo aplican desde su adhesión (2004, 2007 o 2013).",
+      "estatus": "vigente",
+      "fuente": "https://rtais.wto.org/UI/PublicSearchByMemberResult.aspx?MemberCode=484&lang=3&redirect=1",
+      "vigor_pais": {
+        "CYP": "2004-05-01",
+        "CZE": "2004-05-01",
+        "EST": "2004-05-01",
+        "HUN": "2004-05-01",
+        "LVA": "2004-05-01",
+        "LTU": "2004-05-01",
+        "MLT": "2004-05-01",
+        "POL": "2004-05-01",
+        "SVK": "2004-05-01",
+        "SVN": "2004-05-01",
+        "BGR": "2007-01-01",
+        "ROU": "2007-01-01",
+        "HRV": "2013-07-01"
+      }
+    },
+    {
+      "id": "RU",
+      "corto": "Continuidad Reino Unido",
+      "nombre": "Acuerdo de Continuidad Comercial México–Reino Unido",
+      "tipo": "TLC",
+      "vigor": "2021-06-01",
+      "paises": [
+        "GBR"
+      ],
+      "nota": "Decreto promulgatorio publicado en el DOF el 1-jun-2021, en vigor ese día. Acuerdo transitorio mientras se negocia un TLC nuevo con el Reino Unido.",
+      "estatus": "vigente",
+      "fuente": "https://rtais.wto.org/UI/PublicSearchByMemberResult.aspx?MemberCode=484&lang=3&redirect=1"
+    },
+    {
+      "id": "AELC",
+      "corto": "TLC AELC",
+      "nombre": "Tratado de Libre Comercio México–Asociación Europea de Libre Comercio (AELC)",
+      "tipo": "TLC",
+      "vigor": "2001-07-01",
+      "paises": [
+        "ISL",
+        "LIE",
+        "NOR",
+        "CHE"
+      ],
+      "estatus": "vigente",
+      "fuente": "https://rtais.wto.org/UI/PublicSearchByMemberResult.aspx?MemberCode=484&lang=3&redirect=1"
+    },
+    {
+      "id": "AAEJ",
+      "corto": "AAE Japón",
+      "nombre": "Acuerdo para el Fortalecimiento de la Asociación Económica México–Japón",
+      "tipo": "TLC",
+      "vigor": "2005-04-01",
+      "paises": [
+        "JPN"
+      ],
+      "estatus": "vigente",
+      "fuente": "https://rtais.wto.org/UI/PublicSearchByMemberResult.aspx?MemberCode=484&lang=3&redirect=1"
+    },
+    {
+      "id": "CPTPP",
+      "corto": "CPTPP",
+      "nombre": "Tratado Integral y Progresista de Asociación Transpacífico (CPTPP o TIPAT)",
+      "tipo": "TLC",
+      "vigor": "2018-12-30",
+      "paises": [
+        "AUS",
+        "BRN",
+        "CAN",
+        "CHL",
+        "JPN",
+        "MYS",
+        "NZL",
+        "PER",
+        "SGP",
+        "VNM",
+        "GBR"
+      ],
+      "nota": "En vigor para México desde el 30-dic-2018; con cada socio rige desde su propia entrada en vigor (depositario: Nueva Zelanda). Con el Reino Unido, desde el 22-jun-2026 para México.",
+      "estatus": "vigente",
+      "fuente": "https://rtais.wto.org/UI/PublicSearchByMemberResult.aspx?MemberCode=484&lang=3&redirect=1",
+      "vigor_pais": {
+        "AUS": "2018-12-30",
+        "CAN": "2018-12-30",
+        "JPN": "2018-12-30",
+        "NZL": "2018-12-30",
+        "SGP": "2018-12-30",
+        "VNM": "2019-01-14",
+        "PER": "2021-09-19",
+        "MYS": "2022-11-29",
+        "CHL": "2023-02-21",
+        "BRN": "2023-07-12",
+        "GBR": "2026-06-22"
+      },
+      "fuente_pais": "https://www.mfat.govt.nz/en/about-us/who-we-are/treaties/comprehensive-and-progressive-agreement-for-tpp"
+    },
+    {
+      "id": "CHL",
+      "corto": "TLC Chile",
+      "nombre": "Tratado de Libre Comercio México–Chile",
+      "tipo": "TLC",
+      "vigor": "1999-08-01",
+      "paises": [
+        "CHL"
+      ],
+      "estatus": "vigente",
+      "fuente": "https://rtais.wto.org/UI/PublicSearchByMemberResult.aspx?MemberCode=484&lang=3&redirect=1"
+    },
+    {
+      "id": "COL",
+      "corto": "TLC Colombia",
+      "nombre": "Tratado de Libre Comercio México–Colombia",
+      "tipo": "TLC",
+      "vigor": "1995-01-01",
+      "paises": [
+        "COL"
+      ],
+      "estatus": "vigente",
+      "fuente": "https://rtais.wto.org/UI/PublicSearchByMemberResult.aspx?MemberCode=484&lang=3&redirect=1"
+    },
+    {
+      "id": "CAM",
+      "corto": "TLC Centroamérica",
+      "nombre": "Tratado de Libre Comercio México–Centroamérica",
+      "tipo": "TLC",
+      "vigor": "2012-09-01",
+      "paises": [
+        "CRI",
+        "SLV",
+        "GTM",
+        "HND",
+        "NIC"
+      ],
+      "nota": "Sustituyó los TLC previos con Costa Rica, Nicaragua y el Triángulo del Norte; entró en vigor con cada país al concluir su ratificación.",
+      "estatus": "vigente",
+      "fuente": "https://rtais.wto.org/UI/PublicSearchByMemberResult.aspx?MemberCode=484&lang=3&redirect=1",
+      "vigor_pais": {
+        "SLV": "2012-09-01",
+        "NIC": "2012-09-01",
+        "HND": "2013-01-01",
+        "CRI": "2013-07-01",
+        "GTM": "2013-09-01"
+      },
+      "fuente_pais": "https://www.wipo.int/wipolex/en/treaties/parties/20126"
+    },
+    {
+      "id": "PAN",
+      "corto": "TLC Panamá",
+      "nombre": "Tratado de Libre Comercio México–Panamá",
+      "tipo": "TLC",
+      "vigor": "2015-07-01",
+      "paises": [
+        "PAN"
+      ],
+      "estatus": "vigente",
+      "fuente": "https://rtais.wto.org/UI/PublicSearchByMemberResult.aspx?MemberCode=484&lang=3&redirect=1"
+    },
+    {
+      "id": "PER",
+      "corto": "AIC Perú",
+      "nombre": "Acuerdo de Integración Comercial México–Perú",
+      "tipo": "TLC",
+      "vigor": "2012-02-01",
+      "paises": [
+        "PER"
+      ],
+      "estatus": "vigente",
+      "fuente": "https://rtais.wto.org/UI/PublicSearchByMemberResult.aspx?MemberCode=484&lang=3&redirect=1"
+    },
+    {
+      "id": "URY",
+      "corto": "TLC Uruguay",
+      "nombre": "Tratado de Libre Comercio México–Uruguay",
+      "tipo": "TLC",
+      "vigor": "2004-07-15",
+      "paises": [
+        "URY"
+      ],
+      "estatus": "vigente",
+      "fuente": "https://rtais.wto.org/UI/PublicSearchByMemberResult.aspx?MemberCode=484&lang=3&redirect=1"
+    },
+    {
+      "id": "ISR",
+      "corto": "TLC Israel",
+      "nombre": "Tratado de Libre Comercio México–Israel",
+      "tipo": "TLC",
+      "vigor": "2000-07-01",
+      "paises": [
+        "ISR"
+      ],
+      "estatus": "vigente",
+      "fuente": "https://rtais.wto.org/UI/PublicSearchByMemberResult.aspx?MemberCode=484&lang=3&redirect=1"
+    },
+    {
+      "id": "AP",
+      "corto": "Alianza del Pacífico",
+      "nombre": "Protocolo Adicional al Acuerdo Marco de la Alianza del Pacífico",
+      "tipo": "TLC",
+      "vigor": "2016-05-01",
+      "paises": [
+        "CHL",
+        "COL",
+        "PER"
+      ],
+      "estatus": "vigente",
+      "fuente": "https://rtais.wto.org/UI/PublicSearchByMemberResult.aspx?MemberCode=484&lang=3&redirect=1"
+    },
+    {
+      "id": "ACE6",
+      "corto": "ACE 6",
+      "nombre": "Acuerdo de Complementación Económica No. 6 México–Argentina",
+      "tipo": "ALADI",
+      "vigor": "1987-01-01",
+      "paises": [
+        "ARG"
+      ],
+      "estatus": "vigente",
+      "fuente": "https://rtais.wto.org/UI/PublicSearchByMemberResult.aspx?MemberCode=484&lang=3&redirect=1"
+    },
+    {
+      "id": "ACE53",
+      "corto": "ACE 53",
+      "nombre": "Acuerdo de Complementación Económica No. 53 México–Brasil",
+      "tipo": "ALADI",
+      "vigor": "2003-05-02",
+      "paises": [
+        "BRA"
+      ],
+      "estatus": "vigente",
+      "fuente": "https://rtais.wto.org/UI/PublicSearchByMemberResult.aspx?MemberCode=484&lang=3&redirect=1"
+    },
+    {
+      "id": "ACE51",
+      "corto": "ACE 51",
+      "nombre": "Acuerdo de Complementación Económica No. 51 México–Cuba",
+      "tipo": "ALADI",
+      "vigor": "2001-02-28",
+      "paises": [
+        "CUB"
+      ],
+      "estatus": "vigente",
+      "fuente": "https://rtais.wto.org/UI/PublicSearchByMemberResult.aspx?MemberCode=484&lang=3&redirect=1"
+    },
+    {
+      "id": "ACE66",
+      "corto": "ACE 66",
+      "nombre": "Acuerdo de Complementación Económica No. 66 México–Bolivia",
+      "tipo": "ALADI",
+      "vigor": "2010-06-07",
+      "paises": [
+        "BOL"
+      ],
+      "estatus": "vigente",
+      "fuente": "https://rtais.wto.org/UI/PublicSearchByMemberResult.aspx?MemberCode=484&lang=3&redirect=1"
+    },
+    {
+      "id": "AAP29",
+      "corto": "AAP 29",
+      "nombre": "Acuerdo de Alcance Parcial No. 29 México–Ecuador",
+      "tipo": "ALADI",
+      "vigor": "1983-05-01",
+      "paises": [
+        "ECU"
+      ],
+      "estatus": "vigente",
+      "fuente": "https://rtais.wto.org/UI/PublicSearchByMemberResult.aspx?MemberCode=484&lang=3&redirect=1"
+    },
+    {
+      "id": "AAP38",
+      "corto": "AAP 38",
+      "nombre": "Acuerdo de Alcance Parcial de Renegociación No. 38 México–Paraguay",
+      "tipo": "ALADI",
+      "vigor": "1984-07-01",
+      "paises": [
+        "PRY"
+      ],
+      "estatus": "vigente",
+      "fuente": "https://www2.aladi.org/biblioteca/publicaciones/aladi/acuerdos/apr/es/apr38/APR_038_001_Protocolo_Adecuacion.pdf",
+      "nota": "Según el Primer Protocolo depositado en ALADI, el acuerdo rige desde el 1-jul-1984 (art. 26); las preferencias de sus anexos se aplicaron desde el 1-jul-1994 (art. 2)."
+    },
+    {
+      "id": "ACE54",
+      "corto": "ACE 54",
+      "nombre": "Acuerdo de Complementación Económica No. 54 México–Mercosur",
+      "tipo": "ALADI",
+      "vigor": "2006-01-05",
+      "paises": [
+        "ARG",
+        "BRA",
+        "PRY",
+        "URY"
+      ],
+      "estatus": "vigente",
+      "fuente": "https://sice.oas.org/TPD/MER_MEX/MER_MEX54_e.ASP",
+      "nota": "Acuerdo marco firmado el 5-jul-2002 para crear una zona de libre comercio México–Mercosur; vigente desde el 5-ene-2006, 30 días después de la última notificación a la ALADI. El comercio se rige por ACE 6, 53, 55 y el TLC con Uruguay."
+    },
+    {
+      "id": "ACE55",
+      "corto": "ACE 55 (automotor)",
+      "nombre": "Acuerdo de Complementación Económica No. 55 México–Mercosur, sector automotor",
+      "tipo": "ALADI",
+      "vigor": "2003-01-01",
+      "paises": [
+        "ARG",
+        "BRA",
+        "PRY",
+        "URY"
+      ],
+      "estatus": "vigente",
+      "fuente": "https://rtais.wto.org/UI/PublicSearchByMemberResult.aspx?MemberCode=484&lang=3&redirect=1",
+      "nota": "Firmado el 27-sep-2002; en vigor desde el 1-ene-2003 y para Paraguay desde el 1-feb-2011 (DOF). Lo complementan protocolos bilaterales con Argentina y con Brasil.",
+      "vigor_pais": {
+        "ARG": "2003-01-01",
+        "BRA": "2003-01-01",
+        "URY": "2003-01-01",
+        "PRY": "2011-02-01"
+      }
+    },
+    {
+      "id": "ALADI",
+      "corto": "ALADI",
+      "nombre": "Asociación Latinoamericana de Integración (Tratado de Montevideo 1980)",
+      "tipo": "Regional",
+      "vigor": "1981-03-18",
+      "paises": [
+        "ARG",
+        "BOL",
+        "BRA",
+        "CHL",
+        "COL",
+        "CUB",
+        "ECU",
+        "PAN",
+        "PRY",
+        "PER",
+        "URY",
+        "VEN"
+      ],
+      "estatus": "vigente",
+      "fuente": "https://rtais.wto.org/UI/PublicSearchByMemberResult.aspx?MemberCode=484&lang=3&redirect=1"
+    },
+    {
+      "id": "AP_SGP",
+      "corto": "TLC Alianza del Pacífico–Singapur",
+      "nombre": "Tratado de Libre Comercio entre la Alianza del Pacífico y Singapur",
+      "tipo": "TLC",
+      "vigor": null,
+      "estatus": "firmado",
+      "paises": [
+        "SGP"
+      ],
+      "nota": "Firmado el 26-ene-2022. Está en vigor para Chile y Perú desde el 3-may-2025; México aún no lo ratifica.",
+      "revisar": false,
+      "fuente": "https://rtais.wto.org/UI/PublicSearchByMemberResult.aspx?MemberCode=484&lang=3&redirect=1"
+    },
+    {
+      "id": "ACFI_BRA",
+      "corto": "ACFI Brasil",
+      "nombre": "Acuerdo de Cooperación y Facilitación de las Inversiones México–Brasil",
+      "tipo": "Inversión",
+      "vigor": "2018-10-07",
+      "paises": [
+        "BRA"
+      ],
+      "estatus": "vigente",
+      "fuente": "https://investmentpolicy.unctad.org/international-investment-agreements/countries/136/mexico"
+    },
+    {
+      "id": "APPRI_DEU",
+      "corto": "APPRI",
+      "nombre": "Acuerdo para la Promoción y Protección Recíproca de las Inversiones",
+      "tipo": "APPRI",
+      "vigor": "2001-02-23",
+      "paises": [
+        "DEU"
+      ],
+      "estatus": "vigente",
+      "fuente": "https://investmentpolicy.unctad.org/international-investment-agreements/countries/136/mexico"
+    },
+    {
+      "id": "APPRI_ARG",
+      "corto": "APPRI",
+      "nombre": "Acuerdo para la Promoción y Protección Recíproca de las Inversiones",
+      "tipo": "APPRI",
+      "vigor": "1998-06-22",
+      "paises": [
+        "ARG"
+      ],
+      "estatus": "vigente",
+      "fuente": "https://investmentpolicy.unctad.org/international-investment-agreements/countries/136/mexico"
+    },
+    {
+      "id": "APPRI_AUT",
+      "corto": "APPRI",
+      "nombre": "Acuerdo para la Promoción y Protección Recíproca de las Inversiones",
+      "tipo": "APPRI",
+      "vigor": "2001-03-26",
+      "paises": [
+        "AUT"
+      ],
+      "estatus": "vigente",
+      "fuente": "https://investmentpolicy.unctad.org/international-investment-agreements/countries/136/mexico"
+    },
+    {
+      "id": "APPRI_BHR",
+      "corto": "APPRI",
+      "nombre": "Acuerdo para la Promoción y Protección Recíproca de las Inversiones",
+      "tipo": "APPRI",
+      "vigor": "2014-07-30",
+      "paises": [
+        "BHR"
+      ],
+      "estatus": "vigente",
+      "fuente": "https://investmentpolicy.unctad.org/international-investment-agreements/countries/136/mexico"
+    },
+    {
+      "id": "APPRI_BLR",
+      "corto": "APPRI",
+      "nombre": "Acuerdo para la Promoción y Protección Recíproca de las Inversiones",
+      "tipo": "APPRI",
+      "vigor": "2009-08-27",
+      "paises": [
+        "BLR"
+      ],
+      "estatus": "vigente",
+      "fuente": "https://investmentpolicy.unctad.org/international-investment-agreements/countries/136/mexico"
+    },
+    {
+      "id": "APPRI_BLX",
+      "corto": "APPRI",
+      "nombre": "Acuerdo para la Promoción y Protección Recíproca de las Inversiones (Unión Económica Belgo-Luxemburguesa)",
+      "tipo": "APPRI",
+      "vigor": "2003-03-20",
+      "paises": [
+        "BEL",
+        "LUX"
+      ],
+      "estatus": "vigente",
+      "fuente": "https://investmentpolicy.unctad.org/international-investment-agreements/countries/136/mexico"
+    },
+    {
+      "id": "APPRI_CHN",
+      "corto": "APPRI",
+      "nombre": "Acuerdo para la Promoción y Protección Recíproca de las Inversiones",
+      "tipo": "APPRI",
+      "vigor": "2009-06-06",
+      "paises": [
+        "CHN"
+      ],
+      "estatus": "vigente",
+      "fuente": "https://investmentpolicy.unctad.org/international-investment-agreements/countries/136/mexico"
+    },
+    {
+      "id": "APPRI_KOR",
+      "corto": "APPRI",
+      "nombre": "Acuerdo para la Promoción y Protección Recíproca de las Inversiones",
+      "tipo": "APPRI",
+      "vigor": "2002-06-28",
+      "paises": [
+        "KOR"
+      ],
+      "estatus": "vigente",
+      "fuente": "https://investmentpolicy.unctad.org/international-investment-agreements/countries/136/mexico"
+    },
+    {
+      "id": "APPRI_CUB",
+      "corto": "APPRI",
+      "nombre": "Acuerdo para la Promoción y Protección Recíproca de las Inversiones",
+      "tipo": "APPRI",
+      "vigor": "2002-03-29",
+      "paises": [
+        "CUB"
+      ],
+      "estatus": "vigente",
+      "fuente": "https://investmentpolicy.unctad.org/international-investment-agreements/countries/136/mexico"
+    },
+    {
+      "id": "APPRI_DNK",
+      "corto": "APPRI",
+      "nombre": "Acuerdo para la Promoción y Protección Recíproca de las Inversiones",
+      "tipo": "APPRI",
+      "vigor": "2000-09-24",
+      "paises": [
+        "DNK"
+      ],
+      "estatus": "vigente",
+      "fuente": "https://investmentpolicy.unctad.org/international-investment-agreements/countries/136/mexico"
+    },
+    {
+      "id": "APPRI_ARE",
+      "corto": "APPRI",
+      "nombre": "Acuerdo para la Promoción y Protección Recíproca de las Inversiones",
+      "tipo": "APPRI",
+      "vigor": "2018-01-25",
+      "paises": [
+        "ARE"
+      ],
+      "estatus": "vigente",
+      "fuente": "https://investmentpolicy.unctad.org/international-investment-agreements/countries/136/mexico"
+    },
+    {
+      "id": "APPRI_SVK",
+      "corto": "APPRI",
+      "nombre": "Acuerdo para la Promoción y Protección Recíproca de las Inversiones",
+      "tipo": "APPRI",
+      "vigor": "2009-04-08",
+      "paises": [
+        "SVK"
+      ],
+      "estatus": "vigente",
+      "fuente": "https://investmentpolicy.unctad.org/international-investment-agreements/countries/136/mexico"
+    },
+    {
+      "id": "APPRI_ESP",
+      "corto": "APPRI",
+      "nombre": "Acuerdo para la Promoción y Protección Recíproca de las Inversiones",
+      "tipo": "APPRI",
+      "vigor": "2008-04-03",
+      "paises": [
+        "ESP"
+      ],
+      "estatus": "vigente",
+      "fuente": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2008-5985"
+    },
+    {
+      "id": "APPRI_FIN",
+      "corto": "APPRI",
+      "nombre": "Acuerdo para la Promoción y Protección Recíproca de las Inversiones",
+      "tipo": "APPRI",
+      "vigor": "2000-08-21",
+      "paises": [
+        "FIN"
+      ],
+      "estatus": "vigente",
+      "fuente": "https://investmentpolicy.unctad.org/international-investment-agreements/countries/136/mexico"
+    },
+    {
+      "id": "APPRI_FRA",
+      "corto": "APPRI",
+      "nombre": "Acuerdo para la Promoción y Protección Recíproca de las Inversiones",
+      "tipo": "APPRI",
+      "vigor": "2000-10-12",
+      "paises": [
+        "FRA"
+      ],
+      "estatus": "vigente",
+      "fuente": "https://investmentpolicy.unctad.org/international-investment-agreements/countries/136/mexico"
+    },
+    {
+      "id": "APPRI_GRC",
+      "corto": "APPRI",
+      "nombre": "Acuerdo para la Promoción y Protección Recíproca de las Inversiones",
+      "tipo": "APPRI",
+      "vigor": "2002-09-17",
+      "paises": [
+        "GRC"
+      ],
+      "estatus": "vigente",
+      "fuente": "https://investmentpolicy.unctad.org/international-investment-agreements/countries/136/mexico"
+    },
+    {
+      "id": "APPRI_HKG",
+      "corto": "APPRI",
+      "nombre": "Acuerdo para la Promoción y Protección Recíproca de las Inversiones",
+      "tipo": "APPRI",
+      "vigor": "2021-06-16",
+      "paises": [
+        "HKG"
+      ],
+      "estatus": "vigente",
+      "fuente": "https://investmentpolicy.unctad.org/international-investment-agreements/countries/136/mexico"
+    },
+    {
+      "id": "APPRI_ISL",
+      "corto": "APPRI",
+      "nombre": "Acuerdo para la Promoción y Protección Recíproca de las Inversiones",
+      "tipo": "APPRI",
+      "vigor": "2006-04-28",
+      "paises": [
+        "ISL"
+      ],
+      "estatus": "vigente",
+      "fuente": "https://investmentpolicy.unctad.org/international-investment-agreements/countries/136/mexico"
+    },
+    {
+      "id": "APPRI_ITA",
+      "corto": "APPRI",
+      "nombre": "Acuerdo para la Promoción y Protección Recíproca de las Inversiones",
+      "tipo": "APPRI",
+      "vigor": "2002-12-05",
+      "paises": [
+        "ITA"
+      ],
+      "estatus": "vigente",
+      "fuente": "https://investmentpolicy.unctad.org/international-investment-agreements/countries/136/mexico"
+    },
+    {
+      "id": "APPRI_KWT",
+      "corto": "APPRI",
+      "nombre": "Acuerdo para la Promoción y Protección Recíproca de las Inversiones",
+      "tipo": "APPRI",
+      "vigor": "2016-04-28",
+      "paises": [
+        "KWT"
+      ],
+      "estatus": "vigente",
+      "fuente": "https://investmentpolicy.unctad.org/international-investment-agreements/countries/136/mexico"
+    },
+    {
+      "id": "APPRI_NLD",
+      "corto": "APPRI",
+      "nombre": "Acuerdo para la Promoción y Protección Recíproca de las Inversiones",
+      "tipo": "APPRI",
+      "vigor": "1999-10-01",
+      "paises": [
+        "NLD"
+      ],
+      "estatus": "vigente",
+      "fuente": "https://investmentpolicy.unctad.org/international-investment-agreements/countries/136/mexico"
+    },
+    {
+      "id": "APPRI_PRT",
+      "corto": "APPRI",
+      "nombre": "Acuerdo para la Promoción y Protección Recíproca de las Inversiones",
+      "tipo": "APPRI",
+      "vigor": "2000-09-04",
+      "paises": [
+        "PRT"
+      ],
+      "estatus": "vigente",
+      "fuente": "https://investmentpolicy.unctad.org/international-investment-agreements/countries/136/mexico"
+    },
+    {
+      "id": "APPRI_GBR",
+      "corto": "APPRI",
+      "nombre": "Acuerdo para la Promoción y Protección Recíproca de las Inversiones",
+      "tipo": "APPRI",
+      "vigor": "2007-07-25",
+      "paises": [
+        "GBR"
+      ],
+      "estatus": "vigente",
+      "fuente": "https://investmentpolicy.unctad.org/international-investment-agreements/countries/136/mexico"
+    },
+    {
+      "id": "APPRI_CZE",
+      "corto": "APPRI",
+      "nombre": "Acuerdo para la Promoción y Protección Recíproca de las Inversiones",
+      "tipo": "APPRI",
+      "vigor": "2004-03-14",
+      "paises": [
+        "CZE"
+      ],
+      "estatus": "vigente",
+      "fuente": "https://investmentpolicy.unctad.org/international-investment-agreements/countries/136/mexico"
+    },
+    {
+      "id": "APPRI_SGP",
+      "corto": "APPRI",
+      "nombre": "Acuerdo para la Promoción y Protección Recíproca de las Inversiones",
+      "tipo": "APPRI",
+      "vigor": "2011-04-04",
+      "paises": [
+        "SGP"
+      ],
+      "estatus": "vigente",
+      "fuente": "https://investmentpolicy.unctad.org/international-investment-agreements/countries/136/mexico"
+    },
+    {
+      "id": "APPRI_SWE",
+      "corto": "APPRI",
+      "nombre": "Acuerdo para la Promoción y Protección Recíproca de las Inversiones",
+      "tipo": "APPRI",
+      "vigor": "2001-07-01",
+      "paises": [
+        "SWE"
+      ],
+      "estatus": "vigente",
+      "fuente": "https://investmentpolicy.unctad.org/international-investment-agreements/countries/136/mexico"
+    },
+    {
+      "id": "APPRI_CHE",
+      "corto": "APPRI",
+      "nombre": "Acuerdo para la Promoción y Protección Recíproca de las Inversiones",
+      "tipo": "APPRI",
+      "vigor": "1996-03-14",
+      "paises": [
+        "CHE"
+      ],
+      "estatus": "vigente",
+      "fuente": "https://investmentpolicy.unctad.org/international-investment-agreements/countries/136/mexico"
+    },
+    {
+      "id": "APPRI_TTO",
+      "corto": "APPRI",
+      "nombre": "Acuerdo para la Promoción y Protección Recíproca de las Inversiones",
+      "tipo": "APPRI",
+      "vigor": "2007-09-16",
+      "paises": [
+        "TTO"
+      ],
+      "estatus": "vigente",
+      "fuente": "https://investmentpolicy.unctad.org/international-investment-agreements/countries/136/mexico"
+    },
+    {
+      "id": "APPRI_TUR",
+      "corto": "APPRI",
+      "nombre": "Acuerdo para la Promoción y Protección Recíproca de las Inversiones",
+      "tipo": "APPRI",
+      "vigor": "2017-12-17",
+      "paises": [
+        "TUR"
+      ],
+      "estatus": "vigente",
+      "fuente": "https://investmentpolicy.unctad.org/international-investment-agreements/countries/136/mexico"
+    },
+    {
+      "id": "APPRI_URY",
+      "corto": "APPRI",
+      "nombre": "Acuerdo para la Promoción y Protección Recíproca de las Inversiones",
+      "tipo": "APPRI",
+      "vigor": "2002-07-07",
+      "paises": [
+        "URY"
+      ],
+      "estatus": "vigente",
+      "fuente": "https://investmentpolicy.unctad.org/international-investment-agreements/countries/136/mexico"
+    }
+  ],
+  "en_negociacion": [
+    {
+      "id": "KOR",
+      "corto": "Negociación con Corea",
+      "nombre": "Acuerdo comercial México–Corea",
+      "estatus": "en negociación",
+      "paises": [
+        "KOR"
+      ],
+      "fuente": "https://rtais.wto.org/UI/PublicSearchByMemberResult.aspx?MemberCode=484&lang=3&redirect=1"
+    }
+  ],
+  "pendientes": [
+    "La SE cuenta 9 acuerdos de alcance limitado en ALADI y no los desglosa; aquí hay 8. El informe 2024 de la ALADI registra además, como vigente, el AAP.A25TM N° 37 (México–Guatemala y El Salvador, 1999), hoy cubierto por el TLC con Centroamérica; no se agrega hasta que la SE confirme cuál es el noveno. El AAP 14 con Panamá quedó sin efectos al entrar en vigor el TLC (1-jul-2015).",
+    "Revisar el TLC Alianza del Pacífico–Singapur cuando México lo ratifique."
+  ]
+}
