@@ -38,10 +38,19 @@ def spreadsheet(path, entity, indicators, logo):
         unit = UNITS[ind["formato"]]
         sheet.append([ind["nombre"], ind["periodo"], record.get("valor"), unit,
                       ind["medida"], ind["fuente"], ind.get("url_fuente")])
-        for period, value in record.get("serie", []):
+        series = record.get("serie", [])
+        for period, value in series if isinstance(series, list) else []:
             history.append([ind["nombre"], period, value, unit])
-    for ws, header, widths in [(sheet, 3, [38, 17, 20, 20, 76, 80, 90]),
-                               (history, 1, [38, 17, 20, 20])]:
+    layouts = [(sheet, 3, [38, 17, 20, 20, 76, 80, 90]), (history, 1, [38, 17, 20, 20])]
+    prices = entity["ind"].get("INPC")
+    if prices:
+        meta = next(i for i in indicators if i["clave"] == "INPC")
+        ws = book.create_sheet("Precios")
+        ws.append(["Periodo", "Índice", "Variación mensual (%)", "Variación anual (%)", "Base", "Serie INEGI", "Fuente"])
+        ws.append([meta["periodo"], prices["nivel_indice"], prices["variacion_mensual"], prices["valor"],
+                   meta["base_indice"], prices["serie"], prices["url"]])
+        layouts.append((ws, 1, [18, 16, 25, 23, 28, 19, 85]))
+    for ws, header, widths in layouts:
         ws.freeze_panes = f"C{header + 1}"
         ws.auto_filter.ref = f"A{header}:{get_column_letter(len(widths))}{ws.max_row}"
         for col, width in enumerate(widths, 1):
@@ -66,9 +75,9 @@ def visual(path, entity, indicators, logo, flyer):
     label(.075, .756, entity["nombre"], 31, weight="bold")
     chosen = [i for i in indicators if i["clave"] in {"ETEF", "IED", "IMSS"}] if flyer else indicators
     for index, ind in enumerate(chosen):
-        y = .665 - index * (.165 if flyer else .080)
+        y = .665 - index * (.165 if flyer else min(.080, .56 / len(chosen)))
         value = entity["ind"].get(ind["clave"], {}).get("valor")
-        digits = 0 if ind["formato"] in {"num", "mdp"} else 1
+        digits = 0 if ind["formato"] in {"num", "mdp"} else 2 if ind["clave"] == "INPC" else 1
         amount = "Sin dato" if value is None else f"{value:,.{digits}f} {UNITS[ind['formato']]}"
         name = {"ITAEE": "Actividad económica · variación anual real", "ENOE": "Tasa de desocupación"}.get(ind["clave"], ind["nombre"])
         label(.075, y, name, 15 if flyer else 12, weight="bold")
