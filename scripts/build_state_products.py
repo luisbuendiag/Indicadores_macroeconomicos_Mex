@@ -20,7 +20,26 @@ GREEN = "10312B"
 UNITS = {"pct": "%", "mdp": "mdp de 2018", "mdd": "mdd", "num": "puestos"}
 
 
-def spreadsheet(path, entity, indicators, logo):
+def spreadsheet_rows(entity, indicators):
+    summary, history, prices = [], [], []
+    for indicator in indicators:
+        key = indicator["clave"]
+        record = entity["ind"].get(key, {})
+        name, period = indicator["nombre"], indicator["periodo"]
+        unit = UNITS[indicator["formato"]]
+        summary.append([name, period, record.get("valor"), unit, indicator["medida"],
+                        indicator["fuente"], indicator.get("url_fuente")])
+        series = record.get("serie")
+        if isinstance(series, list):
+            history.extend([name, date, value, unit] for date, value in series)
+        if key == "INPC" and record:
+            prices = [period, record["nivel_indice"], record["variacion_mensual"], record["valor"],
+                      indicator["base_indice"], record["serie"], record["url"]]
+    return summary, history, prices
+
+
+def spreadsheet(path, name, rows, logo):
+    summary, series_rows, price_row = rows
     book = Workbook()
     sheet = book.active
     sheet.title = "Indicadores"
@@ -29,26 +48,19 @@ def spreadsheet(path, entity, indicators, logo):
     sheet.add_image(banner, "A1")
     sheet.row_dimensions[1].height = 62
     sheet.append([None])
-    sheet.append([entity["nombre"]])
+    sheet.append([name])
     sheet.append(["Indicador", "Periodo", "Valor", "Unidad", "Medida", "Fuente", "Enlace oficial"])
     history = book.create_sheet("Series disponibles")
     history.append(["Indicador", "Periodo", "Valor", "Unidad"])
-    for ind in indicators:
-        record = entity["ind"].get(ind["clave"], {})
-        unit = UNITS[ind["formato"]]
-        sheet.append([ind["nombre"], ind["periodo"], record.get("valor"), unit,
-                      ind["medida"], ind["fuente"], ind.get("url_fuente")])
-        series = record.get("serie", [])
-        for period, value in series if isinstance(series, list) else []:
-            history.append([ind["nombre"], period, value, unit])
+    for row in summary:
+        sheet.append(row)
+    for row in series_rows:
+        history.append(row)
     layouts = [(sheet, 3, [38, 17, 20, 20, 76, 80, 90]), (history, 1, [38, 17, 20, 20])]
-    prices = entity["ind"].get("INPC")
-    if prices:
-        meta = next(i for i in indicators if i["clave"] == "INPC")
+    if price_row:
         ws = book.create_sheet("Precios")
         ws.append(["Periodo", "Índice", "Variación mensual (%)", "Variación anual (%)", "Base", "Serie INEGI", "Fuente"])
-        ws.append([meta["periodo"], prices["nivel_indice"], prices["variacion_mensual"], prices["valor"],
-                   meta["base_indice"], prices["serie"], prices["url"]])
+        ws.append(price_row)
         layouts.append((ws, 1, [18, 16, 25, 23, 28, 19, 85]))
     for ws, header, widths in layouts:
         ws.freeze_panes = f"C{header + 1}"
@@ -118,7 +130,8 @@ def build(root=ROOT):
             signatures, hashes = {}, {}
             for ext, name in names.items():
                 if ext == "xlsx":
-                    inputs = [e, data["indicadores"]]
+                    rows = spreadsheet_rows(e, data["indicadores"])
+                    inputs = [e["nombre"], rows]
                 else:
                     rows = list(visual_rows(e, data["indicadores"], ext == "png"))
                     inputs = [e["nombre"], rows]
@@ -132,7 +145,7 @@ def build(root=ROOT):
                         continue
                 output = stage / path.name
                 if ext == "xlsx":
-                    spreadsheet(output, e, data["indicadores"], logo)
+                    spreadsheet(output, e["nombre"], rows, logo)
                 else:
                     with Image.open(io.BytesIO(logo)) as header:
                         visual(output, e, rows, header, ext == "png")
