@@ -317,7 +317,7 @@ function renderNav() {
     if (v.id === "calendario") {
       row.append(estatalTab());
       if (state.worldEdition?.socios_con_ficha) {
-        row.append(el("a", { class: "tab", href: "downloads/mundial/index.html" }, "Panorama Mundial"));
+        row.append(el("button", { class: "tab", role: "tab", id: "tab-mundial", onclick: () => setView("mundial") }, "Panorama Mundial"));
       }
     }
     const btn = el("button", { class: "tab", role: "tab", id: `tab-${v.id}`, "aria-selected": String(v.id === state.active), "aria-controls": `view-${v.id}`, onclick: () => setView(v.id) }, v.label);
@@ -330,6 +330,13 @@ function renderNav() {
 function setView(id) {
   if(id === "entorno") id="banxico";
   state.active = id;
+  if (id === "mundial") {
+    const host = document.getElementById("world-map-host");
+    if (!host.firstChild) {
+      host.append(el("mapa-mundial", {}, el("a", { href: "downloads/mundial/index.html" }, "Consultar socios y descargas")));
+      import("./mapa-mundial.mjs").catch(() => {});
+    }
+  }
   // N-040: Panorama Estatal (#estatal y #estatal-14), con su pestaña en la navegación.
   const estatalMatch = /^estatal(?:-(\d\d))?$/.exec(id);
   if (estatalMatch) ensureEstatal(estatalMatch[1] || null);
@@ -350,7 +357,7 @@ function setView(id) {
   });
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
-const validView = (id) => VIEWS.some((v) => v.id === id) || /^estatal(-\d\d)?$/.test(id);
+const validView = (id) => id === "mundial" || VIEWS.some((v) => v.id === id) || /^estatal(-\d\d)?$/.test(id);
 
 // ---------------- Panorama Estatal (N-040) ----------------
 // Se carga solo al abrir la vista: módulo, datos de los 32 estados y geometría.
@@ -2127,6 +2134,9 @@ function buildViewShells() {
   const host = $("#sections");
   host.innerHTML = "";
   VIEWS.forEach((v) => host.append(el("section", { class: `view${v.id === state.active ? " active" : ""}`, id: `view-${v.id}`, role: "tabpanel", "aria-labelledby": `tab-${sourceView(v.id)}` })));
+  host.append(el("section", { class: "view", id: "view-mundial", role: "tabpanel", "aria-labelledby": "tab-mundial" },
+    el("h2", {}, "Panorama Mundial"), el("div", { id: "world-map-host" }),
+    el("a", { href: "downloads/mundial/base_mundial.xlsx" }, "Descargar base histórica completa")));
   host.append(el("section", { class: "view", id: "view-estatal", role: "tabpanel", "aria-label": "Panorama Estatal" }));
 }
 

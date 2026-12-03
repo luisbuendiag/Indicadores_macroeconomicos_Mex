@@ -82,6 +82,18 @@ def country_book(path, name, pairs, logo):
     book.save(path)
 
 
+def map_data(data, months):
+    partners = []
+    for code, partner in data["paises"].items():
+        series = partner["mensual"]
+        totals = {}
+        for side in ("X", "M"):
+            values = [series.get(m, {}).get(side) for m in months]
+            totals[side] = sum(values) / 1000 if all(v is not None for v in values) else None
+        partners.append({"iso": code, "nombre": partner["nombre"], **totals})
+    return {"inicio": months[0], "fin": months[-1], "socios": partners}
+
+
 def build(snapshot, catalog, ce86, ce85, output):
     verify(snapshot, ce86, ce85)
     if output.exists():
@@ -100,6 +112,7 @@ def build(snapshot, catalog, ce86, ce85, output):
         generate(snapshot, catalog, stage/"base_mundial.xlsx")
         (stage/"encabezado.jpg").write_bytes(logo)
         header = Image.open(io.BytesIO(logo))
+        (stage/"mapa.json").write_text(json.dumps(map_data(data, months), ensure_ascii=False, allow_nan=False))
         rows = []
         for key, partner in data["paises"].items():
             if not re.fullmatch(r"[A-Z]{3}|SIE-SE[0-9]+", key):
@@ -121,8 +134,9 @@ def build(snapshot, catalog, ce86, ce85, output):
         page = f"""<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Panorama Mundial · Economía</title><style>
         @font-face{{font-family:Noto;src:url(../../assets/fonts/NotoSans.ttf)}}body{{font:16px Noto,"Noto Sans",sans-serif;max-width:900px;margin:auto;padding:1rem;color:#10312b}}img{{width:min(100%,540px)}}table{{border-collapse:collapse;width:100%}}th,td{{padding:.7rem;text-align:left;border-bottom:1px solid #ced8d2}}td:nth-child(2){{text-align:right}}a{{color:#155b4e}}@media(max-width:550px){{td,th{{padding:.35rem}}}}</style>
         <header><img src="encabezado.jpg" alt="Secretaría de Economía"></header><main><p><a href="../../index.html#panorama">Volver al dashboard institucional</a></p><h1>Panorama Mundial</h1><p>Comercio de México por socio, de {period_label(months[0])} a {period_label(months[-1])}. Millones de dólares.</p>
+        <mapa-mundial></mapa-mundial><script type="module" src="../../assets/js/mapa-mundial.mjs"></script>
         <p><a href="base_mundial.xlsx">Descargar base histórica completa</a></p><p>Fichas de socios con doce meses completos y comercio de al menos 100 millones de dólares.</p>
-        <table><thead><tr><th>Socio</th><th>Comercio total</th><th>Descargas</th></tr></thead><tbody>{''.join(row for _,row in sorted(rows,reverse=True))}</tbody></table>
+        <table id="directorio"><thead><tr><th>Socio</th><th>Comercio total</th><th>Descargas</th></tr></thead><tbody>{''.join(row for _,row in sorted(rows,reverse=True))}</tbody></table>
         <p>Fuente: Banco de México, SIE, cuadros CE86 y CE85.</p></main></html>"""
         (stage/"index.html").write_text(page)
         stage.rename(output)
