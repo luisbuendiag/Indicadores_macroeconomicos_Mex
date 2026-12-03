@@ -75,14 +75,38 @@ def facts(ind):
         extra.append('Los flujos registrados son revisables. La IED no representa anuncios de inversión ni el total de la formación bruta de capital fijo.')
     recent=series[-6:]
     return dict(key=key,period=ind['last_observation'],label=k['ultimoP'],value=v,reading=reading,extra=extra,series=series,table=[['Periodo',UNITS[key]]]+[[r.get('period_acumulado',r['period']),fmt(r['values'][0])] for r in recent],source=ind['url_boletin_oficial'] if ind.get('corte_de_comunicado') else ind['fuente']['link'],source_name=ind['fuente']['nombre'])
+
+
+def chart_rows(f):
+    count = {'IED': 8, 'RESERVAS': 52, 'REMESAS': 24}.get(f['key'], 260)
+    return f['series'][-count:]
+
+
+def note_recipe(template):
+    from importlib.metadata import version
+    import matplotlib as mpl
+    from matplotlib.font_manager import FontProperties, findfont
+
+    files = [template, Path(__file__), Path(W.__file__), Path(__file__).with_name('notas_layout.py'),
+             Path(findfont(FontProperties(family='Noto Sans'))), Path(mpl.matplotlib_fname())]
+    return ([hashlib.sha256(p.read_bytes()).hexdigest() for p in files],
+            [version(p) for p in ('matplotlib', 'python-docx', 'numpy', 'pillow')])
+
+
+def note_signature(f, recipe):
+    visible = {name: value for name, value in f.items() if name != 'series'}
+    visible['chart'] = [(row.get('period_acumulado', row['period']), row['values'][0]) for row in chart_rows(f)]
+    data = json.dumps([visible, recipe], ensure_ascii=False, sort_keys=True, allow_nan=False).encode()
+    return hashlib.sha256(data).hexdigest()
+
+
 def build(f,template,out):
     x=Layout(template,out);key=f['key'];x.p(TITLES[key],bold=True,size=14);x.p(f['label'],size=10)
     x.h('Lectura del indicador');x.p(f['reading'])
     for line in f['extra']:x.bullet(line)
     x.h('Evolución reciente');
     import matplotlib.pyplot as plt
-    history_size = {'IED': 8, 'RESERVAS': 52, 'REMESAS': 24}.get(key, 260)
-    rows = f['series'][-history_size:]
+    rows = chart_rows(f)
     with plt.rc_context({'font.family':'Noto Sans','font.size':9,'axes.unicode_minus':False}):
         fig,ax=plt.subplots(figsize=(6.1,2));ys=[r['values'][0] for r in rows];xs=list(range(len(rows)))
         if key=='TASA':ax.step(xs,ys,where='post',color='#1E5B4F')
@@ -106,29 +130,44 @@ def decorate(ind,root=ROOT):
     ind.update(nota_disponible=ok,nota_causa=None if ok else 'Nota pendiente de actualizar',url_nota_individual=selected if ok else None,nota=dict(available=ok,format='pdf' if pdfok else 'docx',automatic=False,generated_from='snapshot_oficial',periodo=s.get('period'),path=selected,status='vigente' if ok else 'pendiente'))
 
 def run(root=ROOT, keys=None):
+    _generate(root, keys, selective=False)
+
+
+def _generate(root, keys, *, selective):
     keys = KEYS if keys is None else tuple(dict.fromkeys(keys))
     payload_path = root / 'data/indicadores.json'
     state_path = root / 'data/notas/financieras.json'
     initial_data = payload_path.read_bytes()
     initial_state = state_path.read_bytes() if state_path.exists() else None
     payload = json.loads(initial_data)
-    states = json.loads(initial_state) if keys != KEYS and initial_state is not None else {}
+    states = json.loads(initial_state) if (selective or keys != KEYS) and initial_state is not None else {}
     cfg = json.loads((root / 'config/notas_automaticas.json').read_bytes())
-    work_dir = Path(os.environ.get('NOTES_WORK_DIR', str(root / '.notes-work')))
+    template = root / cfg['template']
+    recipe = note_recipe(template) if selective else None
+    work_dir = root / '.notes-work' if selective else Path(os.environ.get('NOTES_WORK_DIR', str(root / '.notes-work')))
     documents = {}
     for key in keys:
         f = facts(payload['indicators'][key])
+        dest = root / f'downloads/indicadores/{key}/nota/{key}_nota.docx'
+        if selective:
+            signature = note_signature(f, recipe)
+            prior = states.get(key) or {}
+            if (prior.get('input_sha256') == signature and prior.get('period') == f['period']
+                    and prior.get('source') == f['source'] and dest.is_file()
+                    and hashlib.sha256(dest.read_bytes()).hexdigest() == prior.get('docx_sha256')):
+                continue
         work = work_dir / key
         work.mkdir(parents=True, exist_ok=True)
         out = work / f'{key}_nota.docx'
-        build(f, root / cfg['template'], out)
+        build(f, template, out)
         _, pages = W.render(out, 2)
         if not 1 <= len(pages) <= 2:
             raise ValueError('Extensión inválida')
-        dest = root / f'downloads/indicadores/{key}/nota/{key}_nota.docx'
         documents[dest] = out.read_bytes()
         states[key] = dict(period=f['period'], docx_sha256=hashlib.sha256(documents[dest]).hexdigest(),
                            source=f['source'], generated_at=datetime.now(timezone.utc).isoformat())
+        if selective:
+            states[key]['input_sha256'] = signature
 
     latest_state = state_path.read_bytes() if state_path.exists() else None
     if payload_path.read_bytes() != initial_data or latest_state != initial_state:
@@ -140,11 +179,13 @@ def run(root=ROOT, keys=None):
         for path, content in documents.items():
             A.atomic(path, content)
             written.append(path)
-        A.write_json(state_path, states)
-        written.append(state_path)
+        if documents or not selective:
+            A.write_json(state_path, states)
+            written.append(state_path)
         for key in keys:
             decorate(payload['indicators'][key], root)
-        A.write_json(payload_path, payload)
+        if not selective or payload != json.loads(initial_data):
+            A.write_json(payload_path, payload)
     except Exception:
         for path in reversed(written):
             previous = backups[path]
@@ -153,10 +194,35 @@ def run(root=ROOT, keys=None):
             else:
                 A.atomic(path, previous)
         raise
-    print('Notas financieras validadas:',', '.join(keys))
+    if selective:
+        print(f'Notas regeneradas: {len(documents)}. Reutilizadas: {len(keys) - len(documents)}.')
+    else:
+        print('Notas financieras validadas:',', '.join(keys))
+
+
+def preview(root, keys=None):
+    import fcntl
+    root = Path(root).resolve()
+    if root.is_relative_to(ROOT) or ROOT.is_relative_to(root):
+        raise ValueError('La prueba requiere una copia separada del proyecto')
+    outputs = [root / 'data/indicadores.json', root / 'data/notas/financieras.json',
+               root / '.notes-work', root / '.notas.lock']
+    for key in (keys or KEYS):
+        outputs.extend([root / f'downloads/indicadores/{key}/nota/{key}_nota.docx',
+                        root / '.notes-work' / key])
+    if any(not path.resolve().is_relative_to(root) for path in outputs):
+        raise ValueError('Las salidas de la prueba deben pertenecer a la copia')
+    with (root / '.notas.lock').open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        _generate(root, keys, selective=True)
 
 if __name__=='__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--key', action='append', choices=KEYS)
+    parser.add_argument('--prueba-selectiva', type=Path, metavar='COPIA',
+                        help='Reutilizar las notas válidas solo en una copia aislada del proyecto')
     args = parser.parse_args()
-    run(keys=args.key)
+    if args.prueba_selectiva:
+        preview(args.prueba_selectiva, args.key)
+    else:
+        run(keys=args.key)

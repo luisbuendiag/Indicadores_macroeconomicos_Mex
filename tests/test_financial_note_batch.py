@@ -77,3 +77,46 @@ def test_newer_snapshot_wins_during_render(tmp_path, batch):
             notes.run(tmp_path, keys)
     assert data.read_bytes() == newer
     assert all(path.read_bytes() == value for path, value in before.items())
+
+
+def test_selective_preview_checks_visible_inputs_and_integrity(tmp_path, batch):
+    keys, data, state, docs = batch
+    (tmp_path / "plantilla.docx").write_bytes(b"plantilla de ensayo")
+    with patch.object(notes.W, "render", return_value=(None, [1])) as render:
+        notes.preview(tmp_path, keys)
+        assert render.call_count == 2
+        before = {p: p.read_bytes() for p in (*docs, data, state)}
+        notes.preview(tmp_path, keys)
+        assert render.call_count == 2
+        assert all(p.read_bytes() == value for p, value in before.items())
+        snapshot = json.loads(data.read_bytes())
+        fix = snapshot["indicators"]["TIPOCAMBIO"]["observations"]
+        fix[0]["values"][0] += 0.1
+        data.write_text(json.dumps(snapshot))
+        notes.preview(tmp_path, keys)
+        assert render.call_count == 2
+        fix[-50]["values"][0] += 0.1
+        data.write_text(json.dumps(snapshot))
+        notes.preview(tmp_path, keys)
+        assert render.call_count == 3
+        assert json.loads(state.read_bytes())["REMESAS"] == json.loads(before[state])["REMESAS"]
+        rem = snapshot["indicators"]["REMESAS"]
+        rem["observations"][-1]["values"][2] += 1
+        data.write_text(json.dumps(snapshot))
+        notes.preview(tmp_path, keys)
+        assert render.call_count == 4
+        for damage in (lambda: docs[0].unlink(), lambda: docs[0].write_bytes(b"archivo incompleto")):
+            damage()
+            notes.preview(tmp_path, keys)
+        assert render.call_count == 6
+        (tmp_path / "plantilla.docx").write_bytes(b"otra edicion")
+        notes.preview(tmp_path, keys)
+        assert render.call_count == 8
+
+
+def test_selective_preview_rejects_project_and_linked_outputs(tmp_path):
+    with pytest.raises(ValueError, match="copia separada"):
+        notes.preview(notes.ROOT)
+    (tmp_path / "data").symlink_to(notes.ROOT / "data", target_is_directory=True)
+    with pytest.raises(ValueError, match="pertenecer"):
+        notes.preview(tmp_path)
