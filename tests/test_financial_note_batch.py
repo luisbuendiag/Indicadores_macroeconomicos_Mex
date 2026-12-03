@@ -1,0 +1,79 @@
+import hashlib
+import json
+from pathlib import Path
+from unittest.mock import patch
+
+import pytest
+
+import build_financial_notes as notes
+
+
+@pytest.fixture
+def batch(tmp_path, monkeypatch):
+    source = json.loads((notes.ROOT / "data/indicadores.json").read_bytes())["indicators"]
+    keys = ("TIPOCAMBIO", "REMESAS")
+    data = tmp_path / "data/indicadores.json"
+    state = tmp_path / "data/notas/financieras.json"
+    state.parent.mkdir(parents=True)
+    data.write_text(json.dumps({"indicators": {k: source[k] for k in keys}}))
+    state.write_text(json.dumps({"TASA": {"period": "conservar"}}))
+    config = tmp_path / "config/notas_automaticas.json"
+    config.parent.mkdir()
+    config.write_text('{"template":"plantilla.docx"}')
+    docs = []
+    for key in keys:
+        dest = tmp_path / f"downloads/indicadores/{key}/nota/{key}_nota.docx"
+        dest.parent.mkdir(parents=True)
+        dest.write_bytes(key.encode())
+        docs.append(dest)
+    monkeypatch.setenv("NOTES_WORK_DIR", str(tmp_path / "trabajo"))
+    monkeypatch.setattr(notes, "build", lambda f, _, path: path.write_bytes(("nueva " + f["key"]).encode()))
+    return keys, data, state, docs
+
+
+def test_late_render_failure_and_retry(tmp_path, batch):
+    keys, data, state, docs = batch
+    before = {p: p.read_bytes() for p in (data, state, *docs)}
+    with patch.object(notes.W, "render", side_effect=[(None,[1]), ValueError("PDF inválido")]):
+        with pytest.raises(ValueError, match="PDF inválido"):
+            notes.run(tmp_path, keys)
+    assert all(path.read_bytes() == value for path, value in before.items())
+    with patch.object(notes.W, "render", return_value=(None,[1])):
+        notes.run(tmp_path, keys)
+    final = json.loads(state.read_bytes())
+    assert final["TASA"] == {"period": "conservar"}
+    indicators = json.loads(data.read_bytes())["indicators"]
+    for key, path in zip(keys, docs):
+        assert final[key]["docx_sha256"] == hashlib.sha256(path.read_bytes()).hexdigest()
+        assert indicators[key]["nota"]["path"] == str(path.relative_to(tmp_path))
+        assert indicators[key]["nota"]["available"]
+
+
+def test_snapshot_write_failure_restores_notes_and_state(tmp_path, batch):
+    keys, data, state, docs = batch
+    docs[-1].unlink()
+    before = {p: p.read_bytes() for p in (data, state, docs[0])}
+    write = notes.A.write_json
+    def fail_on_data(path, obj):
+        if path == data:
+            raise OSError("disco ocupado")
+        write(path, obj)
+    with patch.object(notes.W, "render", return_value=(None,[1])), patch.object(notes.A, "write_json", side_effect=fail_on_data):
+        with pytest.raises(OSError):
+            notes.run(tmp_path, keys)
+    assert all(path.read_bytes() == value for path, value in before.items())
+    assert not docs[-1].exists()
+
+
+def test_newer_snapshot_wins_during_render(tmp_path, batch):
+    keys, data, state, docs = batch
+    before = {p: p.read_bytes() for p in [state, *docs]}
+    newer = data.read_bytes() + b"\n"
+    def render(*args):
+        data.write_bytes(newer)
+        return None, [1]
+    with patch.object(notes.W, "render", side_effect=render):
+        with pytest.raises(ValueError, match="edición institucional cambió"):
+            notes.run(tmp_path, keys)
+    assert data.read_bytes() == newer
+    assert all(path.read_bytes() == value for path, value in before.items())

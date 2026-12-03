@@ -107,19 +107,52 @@ def decorate(ind,root=ROOT):
 
 def run(root=ROOT, keys=None):
     keys = KEYS if keys is None else tuple(dict.fromkeys(keys))
-    payload=json.loads((root/'data/indicadores.json').read_text())
-    state_path = root/'data/notas/financieras.json'
-    states = json.loads(state_path.read_text()) if keys != KEYS and state_path.exists() else {}
-    cfg=json.loads((root/'config/notas_automaticas.json').read_text())
+    payload_path = root / 'data/indicadores.json'
+    state_path = root / 'data/notas/financieras.json'
+    initial_data = payload_path.read_bytes()
+    initial_state = state_path.read_bytes() if state_path.exists() else None
+    payload = json.loads(initial_data)
+    states = json.loads(initial_state) if keys != KEYS and initial_state is not None else {}
+    cfg = json.loads((root / 'config/notas_automaticas.json').read_bytes())
+    work_dir = Path(os.environ.get('NOTES_WORK_DIR', str(root / '.notes-work')))
+    documents = {}
     for key in keys:
-        f=facts(payload['indicators'][key]);work=Path(os.environ.get('NOTES_WORK_DIR',str(root/'.notes-work')))/key;work.mkdir(parents=True,exist_ok=True);out=work/f'{key}_nota.docx';build(f,root/cfg['template'],out)
-        _,pages=W.render(out,2)
-        if not 1<=len(pages)<=2:raise ValueError('Extensión inválida')
-        dest=root/f'downloads/indicadores/{key}/nota/{key}_nota.docx';dest.parent.mkdir(parents=True,exist_ok=True);A.atomic(dest,out.read_bytes())
-        states[key]=dict(period=f['period'],docx_sha256=hashlib.sha256(out.read_bytes()).hexdigest(),source=f['source'],generated_at=datetime.now(timezone.utc).isoformat())
-    A.write_json(root/'data/notas/financieras.json',states)
-    for key in keys:decorate(payload['indicators'][key],root)
-    A.write_json(root/'data/indicadores.json',payload)
+        f = facts(payload['indicators'][key])
+        work = work_dir / key
+        work.mkdir(parents=True, exist_ok=True)
+        out = work / f'{key}_nota.docx'
+        build(f, root / cfg['template'], out)
+        _, pages = W.render(out, 2)
+        if not 1 <= len(pages) <= 2:
+            raise ValueError('Extensión inválida')
+        dest = root / f'downloads/indicadores/{key}/nota/{key}_nota.docx'
+        documents[dest] = out.read_bytes()
+        states[key] = dict(period=f['period'], docx_sha256=hashlib.sha256(documents[dest]).hexdigest(),
+                           source=f['source'], generated_at=datetime.now(timezone.utc).isoformat())
+
+    latest_state = state_path.read_bytes() if state_path.exists() else None
+    if payload_path.read_bytes() != initial_data or latest_state != initial_state:
+        raise ValueError('La edición institucional cambió mientras se preparaban las notas')
+    backups = {path: path.read_bytes() if path.exists() else None for path in documents}
+    backups[state_path] = initial_state
+    written = []
+    try:
+        for path, content in documents.items():
+            A.atomic(path, content)
+            written.append(path)
+        A.write_json(state_path, states)
+        written.append(state_path)
+        for key in keys:
+            decorate(payload['indicators'][key], root)
+        A.write_json(payload_path, payload)
+    except Exception:
+        for path in reversed(written):
+            previous = backups[path]
+            if previous is None:
+                path.unlink(missing_ok=True)
+            else:
+                A.atomic(path, previous)
+        raise
     print('Notas financieras validadas:',', '.join(keys))
 
 if __name__=='__main__':
