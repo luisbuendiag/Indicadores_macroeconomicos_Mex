@@ -314,7 +314,12 @@ function renderNav() {
   // N-040: Panorama Estatal va antes del Calendario (aprobado por el usuario el 24-nov-2026).
   const estatalTab = () => el("button", { class: "tab", role: "tab", id: "tab-estatal", "aria-selected": String(/^estatal/.test(state.active)), "aria-controls": "view-estatal", onclick: () => setView("estatal") }, "Panorama Estatal");
   VIEWS.filter((v) => v.type === "home" || v.type === "page").forEach((v) => {
-    if (v.id === "calendario") row.append(estatalTab());
+    if (v.id === "calendario") {
+      row.append(estatalTab());
+      if (state.worldEdition?.socios_con_ficha) {
+        row.append(el("a", { class: "tab", href: "downloads/mundial/index.html" }, "Panorama Mundial"));
+      }
+    }
     const btn = el("button", { class: "tab", role: "tab", id: `tab-${v.id}`, "aria-selected": String(v.id === state.active), "aria-controls": `view-${v.id}`, onclick: () => setView(v.id) }, v.label);
     row.append(btn);
   });
@@ -2165,6 +2170,7 @@ async function init() {
   try {
     state.data = await loadJSON("data/indicadores.json");
     [state.health, state.updatePolicy, state.revisiones] = await Promise.all([loadJSON("data/update_health.json", true), loadJSON("config/update_policy.json", true), loadJSON("data/revisiones.json", true)]);
+    state.worldEdition = await loadJSON("downloads/mundial/edicion.json", true);
     state.iedStates = await loadJSON("data/ied_estatal.json", true);
     state.manifest = await loadJSON("data/manifest.json", true);
     state.noticias = await loadJSON("data/noticias.json", true);
