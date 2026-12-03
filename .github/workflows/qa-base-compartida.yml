@@ -45,6 +45,17 @@ jobs:
             --data-shared "$qa/atrasada/data/indicadores.json" \
             | tee -a "$GITHUB_STEP_SUMMARY"
 
+          for indicador in TIPOCAMBIO REMESAS; do
+            dir="$qa/reversion-$indicador"
+            git worktree add --detach "$dir" HEAD
+            (cd "$dir" && python scripts/benchmark_shared_data.py compartido --directa "$indicador" --report "$dir/resultado.json")
+            echo "Reversión de $indicador a Banxico" >> "$GITHUB_STEP_SUMMARY"
+            python scripts/benchmark_shared_data.py comparar \
+              --direct "$qa/direct.json" --shared "$dir/resultado.json" \
+              --data-direct "$qa/directo/data/indicadores.json" --data-shared "$dir/data/indicadores.json" \
+              | tee -a "$GITHUB_STEP_SUMMARY"
+          done
+
   pibt:
     runs-on: ubuntu-latest
     timeout-minutes: 20

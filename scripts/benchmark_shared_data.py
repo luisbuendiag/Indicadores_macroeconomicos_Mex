@@ -22,8 +22,9 @@ KEYS = ("TIPOCAMBIO", "REMESAS")
 LOG = Path("data/update_log.json")
 
 
-def shared_source(initial, config, direct_fetch, report, *, retrasar_fix=False, now=None):
-    """Selecciona la ruta por serie. Todo ocurre en la copia de QA."""
+def shared_decisions(initial, selected, report, *, retrasar_fix, now):
+    if not selected:
+        return {}, {}
     zone = ZoneInfo("America/Mexico_City")
     started = (now or datetime.now(zone)).astimezone(zone)
 
@@ -45,17 +46,25 @@ def shared_source(initial, config, direct_fetch, report, *, retrasar_fix=False, 
             fix["observations"] = [row for row in fix["observations"] if row["period"] < local_cut]
             fix["last_observation"] = fix["observations"][-1]["period"]
             report["atraso_simulado"] = "TIPOCAMBIO"
-        decisions = simulate(initial, commercial, health["data_checked_at"], receipt["data_checked_at"], keys=KEYS)
+        decisions = simulate(initial, commercial, health["data_checked_at"], receipt["data_checked_at"], keys=selected)
         # La tolerancia de frescura en pantalla no garantiza que Banxico siga sin publicar.
-        fix = decisions["TIPOCAMBIO"]
+        fix = decisions.get("TIPOCAMBIO")
         expected_day = latest_expected_business_date(started, tolerance=timedelta(0)).isoformat()
-        if fix["decision"] != "conservar" and fix["corte"] < expected_day:
+        if fix and fix["decision"] != "conservar" and fix["corte"] < expected_day:
             decisions["TIPOCAMBIO"] = {"decision": "conservar", "corte": fix["corte"],
                                        "motivo": "FIX atrasado para la ventana de consulta de Banxico"}
         report.update(release_id=receipt["release_id"], captura_consultada=receipt["data_checked_at"])
     except (OSError, HTTPException, IndexError, KeyError, ValueError, TypeError):
-        decisions = {key: {"decision": "conservar", "motivo": "captura no acreditada"} for key in KEYS}
+        return {}, {key: {"decision": "conservar", "motivo": "captura no acreditada"} for key in selected}
+    return commercial, decisions
 
+
+def shared_source(initial, config, direct_fetch, report, *, retrasar_fix=False, now=None, direct_keys=()):
+    """Selecciona la ruta para cada serie de la copia de QA."""
+    selected = tuple(key for key in KEYS if key not in direct_keys)
+    commercial, decisions = shared_decisions(initial, selected, report, retrasar_fix=retrasar_fix, now=now)
+    for key in direct_keys:
+        decisions[key] = {"decision": "directo", "motivo": "reversión solicitada"}
     report["decisiones"] = decisions
     report["rutas"] = {}
     report["pendientes"] = []
@@ -84,7 +93,7 @@ def shared_source(initial, config, direct_fetch, report, *, retrasar_fix=False, 
     return SourceResult(bool(result), result, direct.warnings)
 
 
-def measure(mode, *, retrasar_fix=False):
+def measure(mode, *, retrasar_fix=False, direct_keys=()):
     initial = json.loads(Path(DATA).read_bytes())
     report = {"modo": mode}
     counts = Counter()
@@ -106,7 +115,7 @@ def measure(mode, *, retrasar_fix=False):
                 raise ValueError("La consulta directa no devolvió FIX y remesas")
         else:
             response = shared_source(initial, config, lambda cfg: fetch_banxico(cfg, *args, **kwargs),
-                                     report, retrasar_fix=retrasar_fix)
+                                     report, retrasar_fix=retrasar_fix, direct_keys=direct_keys)
         report["segundos_fuente"] = round(perf_counter() - start, 3)
         return response
 
@@ -155,13 +164,21 @@ def main():
         cmd_parser.add_argument("--report", type=Path, required=True)
         if cmd == "compartido":
             cmd_parser.add_argument("--simular-atraso-fix", action="store_true")
+            cmd_parser.add_argument("--directa", choices=KEYS, action="append", default=[],
+                                    help="Consultar este indicador directamente a Banxico")
     diff = sub.add_parser("comparar")
     for field in ("direct", "shared", "data-direct", "data-shared"):
         diff.add_argument(f"--{field}", type=Path, required=True)
     args = parser.parse_args()
     if args.command == "comparar":
         return compare(args)
-    report = measure(args.command, retrasar_fix=getattr(args, "simular_atraso_fix", False))
+    direct_keys = set(getattr(args, "directa", ()))
+    if getattr(args, "simular_atraso_fix", False) and direct_keys:
+        parser.error("El atraso inducido y la reversión se prueban en corridas independientes")
+    report = measure(args.command, retrasar_fix=getattr(args, "simular_atraso_fix", False), direct_keys=direct_keys)
+    for key in direct_keys:
+        if report["rutas"].get(key) != "Banxico directo":
+            raise SystemExit(f"La reversión no confirmó la consulta directa de {key}")
     if getattr(args, "simular_atraso_fix", False):
         if not report.get("atraso_simulado"):
             raise SystemExit("La captura no estuvo disponible para simular el atraso del FIX")

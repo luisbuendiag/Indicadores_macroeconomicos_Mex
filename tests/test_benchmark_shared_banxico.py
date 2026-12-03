@@ -94,3 +94,26 @@ class SharedBanxicoFallbackTests(TestCase):
                 queried = list(self.direct.call_args.args[0]["banxico"]) if self.direct.called else []
                 self.assertEqual(queried, expected)
                 self.assertEqual(self.report["rutas"]["REMESAS"], "captura compartida")
+
+    def test_manual_reversal_by_series_and_full_return_to_banxico(self):
+        day = "2026-12-03"
+        snap = {"indicators": {
+            "TIPOCAMBIO": {"observations": [1], "observations_mensual": [1], "last_observation": day},
+            "REMESAS": {"observations": [2], "last_observation": "Oct 26"}}}
+        receipt = {"release_id": "edicion", "data_checked_at": day + "T18:00:00Z"}
+
+        def decisions(*args, keys):
+            return {key: {"decision": "equivalente", "corte": snap["indicators"][key]["last_observation"]}
+                    for key in keys}
+
+        now = datetime.fromisoformat("2026-12-03T12:15:00-06:00")
+        for forced in (["TIPOCAMBIO"], ["REMESAS"], list(bench.KEYS)):
+            with self.subTest(forced=forced), patch.object(bench, "simulate", side_effect=decisions), \
+                 patch.object(bench, "load_release", return_value=(snap, receipt)) as release:
+                self.direct.reset_mock()
+                bench.shared_source({}, self.config, self.direct, self.report, now=now, direct_keys=forced)
+                self.assertEqual(set(self.direct.call_args.args[0]["banxico"]), set(forced))
+                self.assertEqual(release.call_count, int(len(forced) == 1))
+                for key in bench.KEYS:
+                    route = "Banxico directo" if key in forced else "captura compartida"
+                    self.assertEqual(self.report["rutas"][key], route)
