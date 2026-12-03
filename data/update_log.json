@@ -1,5 +1,5 @@
 {
-  "started_at": "2026-12-03T16:16:27+00:00",
+  "started_at": "2026-12-03T17:00:25+00:00",
   "mode": "online",
   "network_calls": true,
   "warnings": [
@@ -340,7 +340,7 @@
     "inegi: actualizado PIBSEC (última obs 3T-26, sin cambio de periodo)",
     "inegi: actualizado PIBSEC (última obs 3T-26, sin cambio de periodo)",
     "inegi: actualizado PIBSEC (última obs 3T-26, sin cambio de periodo)",
-    "inegi: actualizado SIC (última obs Sep 26, dato nuevo)",
+    "inegi: actualizado SIC (última obs Oct 26, dato nuevo)",
     "inegi: actualizado SIC (última obs Oct 26, dato nuevo)",
     "inegi: actualizado SIC (última obs Oct 26, dato nuevo)",
     "inegi: actualizado SIC (última obs Oct 26, dato nuevo)",
@@ -546,7 +546,7 @@
     "frescura: IMOAM -> ACTUALIZADO",
     "frescura: REMESAS -> ACTUALIZADO",
     "métricas: data/metrics.json regenerado",
-    "meta: last_update_ct=2026-12-03T10:30:30-06:00",
+    "meta: last_update_ct=2026-12-03T11:14:22-06:00",
     "notas: 15 vigentes (0 provisionadas desde machote)"
   ],
   "consultas": [
@@ -2619,9 +2619,9 @@
       "indicador": "SIC",
       "serie": "214293",
       "observaciones": 561,
-      "ultima_observacion": "Sep 26",
+      "ultima_observacion": "Oct 26",
       "ultimo_valor": 100.013461,
-      "observacion_previa": "Ago 26",
+      "observacion_previa": "Sep 26",
       "actualizacion_fuente": "03/12/2026 12:00:00 a. m.",
       "dato_nuevo": true,
       "resultado": "consulta válida"
@@ -2633,7 +2633,7 @@
       "observaciones": 562,
       "ultima_observacion": "Oct 26",
       "ultimo_valor": 100.62058,
-      "observacion_previa": "Ago 26",
+      "observacion_previa": "Sep 26",
       "actualizacion_fuente": "03/12/2026 12:00:00 a. m.",
       "dato_nuevo": true,
       "resultado": "consulta válida"
@@ -2645,7 +2645,7 @@
       "observaciones": 560,
       "ultima_observacion": "Oct 26",
       "ultimo_valor": -0.001409,
-      "observacion_previa": "Ago 26",
+      "observacion_previa": "Sep 26",
       "actualizacion_fuente": "03/12/2026 12:00:00 a. m.",
       "dato_nuevo": true,
       "resultado": "consulta válida"
@@ -2657,7 +2657,7 @@
       "observaciones": 549,
       "ultima_observacion": "Oct 26",
       "ultimo_valor": 0.458526,
-      "observacion_previa": "Ago 26",
+      "observacion_previa": "Sep 26",
       "actualizacion_fuente": "03/12/2026 12:00:00 a. m.",
       "dato_nuevo": true,
       "resultado": "consulta válida"
@@ -2669,7 +2669,7 @@
       "observaciones": 561,
       "ultima_observacion": "Oct 26",
       "ultimo_valor": -0.044286,
-      "observacion_previa": "Ago 26",
+      "observacion_previa": "Sep 26",
       "actualizacion_fuente": "03/12/2026 12:00:00 a. m.",
       "dato_nuevo": true,
       "resultado": "consulta válida"
@@ -2681,7 +2681,7 @@
       "observaciones": 550,
       "ultima_observacion": "Oct 26",
       "ultimo_valor": 0.46319,
-      "observacion_previa": "Ago 26",
+      "observacion_previa": "Sep 26",
       "actualizacion_fuente": "03/12/2026 12:00:00 a. m.",
       "dato_nuevo": true,
       "resultado": "consulta válida"
@@ -2693,7 +2693,7 @@
       "observaciones": 561,
       "ultima_observacion": "Oct 26",
       "ultimo_valor": 100.563733,
-      "observacion_previa": "Ago 26",
+      "observacion_previa": "Sep 26",
       "actualizacion_fuente": "23/11/2026 12:00:00 a. m.",
       "dato_nuevo": true,
       "resultado": "consulta válida"
@@ -2705,7 +2705,7 @@
       "observaciones": 561,
       "ultima_observacion": "Oct 26",
       "ultimo_valor": 100.029259,
-      "observacion_previa": "Ago 26",
+      "observacion_previa": "Sep 26",
       "actualizacion_fuente": "11/11/2026 12:00:00 a. m.",
       "dato_nuevo": true,
       "resultado": "consulta válida"
@@ -2717,7 +2717,7 @@
       "observaciones": 489,
       "ultima_observacion": "Oct 26",
       "ultimo_valor": 99.856005,
-      "observacion_previa": "Ago 26",
+      "observacion_previa": "Sep 26",
       "actualizacion_fuente": "20/11/2026 12:00:00 a. m.",
       "dato_nuevo": true,
       "resultado": "consulta válida"
@@ -2729,7 +2729,7 @@
       "observaciones": 562,
       "ultima_observacion": "Oct 26",
       "ultimo_valor": 99.49879,
-      "observacion_previa": "Ago 26",
+      "observacion_previa": "Sep 26",
       "actualizacion_fuente": "11/11/2026 12:00:00 a. m.",
       "dato_nuevo": true,
       "resultado": "consulta válida"
@@ -2741,7 +2741,7 @@
       "observaciones": 478,
       "ultima_observacion": "Oct 26",
       "ultimo_valor": 101.157594,
-      "observacion_previa": "Ago 26",
+      "observacion_previa": "Sep 26",
       "actualizacion_fuente": "26/11/2026 12:00:00 a. m.",
       "dato_nuevo": true,
       "resultado": "consulta válida"
@@ -2753,7 +2753,7 @@
       "observaciones": 562,
       "ultima_observacion": "Oct 26",
       "ultimo_valor": 101.662366,
-      "observacion_previa": "Ago 26",
+      "observacion_previa": "Sep 26",
       "actualizacion_fuente": "27/11/2026 12:00:00 a. m.",
       "dato_nuevo": true,
       "resultado": "consulta válida"
@@ -2765,7 +2765,7 @@
       "observaciones": 562,
       "ultima_observacion": "Oct 26",
       "ultimo_valor": 100.517374,
-      "observacion_previa": "Ago 26",
+      "observacion_previa": "Sep 26",
       "actualizacion_fuente": "06/11/2026 12:00:00 a. m.",
       "dato_nuevo": true,
       "resultado": "consulta válida"
@@ -2777,7 +2777,7 @@
       "observaciones": 275,
       "ultima_observacion": "Nov 26",
       "ultimo_valor": 99.556903,
-      "observacion_previa": "Ago 26",
+      "observacion_previa": "Sep 26",
       "actualizacion_fuente": "03/12/2026 12:00:00 a. m.",
       "dato_nuevo": true,
       "resultado": "consulta válida"
@@ -2789,7 +2789,7 @@
       "observaciones": 550,
       "ultima_observacion": "Nov 26",
       "ultimo_valor": 100.355287,
-      "observacion_previa": "Ago 26",
+      "observacion_previa": "Sep 26",
       "actualizacion_fuente": "10/11/2026 12:00:00 a. m.",
       "dato_nuevo": true,
       "resultado": "consulta válida"
@@ -2801,7 +2801,7 @@
       "observaciones": 562,
       "ultima_observacion": "Nov 26",
       "ultimo_valor": 100.229716,
-      "observacion_previa": "Ago 26",
+      "observacion_previa": "Sep 26",
       "actualizacion_fuente": "12/11/2026 12:00:00 a. m.",
       "dato_nuevo": true,
       "resultado": "consulta válida"
@@ -2813,7 +2813,7 @@
       "observaciones": 563,
       "ultima_observacion": "Nov 26",
       "ultimo_valor": 98.831505,
-      "observacion_previa": "Ago 26",
+      "observacion_previa": "Sep 26",
       "actualizacion_fuente": "02/12/2026 12:00:00 a. m.",
       "dato_nuevo": true,
       "resultado": "consulta válida"
@@ -2825,7 +2825,7 @@
       "observaciones": 563,
       "ultima_observacion": "Nov 26",
       "ultimo_valor": 100.180439,
-      "observacion_previa": "Ago 26",
+      "observacion_previa": "Sep 26",
       "actualizacion_fuente": "02/12/2026 12:00:00 a. m.",
       "dato_nuevo": true,
       "resultado": "consulta válida"
@@ -4165,5 +4165,5 @@
   ],
   "critical": [],
   "result": "OK",
-  "finished_at": "2026-12-03T16:30:36+00:00"
+  "finished_at": "2026-12-03T17:14:29+00:00"
 }
