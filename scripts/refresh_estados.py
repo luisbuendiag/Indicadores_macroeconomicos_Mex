@@ -92,6 +92,19 @@ def pibe_edition(args, catalog, data, now):
     return optional_edition("PIB", build, data)
 
 
+def inpc_edition(catalog, data, now):
+    from build_estados_inpc_export import build_inpc_export, matches_verified_export
+
+    def build():
+        prior = previous_edition(data / "estados.json", "INPC")
+        indicators = load_json(data / "indicadores.json")
+        if matches_verified_export(prior, indicators):
+            return prior
+        period = prior["indicadores"][0]["periodo"] if prior else None
+        return build_inpc_export(catalog, indicators, now, period)
+    return optional_edition("INPC", build, data)
+
+
 def main():
     from build_estados_ied import SERIES, build_ied
     from build_estados_coyuntura import build_edition
@@ -114,7 +127,7 @@ def main():
     outlook = [optional_edition(key, lambda: build_edition(
         key, catalog, now, previous_edition(data / "estados.json", key)), data)
         for key in ("ETEF", "IMSS", "ENOE")]
-    editions = [edition for edition in (itaee, pibe, outlook[0], ied, *outlook[1:], remittances)
+    editions = [edition for edition in (itaee, pibe, outlook[0], ied, *outlook[1:], remittances, inpc_edition(catalog, data, now))
                 if edition]
     snapshot_path = data / "estados.json"
     snapshot = assemble_estados(catalog, editions)
