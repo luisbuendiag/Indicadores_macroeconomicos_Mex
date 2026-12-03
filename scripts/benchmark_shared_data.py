@@ -2,7 +2,7 @@
 
 import argparse
 from collections import Counter
-from datetime import datetime
+from datetime import datetime, timedelta
 from http.client import HTTPException
 import json
 from pathlib import Path
@@ -14,6 +14,7 @@ from zoneinfo import ZoneInfo
 
 import build_data
 import pilot_shared_data
+from lib_freshness import latest_expected_business_date
 from pilot_shared_data import DATA, HEALTH, SERIES_FIELDS, checked_at, load_release, simulate
 from sources.base import SourceResult
 
@@ -21,9 +22,10 @@ KEYS = ("TIPOCAMBIO", "REMESAS")
 LOG = Path("data/update_log.json")
 
 
-def shared_source(initial, config, direct_fetch, report, *, retrasar_fix=False):
+def shared_source(initial, config, direct_fetch, report, *, retrasar_fix=False, now=None):
     """Selecciona la ruta por serie. Todo ocurre en la copia de QA."""
-    started = datetime.now(ZoneInfo("America/Mexico_City"))
+    zone = ZoneInfo("America/Mexico_City")
+    started = (now or datetime.now(zone)).astimezone(zone)
 
     def verify_time(receipt):
         checked = checked_at(receipt["data_checked_at"]).astimezone(started.tzinfo)
@@ -44,6 +46,12 @@ def shared_source(initial, config, direct_fetch, report, *, retrasar_fix=False):
             fix["last_observation"] = fix["observations"][-1]["period"]
             report["atraso_simulado"] = "TIPOCAMBIO"
         decisions = simulate(initial, commercial, health["data_checked_at"], receipt["data_checked_at"], keys=KEYS)
+        # La tolerancia de frescura en pantalla no garantiza que Banxico siga sin publicar.
+        fix = decisions["TIPOCAMBIO"]
+        expected_day = latest_expected_business_date(started, tolerance=timedelta(0)).isoformat()
+        if fix["decision"] != "conservar" and fix["corte"] < expected_day:
+            decisions["TIPOCAMBIO"] = {"decision": "conservar", "corte": fix["corte"],
+                                       "motivo": "FIX atrasado para la ventana de consulta de Banxico"}
         report.update(release_id=receipt["release_id"], captura_consultada=receipt["data_checked_at"])
     except (OSError, HTTPException, IndexError, KeyError, ValueError, TypeError):
         decisions = {key: {"decision": "conservar", "motivo": "captura no acreditada"} for key in KEYS}
@@ -130,10 +138,11 @@ def compare(args):
     host = "www.banxico.org.mx"
     report = {
         "directo": direct, "compartido": shared, "paridad_historial": parity,
-        "solicitudes_banxico_evitadas": direct["solicitudes"].get(host, 0) - shared["solicitudes"].get(host, 0),
-        "minutos_de_fuente_ahorrados": round((direct["segundos_fuente"] - shared["segundos_fuente"]) / 60, 4),
-        "minutos_de_corrida_ahorrados": round((direct["segundos_corrida"] - shared["segundos_corrida"]) / 60, 4),
     }
+    if all(parity.values()):
+        report["solicitudes_banxico_evitadas"] = direct["solicitudes"].get(host, 0) - shared["solicitudes"].get(host, 0)
+        report["minutos_de_fuente_ahorrados"] = round((direct["segundos_fuente"] - shared["segundos_fuente"]) / 60, 4)
+        report["minutos_de_corrida_ahorrados"] = round((direct["segundos_corrida"] - shared["segundos_corrida"]) / 60, 4)
     print(json.dumps(report, ensure_ascii=False, indent=2))
     return 0 if all(parity.values()) else 1
 

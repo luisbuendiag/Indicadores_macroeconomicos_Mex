@@ -1,4 +1,5 @@
 import json
+from datetime import datetime
 from http.client import IncompleteRead
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -66,12 +67,30 @@ class SharedBanxicoFallbackTests(TestCase):
         snapshot = {"indicators": {key: {**dict.fromkeys(bench.SERIES_FIELDS[key], [1]),
                                           "last_observation": "Oct 26"} for key in bench.KEYS}}
         receipt = {"release_id": "recuperada", "data_checked_at": "2026-12-02T18:00:00Z"}
-        decisions = {k: {"decision": "equivalente"} for k in bench.KEYS}
+        decisions = {k: {"decision": "equivalente", "corte": "2026-12-01" if k == "TIPOCAMBIO" else "Oct 26"} for k in bench.KEYS}
         with patch.object(bench, "load_release", side_effect=[TimeoutError(), (snapshot, receipt)]), \
              patch.object(bench, "simulate", return_value=decisions):
-            self.call()
+            now = datetime.fromisoformat("2026-12-02T09:17:00-06:00")
+            bench.shared_source({}, self.config, self.direct, self.report, now=now)
             self.report = {}
-            self.call()
+            bench.shared_source({}, self.config, self.direct, self.report, now=now)
         self.direct.assert_called_once()
         self.assertEqual(self.report["rutas"], dict.fromkeys(bench.KEYS, "captura compartida"))
         self.assertEqual(self.report["release_id"], "recuperada")
+
+    def test_morning_fix_requires_official_check_after_the_window_opens(self):
+        snapshot = {"indicators": {
+            "TIPOCAMBIO": {"observations": [1], "observations_mensual": [1], "last_observation": "2026-12-02"},
+            "REMESAS": {"observations": [1], "last_observation": "Oct 26"}}}
+        receipt = {"release_id": "matutina", "data_checked_at": "2026-12-03T12:27:03+00:00"}
+        for hour, expected in ((11, []), (12, ["TIPOCAMBIO"])):
+            decisions = {key: {"decision": "equivalente", "corte": ind["last_observation"]}
+                         for key, ind in snapshot["indicators"].items()}
+            with self.subTest(hour=hour), patch.object(bench, "load_release", return_value=(snapshot, receipt)), \
+                 patch.object(bench, "simulate", return_value=decisions):
+                self.direct.reset_mock()
+                now = datetime.fromisoformat(f"2026-12-03T{hour}:30:00-06:00")
+                bench.shared_source({}, self.config, self.direct, self.report, now=now)
+                queried = list(self.direct.call_args.args[0]["banxico"]) if self.direct.called else []
+                self.assertEqual(queried, expected)
+                self.assertEqual(self.report["rutas"]["REMESAS"], "captura compartida")
