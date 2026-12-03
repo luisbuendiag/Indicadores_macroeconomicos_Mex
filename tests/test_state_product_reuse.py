@@ -34,6 +34,10 @@ def test_reutiliza_por_formato_y_repara_archivos(tmp_path, monkeypatch):
 
     assert len(run()) == 96
     assert run() == []
+    revise(lambda ind: ind["INPC"].update(sha256_csv="otra-descarga"))
+    assert run() == []
+    revise(lambda ind: ind["INPC"].update(nivel_indice=148.224))
+    assert run() == ["ficha_21.xlsx"]
     revise(lambda ind: ind["REMESAS"]["serie"][0].__setitem__(1, 995))
     assert run() == ["ficha_21.xlsx"]
     revise(lambda ind: ind["REMESAS"].update(valor=995))
