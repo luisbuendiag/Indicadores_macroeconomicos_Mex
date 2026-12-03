@@ -1,5 +1,5 @@
 {
-  "started_at": "2026-12-02T13:07:30+00:00",
+  "started_at": "2026-12-03T08:59:34+00:00",
   "mode": "online",
   "network_calls": true,
   "warnings": [
@@ -323,8 +323,8 @@
     "imoam: actualizado IMOAM (última obs Oct 26, sin cambio de periodo)",
     "imoam: actualizado IMOAM (última obs Oct 26, sin cambio de periodo)",
     "imoam: actualizado IMOAM (última obs Oct 26, sin cambio de periodo)",
-    "banxico: actualizado TIPOCAMBIO (última obs 2026-12-01, sin cambio de periodo)",
-    "banxico: actualizado TASA (última obs 2026-12-02, sin cambio de periodo)",
+    "banxico: actualizado TIPOCAMBIO (última obs 2026-12-02, dato nuevo)",
+    "banxico: actualizado TASA (última obs 2026-12-03, dato nuevo)",
     "banxico: actualizado RESERVAS (última obs 2026-11-27, sin cambio de periodo)",
     "banxico: actualizado REMESAS (última obs Oct 26, sin cambio de periodo)",
     "inegi: actualizado PIB (última obs 3T-26, dato nuevo)",
@@ -520,7 +520,7 @@
     "TASA: 15 decisiones de politica monetaria construidas",
     "TASA: 73 regímenes detectados",
     "SIC: 2 periodo(s) finales sin cifra de los indicadores compuestos; se conservan sólo dentro del periodo de referencia del boletín oficial",
-    "calendario: regenerado con as_of=2026-12-02",
+    "calendario: regenerado con as_of=2026-12-03",
     "frescura: PIB -> ACTUALIZADO",
     "frescura: PIBSEC -> ACTUALIZADO",
     "frescura: IGAE -> ACTUALIZADO",
@@ -546,7 +546,7 @@
     "frescura: IMOAM -> ACTUALIZADO",
     "frescura: REMESAS -> ACTUALIZADO",
     "métricas: data/metrics.json regenerado",
-    "meta: last_update_ct=2026-12-02T07:17:42-06:00",
+    "meta: last_update_ct=2026-12-03T03:15:11-06:00",
     "notas: 15 vigentes (0 provisionadas desde machote)"
   ],
   "consultas": [
@@ -2414,24 +2414,24 @@
       "fuente": "banxico",
       "indicador": "TIPOCAMBIO",
       "serie": "SF43718",
-      "observaciones": 8810,
-      "ultima_observacion": "2026-12-01",
-      "ultimo_valor": 19.6533,
+      "observaciones": 8811,
+      "ultima_observacion": "2026-12-02",
+      "ultimo_valor": 19.6127,
       "observacion_previa": "2026-12-01",
       "actualizacion_fuente": null,
-      "dato_nuevo": false,
+      "dato_nuevo": true,
       "resultado": "consulta válida"
     },
     {
       "fuente": "banxico",
       "indicador": "TASA",
       "serie": "SF61745",
-      "observaciones": 6795,
-      "ultima_observacion": "2026-12-02",
+      "observaciones": 6796,
+      "ultima_observacion": "2026-12-03",
       "ultimo_valor": 6.25,
       "observacion_previa": "2026-12-02",
       "actualizacion_fuente": null,
-      "dato_nuevo": false,
+      "dato_nuevo": true,
       "resultado": "consulta válida"
     },
     {
@@ -4165,5 +4165,5 @@
   ],
   "critical": [],
   "result": "OK",
-  "finished_at": "2026-12-02T13:17:48+00:00"
+  "finished_at": "2026-12-03T09:15:23+00:00"
 }

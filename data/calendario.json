@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-12-02T13:17:58+00:00",
-  "as_of": "2026-12-02",
+  "generated_at": "2026-12-03T09:15:36+00:00",
+  "as_of": "2026-12-03",
   "fuente": "Calendario oficial de difusión",
   "sources": {
     "INEGI Sala de Prensa": {
       "status": "ok",
-      "count": 1488,
-      "message": "1488 eventos consultados del INEGI",
-      "consulted_at": "2026-12-02",
+      "count": 1481,
+      "message": "1481 eventos consultados del INEGI",
+      "consulted_at": "2026-12-03",
       "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/"
     },
     "Banco de México calendario": {
       "status": "ok",
       "count": 216,
       "message": "216 eventos consultados de Banxico",
-      "consulted_at": "2026-12-02",
+      "consulted_at": "2026-12-03",
       "url": "https://www.banxico.org.mx/publicaciones-y-prensa/calendario-de-publicaciones-banco-de-mexico/"
     },
     "Secretaría de Economía (manual)": {
@@ -17951,7 +17951,7 @@
       "publication_date_display": "3 de diciembre de 2026",
       "reference_period": "Septiembre de 2026",
       "frequency": "Mensual",
-      "status": "próximo",
+      "status": "publicado",
       "source": "INEGI Sala de Prensa",
       "institution": "INEGI",
       "category": "Actividad económica",
@@ -17970,7 +17970,8 @@
       "comentario": "Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
       "anio": 2026,
       "mes": 12,
-      "fecha_iso": "2026-12-03"
+      "fecha_iso": "2026-12-03",
+      "publication_confirmed": false
     },
     {
       "indicator": "CONSUMO",
@@ -22991,35 +22992,6 @@
   ],
   "upcoming": [
     {
-      "indicator": "SIC",
-      "program": "Sistema de Indicadores Cíclicos. Cifras preliminares",
-      "product": "Sistema de Indicadores Cíclicos",
-      "publication_date": "2026-12-03",
-      "publication_date_display": "3 de diciembre de 2026",
-      "reference_period": "Septiembre de 2026",
-      "frequency": "Mensual",
-      "status": "próximo",
-      "source": "INEGI Sala de Prensa",
-      "institution": "INEGI",
-      "category": "Actividad económica",
-      "sigla": "SIC",
-      "type": "event",
-      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
-      "deliverables": [
-        {
-          "type": "comunicado",
-          "format": "html",
-          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
-          "label": "Boletín / página oficial",
-          "size": null
-        }
-      ],
-      "comentario": "Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
-      "anio": 2026,
-      "mes": 12,
-      "fecha_iso": "2026-12-03"
-    },
-    {
       "indicator": "CONSUMO",
       "program": "Indicador Mensual del Consumo Privado (IMCP). Año base 2018. Cifras preliminares",
       "product": "Indicador Mensual del Consumo Privado",
@@ -23569,6 +23541,35 @@
       "anio": 2027,
       "mes": 1,
       "fecha_iso": "2027-01-05"
+    },
+    {
+      "indicator": "INPC",
+      "program": "Índice Nacional de Precios al Consumidor (INPC). Base 2ª Quincena Julio 2018. Actualización de Canasta y Ponderadores 2024. Mensual. Cifras definitivas",
+      "product": "Índice Nacional de Precios al Consumidor",
+      "publication_date": "2027-01-07",
+      "publication_date_display": "7 de enero de 2027",
+      "reference_period": "Diciembre de 2026",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Precios",
+      "sigla": "INPC",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 1,
+      "fecha_iso": "2027-01-07"
     }
   ],
   "recent": [
