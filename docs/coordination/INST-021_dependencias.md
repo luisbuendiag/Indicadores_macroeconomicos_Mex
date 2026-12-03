@@ -33,3 +33,16 @@ La vía opcional de generación selectiva del PR #50 usa la fecha de consulta qu
 | Fallo en la quinta nota financiera | El piloto del PR #51 conservó los cinco Word vigentes y los dos JSON. El reintento validó cinco PDF de una página y cinco Word. |
 
 [Prueba de Excel nacional](https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/pull/50) · [Prueba de notas financieras](https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/pull/51) · [Comparación de fuentes para PIBT](https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/actions/runs/47175694255/job/144511339237).
+
+### Contraste con dos ediciones públicas y una repetición idéntica
+
+Las ediciones institucionales del 3 de diciembre, con consulta a las 11:14:29 y 12:34:36 h CDMX, incorporaron una observación del FIX del día 3 y actualizaron el cierre parcial mensual de diciembre. Se cotejaron los históricos de PIBT y remesas y el manifiesto de las 32 entidades. Fueron iguales en las dos ediciones. La captura comercial de 12:27:18 h coincide con el histórico institucional posterior. La segunda corrida institucional empezó antes de esa captura y fue disparada por un cambio de código. Las dos ediciones sirven como prueba del cambio de contenido. La evidencia de consultas evitadas procede del ensayo comparativo independiente.
+
+| Producto | Cambio de FIX del 3 de diciembre | Repetición de la edición |
+|---|---|---|
+| 20 Excel individuales y el maestro | Se regeneraron FIX y maestro. Los 19 restantes se reutilizaron. Se descargaron ambos lotes de 21 libros y se verificaron sus SHA-256 contra cada manifiesto. La comparación del contenido de cada paquete concordó en ambos cortes, con 85 gráficas en cada uno, salvo las fechas internas de creación y modificación. | 0 de 21 libros regenerados. |
+| Cinco notas financieras en Word | Solo cambió el texto y la gráfica públicos de FIX. El piloto regeneró esa nota y conservó cuatro. En las cinco descargas se verificaron periodo, ruta e integridad. Los cinco Word candidatos coincidieron por componentes con la construcción completa en el mismo entorno, salvo las fechas internas. Se validaron cinco PDF de una página. | 0 de 5 notas regeneradas. |
+
+Dos fallos inducidos al reemplazar el Excel maestro y el manifiesto demostraron una edición parcial en el directorio de ensayo. El PR #50 corrige la reversión, limpia los temporales y rechaza la pérdida de un indicador completo. El ensayo de notas financieras (#52) se apoya en la preparación del lote de #51. Solo funciona en una copia separada y conserva las pruebas de extensión y consistencia en cada nota que se regenera.
+
+[Edición de 11:14 h](https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/commit/7c42f749e4eed7d66b7cf4952a1e065cb7d7da55) · [Edición de 12:34 h](https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/commit/a7f81aa1119f1194d630a5b42bcc72e15c9b55df) · [Caso de Excel](https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/pull/50) · [Caso de notas](https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/pull/52).
