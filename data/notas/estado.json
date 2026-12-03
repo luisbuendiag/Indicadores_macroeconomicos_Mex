@@ -178,17 +178,17 @@
   "SIC": {
     "status": "vigente",
     "message": "Nota generada y validada por reglas Python",
-    "target_period": "Ago 26",
+    "target_period": "Sep 26",
     "published": {
-      "periodo": "Ago 26",
-      "generated_at": "2026-11-26T16:21:05+00:00",
-      "source_sha256": "9cd66d06f78d8255e4f6bb3de4740b6adcacb6b8d927c5c108156bde7f6b3241",
-      "fingerprint": "6210354f307cafc283d020ac741c7652da9de397c126f6f50b751050707e3cee",
-      "docx_sha256": "d2eb4a36082616c88ab5f08c73de1c4064183c09cc25708a30a86d8e32c57e4e",
-      "source_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/sic_cya/sic2026_11.pdf",
+      "periodo": "Sep 26",
+      "generated_at": "2026-12-03T16:34:37+00:00",
+      "source_sha256": "c6a872432d613c1f3612fccfc75433627881e141f0cfd33606fec149d40af08f",
+      "fingerprint": "338d40211936619919f738ceb8386dea9f7010685b8a644fc7475c92d4bee583",
+      "docx_sha256": "bb77f1810f0ca48bf6d6cf4eeb37403213ca3dfa3e5618528950dc65180d61ae",
+      "source_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/sic_cya/sic2026_12.pdf",
       "review_model": "sic-python-1",
       "review_kind": "reglas_python",
-      "archive": "data/notas/SIC/6210354f307cafc283d020ac741c7652da9de397c126f6f50b751050707e3cee-d2eb4a360826"
+      "archive": "data/notas/SIC/338d40211936619919f738ceb8386dea9f7010685b8a644fc7475c92d4bee583-bb77f1810f0c"
     }
   },
   "IOAE": {

@@ -52,7 +52,7 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "5b22d41c9d273d66e9064a8ef75752b2d734be9e0c0f5a1e34fee6a518dcbd7d"
+    "sha256": "1d1ed145da02ab5887923169a4de03264b9c5963593a86fe82568450480c661d"
   },
   "PIBSEC": {
     "sheets": 2,
@@ -206,7 +206,7 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "a9d02aef25df4830348617a00f9926f04b87a3ecca399364df74fd5233640a37"
+    "sha256": "a7962f14b1ef8a88d79a9c12c7d59872918b30d074f5421523ee5f909058eda0"
   },
   "SIC": {
     "sheets": 1,
@@ -219,8 +219,8 @@
         "column": 0,
         "label": "Indicador Coincidente (puntos)",
         "first": "1980-01-01",
-        "last": "2026-08-01",
-        "count": 560
+        "last": "2026-09-01",
+        "count": 561
       },
       {
         "key": "SIC",
@@ -228,8 +228,8 @@
         "column": 2,
         "label": "Dif. mensual Coincidente (puntos)",
         "first": "1980-02-01",
-        "last": "2026-08-01",
-        "count": 559
+        "last": "2026-09-01",
+        "count": 560
       },
       {
         "key": "SIC",
@@ -237,8 +237,8 @@
         "column": 3,
         "label": "Dif. a 12 meses Coincidente (puntos)",
         "first": "1981-01-01",
-        "last": "2026-08-01",
-        "count": 548
+        "last": "2026-09-01",
+        "count": 549
       },
       {
         "key": "SIC",
@@ -273,8 +273,8 @@
         "column": 9,
         "label": "Comp. Coincidente: Asegurados permanentes en el IMSS (puntos)",
         "first": "1980-01-01",
-        "last": "2026-09-01",
-        "count": 561
+        "last": "2026-10-01",
+        "count": 562
       },
       {
         "key": "SIC",
@@ -282,8 +282,8 @@
         "column": 10,
         "label": "Comp. Coincidente: Tasa de desocupación urbana (serie inversa, puntos)",
         "first": "1987-01-01",
-        "last": "2026-09-01",
-        "count": 477
+        "last": "2026-10-01",
+        "count": 478
       },
       {
         "key": "SIC",
@@ -291,8 +291,8 @@
         "column": 11,
         "label": "Comp. Coincidente: Importaciones totales (puntos)",
         "first": "1980-01-01",
-        "last": "2026-09-01",
-        "count": 561
+        "last": "2026-10-01",
+        "count": 562
       },
       {
         "key": "SIC",
@@ -300,8 +300,8 @@
         "column": 1,
         "label": "Indicador Adelantado (puntos)",
         "first": "1980-01-01",
-        "last": "2026-09-01",
-        "count": 561
+        "last": "2026-10-01",
+        "count": 562
       },
       {
         "key": "SIC",
@@ -309,8 +309,8 @@
         "column": 4,
         "label": "Dif. mensual Adelantado (puntos)",
         "first": "1980-02-01",
-        "last": "2026-09-01",
-        "count": 560
+        "last": "2026-10-01",
+        "count": 561
       },
       {
         "key": "SIC",
@@ -318,8 +318,8 @@
         "column": 5,
         "label": "Dif. a 12 meses Adelantado (puntos)",
         "first": "1981-01-01",
-        "last": "2026-09-01",
-        "count": 549
+        "last": "2026-10-01",
+        "count": 550
       },
       {
         "key": "SIC",
@@ -327,8 +327,8 @@
         "column": 12,
         "label": "Comp. Adelantado: Tendencia del empleo en las manufacturas (puntos)",
         "first": "1980-01-01",
-        "last": "2026-09-01",
-        "count": 561
+        "last": "2026-10-01",
+        "count": 562
       },
       {
         "key": "SIC",
@@ -336,8 +336,8 @@
         "column": 13,
         "label": "Comp. Adelantado: Momento adecuado para invertir (puntos)",
         "first": "2004-01-01",
-        "last": "2026-09-01",
-        "count": 273
+        "last": "2026-10-01",
+        "count": 274
       },
       {
         "key": "SIC",
@@ -345,8 +345,8 @@
         "column": 14,
         "label": "Comp. Adelantado: Índice de Precios y Cotizaciones de la BMV real (puntos)",
         "first": "1981-01-01",
-        "last": "2026-09-01",
-        "count": 549
+        "last": "2026-10-01",
+        "count": 550
       },
       {
         "key": "SIC",
@@ -354,8 +354,8 @@
         "column": 15,
         "label": "Comp. Adelantado: Tipo de cambio real bilateral con EUA (serie inversa, puntos)",
         "first": "1980-01-01",
-        "last": "2026-09-01",
-        "count": 561
+        "last": "2026-10-01",
+        "count": 562
       },
       {
         "key": "SIC",
@@ -363,8 +363,8 @@
         "column": 16,
         "label": "Comp. Adelantado: TIIE (serie inversa, puntos)",
         "first": "1980-01-01",
-        "last": "2026-09-01",
-        "count": 561
+        "last": "2026-10-01",
+        "count": 562
       },
       {
         "key": "SIC",
@@ -372,13 +372,13 @@
         "column": 17,
         "label": "Comp. Adelantado: S&P 500 de EUA (puntos)",
         "first": "1980-01-01",
-        "last": "2026-09-01",
-        "count": 561
+        "last": "2026-10-01",
+        "count": 562
       }
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "3222e07a7758282d4c3bbea20a21023b0f9daec804cc61d4d9c1b7ebaee461a3"
+    "sha256": "e956afa4e1fda60c2025a41d49714f7af00ac753197ee292da888c1d40dc3b68"
   },
   "IOAE": {
     "sheets": 1,
@@ -505,7 +505,7 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "0841c9a3bb7a2abf1c780a33b857d176d5c13de90d90f9a83719dc2e0f7dadfc"
+    "sha256": "b289b2ecfc36d026d0786ece3595450abe9eeef1666ee62ae27790343cbd5017"
   },
   "IGAE": {
     "sheets": 1,
@@ -605,7 +605,7 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "bb59b6a247a61373ebf06e2c51a093e9dccef26bd3f51625dabeff75864b11de"
+    "sha256": "84d8f2252aa4994ff3fd625c999b55b98d76826398141bad57e62a3a4e3d5172"
   },
   "IMAI": {
     "sheets": 3,
@@ -777,7 +777,7 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "1d39dcf669f67975c62758dc89e8fd0aaba56a816c5aadad820bc1b618734ba4"
+    "sha256": "67c0c1da13800883d6f8bb3a2e3bcba37bdf13b70d8aaaf0b8a7deda87e37eb6"
   },
   "IMOAM": {
     "sheets": 1,
@@ -841,7 +841,7 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "61ca35ffa6cfc7816d120bc2717f5e6d9f3e83905d4368dfa157dce25d04b5c9"
+    "sha256": "2b8cb6463878973ef8a2e6f887a836f2845222d5e79a49745929c6af44ccc581"
   },
   "EMIM": {
     "sheets": 2,
@@ -1013,7 +1013,7 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "df9a3fe096f3905d914107b9a55e60214e89e76659c92054b4c2e32b4bd383de"
+    "sha256": "c6a139f996150b2b4c069102617fc1c22a2b45aacd049abd8bfc3104413251eb"
   },
   "EMOE": {
     "sheets": 1,
@@ -1086,7 +1086,7 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "8e35e421d14a7d52ac1e0f4fc321e538f9d738f52ac7833d6d8780249dcd9c41"
+    "sha256": "71daf47130858a4217ee59e54edc066da9b3fff4211e06764d1f6d28dccfa0d6"
   },
   "DESOCUP": {
     "sheets": 2,
@@ -1143,7 +1143,7 @@
       "4": "Misma población expresada en millones; se conserva la serie en personas."
     },
     "data_variant": null,
-    "sha256": "a5a2fbb8a8c96acf67a0c948975bc1430c6db2b0ccb4b77c0cf482d6514aa81f"
+    "sha256": "e89a0b840be86ae86c348bf381f9b7a6a1f8173bca21150629e108f347435824"
   },
   "INPC": {
     "sheets": 1,
@@ -1315,7 +1315,7 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "c9efac1a0aa27c1c49deb645290866030a79a090d56f7737cacda8005ee09079"
+    "sha256": "485c34ccaf15998579427ec7201cfe9caad3155b78c7543e6ffe27592fa625d9"
   },
   "INPP": {
     "sheets": 1,
@@ -1460,7 +1460,7 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "be6f9987fe431d8016d0caf0dcfd04c5269c55286a1d1e8ec5979581c2f7a745"
+    "sha256": "fb61690c7a60ade2443a57e54d95f3cb1dbd7f1353b018acf240919057abacdf"
   },
   "CONSUMO": {
     "sheets": 2,
@@ -1803,7 +1803,7 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "6ecdb01e473a6966caffa93cb17344232d99eccc4a04d2bede5e40f4874622c7"
+    "sha256": "bca16ef6d27cee375a08965e6821f64ad13f0b9c0bd369e6546156f7f410083c"
   },
   "IMFBCF": {
     "sheets": 3,
@@ -2173,7 +2173,7 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "12c86a4d8a6b510fb25bdee631223bd676d5224c198a6d82e653d191f4af35b3"
+    "sha256": "5952f77ee34feda352e61fbf78ea83a2a2c2de2622248399bc2d2ab3491b3b64"
   },
   "BCMM": {
     "sheets": 3,
@@ -2437,7 +2437,7 @@
       "5": "Se evita la tasa porcentual del saldo; no es interpretable al cambiar de signo."
     },
     "data_variant": null,
-    "sha256": "8599d0ac0e83ae95f6a0fdbb3a2244d47789ec2155937a216cf2be8175df1d55"
+    "sha256": "ec4e4fd42d0ab6be7688435c9d399d857f5b8bc50e199167a4a8bb900b1a77ed"
   },
   "IED": {
     "sheets": 6,
@@ -2539,7 +2539,7 @@
     "data_variant": null,
     "state_source_sha256": "7db4a5ee6a470c62bf0b20ba12761fd422f2e32d9e244288f3461aadc3ed6bf2",
     "state_period": "3T-2026",
-    "sha256": "3684c90ba43246743e35044a23292c8d8eae2440c6fac72737143668727ebe6f"
+    "sha256": "acc8826d77fa5003c92321caac525c264c2ee64c84334250a744671db65966d1"
   },
   "TIPOCAMBIO": {
     "sheets": 1,
@@ -2558,7 +2558,7 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "eed5bbc656c5c7067c404300ac36a7e4fc200c2d64f067d25e50ccfd9fff89bf"
+    "sha256": "cc4de51124621859127b3563bdaa8f6f0ebfc0135ca9fbc92df6ef28549a2544"
   },
   "TASA": {
     "sheets": 2,
@@ -2622,7 +2622,7 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "c18b83784590e7b8ba5dfdaac158e132cede83d21e2109ee197f287a591f1c62"
+    "sha256": "d32b207b76f46eae248d356891cd50748f21baed3212f8d650ddaa04b5f03e9b"
   },
   "RESERVAS": {
     "sheets": 1,
@@ -2668,7 +2668,7 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "d32535cc112a697130b3158e6e3fd33442b4b3e7b9e2c819ae8c42f58ad28651"
+    "sha256": "a8c6ca39cc64c0f37f909c16c5da56dbfcebffb70164595b81398d93a4096f03"
   },
   "REMESAS": {
     "sheets": 1,
@@ -2714,15 +2714,15 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "c27d2d3004904b0a5304633b250351bc31a7ea2ad0af0346445de6aee019fe1d"
+    "sha256": "d5be7ae6fa2162c94ff531f9fb4fde9ccf5d8bd15f63c8636e0d1ebfc47f353a"
   },
   "general": {
     "sheets": 27,
     "charts": 40,
     "formulas": 3441,
-    "input_sha256": "32d7911abf4bfd8e9f4412e8eccc994857d0349727c926ba32ab203a85bd52f2",
+    "input_sha256": "d21788e343e533abb175fa9096138a74fd68e64d875582a2d91fce062f426dce",
     "state_source_sha256": "7db4a5ee6a470c62bf0b20ba12761fd422f2e32d9e244288f3461aadc3ed6bf2",
     "state_period": "3T-2026",
-    "sha256": "4b1acfc4e516ccc79375b5a67cf38bcd0298151cb8829567541d2615e6490c00"
+    "sha256": "97500a268b2d15b06c5bd6180490924f8b3a00bdc836e15711c2bcb5d7c19b52"
   }
 }
