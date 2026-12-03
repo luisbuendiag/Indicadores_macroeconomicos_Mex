@@ -20,7 +20,26 @@ GREEN = "10312B"
 UNITS = {"pct": "%", "mdp": "mdp de 2018", "mdd": "mdd", "num": "puestos"}
 
 
-def spreadsheet(path, entity, indicators, logo):
+def spreadsheet_rows(entity, indicators):
+    summary, history, prices = [], [], []
+    for indicator in indicators:
+        key = indicator["clave"]
+        record = entity["ind"].get(key, {})
+        name, period = indicator["nombre"], indicator["periodo"]
+        unit = UNITS[indicator["formato"]]
+        summary.append([name, period, record.get("valor"), unit, indicator["medida"],
+                        indicator["fuente"], indicator.get("url_fuente")])
+        series = record.get("serie")
+        if isinstance(series, list):
+            history.extend([name, date, value, unit] for date, value in series)
+        if key == "INPC" and record:
+            prices = [period, record["nivel_indice"], record["variacion_mensual"], record["valor"],
+                      indicator["base_indice"], record["serie"], record["url"]]
+    return summary, history, prices
+
+
+def spreadsheet(path, name, rows, logo):
+    summary, series_rows, price_row = rows
     book = Workbook()
     sheet = book.active
     sheet.title = "Indicadores"
@@ -29,26 +48,19 @@ def spreadsheet(path, entity, indicators, logo):
     sheet.add_image(banner, "A1")
     sheet.row_dimensions[1].height = 62
     sheet.append([None])
-    sheet.append([entity["nombre"]])
+    sheet.append([name])
     sheet.append(["Indicador", "Periodo", "Valor", "Unidad", "Medida", "Fuente", "Enlace oficial"])
     history = book.create_sheet("Series disponibles")
     history.append(["Indicador", "Periodo", "Valor", "Unidad"])
-    for ind in indicators:
-        record = entity["ind"].get(ind["clave"], {})
-        unit = UNITS[ind["formato"]]
-        sheet.append([ind["nombre"], ind["periodo"], record.get("valor"), unit,
-                      ind["medida"], ind["fuente"], ind.get("url_fuente")])
-        series = record.get("serie", [])
-        for period, value in series if isinstance(series, list) else []:
-            history.append([ind["nombre"], period, value, unit])
+    for row in summary:
+        sheet.append(row)
+    for row in series_rows:
+        history.append(row)
     layouts = [(sheet, 3, [38, 17, 20, 20, 76, 80, 90]), (history, 1, [38, 17, 20, 20])]
-    prices = entity["ind"].get("INPC")
-    if prices:
-        meta = next(i for i in indicators if i["clave"] == "INPC")
+    if price_row:
         ws = book.create_sheet("Precios")
         ws.append(["Periodo", "Índice", "Variación mensual (%)", "Variación anual (%)", "Base", "Serie INEGI", "Fuente"])
-        ws.append([meta["periodo"], prices["nivel_indice"], prices["variacion_mensual"], prices["valor"],
-                   meta["base_indice"], prices["serie"], prices["url"]])
+        ws.append(price_row)
         layouts.append((ws, 1, [18, 16, 25, 23, 28, 19, 85]))
     for ws, header, widths in layouts:
         ws.freeze_panes = f"C{header + 1}"
@@ -64,7 +76,17 @@ def spreadsheet(path, entity, indicators, logo):
     book.save(path)
 
 
-def visual(path, entity, indicators, logo, flyer):
+def visual_rows(entity, indicators, flyer):
+    chosen = [i for i in indicators if i["clave"] in {"ETEF", "IED", "IMSS"}] if flyer else indicators
+    for ind in chosen:
+        value = entity["ind"].get(ind["clave"], {}).get("valor")
+        digits = 0 if ind["formato"] in {"num", "mdp"} else 2 if ind["clave"] == "INPC" else 1
+        amount = "Sin dato" if value is None else f"{value:,.{digits}f} {UNITS[ind['formato']]}"
+        name = {"ITAEE": "Actividad económica · variación anual real", "ENOE": "Tasa de desocupación"}.get(ind["clave"], ind["nombre"])
+        yield name, ind["periodo"], amount
+
+
+def visual(path, entity, rows, logo, flyer):
     fig = Figure(figsize=(8, 10))
     header = fig.add_axes([.055, .835, .89, .155])
     header.imshow(logo)
@@ -73,15 +95,10 @@ def visual(path, entity, indicators, logo, flyer):
         fig.text(x, y, value, fontsize=size, color=kw.pop("color", "#10312B"), **kw)
     label(.075, .815, "PANORAMA ESTATAL", 12, color="#716039")
     label(.075, .756, entity["nombre"], 31, weight="bold")
-    chosen = [i for i in indicators if i["clave"] in {"ETEF", "IED", "IMSS"}] if flyer else indicators
-    for index, ind in enumerate(chosen):
-        y = .665 - index * (.165 if flyer else min(.080, .56 / len(chosen)))
-        value = entity["ind"].get(ind["clave"], {}).get("valor")
-        digits = 0 if ind["formato"] in {"num", "mdp"} else 2 if ind["clave"] == "INPC" else 1
-        amount = "Sin dato" if value is None else f"{value:,.{digits}f} {UNITS[ind['formato']]}"
-        name = {"ITAEE": "Actividad económica · variación anual real", "ENOE": "Tasa de desocupación"}.get(ind["clave"], ind["nombre"])
+    for index, (name, period, amount) in enumerate(rows):
+        y = .665 - index * (.165 if flyer else min(.080, .56 / len(rows)))
         label(.075, y, name, 15 if flyer else 12, weight="bold")
-        label(.075, y-.026, ind["periodo"], 10, color="#545454")
+        label(.075, y-.026, period, 10, color="#545454")
         label(.925, y-(.067 if flyer else .013), amount, 24 if flyer else 15, ha="right")
         fig.add_artist(Line2D([.075,.925],[y-(.09 if flyer else .047)]*2,
                        transform=fig.transFigure, color="#CED8D2", linewidth=.7))
@@ -108,14 +125,32 @@ def build(root=ROOT):
         stage = Path(tmp)
         for e in data["entidades"]:
             key = e["clave"]
-            signature = hashlib.sha256(json.dumps([dependencies, e, data["indicadores"]], sort_keys=True).encode()).hexdigest()
-            names = {ext: f"downloads/estados/ficha_{key}.{ext}" for ext in ("pdf", "xlsx", "png")}
             prior = data.get("descargas", {}).get(key, {})
-            if prior.get("firma") != signature or not all((root / n).is_file() for n in names.values()):
-                spreadsheet(stage / f"ficha_{key}.xlsx", e, data["indicadores"], logo)
-                for ext in ("pdf", "png"):
-                    visual(stage / f"ficha_{key}.{ext}", e, data["indicadores"], Image.open(io.BytesIO(logo)), ext == "png")
-            products[key] = {**names, "firma": signature}
+            names = {ext: f"downloads/estados/ficha_{key}.{ext}" for ext in ("pdf", "xlsx", "png")}
+            signatures, hashes = {}, {}
+            for ext, name in names.items():
+                if ext == "xlsx":
+                    rows = spreadsheet_rows(e, data["indicadores"])
+                    inputs = [e["nombre"], rows]
+                else:
+                    rows = list(visual_rows(e, data["indicadores"], ext == "png"))
+                    inputs = [e["nombre"], rows]
+                signatures[ext] = hashlib.sha256(json.dumps(
+                    [dependencies, ext, inputs], sort_keys=True).encode()).hexdigest()
+                path = root / name
+                if prior.get("firmas", {}).get(ext) == signatures[ext] and path.is_file():
+                    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+                    if digest == prior.get("sha256", {}).get(ext):
+                        hashes[ext] = digest
+                        continue
+                output = stage / path.name
+                if ext == "xlsx":
+                    spreadsheet(output, e["nombre"], rows, logo)
+                else:
+                    with Image.open(io.BytesIO(logo)) as header:
+                        visual(output, e, rows, header, ext == "png")
+                hashes[ext] = hashlib.sha256(output.read_bytes()).hexdigest()
+            products[key] = {**names, "firmas": signatures, "sha256": hashes}
         for file in stage.iterdir():
             file.replace(dest / file.name)
     if data.get("descargas") != products:
