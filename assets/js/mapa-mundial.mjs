@@ -59,6 +59,7 @@ class MapaMundial extends HTMLElement {
     }
     for (const [name, input] of [["Indicador", layer], ["Socio comercial", selector]]) {
       const label = nodo("label", name);
+      input.setAttribute("aria-label", name);
       label.append(input);
       controls.append(label);
     }
