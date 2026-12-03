@@ -330,23 +330,25 @@ function renderNav() {
 function setView(id) {
   if(id === "entorno") id="banxico";
   state.active = id;
-  if (id === "mundial") {
+  const mundial = /^mundial(?:-([A-Z]{3}|SIE-SE[0-9]+))?$/.exec(id);
+  if (mundial) {
     const host = document.getElementById("world-map-host");
     if (!host.firstChild) {
-      host.append(el("mapa-mundial", {}, el("a", { href: "downloads/mundial/index.html" }, "Consultar socios y descargas")));
-      import("./mapa-mundial.mjs").catch(() => {});
+      host.append(el("panorama-mundial", {}, el("a", { href: "downloads/mundial/index.html" }, "Consultar socios y descargas")));
+      import("./panorama-mundial.mjs").catch(() => {});
     }
+    host.firstChild.setAttribute("socio", mundial[1] || "");
   }
   // N-040: Panorama Estatal (#estatal y #estatal-14), con su pestaña en la navegación.
   const estatalMatch = /^estatal(?:-(\d\d))?$/.exec(id);
   if (estatalMatch) ensureEstatal(estatalMatch[1] || null);
-  const section=estatalMatch ? "estatal" : sourceView(id);
+  const section=mundial ? "mundial" : estatalMatch ? "estatal" : sourceView(id);
   document.querySelectorAll(".tab").forEach(t=>{
     const selected=t.id === `tab-${section}`;
     t.setAttribute("aria-selected",String(selected));
-    t.setAttribute("aria-controls",selected ? `view-${id}` : `view-${t.id.slice(4)}`);
+    t.setAttribute("aria-controls",selected ? `view-${mundial ? "mundial" : id}` : `view-${t.id.slice(4)}`);
   });
-  const viewId = estatalMatch ? "estatal" : id;
+  const viewId = mundial ? "mundial" : estatalMatch ? "estatal" : id;
   document.querySelectorAll(".view").forEach((s) => s.classList.toggle("active", s.id === `view-${viewId}`));
   document.body.setAttribute("data-view", id);
   if (`#${id}` !== window.location.hash) { try { history.replaceState(null, "", `#${id}`); } catch (e) { /* file:// */ } }
@@ -357,7 +359,7 @@ function setView(id) {
   });
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
-const validView = (id) => id === "mundial" || VIEWS.some((v) => v.id === id) || /^estatal(-\d\d)?$/.test(id);
+const validView = (id) => /^mundial(?:-(?:[A-Z]{3}|SIE-SE[0-9]+))?$/.test(id) || VIEWS.some((v) => v.id === id) || /^estatal(-\d\d)?$/.test(id);
 
 // ---------------- Panorama Estatal (N-040) ----------------
 // Se carga solo al abrir la vista: módulo, datos de los 32 estados y geometría.
