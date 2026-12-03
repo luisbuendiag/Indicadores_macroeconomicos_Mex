@@ -1,6 +1,7 @@
 """Ejecuta una corrida completa de datos en un checkout de QA."""
 
 import argparse
+from datetime import datetime
 import hashlib
 import json
 from pathlib import Path
@@ -9,6 +10,7 @@ from unittest.mock import patch
 
 import build_data
 import shared_pibt
+from qa.contar_consultas import install_counter
 
 
 def main():
@@ -24,6 +26,8 @@ def main():
         indicator["last_observation"] = indicator["observations"][-1]["period"]
         return data, receipt
 
+    counts = install_counter(json.loads(build_data.CONFIG.read_bytes()))
+    started_at = datetime.now(shared_pibt.ZONE)
     start = perf_counter()
     with patch.object(shared_pibt, "load_release", late_release if args.mode == "atrasado" else loader):
         result = build_data.run(reuse_pibt=args.mode != "directo")
@@ -37,6 +41,9 @@ def main():
                  if row.get("indicador") == "PIBSEC" and row.get("fuente") == "inegi"]
     report = {
         "modo": args.mode,
+        "inicio_cdmx": started_at.isoformat(),
+        "solicitudes_urllib": dict(sorted(counts.items())),
+        "procedencia": log.get("shared_pibt", {}).get("provenance"),
         "segundos": elapsed,
         "compartido": log.get("shared_pibt", {}).get("used", False),
         "consultas_PIBT_registradas": len(consulted),
@@ -47,7 +54,15 @@ def main():
     }
     print(json.dumps(report, ensure_ascii=False, indent=2))
     Path("qa-pibt.json").write_text(json.dumps(report) + "\n", encoding="utf-8")
-    if args.mode == "compartido":
+    morning = report["procedencia"] == "INEGI directo: el piloto de PIBT requiere una captura del mediodía"
+    if morning and counts["captura_compartida"]:
+        raise SystemExit("El respaldo matutino descargó la captura compartida")
+    exclusive = counts["INEGI.PIBT_exclusiva"]
+    if report["compartido"] and exclusive:
+        raise SystemExit("La captura aceptada todavía consultó series exclusivas de PIBT")
+    if not report["compartido"] and not exclusive:
+        raise SystemExit("No se observó tráfico oficial de las series exclusivas de PIBT")
+    if args.mode == "compartido" and not morning:
         if not report["compartido"] or consulted:
             raise SystemExit("Esta edición no acredita que el pipeline haya evitado INEGI para PIBT")
     elif report["compartido"] or not consulted:

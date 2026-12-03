@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/qa-pibt-institucional.yml'
       - 'scripts/qa_shared_pibt.py'
+      - 'scripts/qa/contar_consultas.py'
       - 'scripts/shared_pibt.py'
       - 'scripts/build_data.py'
       - 'tests/test_shared_pibt.py'
@@ -61,6 +62,13 @@ jobs:
           print(json.dumps(records, indent=2))
           if len({record["historico_sha256"] for record in records.values()}) != 1:
               raise SystemExit("Los historiales de PIBT difieren")
-          print("Ahorro de segundos en una corrida completa de datos:",
-                round(records["directo"]["segundos"] - records["compartido"]["segundos"], 3))
+          direct, shared = records["directo"], records["compartido"]
+          if shared["compartido"]:
+              key = "INEGI.PIBT_exclusiva"
+              print("Solicitudes urllib exclusivas de PIBT evitadas:",
+                    direct["solicitudes_urllib"].get(key, 0) - shared["solicitudes_urllib"].get(key, 0))
+              print("Diferencia observada en segundos (directo menos compartido):",
+                    round(direct["segundos"] - shared["segundos"], 3))
+          else:
+              print("Respaldo matutino verificado; esta corrida no mide ahorro por reutilización.")
           PY

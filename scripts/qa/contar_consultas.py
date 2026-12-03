@@ -48,6 +48,8 @@ def install_counter(config):
         elif host == "banxico.org.mx" or host.endswith(".banxico.org.mx"):
             match = re.search(r"/series/([^/]+)/datos(?:/|$)", url.path)
             label = "Banxico." + (sie.get(match[1], "otros") if match else "otros")
+        elif host == "macromexico.com":
+            label = "captura_compartida"
         else:
             label = "otros_dominios"
         counts[label] += 1
