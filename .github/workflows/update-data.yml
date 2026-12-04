@@ -90,11 +90,13 @@ jobs:
       - name: Ejecutar pipeline de datos
         if: ${{ github.event_name != 'push' || !contains(github.event.head_commit.message, '[notes-only]') }}
         env:
+          REUSE_PIBT: ${{ vars.INST_REUTILIZAR_PIBT }}
           INEGI_TOKEN: ${{ secrets.INEGI_TOKEN }}
           BANXICO_TOKEN: ${{ secrets.BANXICO_TOKEN }}
           INEGI_BULLETIN_ARCHIVE_ENABLED: ${{ steps.boletines.outputs.enabled }}
         run: |
           args=()
+          if [[ "$REUSE_PIBT" == "true" ]]; then args+=(--shared-pibt); fi
           if [[ "$INEGI_BULLETIN_ARCHIVE_ENABLED" == true ]]; then
             args+=(--bulletin-archive "$RUNNER_TEMP/inegi-bulletin-archive")
           fi

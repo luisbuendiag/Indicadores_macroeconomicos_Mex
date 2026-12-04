@@ -14,7 +14,7 @@ from zoneinfo import ZoneInfo
 
 import build_data
 import pilot_shared_data
-from lib_freshness import latest_expected_business_date
+from lib_freshness import latest_expected_business_date, load_calendar, period_to_ym
 from pilot_shared_data import DATA, HEALTH, SERIES_FIELDS, checked_at, load_release, simulate
 from sources.base import SourceResult
 
@@ -53,6 +53,18 @@ def shared_decisions(initial, selected, report, *, retrasar_fix, now):
         if fix and fix["decision"] != "conservar" and fix["corte"] < expected_day:
             decisions["TIPOCAMBIO"] = {"decision": "conservar", "corte": fix["corte"],
                                        "motivo": "FIX atrasado para la ventana de consulta de Banxico"}
+        remittances = decisions.get("REMESAS")
+        if remittances and remittances["decision"] in ("adoptar", "equivalente"):
+            due = [row for row in load_calendar() if row.get("clave") == "REMESAS"
+                   and row.get("usar_para_frescura", True)
+                   and row.get("fecha_iso") and row["fecha_iso"] <= started.date().isoformat()]
+            newest = max(due, key=lambda row: row["fecha_iso"], default={})
+            expected = period_to_ym(newest.get("periodo_referencia"))
+            cut = commercial["indicators"]["REMESAS"]["last_observation"]
+            reported = period_to_ym(cut)
+            if not expected or not reported or reported < expected:
+                decisions["REMESAS"] = {"decision": "conservar", "corte": cut,
+                                       "motivo": "la captura no acredita el periodo de remesas exigible"}
         report.update(release_id=receipt["release_id"], captura_consultada=receipt["data_checked_at"])
     except (OSError, HTTPException, IndexError, KeyError, ValueError, TypeError):
         return {}, {key: {"decision": "conservar", "motivo": "captura no acreditada"} for key in selected}

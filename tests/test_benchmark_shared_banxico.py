@@ -12,6 +12,9 @@ from sources.base import SourceResult
 
 class SharedBanxicoFallbackTests(TestCase):
     def setUp(self):
+        self.calendar = self.enterContext(patch.object(bench, "load_calendar", return_value=[
+            {"clave": "REMESAS", "fecha_iso": "2026-12-01", "periodo_referencia": "Octubre 2026"}
+        ]))
         self.temp = TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         health = Path(self.temp.name) / "health.json"
@@ -117,3 +120,22 @@ class SharedBanxicoFallbackTests(TestCase):
                 for key in bench.KEYS:
                     route = "Banxico directo" if key in forced else "captura compartida"
                     self.assertEqual(self.report["rutas"][key], route)
+
+
+    def test_overdue_monthly_release_falls_back_only_for_remittances(self):
+        now = datetime.fromisoformat("2026-12-04T13:10:00-06:00")
+        fix_cut, rem_cut = "2026-12-04", "Sep 26"
+        snap = {"indicators": {
+            "TIPOCAMBIO": {"observations": [1], "observations_mensual": [1], "last_observation": fix_cut},
+            "REMESAS": {"observations": [2], "last_observation": rem_cut}}}
+        receipt = {"release_id": "nueva", "data_checked_at": "2026-12-04T18:26:00Z"}
+        for calendar in (self.calendar.return_value, []):
+            self.calendar.return_value = calendar
+            decisions = {key: {"decision": "equivalente", "corte": item["last_observation"]}
+                         for key, item in snap["indicators"].items()}
+            with self.subTest(calendar=calendar), patch.object(bench, "load_release", return_value=(snap, receipt)), \
+                 patch.object(bench, "simulate", return_value=decisions):
+                self.direct.reset_mock()
+                bench.shared_source({}, self.config, self.direct, self.report, now=now)
+                self.assertEqual(list(self.direct.call_args.args[0]["banxico"]), ["REMESAS"])
+                self.assertEqual(self.report["rutas"]["TIPOCAMBIO"], "captura compartida")
