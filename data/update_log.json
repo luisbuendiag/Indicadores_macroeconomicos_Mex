@@ -1,5 +1,5 @@
 {
-  "started_at": "2026-12-04T21:29:49+00:00",
+  "started_at": "2026-12-04T22:31:06+00:00",
   "mode": "online",
   "network_calls": true,
   "warnings": [
@@ -323,8 +323,8 @@
     "imoam: actualizado IMOAM (última obs Oct 26, sin cambio de periodo)",
     "imoam: actualizado IMOAM (última obs Oct 26, sin cambio de periodo)",
     "imoam: actualizado IMOAM (última obs Oct 26, sin cambio de periodo)",
-    "banxico: actualizado TIPOCAMBIO (última obs 2026-12-04, dato nuevo)",
-    "banxico: actualizado TASA (última obs 2026-12-05, dato nuevo)",
+    "banxico: actualizado TIPOCAMBIO (última obs 2026-12-04, sin cambio de periodo)",
+    "banxico: actualizado TASA (última obs 2026-12-05, sin cambio de periodo)",
     "banxico: actualizado RESERVAS (última obs 2026-11-27, sin cambio de periodo)",
     "banxico: actualizado REMESAS (última obs Oct 26, sin cambio de periodo)",
     "inegi: actualizado PIB (última obs 3T-26, dato nuevo)",
@@ -546,7 +546,7 @@
     "frescura: IMOAM -> ACTUALIZADO",
     "frescura: REMESAS -> ACTUALIZADO",
     "métricas: data/metrics.json regenerado",
-    "meta: last_update_ct=2026-12-04T15:45:10-06:00",
+    "meta: last_update_ct=2026-12-04T16:44:32-06:00",
     "notas: 15 vigentes (0 provisionadas desde machote)"
   ],
   "consultas": [
@@ -2417,9 +2417,9 @@
       "observaciones": 8813,
       "ultima_observacion": "2026-12-04",
       "ultimo_valor": 19.7427,
-      "observacion_previa": "2026-12-03",
+      "observacion_previa": "2026-12-04",
       "actualizacion_fuente": null,
-      "dato_nuevo": true,
+      "dato_nuevo": false,
       "resultado": "consulta válida"
     },
     {
@@ -2429,9 +2429,9 @@
       "observaciones": 6798,
       "ultima_observacion": "2026-12-05",
       "ultimo_valor": 6.25,
-      "observacion_previa": "2026-12-04",
+      "observacion_previa": "2026-12-05",
       "actualizacion_fuente": null,
-      "dato_nuevo": true,
+      "dato_nuevo": false,
       "resultado": "consulta válida"
     },
     {
@@ -4165,5 +4165,5 @@
   ],
   "critical": [],
   "result": "OK",
-  "finished_at": "2026-12-04T21:45:22+00:00"
+  "finished_at": "2026-12-04T22:44:39+00:00"
 }
