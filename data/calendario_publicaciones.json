@@ -8235,8 +8235,10 @@
       "mes": 12,
       "periodo_referencia": "Septiembre de 2026",
       "estatus": "publicado",
-      "publication_confirmed": false,
-      "url_boletin": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "publication_confirmed": true,
+      "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ifb/imfbcf2026_12.pdf",
+      "publication_evidence_date": "2026-12-04",
+      "url_boletin": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ifb/imfbcf2026_12.pdf",
       "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador."
     },
     {
@@ -8253,8 +8255,10 @@
       "mes": 12,
       "periodo_referencia": "Septiembre de 2026",
       "estatus": "publicado",
-      "publication_confirmed": false,
-      "url_boletin": "https://www.inegi.org.mx/programas/imcp/2018/",
+      "publication_confirmed": true,
+      "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imcp/imcpmi2026_12.pdf",
+      "publication_evidence_date": "2026-12-04",
+      "url_boletin": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imcp/imcpmi2026_12.pdf",
       "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador."
     },
     {

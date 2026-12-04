@@ -82,33 +82,33 @@
   "CONSUMO": {
     "status": "vigente",
     "message": "Nota generada y validada por reglas Python",
-    "target_period": "Ago 26",
+    "target_period": "Sep 26",
     "published": {
-      "periodo": "Ago 26",
-      "generated_at": "2026-11-05T16:12:08+00:00",
-      "source_sha256": "e85e1f3d7533f9786702bad2ee0054b992653289ef5c3158a71cd4a1453c8be5",
-      "fingerprint": "1e5527e363077b24bd07012a90c3358cd6346ffd0783a1617a8dc4bd663d4945",
-      "docx_sha256": "319f19b5449356cb28280b9ee1bfcf21b6ed8a719906e41d04bee58b4f268676",
-      "source_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imcp/imcpmi2026_11.pdf",
+      "periodo": "Sep 26",
+      "generated_at": "2026-12-04T16:13:02+00:00",
+      "source_sha256": "86fa1025688e698b9e5c62a0acbf9b0e140059192a87c5681decd80815f532c2",
+      "fingerprint": "27a8d42ffdcb3c0beefa62489450574d1c231fa8553f61b63ccaf103311ace6e",
+      "docx_sha256": "822336cf43ac9fd358b8982f7e90a568505f562cb1a22dabd93686fe3b459812",
+      "source_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imcp/imcpmi2026_12.pdf",
       "review_model": "demanda-python-1",
       "review_kind": "reglas_python",
-      "archive": "data/notas/CONSUMO/1e5527e363077b24bd07012a90c3358cd6346ffd0783a1617a8dc4bd663d4945-319f19b54493"
+      "archive": "data/notas/CONSUMO/27a8d42ffdcb3c0beefa62489450574d1c231fa8553f61b63ccaf103311ace6e-822336cf43ac"
     }
   },
   "IMFBCF": {
     "status": "vigente",
     "message": "Nota generada y validada por reglas Python",
-    "target_period": "Ago 26",
+    "target_period": "Sep 26",
     "published": {
-      "periodo": "Ago 26",
-      "generated_at": "2026-11-05T16:12:12+00:00",
-      "source_sha256": "e654e8a3c392a35434fb7d34e8d0f568b3add24a314d010a6ee04d3935b6acb7",
-      "fingerprint": "d534d9ec93d8f2485592ab20c6d06c3355e1be976661d1e44fe7a60e1e246a7f",
-      "docx_sha256": "eafdc5795e4b635bad6d0c96c0ded015dd8e931c49d178a2ad0c01cf42332c74",
-      "source_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ifb/imfbcf2026_11.pdf",
+      "periodo": "Sep 26",
+      "generated_at": "2026-12-04T16:13:06+00:00",
+      "source_sha256": "b4c9825d5b331a531ca570ab44e23c3502b65c0a376708fc421eab01f5f0a567",
+      "fingerprint": "95cca686aaff317da8fcac55a14ca5775d16a602acd571b0fbedf0f060bf9fb1",
+      "docx_sha256": "c5ea6729b4964d99580380968c44d927ae123535bd4135fa64d15414183640c5",
+      "source_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ifb/imfbcf2026_12.pdf",
       "review_model": "demanda-python-1",
       "review_kind": "reglas_python",
-      "archive": "data/notas/IMFBCF/d534d9ec93d8f2485592ab20c6d06c3355e1be976661d1e44fe7a60e1e246a7f-eafdc5795e4b"
+      "archive": "data/notas/IMFBCF/95cca686aaff317da8fcac55a14ca5775d16a602acd571b0fbedf0f060bf9fb1-c5ea6729b496"
     }
   },
   "INPC": {
