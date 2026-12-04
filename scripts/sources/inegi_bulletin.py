@@ -2303,7 +2303,7 @@ def open_archive(root: Path, kind: str) -> BulletinArchive:
 
 
 def fetch(config: dict | None = None, start_year: int = 2021, max_bulletins: int = 30, *,
-          archive_dir: Path | None = None) -> SourceResult:
+          archive_dir: Path | None = None, include_pibt: bool = True) -> SourceResult:
     """Consulta los boletines oficiales del INEGI y devuelve un SourceResult."""
     warnings: list[str] = []
     if pdfplumber is None:
@@ -2312,6 +2312,8 @@ def fetch(config: dict | None = None, start_year: int = 2021, max_bulletins: int
 
     data: dict[str, list[dict]] = {}
     for kind in ("IOAE", "IGAE", "CONSUMO", "IMFBCF", "IMAI", "EMIM", "PIBT", "EOPIBT"):
+        if kind == "PIBT" and not include_pibt:
+            continue
         # EOPIBT ahora conserva histórico disponible para una serie coherente
         # de variaciones (qoq, yoy, yoy_orig, acumulado).
         try:
