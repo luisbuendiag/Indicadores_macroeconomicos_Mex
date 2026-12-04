@@ -11,7 +11,7 @@ from unittest.mock import patch
 import build_data
 import shared_pibt
 import shared_banxico
-from pilot_shared_data import SERIES_FIELDS
+from pilot_shared_data import SCHEMA_FIELDS, SERIES_FIELDS
 from qa.contar_consultas import install_counter
 
 
@@ -22,10 +22,18 @@ def main():
     loader = shared_pibt.load_release
 
     observed = {}
+    original = build_data.L.load_data()
+    expected_routes = {}
+
 
     def observe_release(**kwargs):
         data, receipt = loader(**kwargs)
         observed.update(release_id=receipt["release_id"], data_checked_at=receipt["data_checked_at"])
+        checked = {}
+        _, decisions = shared_banxico.shared_decisions(
+            original, shared_banxico.KEYS, checked, now=started_at, loader=lambda **_: (data, receipt))
+        expected_routes.update({key: "captura compartida" if row["decision"] in ("equivalente", "adoptar")
+                                else "Banxico directo" for key, row in decisions.items()})
         if args.mode == "atrasado":
             indicator = data["indicators"]["PIBSEC"]
             observed["corte_original"] = indicator["last_observation"]
@@ -55,7 +63,7 @@ def main():
         "rutas_banxico": log.get("shared_banxico", {}).get("rutas", {}),
         "release_banxico": log.get("shared_banxico", {}).get("release_id"),
         "historicos_financieros": {key: hashlib.sha256(json.dumps(
-            {field: data[key][field] for field in SERIES_FIELDS[key]}, sort_keys=True, separators=(",", ":")
+            {field: data[key][field] for field in (*SCHEMA_FIELDS, *SERIES_FIELDS[key])}, sort_keys=True, separators=(",", ":")
         ).encode()).hexdigest() for key in shared_banxico.KEYS},
         "inicio_cdmx": started_at.isoformat(),
         "solicitudes_urllib": dict(sorted(counts.items())),
@@ -74,6 +82,8 @@ def main():
     if use_shared:
         routes = report["rutas_banxico"]
         for key in shared_banxico.KEYS:
+            if key in expected_routes and routes.get(key) != expected_routes[key]:
+                raise SystemExit(f"El flujo no respetó la decisión sobre la edición publicada de {key}")
             expected = 0 if routes.get(key) == "captura compartida" else 1
             if routes.get(key) not in ("captura compartida", "Banxico directo") or counts["Banxico." + key] != expected:
                 raise SystemExit(f"No coincide el tráfico observado con la ruta de {key}")

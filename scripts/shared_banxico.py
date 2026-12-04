@@ -6,7 +6,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from lib_freshness import latest_expected_business_date, load_calendar, period_to_ym
-from pilot_shared_data import HEALTH, SERIES_FIELDS, checked_at, load_release, simulate
+from pilot_shared_data import HEALTH, SCHEMA_FIELDS, SERIES_FIELDS, checked_at, load_release, simulate
 from sources.base import SourceResult
 
 KEYS = ("TIPOCAMBIO", "REMESAS")
@@ -73,6 +73,9 @@ def fetch(initial, config, direct_fetch, report, *, enabled=KEYS, now=None, load
             continue
         indicator = commercial["indicators"][key]
         result[key] = {field: indicator[field] for field in SERIES_FIELDS[key]}
+        # Restituye los metadatos ya validados de la edición institucional.
+        published = initial.get("indicators", {}).get(key, {})
+        result[key].update({field: published[field] for field in SCHEMA_FIELDS if field in published})
         result[key].update(last_observation=indicator["last_observation"],
                            fecha_ultima_observacion=indicator["last_observation"])
         result[key]["api_meta"] = {"serie": configured[key].get("serie"), "n_obs": len(indicator["observations"]),

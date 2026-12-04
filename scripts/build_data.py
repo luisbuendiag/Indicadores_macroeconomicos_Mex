@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+from copy import deepcopy
 from datetime import date, datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -1301,6 +1302,12 @@ def run(
 
     if set(shared_banxico_keys) - set(shared_banxico.KEYS) or (shared_banxico_keys and offline):
         raise ValueError("La selección de Banxico requiere series compatibles y una consulta en línea")
+    # El perfil reemplaza temporalmente la fuente y frecuencia del FIX al preparar
+    # la corrida. El recibo se debe comparar con la última edición publicada.
+    banxico_publicado = {"indicators": {
+        key: deepcopy(payload["indicators"][key]) for key in shared_banxico_keys
+        if key in payload["indicators"]
+    }}
     run_started = datetime.fromisoformat(log["started_at"])
     release = None
 
@@ -1364,7 +1371,7 @@ def run(
             try:
                 if mod is banxico and shared_banxico_keys:
                     tracing = log["shared_banxico"] = {}
-                    res = shared_banxico.fetch(payload, config, banxico.fetch, tracing,
+                    res = shared_banxico.fetch(banxico_publicado, config, banxico.fetch, tracing,
                                                enabled=shared_banxico_keys, now=run_started, loader=read_release)
                     for key in tracing["pendientes"]:
                         log.setdefault("isolated_failures", {})[key] = {
