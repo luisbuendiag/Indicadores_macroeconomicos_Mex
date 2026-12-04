@@ -548,7 +548,7 @@ def can_reuse(target, previous, signature):
             and hashlib.sha256(target.read_bytes()).hexdigest() == previous.get('sha256'))
 
 
-def replace_preview_files(staged, stage):
+def replace_edition_files(staged, stage):
     """Restaura el lote anterior si falla un reemplazo, incluido el manifiesto."""
     backups = {}
     replaced = []
@@ -570,7 +570,14 @@ def replace_preview_files(staged, stage):
         raise
 
 
-def generate(payload,out_dir=None, *, previous_edition=None):
+def mark_workbooks_available(payload, report):
+    for key in report:
+        if key != 'general':
+            payload['indicators'][key].update(xlsx_disponible=True, xlsx_causa=None,
+                url_excel_individual=f'downloads/indicadores/{key}/{key}_datos.xlsx')
+
+
+def generate(payload,out_dir=None, *, previous_edition=None, publication_inputs=None):
     """Construye y valida todo en staging antes de reemplazar el conjunto vigente."""
     out_dir=Path(out_dir or OUT_DIR);out_dir.mkdir(parents=True,exist_ok=True)
     order=payload.get('order') or list(payload['indicators'])
@@ -626,7 +633,7 @@ def generate(payload,out_dir=None, *, previous_edition=None):
             report[report_key]['sha256']=hashlib.sha256(source.read_bytes()).hexdigest()
         previous_path=L.DATA_DIR/'excel'/'estado.json'
         previous = previous_edition or {}
-        if out_dir == OUT_DIR and previous_path.exists():
+        if out_dir == OUT_DIR and publication_inputs is None and previous_path.exists():
             previous = json.loads(previous_path.read_text())
         if previous:
             for key,item in report.items():
@@ -658,8 +665,18 @@ def generate(payload,out_dir=None, *, previous_edition=None):
                     json.dump(report, stream, ensure_ascii=False)
                     stream.flush()
                     os.fsync(stream.fileno())
-                staged.append((manifest, out_dir / manifest.name))
-            replace_preview_files(staged, stage)
+                staged.append((manifest, previous_path if publication_inputs is not None else out_dir / manifest.name))
+            if publication_inputs is not None:
+                initial_data, initial_state = publication_inputs
+                mark_workbooks_available(payload, report)
+                if payload != json.loads(initial_data):
+                    snapshot = stage / 'indicadores.json'
+                    snapshot.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+                    staged.append((snapshot, L.DATA_FILE))
+                live_state = previous_path.read_bytes() if previous_path.exists() else None
+                if L.DATA_FILE.read_bytes() != initial_data or live_state != initial_state:
+                    raise ValueError('La edición institucional cambió mientras se preparaban los Excel')
+            replace_edition_files(staged, stage)
         else:
             for source,target in staged:
                 target.parent.mkdir(parents=True,exist_ok=True);os.replace(source,target)
@@ -696,12 +713,35 @@ def generate_selective_preview(payload, out_dir):
         return generate(payload, out_dir, previous_edition=previous)
 
 
+def generate_published_selective():
+    import fcntl
+    lock_dir = ROOT / '.notes-work'
+    lock_dir.mkdir(parents=True, exist_ok=True)
+    with (lock_dir / '.excel.lock').open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        data = L.DATA_FILE.read_bytes()
+        path = L.DATA_DIR / 'excel/estado.json'
+        state = path.read_bytes() if path.exists() else None
+        previous = json.loads(state) if state is not None else {}
+        if not isinstance(previous, dict) or not all(isinstance(v, dict) for v in previous.values()):
+            raise ValueError('Manifiesto de Excel inválido')
+        return generate(json.loads(data), OUT_DIR, previous_edition=previous, publication_inputs=(data, state))
+
+
 def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output-dir',type=Path,default=OUT_DIR)
-    parser.add_argument('--prueba-selectiva', action='store_true',
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--selectiva', action='store_true', help='Reutilizar libros vigentes en la edición institucional')
+    mode.add_argument('--prueba-selectiva', action='store_true',
                         help='Reutilizar libros validados en un directorio de prueba con --output-dir')
     args=parser.parse_args(argv if argv is not None else ([] if 'pytest' in sys.modules else None))
+    if args.selectiva:
+        if args.output_dir != OUT_DIR:
+            parser.error('--selectiva usa el directorio de descargas institucional')
+        report = generate_published_selective()
+        print(f'Excel institucionales verificados: {len(report) - 1} individuales y el maestro.')
+        return 0
     payload=L.load_data()
     if args.prueba_selectiva:
         report = generate_selective_preview(payload, args.output_dir)
@@ -709,9 +749,7 @@ def main(argv=None):
         report = generate(payload, args.output_dir)
     if args.output_dir==OUT_DIR:
         before=json.dumps(payload,ensure_ascii=False)
-        for key in report:
-            if key=='general':continue
-            payload['indicators'][key].update(xlsx_disponible=True,xlsx_causa=None,url_excel_individual=f'downloads/indicadores/{key}/{key}_datos.xlsx')
+        mark_workbooks_available(payload, report)
         if json.dumps(payload,ensure_ascii=False)!=before:
             L.DATA_FILE.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+'\n')
         report_path=L.DATA_DIR/'excel'/'estado.json';report_path.parent.mkdir(parents=True,exist_ok=True)

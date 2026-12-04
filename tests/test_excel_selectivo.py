@@ -134,3 +134,46 @@ def test_preview_rejects_missing_indicator_and_retains_master(tmp_path):
     with pytest.raises(ValueError, match="Faltan indicadores.*REMESAS"):
         excel.generate_selective_preview(payload, tmp_path)
     assert {p: p.read_bytes() for p in before} == before
+
+
+def test_public_selective_migrates_legacy_and_rolls_back_paths(tmp_path, monkeypatch):
+    payload = sample()
+    data_dir = tmp_path / "data"
+    downloads = tmp_path / "downloads"
+    data_dir.mkdir()
+    (data_dir / "excel").mkdir()
+    datafile = data_dir / "indicadores.json"
+    statefile = data_dir / "excel/estado.json"
+    monkeypatch.setattr(excel, "ROOT", tmp_path)
+    monkeypatch.setattr(excel, "OUT_DIR", downloads)
+    monkeypatch.setattr(excel.L, "DATA_DIR", data_dir)
+    monkeypatch.setattr(excel.L, "DATA_FILE", datafile)
+    for ind in payload["indicators"].values():
+        ind.pop("url_excel_individual", None)
+    datafile.write_text(json.dumps(payload))
+    statefile.write_text(json.dumps(excel.generate(payload, downloads)))
+    excel.main(["--selectiva"])
+    seeded = json.loads(statefile.read_bytes())
+    assert all(item.get("workbook_signature") for item in seeded.values())
+    assert not (downloads / "estado_excel.json").exists()
+    with patch.object(excel, "build_workbook", wraps=excel.build_workbook) as build:
+        excel.main(["--selectiva"])
+        build.assert_not_called()
+    payload["indicators"]["REMESAS"]["observations"][-1]["values"][0] += 1
+    datafile.write_text(json.dumps(payload))
+    previous = {path: path.read_bytes() for path in (*downloads.rglob("*.xlsx"), statefile, datafile)}
+    replace = excel.os.replace
+
+    def fail_snapshot(source, target):
+        if target == datafile:
+            raise OSError("fallo final del índice")
+        return replace(source, target)
+
+    with monkeypatch.context() as scoped:
+        scoped.setattr(excel.os, "replace", fail_snapshot)
+        with pytest.raises(OSError, match="fallo final"):
+            excel.main(["--selectiva"])
+    assert all(p.read_bytes() == b for p, b in previous.items())
+    excel.main(["--selectiva"])
+    assert json.loads(statefile.read_bytes())["REMESAS"]["sha256"] != seeded["REMESAS"]["sha256"]
+    assert json.loads(datafile.read_bytes())["indicators"]["REMESAS"]["xlsx_disponible"]
