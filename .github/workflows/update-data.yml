@@ -236,7 +236,12 @@ jobs:
         run: python scripts/build_trade_notes.py --publish
 
       - name: Generar notas individuales de Banxico e IED
-        run: python scripts/build_financial_notes.py
+        env:
+          REUTILIZAR: ${{ vars.INST_NOTAS_FINANCIERAS_SELECTIVAS }}
+        run: |
+          args=()
+          if [[ "$REUTILIZAR" == "true" ]]; then args+=(--selectiva); fi
+          python scripts/build_financial_notes.py "${args[@]}"
 
       - name: Conservar revisión del piloto de notas
         if: ${{ always() && vars.NOTES_PILOT_ENABLED != 'false' }}
