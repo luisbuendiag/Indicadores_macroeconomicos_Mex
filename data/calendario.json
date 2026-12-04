@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-12-03T20:02:25+00:00",
-  "as_of": "2026-12-03",
+  "generated_at": "2026-12-04T08:55:24+00:00",
+  "as_of": "2026-12-04",
   "fuente": "Calendario oficial de difusión",
   "sources": {
     "INEGI Sala de Prensa": {
       "status": "ok",
       "count": 1481,
       "message": "1481 eventos consultados del INEGI",
-      "consulted_at": "2026-12-03",
+      "consulted_at": "2026-12-04",
       "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/"
     },
     "Banco de México calendario": {
       "status": "ok",
       "count": 216,
       "message": "216 eventos consultados de Banxico",
-      "consulted_at": "2026-12-03",
+      "consulted_at": "2026-12-04",
       "url": "https://www.banxico.org.mx/publicaciones-y-prensa/calendario-de-publicaciones-banco-de-mexico/"
     },
     "Secretaría de Economía (manual)": {
@@ -17995,18 +17995,18 @@
       "publication_date_display": "4 de diciembre de 2026",
       "reference_period": "Septiembre de 2026",
       "frequency": "Mensual",
-      "status": "próximo",
+      "status": "publicado",
       "source": "INEGI Sala de Prensa",
       "institution": "INEGI",
       "category": "Consumo e inversión",
       "sigla": "IMCP",
       "type": "event",
-      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "url": "https://www.inegi.org.mx/programas/imcp/2018/",
       "deliverables": [
         {
           "type": "comunicado",
           "format": "html",
-          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "url": "https://www.inegi.org.mx/programas/imcp/2018/",
           "label": "Boletín / página oficial",
           "size": null
         }
@@ -18014,7 +18014,8 @@
       "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
       "anio": 2026,
       "mes": 12,
-      "fecha_iso": "2026-12-04"
+      "fecha_iso": "2026-12-04",
+      "publication_confirmed": false
     },
     {
       "indicator": "IMFBCF",
@@ -18024,7 +18025,7 @@
       "publication_date_display": "4 de diciembre de 2026",
       "reference_period": "Septiembre de 2026",
       "frequency": "Mensual",
-      "status": "próximo",
+      "status": "publicado",
       "source": "INEGI Sala de Prensa",
       "institution": "INEGI",
       "category": "Consumo e inversión",
@@ -18043,7 +18044,8 @@
       "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
       "anio": 2026,
       "mes": 12,
-      "fecha_iso": "2026-12-04"
+      "fecha_iso": "2026-12-04",
+      "publication_confirmed": false
     },
     {
       "indicator": "RESERVAS",
@@ -23006,64 +23008,6 @@
   ],
   "upcoming": [
     {
-      "indicator": "CONSUMO",
-      "program": "Indicador Mensual del Consumo Privado (IMCP). Año base 2018. Cifras preliminares",
-      "product": "Indicador Mensual del Consumo Privado",
-      "publication_date": "2026-12-04",
-      "publication_date_display": "4 de diciembre de 2026",
-      "reference_period": "Septiembre de 2026",
-      "frequency": "Mensual",
-      "status": "próximo",
-      "source": "INEGI Sala de Prensa",
-      "institution": "INEGI",
-      "category": "Consumo e inversión",
-      "sigla": "IMCP",
-      "type": "event",
-      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
-      "deliverables": [
-        {
-          "type": "comunicado",
-          "format": "html",
-          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
-          "label": "Boletín / página oficial",
-          "size": null
-        }
-      ],
-      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
-      "anio": 2026,
-      "mes": 12,
-      "fecha_iso": "2026-12-04"
-    },
-    {
-      "indicator": "IMFBCF",
-      "program": "Indicador Mensual de la Formación Bruta de Capital Fijo (IMFBCF). Año base 2018. Cifras preliminares",
-      "product": "Indicador Mensual de la Formación Bruta de Capital Fijo",
-      "publication_date": "2026-12-04",
-      "publication_date_display": "4 de diciembre de 2026",
-      "reference_period": "Septiembre de 2026",
-      "frequency": "Mensual",
-      "status": "próximo",
-      "source": "INEGI Sala de Prensa",
-      "institution": "INEGI",
-      "category": "Consumo e inversión",
-      "sigla": "IMFBCF",
-      "type": "event",
-      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
-      "deliverables": [
-        {
-          "type": "comunicado",
-          "format": "html",
-          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
-          "label": "Boletín / página oficial",
-          "size": null
-        }
-      ],
-      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
-      "anio": 2026,
-      "mes": 12,
-      "fecha_iso": "2026-12-04"
-    },
-    {
       "indicator": "RESERVAS",
       "program": "Estado de cuenta del Banco de México",
       "product": "Estado de cuenta del Banco de México",
@@ -23584,6 +23528,64 @@
       "anio": 2027,
       "mes": 1,
       "fecha_iso": "2027-01-07"
+    },
+    {
+      "indicator": "INPP",
+      "program": "Índice Nacional de Precios Productor (INPP). Año base julio 2019. Actualización 2025. Cifras definitivas",
+      "product": "Índice Nacional de Precios Productor",
+      "publication_date": "2027-01-07",
+      "publication_date_display": "7 de enero de 2027",
+      "reference_period": "Diciembre de 2026",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Precios",
+      "sigla": "INPP",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye boletín de indicador. Incluye cuadro de estadísticas generales.",
+      "anio": 2027,
+      "mes": 1,
+      "fecha_iso": "2027-01-07"
+    },
+    {
+      "indicator": "SIC",
+      "program": "Sistema de Indicadores Cíclicos. Cifras preliminares",
+      "product": "Sistema de Indicadores Cíclicos",
+      "publication_date": "2027-01-08",
+      "publication_date_display": "8 de enero de 2027",
+      "reference_period": "Octubre de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "SIC",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 1,
+      "fecha_iso": "2027-01-08"
     }
   ],
   "recent": [
