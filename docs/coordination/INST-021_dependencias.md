@@ -46,3 +46,17 @@ Las ediciones institucionales del 3 de diciembre, con consulta a las 11:14:29 y 
 Dos fallos inducidos al reemplazar el Excel maestro y el manifiesto demostraron una edición parcial en el directorio de ensayo. El PR #50 corrige la reversión, limpia los temporales y rechaza la pérdida de un indicador completo. El ensayo de notas financieras (#52) se apoya en la preparación del lote de #51. Solo funciona en una copia separada y conserva las pruebas de extensión y consistencia en cada nota que se regenera.
 
 [Edición de 11:14 h](https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/commit/7c42f749e4eed7d66b7cf4952a1e065cb7d7da55) · [Edición de 12:34 h](https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/commit/a7f81aa1119f1194d630a5b42bcc72e15c9b55df) · [Caso de Excel](https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/pull/50) · [Caso de notas](https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/pull/52).
+
+## Cortes ordinarios del 4 de diciembre de 2026
+
+Se descargaron las tres ediciones institucionales del 3 de diciembre a las 14:02 y del 4 de diciembre a las 04:11 y 10:09 h CDMX. Los 78 archivos públicos (21 Excel y cinco Word por edición) coincidieron con sus manifiestos SHA-256. Se ejecutaron los generadores candidatos sobre las mismas entradas. Entre los dos cortes ordinarios del día 4 pasaron a septiembre el consumo privado y la inversión fija.
+
+| Transición | Libros Excel regenerados | Notas financieras regeneradas |
+|---|---|---|
+| 3 de diciembre al primer corte del día 4 | 21 de 21 por la nueva fecha de consulta impresa | 1 de 5, tasa objetivo, porque la observación del día 4 entró en la tabla y la gráfica |
+| 04:11 a 10:09 del día 4 | 3 de 21, consumo privado, inversión fija y el maestro | 0 de 5 |
+| Repetición del corte de las 10:09 | 0 de 21 | 0 de 5 |
+
+En cada edición se compararon los componentes de cada Excel con los publicados, incluidas 85 gráficas. Coincidieron salvo las marcas internas de tiempo. En Word se comprobó la igualdad de párrafos y tablas y la presencia de la gráfica. El PR de notas ya incluye la protección de lote integrada con #51. Los PR #50 y #52 ofrecen activación independiente en la tarea institucional, desactivada por defecto.
+
+[Primer corte ordinario](https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/actions/runs/47311145417) · [Segundo corte ordinario](https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/actions/runs/47370015896) · [CI de Excel, 768 pruebas aprobadas](https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/actions/runs/47422522369) · [CI de Word, 763 pruebas aprobadas](https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/actions/runs/47422544149).
