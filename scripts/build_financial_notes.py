@@ -201,28 +201,39 @@ def _generate(root, keys, *, selective):
 
 
 def preview(root, keys=None):
-    import fcntl
     root = Path(root).resolve()
     if root.is_relative_to(ROOT) or ROOT.is_relative_to(root):
         raise ValueError('La prueba requiere una copia separada del proyecto')
     outputs = [root / 'data/indicadores.json', root / 'data/notas/financieras.json',
-               root / '.notes-work', root / '.notas.lock']
+               root / '.notes-work', root / '.notes-work/.notas.lock']
     for key in (keys or KEYS):
         outputs.extend([root / f'downloads/indicadores/{key}/nota/{key}_nota.docx',
                         root / '.notes-work' / key])
     if any(not path.resolve().is_relative_to(root) for path in outputs):
         raise ValueError('Las salidas de la prueba deben pertenecer a la copia')
-    with (root / '.notas.lock').open('a') as lock:
+    run_selective(root, keys)
+
+
+def run_selective(root=ROOT, keys=None):
+    import fcntl
+    work_dir = root / '.notes-work'
+    work_dir.mkdir(exist_ok=True)
+    with (work_dir / '.notas.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         _generate(root, keys, selective=True)
+
 
 if __name__=='__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--key', action='append', choices=KEYS)
-    parser.add_argument('--prueba-selectiva', type=Path, metavar='COPIA',
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--selectiva', action='store_true', help='Reutilizar notas vigentes de la edición institucional')
+    mode.add_argument('--prueba-selectiva', type=Path, metavar='COPIA',
                         help='Reutilizar las notas válidas solo en una copia aislada del proyecto')
     args = parser.parse_args()
-    if args.prueba_selectiva:
+    if args.selectiva:
+        run_selective(ROOT, args.key)
+    elif args.prueba_selectiva:
         preview(args.prueba_selectiva, args.key)
     else:
         run(keys=args.key)

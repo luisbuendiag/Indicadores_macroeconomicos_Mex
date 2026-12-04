@@ -120,3 +120,22 @@ def test_selective_preview_rejects_project_and_linked_outputs(tmp_path):
     (tmp_path / "data").symlink_to(notes.ROOT / "data", target_is_directory=True)
     with pytest.raises(ValueError, match="pertenecer"):
         notes.preview(tmp_path)
+
+
+def test_production_selection_seeds_legacy_repairs_and_reverts(tmp_path, batch):
+    keys, _, state, docs = batch
+    (tmp_path / "plantilla.docx").write_bytes(b"plantilla")
+    with patch.object(notes.W, "render", return_value=(None, [1])) as render:
+        notes.run(tmp_path, keys)
+        assert not any("input_sha256" in r for r in json.loads(state.read_bytes()).values())
+        notes.run_selective(tmp_path, keys)
+        assert render.call_count == 4
+        notes.run_selective(tmp_path, keys)
+        assert render.call_count == 4
+        docs[0].unlink()
+        notes.run_selective(tmp_path, keys)
+        assert render.call_count == 5
+        notes.run(tmp_path, keys)
+        assert render.call_count == 7
+        assert docs[0].exists()
+        assert all("input_sha256" not in json.loads(state.read_bytes())[k] for k in keys)
