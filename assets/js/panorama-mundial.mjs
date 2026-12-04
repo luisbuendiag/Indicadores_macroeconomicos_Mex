@@ -53,15 +53,16 @@ class PanoramaMundial extends HTMLElement {
       document.head.append(css);
     }
     try {
-      const [edition, geo, agreements] = await Promise.all([
+      const [edition, geo, agreements, ied] = await Promise.all([
         get(new URL("edicion.json", editionBase)).then(r => r.json()),
         get(new URL("geo/mundo_110m.json", assets)).then(r => r.json()),
-        get(new URL("mundial/acuerdos.json", assets)).then(r => r.json()).catch(() => null)
+        get(new URL("mundial/acuerdos.json", assets)).then(r => r.json()).catch(() => null),
+        get(new URL("../../data/mundial_ied.json", import.meta.url)).then(r => r.json()).catch(() => null)
       ]);
       const comercio = await loadHistory(edition);
       if (!this.isConnected) return;
       this.countries = comercio.paises;
-      this.api = renderMundial(this, { comercio, descargas: downloadLinks(edition, this.countries) }, geo, agreements, {
+      this.api = renderMundial(this, { comercio, ied, descargas: downloadLinks(edition, this.countries) }, geo, agreements, {
         fotosUrl: new URL("mundial/fotos/creditos.json", assets),
         onRoute: iso => {
           this.country = iso;
