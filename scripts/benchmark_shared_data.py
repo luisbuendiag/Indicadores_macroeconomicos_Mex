@@ -2,107 +2,35 @@
 
 import argparse
 from collections import Counter
-from datetime import datetime, timedelta
-from http.client import HTTPException
 import json
 from pathlib import Path
 from time import perf_counter
 from unittest.mock import patch
 from urllib.parse import urlsplit
 from urllib import request
-from zoneinfo import ZoneInfo
 
 import build_data
 import pilot_shared_data
-from lib_freshness import latest_expected_business_date, load_calendar, period_to_ym
-from pilot_shared_data import DATA, HEALTH, SERIES_FIELDS, checked_at, load_release, simulate
-from sources.base import SourceResult
+from pilot_shared_data import DATA, SERIES_FIELDS, load_release
+import shared_banxico
 
-KEYS = ("TIPOCAMBIO", "REMESAS")
+KEYS = shared_banxico.KEYS
 LOG = Path("data/update_log.json")
 
 
-def shared_decisions(initial, selected, report, *, retrasar_fix, now):
-    if not selected:
-        return {}, {}
-    zone = ZoneInfo("America/Mexico_City")
-    started = (now or datetime.now(zone)).astimezone(zone)
-
-    def verify_time(receipt):
-        checked = checked_at(receipt["data_checked_at"]).astimezone(started.tzinfo)
-        if checked.date() != started.date():
-            raise ValueError("el comprobante corresponde a otro día de consulta")
-        if checked > started:
-            raise ValueError("el comprobante es posterior al inicio de la consulta")
-
-    try:
-        health = json.loads(Path(HEALTH).read_bytes())
-        if not isinstance(health, dict) or health.get("data_error") is not False:
-            raise ValueError("comprobante institucional inválido")
-        commercial, receipt = load_release(check_receipt=verify_time)
+def shared_source(initial, config, direct_fetch, report, *, retrasar_fix=False, now=None, direct_keys=()):
+    def load_for_test(**kwargs):
+        commercial, receipt = load_release(**kwargs)
         if retrasar_fix:
             fix = commercial["indicators"]["TIPOCAMBIO"]
             local_cut = initial["indicators"]["TIPOCAMBIO"]["last_observation"]
             fix["observations"] = [row for row in fix["observations"] if row["period"] < local_cut]
             fix["last_observation"] = fix["observations"][-1]["period"]
             report["atraso_simulado"] = "TIPOCAMBIO"
-        decisions = simulate(initial, commercial, health["data_checked_at"], receipt["data_checked_at"], keys=selected)
-        # La tolerancia de frescura en pantalla no garantiza que Banxico siga sin publicar.
-        fix = decisions.get("TIPOCAMBIO")
-        expected_day = latest_expected_business_date(started, tolerance=timedelta(0)).isoformat()
-        if fix and fix["decision"] != "conservar" and fix["corte"] < expected_day:
-            decisions["TIPOCAMBIO"] = {"decision": "conservar", "corte": fix["corte"],
-                                       "motivo": "FIX atrasado para la ventana de consulta de Banxico"}
-        remittances = decisions.get("REMESAS")
-        if remittances and remittances["decision"] in ("adoptar", "equivalente"):
-            due = [row for row in load_calendar() if row.get("clave") == "REMESAS"
-                   and row.get("usar_para_frescura", True)
-                   and row.get("fecha_iso") and row["fecha_iso"] <= started.date().isoformat()]
-            newest = max(due, key=lambda row: row["fecha_iso"], default={})
-            expected = period_to_ym(newest.get("periodo_referencia"))
-            cut = commercial["indicators"]["REMESAS"]["last_observation"]
-            reported = period_to_ym(cut)
-            if not expected or not reported or reported < expected:
-                decisions["REMESAS"] = {"decision": "conservar", "corte": cut,
-                                       "motivo": "la captura no acredita el periodo de remesas exigible"}
-        report.update(release_id=receipt["release_id"], captura_consultada=receipt["data_checked_at"])
-    except (OSError, HTTPException, IndexError, KeyError, ValueError, TypeError):
-        return {}, {key: {"decision": "conservar", "motivo": "captura no acreditada"} for key in selected}
-    return commercial, decisions
+        return commercial, receipt
 
-
-def shared_source(initial, config, direct_fetch, report, *, retrasar_fix=False, now=None, direct_keys=()):
-    """Selecciona la ruta para cada serie de la copia de QA."""
-    selected = tuple(key for key in KEYS if key not in direct_keys)
-    commercial, decisions = shared_decisions(initial, selected, report, retrasar_fix=retrasar_fix, now=now)
-    for key in direct_keys:
-        decisions[key] = {"decision": "directo", "motivo": "reversión solicitada"}
-    report["decisiones"] = decisions
-    report["rutas"] = {}
-    report["pendientes"] = []
-    result = {}
-    fallback = {}
-    for key in KEYS:
-        if decisions[key]["decision"] not in ("adoptar", "equivalente"):
-            fallback[key] = config["banxico"][key]
-            continue
-        indicator = commercial["indicators"][key]
-        result[key] = {field: indicator[field] for field in SERIES_FIELDS[key]}
-        result[key].update(last_observation=indicator["last_observation"],
-                           fecha_ultima_observacion=indicator["last_observation"])
-        report["rutas"][key] = "captura compartida"
-
-    if not fallback:
-        return SourceResult(True, result)
-    direct = direct_fetch({**config, "banxico": fallback})
-    for key in fallback:
-        if direct.ok and key in direct.data:
-            result[key] = direct.data[key]
-            report["rutas"][key] = "Banxico directo"
-        else:
-            report["rutas"][key] = "última edición institucional"
-            report["pendientes"].append(key)
-    return SourceResult(bool(result), result, direct.warnings)
+    return shared_banxico.fetch(initial, config, direct_fetch, report, now=now, loader=load_for_test,
+                               enabled=set(KEYS) - set(direct_keys))
 
 
 def measure(mode, *, retrasar_fix=False, direct_keys=()):

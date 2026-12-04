@@ -7,6 +7,7 @@ on:
       - 'scripts/qa_shared_pibt.py'
       - 'scripts/qa/contar_consultas.py'
       - 'scripts/shared_pibt.py'
+      - 'scripts/shared_banxico.py'
       - 'scripts/build_data.py'
       - 'tests/test_shared_pibt.py'
 
@@ -63,6 +64,11 @@ jobs:
           if len({record["historico_sha256"] for record in records.values()}) != 1:
               raise SystemExit("Los historiales de PIBT difieren")
           direct, shared = records["directo"], records["compartido"]
+          for record in records.values():
+              if record["historicos_financieros"] != direct["historicos_financieros"]:
+                  raise SystemExit("FIX o remesas difieren de la corrida oficial completa")
+          if shared["compartido"] and shared["solicitudes_urllib"].get("captura_compartida") != 3:
+              raise SystemExit("La ruta compartida debe descargar una sola vez el recibo y sus dos archivos")
           if shared["compartido"]:
               late = records["atrasado"]["captura_verificada"] or {}
               edition = shared["captura_verificada"] or {}

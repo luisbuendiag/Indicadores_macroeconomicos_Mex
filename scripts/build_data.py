@@ -29,6 +29,7 @@ import lib_kpicfg
 import lib_metrics
 import lib_notas
 import shared_pibt
+import shared_banxico
 from ioae_comparison import align_igae_observed
 from pilot_queries import PILOT_KEYS, pilot_selection
 from sources import (banxico, banxico_policy, banxico_sie, ied, inegi,
@@ -1244,9 +1245,7 @@ def compute_sic_metrics(payload: dict) -> list[str]:
     ind = payload["indicators"].get("SIC")
     if not ind:
         return changes
-    obs = ind.get("observations", [])
-    if not obs:
-        return changes
+    obs = ind.get("observations") or []
 
     def _headline_missing(o: dict) -> bool:
         vals = o.get("values", [])
@@ -1264,16 +1263,14 @@ def compute_sic_metrics(payload: dict) -> list[str]:
             f"SIC: {trimmed} periodo(s) finales sin cifra de los indicadores compuestos; "
             "se conservan sólo dentro del periodo de referencia del boletín oficial"
         )
-    # El periodo de referencia oficial del boletín es el del Indicador
-    # Coincidente; el Adelantado puede ir un mes adelante. `last_observation`
-    # usa el último mes con cifra del Coincidente para que la frescura compare
-    # contra el calendario oficial sin señalar un adelanto espurio.
-    last_coinc = next(
-        (o for o in reversed(obs) if (o.get("values") or [None])[0] is not None),
-        obs[-1] if obs else None,
+    # El Coincidente fecha la ficha y el manifiesto. El Adelantado conserva
+    # su propio mes en las observaciones, incluso si llega antes.
+    periodo_coincidente = next(
+        (o["period"] for o in reversed(obs) if o.get("values") and o["values"][0] is not None),
+        None,
     )
-    if last_coinc:
-        ind["last_observation"] = last_coinc["period"]
+    ind["last_observation"] = periodo_coincidente
+    ind["periodo_referencia"] = periodo_coincidente
     return changes
 
 
@@ -1284,6 +1281,7 @@ def run(
     pilot_keys=None,
     bulletin_archive: Path | None = None,
     reuse_pibt: bool = False,
+    shared_banxico_keys=(),
 ) -> int:
     log = {"started_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "mode": "offline" if offline else "online",
@@ -1301,11 +1299,24 @@ def run(
         config = {**config, "banxico": {key: config["banxico"][key] for key in sorted(selected)}}
     prev_obs = {k: v.get("last_observation") for k, v in payload.get("indicators", {}).items()}
 
+    if set(shared_banxico_keys) - set(shared_banxico.KEYS) or (shared_banxico_keys and offline):
+        raise ValueError("La selección de Banxico requiere series compatibles y una consulta en línea")
+    run_started = datetime.fromisoformat(log["started_at"])
+    release = None
+
+    def read_release(*, check_receipt):
+        nonlocal release
+        if release is None:
+            release = shared_pibt.load_release(check_receipt=check_receipt)
+        else:
+            check_receipt(release[1])
+        return release
+
     pibt_source = None
     if reuse_pibt:
         if offline or selected is not None:
             raise ValueError("La base compartida se prueba únicamente en una corrida institucional completa")
-        pibt_source, provenance = shared_pibt.choose(payload, lib_freshness.load_calendar())
+        pibt_source, provenance = shared_pibt.choose(payload, lib_freshness.load_calendar(), now=run_started, loader=read_release)
         log["shared_pibt"] = {"used": pibt_source is not None, "provenance": provenance}
         if pibt_source is not None:
             payload["indicators"]["PIBSEC"]["observations"] = pibt_source["observations"]
@@ -1351,7 +1362,14 @@ def run(
         for name, mod in sources:
             log["network_calls"] = True
             try:
-                if mod is inegi_bulletin:
+                if mod is banxico and shared_banxico_keys:
+                    tracing = log["shared_banxico"] = {}
+                    res = shared_banxico.fetch(payload, config, banxico.fetch, tracing,
+                                               enabled=shared_banxico_keys, now=run_started, loader=read_release)
+                    for key in tracing["pendientes"]:
+                        log.setdefault("isolated_failures", {})[key] = {
+                            "phase": "data", "reason": "Sin consulta válida de Banxico. Se conservó la edición anterior."}
+                elif mod is inegi_bulletin:
                     res = mod.fetch(config, **bulletin_options)
                 else:
                     res = mod.fetch(config)
@@ -1399,6 +1417,8 @@ def run(
                             "dato_nuevo": nueva is not None and nueva != prev_obs.get(key),
                             "resultado": "consulta válida",
                         }
+                    if name == "banxico" and log.get("shared_banxico", {}).get("rutas", {}).get(key) == "captura compartida":
+                        consulta.update(procedencia="captura compartida", release_id=log["shared_banxico"]["release_id"])
                     log["consultas"].append(consulta)
                     log["changes"].append(
                         f"{name}: actualizado {key} (última obs {consulta['ultima_observacion']}"
@@ -1590,8 +1610,16 @@ def apply_freshness_and_meta(payload: dict, log: dict, as_of: date | None = None
                 motivo += f" Nota: {col_label or f'componente {col_idx}'} del último periodo está pendiente de publicación ({q.get('reason', 'sin detalle')})."
         ind["motivo_frescura"] = motivo
         ind["url_fuente_oficial"] = ind.get("fuente", {}).get("link") or info.get("url_boletin")
-        ind["url_boletin_oficial"] = ind.get("url_boletin_oficial") or info.get("url_boletin") or ind.get("fuente", {}).get("link")
-        ind["fecha_publicacion"] = ind.get("fecha_publicacion") or info["fecha_publicacion_oficial"]
+        if key == "REMESAS":
+            boletin = info.get("url_boletin") or ""
+            ind["fecha_publicacion"] = info["fecha_publicacion_oficial"]
+            ind["url_boletin_oficial"] = (
+                boletin if boletin.split("?", 1)[0].lower().endswith(".pdf")
+                else ind["url_fuente_oficial"]
+            )
+        else:
+            ind["url_boletin_oficial"] = ind.get("url_boletin_oficial") or info.get("url_boletin") or ind.get("fuente", {}).get("link")
+            ind["fecha_publicacion"] = ind.get("fecha_publicacion") or info["fecha_publicacion_oficial"]
 
         # Descubrimiento automático del boletín oficial en el sitio de prensa del INEGI
         # cuando aún no se tiene una URL directa a un PDF de boletín.
@@ -1687,10 +1715,12 @@ def main():
                     help="Reuse validated historical IOAE and EOPIBT readings in this directory.")
     ap.add_argument("--shared-pibt", action="store_true",
                     help="Probar el histórico equivalente de MacroMéxico durante una corrida completa")
+    ap.add_argument("--shared-banxico", choices=shared_banxico.KEYS, action="append", default=[],
+                    help="Serie que puede usar la captura verificada. Las otras se consultan directamente.")
     args = ap.parse_args()
     raise SystemExit(run(offline=args.offline, defer_product_validation=args.defer_product_validation,
                          pilot_keys=args.pilot_key, bulletin_archive=args.bulletin_archive,
-                         reuse_pibt=args.shared_pibt))
+                         reuse_pibt=args.shared_pibt, shared_banxico_keys=args.shared_banxico))
 
 
 if __name__ == "__main__":

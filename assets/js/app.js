@@ -314,7 +314,12 @@ function renderNav() {
   // N-040: Panorama Estatal va antes del Calendario (aprobado por el usuario el 24-nov-2026).
   const estatalTab = () => el("button", { class: "tab", role: "tab", id: "tab-estatal", "aria-selected": String(/^estatal/.test(state.active)), "aria-controls": "view-estatal", onclick: () => setView("estatal") }, "Panorama Estatal");
   VIEWS.filter((v) => v.type === "home" || v.type === "page").forEach((v) => {
-    if (v.id === "calendario") row.append(estatalTab());
+    if (v.id === "calendario") {
+      row.append(estatalTab());
+      if (state.worldEdition?.socios_con_ficha) {
+        row.append(el("button", { class: "tab", role: "tab", id: "tab-mundial", onclick: () => setView("mundial") }, "Panorama Mundial"));
+      }
+    }
     const btn = el("button", { class: "tab", role: "tab", id: `tab-${v.id}`, "aria-selected": String(v.id === state.active), "aria-controls": `view-${v.id}`, onclick: () => setView(v.id) }, v.label);
     row.append(btn);
   });
@@ -325,16 +330,25 @@ function renderNav() {
 function setView(id) {
   if(id === "entorno") id="banxico";
   state.active = id;
+  const mundial = /^mundial(?:-([A-Z]{3}|SIE-SE[0-9]+))?$/.exec(id);
+  if (mundial) {
+    const host = document.getElementById("world-map-host");
+    if (!host.firstChild) {
+      host.append(el("panorama-mundial", {}, el("a", { href: "downloads/mundial/index.html" }, "Consultar socios y descargas")));
+      import("./panorama-mundial.mjs").catch(() => {});
+    }
+    host.firstChild.setAttribute("socio", mundial[1] || "");
+  }
   // N-040: Panorama Estatal (#estatal y #estatal-14), con su pestaña en la navegación.
   const estatalMatch = /^estatal(?:-(\d\d))?$/.exec(id);
   if (estatalMatch) ensureEstatal(estatalMatch[1] || null);
-  const section=estatalMatch ? "estatal" : sourceView(id);
+  const section=mundial ? "mundial" : estatalMatch ? "estatal" : sourceView(id);
   document.querySelectorAll(".tab").forEach(t=>{
     const selected=t.id === `tab-${section}`;
     t.setAttribute("aria-selected",String(selected));
-    t.setAttribute("aria-controls",selected ? `view-${id}` : `view-${t.id.slice(4)}`);
+    t.setAttribute("aria-controls",selected ? `view-${mundial ? "mundial" : id}` : `view-${t.id.slice(4)}`);
   });
-  const viewId = estatalMatch ? "estatal" : id;
+  const viewId = mundial ? "mundial" : estatalMatch ? "estatal" : id;
   document.querySelectorAll(".view").forEach((s) => s.classList.toggle("active", s.id === `view-${viewId}`));
   document.body.setAttribute("data-view", id);
   if (`#${id}` !== window.location.hash) { try { history.replaceState(null, "", `#${id}`); } catch (e) { /* file:// */ } }
@@ -345,7 +359,7 @@ function setView(id) {
   });
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
-const validView = (id) => VIEWS.some((v) => v.id === id) || /^estatal(-\d\d)?$/.test(id);
+const validView = (id) => /^mundial(?:-(?:[A-Z]{3}|SIE-SE[0-9]+))?$/.test(id) || VIEWS.some((v) => v.id === id) || /^estatal(-\d\d)?$/.test(id);
 
 // ---------------- Panorama Estatal (N-040) ----------------
 // Se carga solo al abrir la vista: módulo, datos de los 32 estados y geometría.
@@ -2122,6 +2136,9 @@ function buildViewShells() {
   const host = $("#sections");
   host.innerHTML = "";
   VIEWS.forEach((v) => host.append(el("section", { class: `view${v.id === state.active ? " active" : ""}`, id: `view-${v.id}`, role: "tabpanel", "aria-labelledby": `tab-${sourceView(v.id)}` })));
+  host.append(el("section", { class: "view", id: "view-mundial", role: "tabpanel", "aria-labelledby": "tab-mundial" },
+    el("h2", {}, "Panorama Mundial"), el("div", { id: "world-map-host" }),
+    el("a", { href: "downloads/mundial/base_mundial.xlsx" }, "Descargar base histórica completa")));
   host.append(el("section", { class: "view", id: "view-estatal", role: "tabpanel", "aria-label": "Panorama Estatal" }));
 }
 
@@ -2165,6 +2182,7 @@ async function init() {
   try {
     state.data = await loadJSON("data/indicadores.json");
     [state.health, state.updatePolicy, state.revisiones] = await Promise.all([loadJSON("data/update_health.json", true), loadJSON("config/update_policy.json", true), loadJSON("data/revisiones.json", true)]);
+    state.worldEdition = await loadJSON("downloads/mundial/edicion.json", true);
     state.iedStates = await loadJSON("data/ied_estatal.json", true);
     state.manifest = await loadJSON("data/manifest.json", true);
     state.noticias = await loadJSON("data/noticias.json", true);

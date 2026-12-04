@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/qa-base-compartida.yml'
       - 'scripts/benchmark_shared_data.py'
+      - 'scripts/shared_banxico.py'
       - 'scripts/benchmark_shared_pibt.py'
 
 permissions:

@@ -10,6 +10,8 @@ from unittest.mock import patch
 
 import build_data
 import shared_pibt
+import shared_banxico
+from pilot_shared_data import SERIES_FIELDS
 from qa.contar_consultas import install_counter
 
 
@@ -35,8 +37,10 @@ def main():
     counts = install_counter(json.loads(build_data.CONFIG.read_bytes()))
     started_at = datetime.now(shared_pibt.ZONE)
     start = perf_counter()
+    use_shared = args.mode != "directo"
     with patch.object(shared_pibt, "load_release", observe_release):
-        result = build_data.run(reuse_pibt=args.mode != "directo")
+        result = build_data.run(reuse_pibt=use_shared, shared_banxico_keys=shared_banxico.KEYS if use_shared else ())
+
     elapsed = round(perf_counter() - start, 3)
     if result:
         raise SystemExit(result)
@@ -48,6 +52,11 @@ def main():
     report = {
         "modo": args.mode,
         "captura_verificada": observed or None,
+        "rutas_banxico": log.get("shared_banxico", {}).get("rutas", {}),
+        "release_banxico": log.get("shared_banxico", {}).get("release_id"),
+        "historicos_financieros": {key: hashlib.sha256(json.dumps(
+            {field: data[key][field] for field in SERIES_FIELDS[key]}, sort_keys=True, separators=(",", ":")
+        ).encode()).hexdigest() for key in shared_banxico.KEYS},
         "inicio_cdmx": started_at.isoformat(),
         "solicitudes_urllib": dict(sorted(counts.items())),
         "procedencia": log.get("shared_pibt", {}).get("provenance"),
@@ -62,8 +71,16 @@ def main():
     print(json.dumps(report, ensure_ascii=False, indent=2))
     Path("qa-pibt.json").write_text(json.dumps(report) + "\n", encoding="utf-8")
     morning = report["procedencia"] == "INEGI directo: el piloto de PIBT requiere una captura del mediodía"
-    if morning and counts["captura_compartida"]:
-        raise SystemExit("El respaldo matutino descargó la captura compartida")
+    if use_shared:
+        routes = report["rutas_banxico"]
+        for key in shared_banxico.KEYS:
+            expected = 0 if routes.get(key) == "captura compartida" else 1
+            if routes.get(key) not in ("captura compartida", "Banxico directo") or counts["Banxico." + key] != expected:
+                raise SystemExit(f"No coincide el tráfico observado con la ruta de {key}")
+        if any(routes.get(key) != "Banxico directo" for key in ("TASA", "RESERVAS")):
+            raise SystemExit("Tasa objetivo y reservas deben conservar su conector oficial")
+        if report["compartido"] and report["release_banxico"] != report["procedencia"]:
+            raise SystemExit("Los indicadores compartidos corresponden a ediciones distintas")
     exclusive = counts["INEGI.PIBT_exclusiva"]
     if report["compartido"] and exclusive:
         raise SystemExit("La captura aceptada todavía consultó series exclusivas de PIBT")

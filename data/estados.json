@@ -1,7 +1,7 @@
 {
   "version": 1,
   "estado": "oficial",
-  "actualizado": "2026-11-27T23:05:15+00:00",
+  "actualizado": "2026-12-03T16:30:51+00:00",
   "indicadores": [
     {
       "clave": "ITAEE",
@@ -102,6 +102,30 @@
       "escala": "secuencial",
       "lugar_por": "monto",
       "estatus": "oficial"
+    },
+    {
+      "clave": "INPC",
+      "sigla": "INPC",
+      "nombre": "Inflación anual (INPC)",
+      "fuente": "INEGI (INPC)",
+      "url": "https://www.inegi.org.mx/app/indicesdepreciosv2/Estructura.aspx?idEstructura=112001700070",
+      "url_fuente": "https://www.inegi.org.mx/app/indicesdepreciosv2/Estructura.aspx?idEstructura=112001700070",
+      "periodo": "2026-10",
+      "medida": "Variación anual (%) · desagregación informativa por entidad federativa",
+      "formato": "pct",
+      "escala": "secuencial",
+      "lugar_por": "no_aplica",
+      "estatus": "oficial",
+      "publicado_en": "2026-11-09",
+      "boletin_mensual": {
+        "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/inpc/inpc_2q2026_11.pdf",
+        "sha256": "7e7991be791fb3c78c1df5ad29ffe02379f2a5dca8a0b6913d4429715e9e8c50",
+        "numero": "684/26",
+        "publicado_en": "2026-11-09",
+        "cotejo": "Nivel y tasas nacionales iguales en el CSV, el boletín mensual y la ficha del sitio."
+      },
+      "base_indice": "2Q julio 2018 = 100",
+      "aviso": "Los datos por entidad son informativos y no se agregan para calcular el nacional."
     }
   ],
   "nacional": {
@@ -309,8 +333,8 @@
       }
     },
     "REMESAS": {
-      "valor": 16385.110953,
-      "var": 0.2632125933652141,
+      "valor": 16407.727789,
+      "var": 0.4016087655096756,
       "serie": [
         [
           "1T-2003",
@@ -690,9 +714,20 @@
         ],
         [
           "3T-2026",
-          16385.110953
+          16407.727789
         ]
       ]
+    },
+    "INPC": {
+      "valor": 3.75,
+      "variacion_mensual": 0.65,
+      "nivel_indice": 147.026,
+      "nivel_mes_anterior": 146.075,
+      "nivel_anio_anterior": 141.708,
+      "serie": "865586",
+      "url": "https://www.inegi.org.mx/app/indicesdepreciosv2/Estructura.aspx?idEstructura=112001700030",
+      "publicado_en": "2026-11-09",
+      "sha256_csv": "ad449095ba1a1a4d3b28b6f9db4257fb29c5dda181467d0bbb8585ad10f3e978"
     }
   },
   "entidades": [
@@ -916,8 +951,8 @@
           "lugar": 16
         },
         "REMESAS": {
-          "valor": 246.059489,
-          "var": -0.0751813382772748,
+          "valor": 246.398761,
+          "var": 0.062597103898554,
           "serie": [
             [
               "1T-2003",
@@ -1297,11 +1332,22 @@
             ],
             [
               "3T-2026",
-              246.059489
+              246.398761
             ]
           ],
-          "part": 1.5017261079635733,
+          "part": 1.5017238472543994,
           "lugar": 21
+        },
+        "INPC": {
+          "valor": 3.17,
+          "variacion_mensual": 0.35,
+          "nivel_indice": 147.319,
+          "nivel_mes_anterior": 146.8,
+          "nivel_anio_anterior": 142.792,
+          "serie": "894950",
+          "url": "https://www.inegi.org.mx/app/indicesdepreciosv2/Estructura.aspx?idEstructura=1120017000700010",
+          "publicado_en": "2026-11-09",
+          "sha256_csv": "94cd8b4037184c119111dddf51ec8c687b368d243344c98baed52985b34eaa99"
         }
       }
     },
@@ -1525,8 +1571,8 @@
           "lugar": 10
         },
         "REMESAS": {
-          "valor": 463.146223,
-          "var": -10.46865801408411,
+          "valor": 463.794073,
+          "var": -10.343421367372695,
           "serie": [
             [
               "1T-2003",
@@ -1906,11 +1952,22 @@
             ],
             [
               "3T-2026",
-              463.146223
+              463.794073
             ]
           ],
-          "part": 2.8266285430017257,
+          "part": 2.8266806895159178,
           "lugar": 14
+        },
+        "INPC": {
+          "valor": 2.57,
+          "variacion_mensual": 0.54,
+          "nivel_indice": 146.048,
+          "nivel_mes_anterior": 145.27,
+          "nivel_anio_anterior": 142.382,
+          "serie": "895380",
+          "url": "https://www.inegi.org.mx/app/indicesdepreciosv2/Estructura.aspx?idEstructura=1120017000700020",
+          "publicado_en": "2026-11-09",
+          "sha256_csv": "94cd8b4037184c119111dddf51ec8c687b368d243344c98baed52985b34eaa99"
         }
       }
     },
@@ -2134,8 +2191,8 @@
           "lugar": 16
         },
         "REMESAS": {
-          "valor": 38.724872,
-          "var": -0.006938211623408463,
+          "valor": 38.778116,
+          "var": 0.1305452791382944,
           "serie": [
             [
               "1T-2003",
@@ -2515,11 +2572,22 @@
             ],
             [
               "3T-2026",
-              38.724872
+              38.778116
             ]
           ],
-          "part": 0.2363418356523838,
+          "part": 0.23634056158584893,
           "lugar": 32
+        },
+        "INPC": {
+          "valor": 3.16,
+          "variacion_mensual": 1.17,
+          "nivel_indice": 139.899,
+          "nivel_mes_anterior": 138.28,
+          "nivel_anio_anterior": 135.615,
+          "serie": "895810",
+          "url": "https://www.inegi.org.mx/app/indicesdepreciosv2/Estructura.aspx?idEstructura=1120017000700030",
+          "publicado_en": "2026-11-09",
+          "sha256_csv": "94cd8b4037184c119111dddf51ec8c687b368d243344c98baed52985b34eaa99"
         }
       }
     },
@@ -2743,8 +2811,8 @@
           "lugar": 16
         },
         "REMESAS": {
-          "valor": 48.209749,
-          "var": -0.37568749089458287,
+          "valor": 48.276177,
+          "var": -0.2384155911517749,
           "serie": [
             [
               "1T-2003",
@@ -3124,11 +3192,22 @@
             ],
             [
               "3T-2026",
-              48.209749
+              48.276177
             ]
           ],
-          "part": 0.2942290054567689,
+          "part": 0.2942282906007565,
           "lugar": 31
+        },
+        "INPC": {
+          "valor": 3.88,
+          "variacion_mensual": 1.2,
+          "nivel_indice": 152.837,
+          "nivel_mes_anterior": 151.023,
+          "nivel_anio_anterior": 147.128,
+          "serie": "896240",
+          "url": "https://www.inegi.org.mx/app/indicesdepreciosv2/Estructura.aspx?idEstructura=1120017000700040",
+          "publicado_en": "2026-11-09",
+          "sha256_csv": "94cd8b4037184c119111dddf51ec8c687b368d243344c98baed52985b34eaa99"
         }
       }
     },
@@ -3352,8 +3431,8 @@
           "lugar": 9
         },
         "REMESAS": {
-          "valor": 215.933816,
-          "var": -3.0729314755331583,
+          "valor": 216.229426,
+          "var": -2.9402398422481046,
           "serie": [
             [
               "1T-2003",
@@ -3733,11 +3812,22 @@
             ],
             [
               "3T-2026",
-              215.933816
+              216.229426
             ]
           ],
-          "part": 1.3178660591276865,
+          "part": 1.3178511295449673,
           "lugar": 22
+        },
+        "INPC": {
+          "valor": 3.43,
+          "variacion_mensual": 1.21,
+          "nivel_indice": 148.003,
+          "nivel_mes_anterior": 146.23,
+          "nivel_anio_anterior": 143.095,
+          "serie": "896670",
+          "url": "https://www.inegi.org.mx/app/indicesdepreciosv2/Estructura.aspx?idEstructura=1120017000700050",
+          "publicado_en": "2026-11-09",
+          "sha256_csv": "94cd8b4037184c119111dddf51ec8c687b368d243344c98baed52985b34eaa99"
         }
       }
     },
@@ -3961,8 +4051,8 @@
           "lugar": 29
         },
         "REMESAS": {
-          "valor": 100.832958,
-          "var": -6.081244074888126,
+          "valor": 100.973187,
+          "var": -5.9506306972202605,
           "serie": [
             [
               "1T-2003",
@@ -4342,11 +4432,22 @@
             ],
             [
               "3T-2026",
-              100.832958
+              100.973187
             ]
           ],
-          "part": 0.6153938065432397,
+          "part": 0.6154001839772965,
           "lugar": 29
+        },
+        "INPC": {
+          "valor": 4.79,
+          "variacion_mensual": 0.98,
+          "nivel_indice": 149.993,
+          "nivel_mes_anterior": 148.539,
+          "nivel_anio_anterior": 143.142,
+          "serie": "897100",
+          "url": "https://www.inegi.org.mx/app/indicesdepreciosv2/Estructura.aspx?idEstructura=1120017000700060",
+          "publicado_en": "2026-11-09",
+          "sha256_csv": "94cd8b4037184c119111dddf51ec8c687b368d243344c98baed52985b34eaa99"
         }
       }
     },
@@ -4570,8 +4671,8 @@
           "lugar": 23
         },
         "REMESAS": {
-          "valor": 1089.143746,
-          "var": -2.022990690254156,
+          "valor": 1090.638831,
+          "var": -1.8884960861196287,
           "serie": [
             [
               "1T-2003",
@@ -4951,11 +5052,22 @@
             ],
             [
               "3T-2026",
-              1089.143746
+              1090.638831
             ]
           ],
-          "part": 6.647155146670431,
+          "part": 6.647104614516956,
           "lugar": 4
+        },
+        "INPC": {
+          "valor": 3.47,
+          "variacion_mensual": 0.58,
+          "nivel_indice": 149.394,
+          "nivel_mes_anterior": 148.539,
+          "nivel_anio_anterior": 144.39,
+          "serie": "897530",
+          "url": "https://www.inegi.org.mx/app/indicesdepreciosv2/Estructura.aspx?idEstructura=1120017000700070",
+          "publicado_en": "2026-11-09",
+          "sha256_csv": "94cd8b4037184c119111dddf51ec8c687b368d243344c98baed52985b34eaa99"
         }
       }
     },
@@ -5179,8 +5291,8 @@
           "lugar": 20
         },
         "REMESAS": {
-          "valor": 354.165802,
-          "var": -0.5691916250489926,
+          "valor": 354.652263,
+          "var": -0.4326194032259201,
           "serie": [
             [
               "1T-2003",
@@ -5560,11 +5672,22 @@
             ],
             [
               "3T-2026",
-              354.165802
+              354.652263
             ]
           ],
-          "part": 2.161509940432565,
+          "part": 2.1614952878348244,
           "lugar": 15
+        },
+        "INPC": {
+          "valor": 3.0,
+          "variacion_mensual": 0.28,
+          "nivel_indice": 145.162,
+          "nivel_mes_anterior": 144.755,
+          "nivel_anio_anterior": 140.93,
+          "serie": "897960",
+          "url": "https://www.inegi.org.mx/app/indicesdepreciosv2/Estructura.aspx?idEstructura=1120017000700080",
+          "publicado_en": "2026-11-09",
+          "sha256_csv": "94cd8b4037184c119111dddf51ec8c687b368d243344c98baed52985b34eaa99"
         }
       }
     },
@@ -5788,8 +5911,8 @@
           "lugar": 1
         },
         "REMESAS": {
-          "valor": 1053.892914,
-          "var": 9.469000956307848,
+          "valor": 1055.301233,
+          "var": 9.615284579539217,
           "serie": [
             [
               "1T-2003",
@@ -6169,11 +6292,22 @@
             ],
             [
               "3T-2026",
-              1053.892914
+              1055.301233
             ]
           ],
-          "part": 6.432015730763419,
+          "part": 6.43173294054458,
           "lugar": 5
+        },
+        "INPC": {
+          "valor": 4.02,
+          "variacion_mensual": 0.57,
+          "nivel_indice": 144.078,
+          "nivel_mes_anterior": 143.264,
+          "nivel_anio_anterior": 138.514,
+          "serie": "898390",
+          "url": "https://www.inegi.org.mx/app/indicesdepreciosv2/Estructura.aspx?idEstructura=1120017000700090",
+          "publicado_en": "2026-11-09",
+          "sha256_csv": "94cd8b4037184c119111dddf51ec8c687b368d243344c98baed52985b34eaa99"
         }
       }
     },
@@ -6397,8 +6531,8 @@
           "lugar": 4
         },
         "REMESAS": {
-          "valor": 346.585055,
-          "var": -2.468906852680941,
+          "valor": 347.063272,
+          "var": -2.3343337483339277,
           "serie": [
             [
               "1T-2003",
@@ -6778,11 +6912,22 @@
             ],
             [
               "3T-2026",
-              346.585055
+              347.063272
             ]
           ],
-          "part": 2.1152438698411298,
+          "part": 2.1152427469736343,
           "lugar": 16
+        },
+        "INPC": {
+          "valor": 3.69,
+          "variacion_mensual": 0.7,
+          "nivel_indice": 150.705,
+          "nivel_mes_anterior": 149.65,
+          "nivel_anio_anterior": 145.348,
+          "serie": "898820",
+          "url": "https://www.inegi.org.mx/app/indicesdepreciosv2/Estructura.aspx?idEstructura=1120017000700100",
+          "publicado_en": "2026-11-09",
+          "sha256_csv": "94cd8b4037184c119111dddf51ec8c687b368d243344c98baed52985b34eaa99"
         }
       }
     },
@@ -7006,8 +7151,8 @@
           "lugar": 5
         },
         "REMESAS": {
-          "valor": 1486.387951,
-          "var": 1.2671358843591385,
+          "valor": 1488.437812,
+          "var": 1.4067922589223292,
           "serie": [
             [
               "1T-2003",
@@ -7387,11 +7532,22 @@
             ],
             [
               "3T-2026",
-              1486.387951
+              1488.437812
             ]
           ],
-          "part": 9.07157696559786,
+          "part": 9.071565735006113,
           "lugar": 1
+        },
+        "INPC": {
+          "valor": 3.14,
+          "variacion_mensual": 0.4,
+          "nivel_indice": 144.329,
+          "nivel_mes_anterior": 143.752,
+          "nivel_anio_anterior": 139.931,
+          "serie": "899250",
+          "url": "https://www.inegi.org.mx/app/indicesdepreciosv2/Estructura.aspx?idEstructura=1120017000700110",
+          "publicado_en": "2026-11-09",
+          "sha256_csv": "94cd8b4037184c119111dddf51ec8c687b368d243344c98baed52985b34eaa99"
         }
       }
     },
@@ -7615,8 +7771,8 @@
           "lugar": 32
         },
         "REMESAS": {
-          "valor": 877.933631,
-          "var": 0.21009538941643147,
+          "valor": 879.150743,
+          "var": 0.3490203665592606,
           "serie": [
             [
               "1T-2003",
@@ -7996,11 +8152,22 @@
             ],
             [
               "3T-2026",
-              877.933631
+              879.150743
             ]
           ],
-          "part": 5.358118315575132,
+          "part": 5.358150466083406,
           "lugar": 9
+        },
+        "INPC": {
+          "valor": 3.22,
+          "variacion_mensual": 0.73,
+          "nivel_indice": 147.536,
+          "nivel_mes_anterior": 146.474,
+          "nivel_anio_anterior": 142.94,
+          "serie": "899680",
+          "url": "https://www.inegi.org.mx/app/indicesdepreciosv2/Estructura.aspx?idEstructura=1120017000700120",
+          "publicado_en": "2026-11-09",
+          "sha256_csv": "94cd8b4037184c119111dddf51ec8c687b368d243344c98baed52985b34eaa99"
         }
       }
     },
@@ -8224,8 +8391,8 @@
           "lugar": 23
         },
         "REMESAS": {
-          "valor": 472.386921,
-          "var": -1.7901500601984477,
+          "valor": 473.036576,
+          "var": -1.6550859480770064,
           "serie": [
             [
               "1T-2003",
@@ -8605,11 +8772,22 @@
             ],
             [
               "3T-2026",
-              472.386921
+              473.036576
             ]
           ],
-          "part": 2.8830254635139303,
+          "part": 2.8830108719693124,
           "lugar": 13
+        },
+        "INPC": {
+          "valor": 3.59,
+          "variacion_mensual": 0.56,
+          "nivel_indice": 147.052,
+          "nivel_mes_anterior": 146.235,
+          "nivel_anio_anterior": 141.959,
+          "serie": "900110",
+          "url": "https://www.inegi.org.mx/app/indicesdepreciosv2/Estructura.aspx?idEstructura=1120017000700130",
+          "publicado_en": "2026-11-09",
+          "sha256_csv": "94cd8b4037184c119111dddf51ec8c687b368d243344c98baed52985b34eaa99"
         }
       }
     },
@@ -8833,8 +9011,8 @@
           "lugar": 20
         },
         "REMESAS": {
-          "valor": 1310.064456,
-          "var": -0.7702606008928803,
+          "valor": 1311.886165,
+          "var": -0.6322767723086598,
           "serie": [
             [
               "1T-2003",
@@ -9214,11 +9392,22 @@
             ],
             [
               "3T-2026",
-              1310.064456
+              1311.886165
             ]
           ],
-          "part": 7.995456727500136,
+          "part": 7.9955383333425925,
           "lugar": 3
+        },
+        "INPC": {
+          "valor": 5.03,
+          "variacion_mensual": 0.41,
+          "nivel_indice": 151.461,
+          "nivel_mes_anterior": 150.843,
+          "nivel_anio_anterior": 144.21,
+          "serie": "900540",
+          "url": "https://www.inegi.org.mx/app/indicesdepreciosv2/Estructura.aspx?idEstructura=1120017000700140",
+          "publicado_en": "2026-11-09",
+          "sha256_csv": "94cd8b4037184c119111dddf51ec8c687b368d243344c98baed52985b34eaa99"
         }
       }
     },
@@ -9442,8 +9631,8 @@
           "lugar": 11
         },
         "REMESAS": {
-          "valor": 964.635618,
-          "var": 1.75395312749691,
+          "valor": 965.993838,
+          "var": 1.8972240700559029,
           "serie": [
             [
               "1T-2003",
@@ -9823,11 +10012,22 @@
             ],
             [
               "3T-2026",
-              964.635618
+              965.993838
             ]
           ],
-          "part": 5.887269367702279,
+          "part": 5.8874321321177545,
           "lugar": 6
+        },
+        "INPC": {
+          "valor": 3.71,
+          "variacion_mensual": 0.49,
+          "nivel_indice": 141.965,
+          "nivel_mes_anterior": 141.276,
+          "nivel_anio_anterior": 136.881,
+          "serie": "900970",
+          "url": "https://www.inegi.org.mx/app/indicesdepreciosv2/Estructura.aspx?idEstructura=1120017000700150",
+          "publicado_en": "2026-11-09",
+          "sha256_csv": "94cd8b4037184c119111dddf51ec8c687b368d243344c98baed52985b34eaa99"
         }
       }
     },
@@ -10051,8 +10251,8 @@
           "lugar": 28
         },
         "REMESAS": {
-          "valor": 1374.739533,
-          "var": -0.5284723184520335,
+          "valor": 1376.646025,
+          "var": -0.39052497119068663,
           "serie": [
             [
               "1T-2003",
@@ -10432,11 +10632,22 @@
             ],
             [
               "3T-2026",
-              1374.739533
+              1376.646025
             ]
           ],
-          "part": 8.390175305760105,
+          "part": 8.390229547341255,
           "lugar": 2
+        },
+        "INPC": {
+          "valor": 4.35,
+          "variacion_mensual": 0.44,
+          "nivel_indice": 151.693,
+          "nivel_mes_anterior": 151.035,
+          "nivel_anio_anterior": 145.375,
+          "serie": "901400",
+          "url": "https://www.inegi.org.mx/app/indicesdepreciosv2/Estructura.aspx?idEstructura=1120017000700160",
+          "publicado_en": "2026-11-09",
+          "sha256_csv": "94cd8b4037184c119111dddf51ec8c687b368d243344c98baed52985b34eaa99"
         }
       }
     },
@@ -10660,8 +10871,8 @@
           "lugar": 30
         },
         "REMESAS": {
-          "valor": 311.504417,
-          "var": -0.08634374042956194,
+          "valor": 311.934169,
+          "var": 0.051497302141800816,
           "serie": [
             [
               "1T-2003",
@@ -11041,11 +11252,22 @@
             ],
             [
               "3T-2026",
-              311.504417
+              311.934169
             ]
           ],
-          "part": 1.9011431652403044,
+          "part": 1.9011417852088306,
           "lugar": 19
+        },
+        "INPC": {
+          "valor": 4.28,
+          "variacion_mensual": 0.49,
+          "nivel_indice": 147.013,
+          "nivel_mes_anterior": 146.298,
+          "nivel_anio_anterior": 140.983,
+          "serie": "901830",
+          "url": "https://www.inegi.org.mx/app/indicesdepreciosv2/Estructura.aspx?idEstructura=1120017000700170",
+          "publicado_en": "2026-11-09",
+          "sha256_csv": "94cd8b4037184c119111dddf51ec8c687b368d243344c98baed52985b34eaa99"
         }
       }
     },
@@ -11269,8 +11491,8 @@
           "lugar": 11
         },
         "REMESAS": {
-          "valor": 199.489387,
-          "var": -2.84792096809684,
+          "valor": 199.764778,
+          "var": -2.7138045191016036,
           "serie": [
             [
               "1T-2003",
@@ -11650,11 +11872,22 @@
             ],
             [
               "3T-2026",
-              199.489387
+              199.764778
             ]
           ],
-          "part": 1.2175040350488129,
+          "part": 1.2175042185544147,
           "lugar": 24
+        },
+        "INPC": {
+          "valor": 3.5,
+          "variacion_mensual": 0.2,
+          "nivel_indice": 148.099,
+          "nivel_mes_anterior": 147.8,
+          "nivel_anio_anterior": 143.089,
+          "serie": "902260",
+          "url": "https://www.inegi.org.mx/app/indicesdepreciosv2/Estructura.aspx?idEstructura=1120017000700180",
+          "publicado_en": "2026-11-09",
+          "sha256_csv": "94cd8b4037184c119111dddf51ec8c687b368d243344c98baed52985b34eaa99"
         }
       }
     },
@@ -11878,8 +12111,8 @@
           "lugar": 15
         },
         "REMESAS": {
-          "valor": 329.941029,
-          "var": 5.224992682685636,
+          "valor": 330.394588,
+          "var": 5.369641993505869,
           "serie": [
             [
               "1T-2003",
@@ -12259,11 +12492,22 @@
             ],
             [
               "3T-2026",
-              329.941029
+              330.394588
             ]
           ],
-          "part": 2.013663684954114,
+          "part": 2.0136522999942854,
           "lugar": 17
+        },
+        "INPC": {
+          "valor": 2.85,
+          "variacion_mensual": 1.25,
+          "nivel_indice": 145.191,
+          "nivel_mes_anterior": 143.403,
+          "nivel_anio_anterior": 141.163,
+          "serie": "902690",
+          "url": "https://www.inegi.org.mx/app/indicesdepreciosv2/Estructura.aspx?idEstructura=1120017000700190",
+          "publicado_en": "2026-11-09",
+          "sha256_csv": "94cd8b4037184c119111dddf51ec8c687b368d243344c98baed52985b34eaa99"
         }
       }
     },
@@ -12487,8 +12731,8 @@
           "lugar": 30
         },
         "REMESAS": {
-          "valor": 957.696332,
-          "var": 0.9656678315336675,
+          "valor": 959.029493,
+          "var": 1.1062170705715246,
           "serie": [
             [
               "1T-2003",
@@ -12868,11 +13112,22 @@
             ],
             [
               "3T-2026",
-              957.696332
+              959.029493
             ]
           ],
-          "part": 5.844918198888683,
+          "part": 5.844986614435111,
           "lugar": 7
+        },
+        "INPC": {
+          "valor": 3.63,
+          "variacion_mensual": 0.58,
+          "nivel_indice": 154.6,
+          "nivel_mes_anterior": 153.709,
+          "nivel_anio_anterior": 149.19,
+          "serie": "903120",
+          "url": "https://www.inegi.org.mx/app/indicesdepreciosv2/Estructura.aspx?idEstructura=1120017000700200",
+          "publicado_en": "2026-11-09",
+          "sha256_csv": "94cd8b4037184c119111dddf51ec8c687b368d243344c98baed52985b34eaa99"
         }
       }
     },
@@ -13096,8 +13351,8 @@
           "lugar": 26
         },
         "REMESAS": {
-          "valor": 925.782423,
-          "var": -0.3765250224528338,
+          "valor": 927.060226,
+          "var": -0.2390206023708208,
           "serie": [
             [
               "1T-2003",
@@ -13477,11 +13732,22 @@
             ],
             [
               "3T-2026",
-              925.782423
+              927.060226
             ]
           ],
-          "part": 5.650144363718792,
+          "part": 5.650143870752876,
           "lugar": 8
+        },
+        "INPC": {
+          "valor": 3.78,
+          "variacion_mensual": 0.55,
+          "nivel_indice": 147.738,
+          "nivel_mes_anterior": 146.931,
+          "nivel_anio_anterior": 142.353,
+          "serie": "903550",
+          "url": "https://www.inegi.org.mx/app/indicesdepreciosv2/Estructura.aspx?idEstructura=1120017000700210",
+          "publicado_en": "2026-11-09",
+          "sha256_csv": "94cd8b4037184c119111dddf51ec8c687b368d243344c98baed52985b34eaa99"
         }
       }
     },
@@ -13705,8 +13971,8 @@
           "lugar": 25
         },
         "REMESAS": {
-          "valor": 318.966239,
-          "var": -2.7098373416003962,
+          "valor": 319.407021,
+          "var": -2.5753912867096274,
           "serie": [
             [
               "1T-2003",
@@ -14086,11 +14352,22 @@
             ],
             [
               "3T-2026",
-              318.966239
+              319.407021
             ]
           ],
-          "part": 1.9466834244512667,
+          "part": 1.9466864949705924,
           "lugar": 18
+        },
+        "INPC": {
+          "valor": 3.35,
+          "variacion_mensual": 0.33,
+          "nivel_indice": 146.303,
+          "nivel_mes_anterior": 145.823,
+          "nivel_anio_anterior": 141.565,
+          "serie": "903980",
+          "url": "https://www.inegi.org.mx/app/indicesdepreciosv2/Estructura.aspx?idEstructura=1120017000700220",
+          "publicado_en": "2026-11-09",
+          "sha256_csv": "94cd8b4037184c119111dddf51ec8c687b368d243344c98baed52985b34eaa99"
         }
       }
     },
@@ -14314,8 +14591,8 @@
           "lugar": 8
         },
         "REMESAS": {
-          "valor": 105.547369,
-          "var": 6.659205894081088,
+          "valor": 105.692484,
+          "var": 6.805849536740904,
           "serie": [
             [
               "1T-2003",
@@ -14695,11 +14972,22 @@
             ],
             [
               "3T-2026",
-              105.547369
+              105.692484
             ]
           ],
-          "part": 0.6441663367599901,
+          "part": 0.6441628320458723,
           "lugar": 28
+        },
+        "INPC": {
+          "valor": 5.08,
+          "variacion_mensual": 1.36,
+          "nivel_indice": 149.529,
+          "nivel_mes_anterior": 147.523,
+          "nivel_anio_anterior": 142.306,
+          "serie": "904410",
+          "url": "https://www.inegi.org.mx/app/indicesdepreciosv2/Estructura.aspx?idEstructura=1120017000700230",
+          "publicado_en": "2026-11-09",
+          "sha256_csv": "94cd8b4037184c119111dddf51ec8c687b368d243344c98baed52985b34eaa99"
         }
       }
     },
@@ -14923,8 +15211,8 @@
           "lugar": 11
         },
         "REMESAS": {
-          "valor": 554.751558,
-          "var": 0.6818345249885116,
+          "valor": 555.511444,
+          "var": 0.8197461998753264,
           "serie": [
             [
               "1T-2003",
@@ -15304,11 +15592,22 @@
             ],
             [
               "3T-2026",
-              554.751558
+              555.511444
             ]
           ],
-          "part": 3.3857052270886756,
+          "part": 3.3856695524435967,
           "lugar": 11
+        },
+        "INPC": {
+          "valor": 3.61,
+          "variacion_mensual": 0.17,
+          "nivel_indice": 149.829,
+          "nivel_mes_anterior": 149.577,
+          "nivel_anio_anterior": 144.604,
+          "serie": "904840",
+          "url": "https://www.inegi.org.mx/app/indicesdepreciosv2/Estructura.aspx?idEstructura=1120017000700240",
+          "publicado_en": "2026-11-09",
+          "sha256_csv": "94cd8b4037184c119111dddf51ec8c687b368d243344c98baed52985b34eaa99"
         }
       }
     },
@@ -15532,8 +15831,8 @@
           "lugar": 5
         },
         "REMESAS": {
-          "valor": 204.569334,
-          "var": 2.009778699095066,
+          "valor": 204.851605,
+          "var": 2.150534899842027,
           "serie": [
             [
               "1T-2003",
@@ -15913,11 +16212,22 @@
             ],
             [
               "3T-2026",
-              204.569334
+              204.851605
             ]
           ],
-          "part": 1.2485074686817714,
+          "part": 1.2485068477143786,
           "lugar": 23
+        },
+        "INPC": {
+          "valor": 3.34,
+          "variacion_mensual": 0.12,
+          "nivel_indice": 146.523,
+          "nivel_mes_anterior": 146.349,
+          "nivel_anio_anterior": 141.784,
+          "serie": "905270",
+          "url": "https://www.inegi.org.mx/app/indicesdepreciosv2/Estructura.aspx?idEstructura=1120017000700250",
+          "publicado_en": "2026-11-09",
+          "sha256_csv": "94cd8b4037184c119111dddf51ec8c687b368d243344c98baed52985b34eaa99"
         }
       }
     },
@@ -16141,8 +16451,8 @@
           "lugar": 1
         },
         "REMESAS": {
-          "valor": 183.112179,
-          "var": -1.8182253660510406,
+          "valor": 183.364784,
+          "var": -1.6827826701208748,
           "serie": [
             [
               "1T-2003",
@@ -16522,11 +16832,22 @@
             ],
             [
               "3T-2026",
-              183.112179
+              183.364784
             ]
           ],
-          "part": 1.11755226757542,
+          "part": 1.1175513535940707,
           "lugar": 25
+        },
+        "INPC": {
+          "valor": 3.66,
+          "variacion_mensual": 0.37,
+          "nivel_indice": 142.349,
+          "nivel_mes_anterior": 141.827,
+          "nivel_anio_anterior": 137.324,
+          "serie": "905700",
+          "url": "https://www.inegi.org.mx/app/indicesdepreciosv2/Estructura.aspx?idEstructura=1120017000700260",
+          "publicado_en": "2026-11-09",
+          "sha256_csv": "94cd8b4037184c119111dddf51ec8c687b368d243344c98baed52985b34eaa99"
         }
       }
     },
@@ -16750,8 +17071,8 @@
           "lugar": 3
         },
         "REMESAS": {
-          "valor": 86.010447,
-          "var": -2.7993582824608287,
+          "valor": 86.127993,
+          "var": -2.6665192259293535,
           "serie": [
             [
               "1T-2003",
@@ -17131,11 +17452,22 @@
             ],
             [
               "3T-2026",
-              86.010447
+              86.127993
             ]
           ],
-          "part": 0.5249305131147256,
+          "part": 0.5249233416569817,
           "lugar": 30
+        },
+        "INPC": {
+          "valor": 3.52,
+          "variacion_mensual": 2.39,
+          "nivel_indice": 144.303,
+          "nivel_mes_anterior": 140.932,
+          "nivel_anio_anterior": 139.397,
+          "serie": "906130",
+          "url": "https://www.inegi.org.mx/app/indicesdepreciosv2/Estructura.aspx?idEstructura=1120017000700270",
+          "publicado_en": "2026-11-09",
+          "sha256_csv": "94cd8b4037184c119111dddf51ec8c687b368d243344c98baed52985b34eaa99"
         }
       }
     },
@@ -17359,8 +17691,8 @@
           "lugar": 16
         },
         "REMESAS": {
-          "valor": 275.804735,
-          "var": 4.863327845972942,
+          "valor": 276.182863,
+          "var": 5.007095357548619,
           "serie": [
             [
               "1T-2003",
@@ -17740,11 +18072,22 @@
             ],
             [
               "3T-2026",
-              275.804735
+              276.182863
             ]
           ],
-          "part": 1.6832643720944842,
+          "part": 1.6832486895909946,
           "lugar": 20
+        },
+        "INPC": {
+          "valor": 2.6,
+          "variacion_mensual": 0.54,
+          "nivel_indice": 145.435,
+          "nivel_mes_anterior": 144.65,
+          "nivel_anio_anterior": 141.754,
+          "serie": "906560",
+          "url": "https://www.inegi.org.mx/app/indicesdepreciosv2/Estructura.aspx?idEstructura=1120017000700280",
+          "publicado_en": "2026-11-09",
+          "sha256_csv": "94cd8b4037184c119111dddf51ec8c687b368d243344c98baed52985b34eaa99"
         }
       }
     },
@@ -17968,8 +18311,8 @@
           "lugar": 5
         },
         "REMESAS": {
-          "valor": 116.41277,
-          "var": -0.4529569150793389,
+          "valor": 116.573063,
+          "var": -0.3158869512153051,
           "serie": [
             [
               "1T-2003",
@@ -18349,11 +18692,22 @@
             ],
             [
               "3T-2026",
-              116.41277
+              116.573063
             ]
           ],
-          "part": 0.7104789850610419,
+          "part": 0.7104765784702525,
           "lugar": 27
+        },
+        "INPC": {
+          "valor": 2.74,
+          "variacion_mensual": 0.52,
+          "nivel_indice": 144.399,
+          "nivel_mes_anterior": 143.649,
+          "nivel_anio_anterior": 140.547,
+          "serie": "906990",
+          "url": "https://www.inegi.org.mx/app/indicesdepreciosv2/Estructura.aspx?idEstructura=1120017000700290",
+          "publicado_en": "2026-11-09",
+          "sha256_csv": "94cd8b4037184c119111dddf51ec8c687b368d243344c98baed52985b34eaa99"
         }
       }
     },
@@ -18577,8 +18931,8 @@
           "lugar": 14
         },
         "REMESAS": {
-          "valor": 714.256217,
-          "var": -0.46382741972305075,
+          "valor": 715.24105,
+          "var": -0.326584641686789,
           "serie": [
             [
               "1T-2003",
@@ -18958,11 +19312,22 @@
             ],
             [
               "3T-2026",
-              714.256217
+              715.24105
             ]
           ],
-          "part": 4.359178397075332,
+          "part": 4.359171843888761,
           "lugar": 10
+        },
+        "INPC": {
+          "valor": 4.42,
+          "variacion_mensual": 1.03,
+          "nivel_indice": 151.244,
+          "nivel_mes_anterior": 149.696,
+          "nivel_anio_anterior": 144.845,
+          "serie": "907420",
+          "url": "https://www.inegi.org.mx/app/indicesdepreciosv2/Estructura.aspx?idEstructura=1120017000700300",
+          "publicado_en": "2026-11-09",
+          "sha256_csv": "94cd8b4037184c119111dddf51ec8c687b368d243344c98baed52985b34eaa99"
         }
       }
     },
@@ -19186,8 +19551,8 @@
           "lugar": 27
         },
         "REMESAS": {
-          "valor": 121.971415,
-          "var": -1.4065278403371129,
+          "valor": 122.140021,
+          "var": -1.270238112395916,
           "serie": [
             [
               "1T-2003",
@@ -19567,11 +19932,22 @@
             ],
             [
               "3T-2026",
-              121.971415
+              122.140021
             ]
           ],
-          "part": 0.7444039613150614,
+          "part": 0.7444054568109338,
           "lugar": 26
+        },
+        "INPC": {
+          "valor": 4.66,
+          "variacion_mensual": 1.59,
+          "nivel_indice": 155.979,
+          "nivel_mes_anterior": 153.542,
+          "nivel_anio_anterior": 149.038,
+          "serie": "907850",
+          "url": "https://www.inegi.org.mx/app/indicesdepreciosv2/Estructura.aspx?idEstructura=1120017000700310",
+          "publicado_en": "2026-11-09",
+          "sha256_csv": "94cd8b4037184c119111dddf51ec8c687b368d243344c98baed52985b34eaa99"
         }
       }
     },
@@ -19795,8 +20171,8 @@
           "lugar": 20
         },
         "REMESAS": {
-          "valor": 536.452368,
-          "var": 3.7345535203695546,
+          "valor": 537.195709,
+          "var": 3.8782944214226234,
           "serie": [
             [
               "1T-2003",
@@ -20176,13 +20552,506 @@
             ],
             [
               "3T-2026",
-              536.452368
+              537.195709
             ]
           ],
-          "part": 3.2740234078291626,
+          "part": 3.2740408416584317,
           "lugar": 12
+        },
+        "INPC": {
+          "valor": 3.32,
+          "variacion_mensual": 0.5,
+          "nivel_indice": 149.357,
+          "nivel_mes_anterior": 148.607,
+          "nivel_anio_anterior": 144.551,
+          "serie": "908280",
+          "url": "https://www.inegi.org.mx/app/indicesdepreciosv2/Estructura.aspx?idEstructura=1120017000700320",
+          "publicado_en": "2026-11-09",
+          "sha256_csv": "94cd8b4037184c119111dddf51ec8c687b368d243344c98baed52985b34eaa99"
         }
       }
     }
-  ]
+  ],
+  "descargas": {
+    "01": {
+      "pdf": "downloads/estados/ficha_01.pdf",
+      "xlsx": "downloads/estados/ficha_01.xlsx",
+      "png": "downloads/estados/ficha_01.png",
+      "firmas": {
+        "pdf": "807f806f150edef304d10b27ea3fa35cc6e78836569e5c726b0e8ad3af80d96b",
+        "xlsx": "317a78c0fab8efb4ccf453589a33806a7991429b367a1297ffa797e8a9db5ec0",
+        "png": "467c51b8b061d88304a8ba2677d2c128894949fed12df4000cff6eb8f9116913"
+      },
+      "sha256": {
+        "pdf": "6cdee44dcf6d018864f94d67992395debcc14e0542c8ee813c4d5e0beaa96406",
+        "xlsx": "bb9d26af62f5f2aab233acefa6ed7e8a8e35d99d157f70f6d74df5377e385ddf",
+        "png": "ccfe3daed92b1950d451401b4be25bd2218fda4e9f5153589d5578abaffec1b1"
+      }
+    },
+    "02": {
+      "pdf": "downloads/estados/ficha_02.pdf",
+      "xlsx": "downloads/estados/ficha_02.xlsx",
+      "png": "downloads/estados/ficha_02.png",
+      "firmas": {
+        "pdf": "71401c90155917f0303921ea62fae0c83be861616f08f12365016a0c9e71d83e",
+        "xlsx": "9a66b8351dad827a4764c4fe97f3120cea78f11c6e7d7eb444dbc64d47c7377b",
+        "png": "cc9d1e48a62d6b5e26341be890128114052dc0b46abd4ebe68398c83f7c60d11"
+      },
+      "sha256": {
+        "pdf": "928a1f6c354898cf437c0b9ec5fcb24509597d4aa57baa810dad5ed495aea321",
+        "xlsx": "b84b975671e934111280b18dd3a8a2a1bf621b468b23a2af405b64c1ed8275dc",
+        "png": "98ab5b810913bc76f06aad0ec8f836cb20f1d0838ba7914a1dba4a2642238c33"
+      }
+    },
+    "03": {
+      "pdf": "downloads/estados/ficha_03.pdf",
+      "xlsx": "downloads/estados/ficha_03.xlsx",
+      "png": "downloads/estados/ficha_03.png",
+      "firmas": {
+        "pdf": "dd53427e5659e80ad05119f3e515d46c0bca2cbc9641e374f3e3bac17cbc62e6",
+        "xlsx": "c996c98f45cd5a0fbb4cc1ea10727889d9abae1e09773c10fcc31efbfa7600dd",
+        "png": "a2de807660c84e32257d67cccf184cc5a7396c85df05141eceeee71d3a0235cb"
+      },
+      "sha256": {
+        "pdf": "eee816ee577c49a11d167b07f5d1cff65244b72c0ca06f80ee4a7fc04444afb6",
+        "xlsx": "bd60008701d72d928772b68bffd696c102dd70b8f4693262215945a6d5c527a0",
+        "png": "9f0db778d50f69cb837c67b6dccc95e6b9c211931a794bfbe91cd61116ef943a"
+      }
+    },
+    "04": {
+      "pdf": "downloads/estados/ficha_04.pdf",
+      "xlsx": "downloads/estados/ficha_04.xlsx",
+      "png": "downloads/estados/ficha_04.png",
+      "firmas": {
+        "pdf": "4c265dfd743cc4664656595a4afffc78e1e08349d8958ca3df60cdb9e89f1de6",
+        "xlsx": "ca10ed6fcc0fb53cfc020871e2a8a77223d0076f14119669b2234224179d6891",
+        "png": "28f10fce00c92f121276d488169573b9894bd20940be408cf788c6c0411800d7"
+      },
+      "sha256": {
+        "pdf": "d04c020e88dc916f5527157012a13def0f3c9dcf23ce93c41ab3f78493746df1",
+        "xlsx": "ed9cb38016441d7433ca4c0f45d7388a426ac27eace3da8400fe8d30a60bfc34",
+        "png": "76357ce0ed69ff4d51c3857a5f2e8c4c0e9245d622c2fd76b2aff2632363f87a"
+      }
+    },
+    "05": {
+      "pdf": "downloads/estados/ficha_05.pdf",
+      "xlsx": "downloads/estados/ficha_05.xlsx",
+      "png": "downloads/estados/ficha_05.png",
+      "firmas": {
+        "pdf": "bff6c4fb4ac7fc2609c14ad01ba8c7fca860a8afe21d7d3d870d3f2cd1b55091",
+        "xlsx": "1d15ee20a5237d4bdcd88f2a7454f4062954d95e1062b9b97d759547c7d22e16",
+        "png": "a36f7da6881c8a2f55d1df09783300f483508cede44774a60882583db868f771"
+      },
+      "sha256": {
+        "pdf": "ec4fb0d809965671d2d5b144115ee3e0283d8dfefe96a1980a2ca1c116f62fc1",
+        "xlsx": "8639a6a6ba04bd2d8d1af803ce64dc0e27c02e9d52d7f65dca1227f914264375",
+        "png": "625ee96c7bab4d4ed2c4ed14d269a3c9b0be479bdb0c81f243335b511a657440"
+      }
+    },
+    "06": {
+      "pdf": "downloads/estados/ficha_06.pdf",
+      "xlsx": "downloads/estados/ficha_06.xlsx",
+      "png": "downloads/estados/ficha_06.png",
+      "firmas": {
+        "pdf": "c9c62bf5c07ee0367cabea3a34bb9312cf135dfad4eec3b80c8152135fd56fd7",
+        "xlsx": "1a204bf9b246bc3c303ba44a48f2442303123a8bafcfbf186f905dec7540b62b",
+        "png": "6dfa125a1e5796e3fd551667cc06a334b41d3871049115fd9db2f72488adb09b"
+      },
+      "sha256": {
+        "pdf": "9c681813bc436559e7e382601f40e357036f77273fb8ca2961944330015b13e0",
+        "xlsx": "0597db32ec70c052946b61121e9f44733fc8174b6d67e61237b7dd586eaa4a82",
+        "png": "4c2b1272d81273dd8c1c720d2eeef90077797488ba920d60b9eb9e8b6196e608"
+      }
+    },
+    "07": {
+      "pdf": "downloads/estados/ficha_07.pdf",
+      "xlsx": "downloads/estados/ficha_07.xlsx",
+      "png": "downloads/estados/ficha_07.png",
+      "firmas": {
+        "pdf": "bbb6a162629282988c6ac077ff58c0734346cf24eda6146c525f17a717bf4f0b",
+        "xlsx": "691be75bf2d3a995bef2278b1de4698c5fc1b923be7c6d67764697d3c100feae",
+        "png": "db8b08d9ce1cdf12f97e27fc16be71b01a75bfe365a5121678b061eb07e49af3"
+      },
+      "sha256": {
+        "pdf": "129de916a007ab900c572d9e60ff66afcb63f59c16597c27f4d7137f93265e11",
+        "xlsx": "692b3ce69004dcf7ce6d12ac0c89c235606e09225e169f2310d2cec7ceba4422",
+        "png": "9527b1c780aeeab87f36a822ec5fadba9c962637881aaf312cb5ff4422a72624"
+      }
+    },
+    "08": {
+      "pdf": "downloads/estados/ficha_08.pdf",
+      "xlsx": "downloads/estados/ficha_08.xlsx",
+      "png": "downloads/estados/ficha_08.png",
+      "firmas": {
+        "pdf": "23bcf2b9455bf40b6801671ea06ea8d9d85b0b51edc986d4d1625809688bb060",
+        "xlsx": "13f8530c6337b5a53d8b7e8bfbaedfcf9645cbcabf125c9fb65cbb2f7915a562",
+        "png": "cae984e30a852041d28285f4f5da79ca50f5b0d4ce856379ed117bff7205dceb"
+      },
+      "sha256": {
+        "pdf": "05b78bdc116ec06688e07449906b11e89cd3713ae0fe8572040658b2c2154bdc",
+        "xlsx": "fb93bfb703166a8297c3efc99d0956adec706fe071a65ae4b1b4017099eb566f",
+        "png": "b868da2b0084d0b57219c32926ff1d6db3d1dffc343f85ff16311f07b262094a"
+      }
+    },
+    "09": {
+      "pdf": "downloads/estados/ficha_09.pdf",
+      "xlsx": "downloads/estados/ficha_09.xlsx",
+      "png": "downloads/estados/ficha_09.png",
+      "firmas": {
+        "pdf": "bda237727298c9c23a47eb21c7176141c19f426787430a7ecc2069d2e35c7b4a",
+        "xlsx": "63e5a5c092087f22b364b97c2a7e5ecb07a68c6a979b8cc44ea9ce8afcef835e",
+        "png": "95d9e1c51763136935bb22bed8343f20fd646f4e9a7b34dc8e9a3e75926f88a8"
+      },
+      "sha256": {
+        "pdf": "ae79fdd45a33c3026eeaa39ded06d266aabdb6f4fe16fee5234bfb587572c124",
+        "xlsx": "3d90548f2dc89100121fe885c77e3593d62ad02928b535148b894c44e373d27e",
+        "png": "fbbb2883cedde586b4b77efc3cdb06b6e6095d598a5067ce740b1f4b6153c0d4"
+      }
+    },
+    "10": {
+      "pdf": "downloads/estados/ficha_10.pdf",
+      "xlsx": "downloads/estados/ficha_10.xlsx",
+      "png": "downloads/estados/ficha_10.png",
+      "firmas": {
+        "pdf": "911b7e330a965e534f358968c3d3387a0d54d36fa1de82393307c4c7cb07bc9c",
+        "xlsx": "fbb6fcc95064658e1fbde2d10e3903ee72569a558af7533f50dc228a715708bb",
+        "png": "990f43c924a0d1f6250dfc27f5d0434eb579360500f0e79a8fc0d9bc965ea050"
+      },
+      "sha256": {
+        "pdf": "cd0a0235464e520b2196e1034153f4388ef125725eb73961e31f2393ffafc6e4",
+        "xlsx": "e100348d2ade412f5e4a9139776fcf0d5c0c4df4669b9b08d49f04f6754ccae0",
+        "png": "1c9f73e7e377c58ed9b5fb714b65851b85d316f1e9ae2cb0c26cd5edaf5a26f8"
+      }
+    },
+    "11": {
+      "pdf": "downloads/estados/ficha_11.pdf",
+      "xlsx": "downloads/estados/ficha_11.xlsx",
+      "png": "downloads/estados/ficha_11.png",
+      "firmas": {
+        "pdf": "b48516b43f4efd834e41484fd487e55664a62166998451e2cc237795217ca427",
+        "xlsx": "a109a27f1f1bbacd23bc9aba1456758fcdc89bc8ced1ad97b575925e9757faca",
+        "png": "5a9b862a1f3d647d45171d25a67f767db84c1c4258171a2f865638c3c9065120"
+      },
+      "sha256": {
+        "pdf": "3b0dd8ccbddd62732b6a67235677c1b7a513713bc386c73184e2080d8e2ff405",
+        "xlsx": "d52873b2037ad1fbff650dbf8a4ae8de0dc8db89d32c612e556b58511c03dba5",
+        "png": "2567c2392a92004665737d8c258ff2f6ab07497d569ff7ef38356c19e0ebff9a"
+      }
+    },
+    "12": {
+      "pdf": "downloads/estados/ficha_12.pdf",
+      "xlsx": "downloads/estados/ficha_12.xlsx",
+      "png": "downloads/estados/ficha_12.png",
+      "firmas": {
+        "pdf": "2d86ae1bf9be7dd37f7926088e049ee6bfdd32239d67bd129d4821122f4bcc25",
+        "xlsx": "7be3d81dd8696decee7bd7a425a459a9ebc5ee0393b6c123ac5b5b39ad4d9e95",
+        "png": "ad05485f03bb0643551bbfa3664928364e1215d3ecbd74cde1139c581844d697"
+      },
+      "sha256": {
+        "pdf": "ae56c7a788694b21dc44825da239046cd0f9fc5ea369b8cda066d62716f039d7",
+        "xlsx": "fd1597c1d07ef1dc745c7377ef8720a4998eb20f1fb5e7bca5f7d9816c02dbb8",
+        "png": "6be5478db1542e1078e53b219a3c35c0e4efad8afbcd90a817f2cd069f97ae55"
+      }
+    },
+    "13": {
+      "pdf": "downloads/estados/ficha_13.pdf",
+      "xlsx": "downloads/estados/ficha_13.xlsx",
+      "png": "downloads/estados/ficha_13.png",
+      "firmas": {
+        "pdf": "2b38fe18ff907e1d07fd687d77621ebb282d2483f06eb533d9ca42a3735ba86c",
+        "xlsx": "a4a71e195dde7f7f6d68075b50fe862e2a3d9335a96bfe03d57b2d956afff20c",
+        "png": "2422dd2577ca11f97b30e8f74b7eb7138237fabcd97db6d59edf67c103d18697"
+      },
+      "sha256": {
+        "pdf": "e82acb73580258028b7751d9456dc28ed0fa2b25e2773874d7741b275440937d",
+        "xlsx": "81d01d793398f7fcb80f0661b6fb698e4395aa01570ada4853f99ef21f883590",
+        "png": "629d74236a3f5eb883eddaadfbaa46aad9bebe258558281121aef17ff49f8568"
+      }
+    },
+    "14": {
+      "pdf": "downloads/estados/ficha_14.pdf",
+      "xlsx": "downloads/estados/ficha_14.xlsx",
+      "png": "downloads/estados/ficha_14.png",
+      "firmas": {
+        "pdf": "a2e41105bf8b4b23adbd8563297fd17f04370defaf1152e2694b4f8964b1c493",
+        "xlsx": "0ba691356e81b1bab2b8ce1fc63c5eaa644369d37f2d122ab545b59891b3c450",
+        "png": "5324756a57fcc52f1d1c66e0b22d2c6ff31d4fba4f13234ad6cc17b71aa95f21"
+      },
+      "sha256": {
+        "pdf": "e36197e9447e402e557ff2c09ce39cebe04ffa461aa5b08f8931182e043843ba",
+        "xlsx": "2e9120b5aa9292331ddad1390a09424f399dc0c07cef006f11d2d74e78e22b40",
+        "png": "c1670403855ce01e896d7e83dff48e771637d831dd8f114400b16df5a8d0f1b6"
+      }
+    },
+    "15": {
+      "pdf": "downloads/estados/ficha_15.pdf",
+      "xlsx": "downloads/estados/ficha_15.xlsx",
+      "png": "downloads/estados/ficha_15.png",
+      "firmas": {
+        "pdf": "24c72591f1a083379401be428b9d818e88ada4227ad766220e30383227917dc0",
+        "xlsx": "8b00d88713c3888885842e906a9723b9625930a69f95e6ba34a06a40d1d039d3",
+        "png": "5cc75aa7b5241b5237bfd0cd01ccf4334b9704c57e34fbdf17e5b91dfcbc63cd"
+      },
+      "sha256": {
+        "pdf": "20141237c8cfa9740743706b45f504047d18ada0de3e894f63d392aeb16b48d2",
+        "xlsx": "c8dc9fdf4bff39658ae7f94f9f278e48e4769b5b31b20b6d38e423d6c410b892",
+        "png": "972afd81ba66803e18edd8e2fc5df66cbb6dc126ecc158ab18803909bb3cdc90"
+      }
+    },
+    "16": {
+      "pdf": "downloads/estados/ficha_16.pdf",
+      "xlsx": "downloads/estados/ficha_16.xlsx",
+      "png": "downloads/estados/ficha_16.png",
+      "firmas": {
+        "pdf": "49a613ab64a094abe2f08432dcaf59bab79ff39d8b5a3e436182737f8587721d",
+        "xlsx": "e652a4a8ffaf3bafb4f699a5f1a25b0746c5c68edd554beefe51d2fd027c379e",
+        "png": "e40886a285d5faacdfb778e0a74a8dbea86d73a460e1dac2c50206f3ee2cd675"
+      },
+      "sha256": {
+        "pdf": "3161eb9e62a90125f280b957f892c3559d4f8f0452e6ac78d8db6d081008c6d5",
+        "xlsx": "00580e6a8210a699e49a78fa3df11fa323cf972027c569956c7a332d8afba4d1",
+        "png": "e26756f3a69a4bad13a01b2543fced7642be493608aa86dcad9481e7f3567a50"
+      }
+    },
+    "17": {
+      "pdf": "downloads/estados/ficha_17.pdf",
+      "xlsx": "downloads/estados/ficha_17.xlsx",
+      "png": "downloads/estados/ficha_17.png",
+      "firmas": {
+        "pdf": "8801ef9f7291002d2e1e597e02ef043de7233c211aac2674a4715afba00fd1db",
+        "xlsx": "6ab799472f176dde2fe5b2775975b16fff0e0aa0cc586f6833eca1be4f0b754d",
+        "png": "ecad8e462c7a4eb3dbbb2be18db38cc07591d71cc845de4e3fc7ae802634c2e0"
+      },
+      "sha256": {
+        "pdf": "d047efad6fe34ce72216c1b4d2c5356728493c9287f0315ad7f179dcef1ba042",
+        "xlsx": "efcadd9293fa7790532c2169039f82fe7c18ee9051c80f91faf00379bed076f0",
+        "png": "ea057bd7275ef295ff979b6d13a7435500b6dc2c78b559797a6e59bc2642d802"
+      }
+    },
+    "18": {
+      "pdf": "downloads/estados/ficha_18.pdf",
+      "xlsx": "downloads/estados/ficha_18.xlsx",
+      "png": "downloads/estados/ficha_18.png",
+      "firmas": {
+        "pdf": "32ffce4a345ddd7cadd5aeb6b4319600477ab4173461af430c05101c91de3840",
+        "xlsx": "6e143953e439132656b01eaed09cc3e10741afbf7891e10127d47ac6e448ec83",
+        "png": "ba55952548313657103630565544018d46c71637bfdf4ce993d7ec8e56ba1e42"
+      },
+      "sha256": {
+        "pdf": "52ad9788dc21720bedf7770dc93b7f253f5923ce24bae21a60597397711920dc",
+        "xlsx": "66493d3e7121be7d1af0f8b68e8a2f64a06a739f474831a3ddbc3783930924b3",
+        "png": "b30a40cc4130409b6702d779541bc48dd6605fe66ce66978065ae9df40516cd0"
+      }
+    },
+    "19": {
+      "pdf": "downloads/estados/ficha_19.pdf",
+      "xlsx": "downloads/estados/ficha_19.xlsx",
+      "png": "downloads/estados/ficha_19.png",
+      "firmas": {
+        "pdf": "8b8593ccc9e841e28a45c4de4b1d0e4c07551b7555a08048922ed014ac9c55f9",
+        "xlsx": "f9f254bb91f5e5a355508ef6816798bf59757ee31f687c110dbe2c1479067126",
+        "png": "5c112cd975c0e7a7bb64897498160cfa7cc69e47b102ec30f0392fe607c2f163"
+      },
+      "sha256": {
+        "pdf": "2cc0443a59ad5841abd793dc4c13c6e1fbd532fad0e9cf611fca96445adb8a43",
+        "xlsx": "ca76010ef7f111241d66b31d3c77f0634690be3ce89b23f5b83fe47aa74f9c11",
+        "png": "69501baf195f43227f8cd6fcc040ed4eecafae0f694bd9db2adfea28ab4e78bd"
+      }
+    },
+    "20": {
+      "pdf": "downloads/estados/ficha_20.pdf",
+      "xlsx": "downloads/estados/ficha_20.xlsx",
+      "png": "downloads/estados/ficha_20.png",
+      "firmas": {
+        "pdf": "1e3d7759998d9397ad18e527e2dda2935770db0543f4eddb8a6498f508aef90d",
+        "xlsx": "07e2195e410bbb55cea905d38d377ff0af92a6c485f017080995971f28d2400b",
+        "png": "ef3e47954f9c9352f2297824c92cc34a4093e1d750af2a7a6b612ad2c6764e26"
+      },
+      "sha256": {
+        "pdf": "12bcfbeefb50901bbcc8298b251a089f969d9eb6f610828e5508d8f0d5b9f32d",
+        "xlsx": "78219352adc35c10c41d64866e843356605ae81d613e564e6f8862887cd3d43f",
+        "png": "e2ea2239476f398a06e7ececaeb91db439f37565be3b2fd3855723d8a5ead1b1"
+      }
+    },
+    "21": {
+      "pdf": "downloads/estados/ficha_21.pdf",
+      "xlsx": "downloads/estados/ficha_21.xlsx",
+      "png": "downloads/estados/ficha_21.png",
+      "firmas": {
+        "pdf": "2953b2a97cad4f96ca21985e1fab79e7cfd5f9cc9924e006af00ede9ccdc341e",
+        "xlsx": "6e98aa265216010146275b5aab4532f84e4e1f62df680836d803a096183459f4",
+        "png": "5af856fdd299de5ffa0885e2001fdf247724589385d05665ab5534d8800ba260"
+      },
+      "sha256": {
+        "pdf": "23ad7720ddc87109128c2c6ef4561f43aa8067203b0874925474dbd93fafb036",
+        "xlsx": "31d1cd613b9f514f728a85876cb3ae13e726c97ce064c87a4b5d35f21fc9ae9e",
+        "png": "3bc388f8406973e8f8fb84758a2af9c0991dbe9802594ad0105bee275531514b"
+      }
+    },
+    "22": {
+      "pdf": "downloads/estados/ficha_22.pdf",
+      "xlsx": "downloads/estados/ficha_22.xlsx",
+      "png": "downloads/estados/ficha_22.png",
+      "firmas": {
+        "pdf": "a20836ef48c92180ba6d80f10edb29f5e9d639453a914a43148460e7d2e17a7d",
+        "xlsx": "9e9e9393837d73110bc363dd6188f1f7d9053cea351791b6796b2a6b70bd5a1d",
+        "png": "72ef3a49d435fac4e69e076ce3b7c0074bab5408b6d37cd9dae3e86155a2badc"
+      },
+      "sha256": {
+        "pdf": "79cb1fbff34e815c7bd91a9042bff752e1986512fd824483f4aeaae6fe9265f5",
+        "xlsx": "2f6f36b67b608be109cb0342cac42d4bb89440cb8f1f50317c88a7780917350b",
+        "png": "f0690de4cf4c02c24823d2f1f80ff1efdd14c85008ac593b415d7b8214cb55d2"
+      }
+    },
+    "23": {
+      "pdf": "downloads/estados/ficha_23.pdf",
+      "xlsx": "downloads/estados/ficha_23.xlsx",
+      "png": "downloads/estados/ficha_23.png",
+      "firmas": {
+        "pdf": "9ee3a4f0f58d716b716752379b31d778170d9bad37166f159acb2d60efafdf8f",
+        "xlsx": "3ac6d51681c8a099d74128a44b2ce32c301a70e4abfaa8b16a84dc56314add18",
+        "png": "67f3bad3e2b3cb541c657ee81061bdb6c73f5013c6bccc0c76fa674690fc06ed"
+      },
+      "sha256": {
+        "pdf": "b5caf3b9cd76aef005895e8e5cca08bf2904c03278843b8c1581623086d3c920",
+        "xlsx": "4fc8e38af209564d5d0452b09d2acf66b0cd716949bf67ab397221daaef07dfa",
+        "png": "0a836a4defdeef980dda11a2f80392a5edec069d4f6bd453b9725be693cd2f6b"
+      }
+    },
+    "24": {
+      "pdf": "downloads/estados/ficha_24.pdf",
+      "xlsx": "downloads/estados/ficha_24.xlsx",
+      "png": "downloads/estados/ficha_24.png",
+      "firmas": {
+        "pdf": "56d9f2fea76a77dc116666d5abcc0433b4bd0c2d1f05f723c1d0c016682258f0",
+        "xlsx": "96576d833a18b96ab8bea0be5628bdb09a727253b80b5134257ec56196db1cce",
+        "png": "6e7e872ddbc2be3888d9237ef10ee520e14cbf8004cceb6d46df7ffa2e70c117"
+      },
+      "sha256": {
+        "pdf": "901da24f27532070e239c99aaaae3f71ddf7e318cb4b4c68354b660ef734680c",
+        "xlsx": "2a9c8071e4a1a977fde0ae3b682d7f0c269e637376fb2fba1346806bbb84238b",
+        "png": "1c55670ebcd41ed46754213a43cc6cf3e34fadc08dcf21cd7cfee935cd20fd27"
+      }
+    },
+    "25": {
+      "pdf": "downloads/estados/ficha_25.pdf",
+      "xlsx": "downloads/estados/ficha_25.xlsx",
+      "png": "downloads/estados/ficha_25.png",
+      "firmas": {
+        "pdf": "aeb5a8b3c862a81a93198155c2dea0f1a773401f735ae73ddea33057136b4b40",
+        "xlsx": "9d12159decdc806f078808e1aea54e180c0e282be02893d7576c801630333abc",
+        "png": "69bb72eafe8cfc20aa65db05bf980d9de361931d3b6ef2f7ff9f877cbfd7e345"
+      },
+      "sha256": {
+        "pdf": "47a47995c9c72d4d8edacecf325b2cf0d89f3d972efc2776bffbf97e79509374",
+        "xlsx": "902d96c6d31fc24b2e387ef85f4e5a4bf8737ee4af2b090eae0ba8555f7253b9",
+        "png": "d45a09e457f63190ca392b809e77e7c0c3de736c9c23e468ca427ec8e277fd66"
+      }
+    },
+    "26": {
+      "pdf": "downloads/estados/ficha_26.pdf",
+      "xlsx": "downloads/estados/ficha_26.xlsx",
+      "png": "downloads/estados/ficha_26.png",
+      "firmas": {
+        "pdf": "7b383e81e8f9b7fa6b4a3f5127be81fa91ebc2fa8124e3d28ab405a7ed807f83",
+        "xlsx": "f75c211c0f7df970ad49b5d482210b26e1a79b1da9591fe3a39967b01b3a4421",
+        "png": "64ffa3d0340813fb958e205f5bdf3a23ca192c5ea9cb2b8c92054e08547c2126"
+      },
+      "sha256": {
+        "pdf": "10f15642a0749164dc81e304d7be741b85e8c378e22bc46e4ababcaeb0d40972",
+        "xlsx": "8d316b15e2da9cc48cf7a19bc027e1142a49c0416ff8e86a001a2e2d27dc852f",
+        "png": "965cb53979ff58bd1f5bd4c279f53725b5ffed38b009a1e94701a67ddf6161fc"
+      }
+    },
+    "27": {
+      "pdf": "downloads/estados/ficha_27.pdf",
+      "xlsx": "downloads/estados/ficha_27.xlsx",
+      "png": "downloads/estados/ficha_27.png",
+      "firmas": {
+        "pdf": "b755c5bae6b09cec76400123387dbab88c0e7731b6ee4c297a3bfbdb50a63f01",
+        "xlsx": "2ecbe6e307466a061ec15aab094e22ecf39212a08bb8de52371e0ea4eb624a35",
+        "png": "1434ae3bea87db8248a5e9959be3679c444dc9bf30fba6a51b4f85be63e6e822"
+      },
+      "sha256": {
+        "pdf": "f408fa44cb817b8610354a90835b1fea8b1eef80a11345b5458616f32a02e8c4",
+        "xlsx": "6c520eaf8edcf24359eeef4b5b0cf939117c763243f243a44d82c26cdfc1a1eb",
+        "png": "553bd15adb73a258963102979a966694b38300aab435f57d99308150285a15e1"
+      }
+    },
+    "28": {
+      "pdf": "downloads/estados/ficha_28.pdf",
+      "xlsx": "downloads/estados/ficha_28.xlsx",
+      "png": "downloads/estados/ficha_28.png",
+      "firmas": {
+        "pdf": "ec081e4023c72b9c749b06a7ca8b3d910269245ccd9a6909806a303e11167a7b",
+        "xlsx": "7b611a4a85f4c396beac5b3515f2e6aa3d709ed65f943c3f49a25031cb32540d",
+        "png": "ceebf6081b8e97f33d2b61d68abe093d8e498fbb4e9ba6fcbdfad9c5227dc927"
+      },
+      "sha256": {
+        "pdf": "997c646216b56ab03eb5bef740fe84cdc9d0ca017e4125ca4d4c471eeaad3e72",
+        "xlsx": "d6ecfdf9beb148e97a826fabe2edaf99c7af580e3fc34419e8a71d1c1176413e",
+        "png": "25d3a81fe8218e0b6ab0dcc544fb3be67434b2d2283081b9e3951b3b0f2c720f"
+      }
+    },
+    "29": {
+      "pdf": "downloads/estados/ficha_29.pdf",
+      "xlsx": "downloads/estados/ficha_29.xlsx",
+      "png": "downloads/estados/ficha_29.png",
+      "firmas": {
+        "pdf": "be2b20167e24f4b039d217b872e7ad6dbdd2aa941d2cb145f4f3a807ae8bee36",
+        "xlsx": "44d98285988dd982ec9105251a0663d133057e6fd252084a62689abeb85dc3f4",
+        "png": "8b12f98cae95102e70f37ceb4edef1bb78c6ff3cccf6646ba5b5f0a45dc120b4"
+      },
+      "sha256": {
+        "pdf": "70f2df71e3730e0719d0e106f49c9914eb9978e24bbb63b1e77f1184203de4d1",
+        "xlsx": "44aae9bf4b562669a3bde2f006a60857098fada4541b78da6a231ec3192d1f4e",
+        "png": "c4c6bc7247ca36f041545a49ca65d69aca34b762095b5c090aea4fc0c9d3ecad"
+      }
+    },
+    "30": {
+      "pdf": "downloads/estados/ficha_30.pdf",
+      "xlsx": "downloads/estados/ficha_30.xlsx",
+      "png": "downloads/estados/ficha_30.png",
+      "firmas": {
+        "pdf": "6cf47d76fc18ac0d1694b6a7e92dd1b780b2e2b85e49ff4f0f25eea8e9de7550",
+        "xlsx": "7f1b8e292b2f8283c6c7aaa43cabfc616c6ad2daadc9765d4dbd0196218a60ad",
+        "png": "b5f25928093490f0cdf757586a272fd452fa0aaad7f44b2b8a4b0d016a576d63"
+      },
+      "sha256": {
+        "pdf": "81eca83ff880de0d040c6423cb137887ebcc7cf6a5207a97b8a8164ac8d3d054",
+        "xlsx": "fb6678dc492909c948d7fee12b335b05d6fee95aa369d7a87c77730f6e50aa49",
+        "png": "b6c3f2daaa2c93b3879e903e115f0ea584addc4d7c4ebb77b80b992acb10e455"
+      }
+    },
+    "31": {
+      "pdf": "downloads/estados/ficha_31.pdf",
+      "xlsx": "downloads/estados/ficha_31.xlsx",
+      "png": "downloads/estados/ficha_31.png",
+      "firmas": {
+        "pdf": "79e90c0d6aeaff9a4a2b72858ba7847dd19a0aa7cc19078cfce3f91c7085bc68",
+        "xlsx": "1b0477fb5ef6698df72b6981755a0efe39e96ad27b5a9037e7c7f80a51376b68",
+        "png": "b6e3e37d5a727cbfe04b70ca8309e0242bd85724fda342ae474abf49d83eed4f"
+      },
+      "sha256": {
+        "pdf": "ba9f001302a353bdd2935dcdd183b04841bb0d7c1a7d6079301d5d48b502579a",
+        "xlsx": "0ab60d1520457c5d2e696998ed994755bfb24b5de7244568d600a77ce36e730e",
+        "png": "d9a70e080b5a5c9afffd9fff465da3fbd36e0b36181a16ee3075a06945ca09e2"
+      }
+    },
+    "32": {
+      "pdf": "downloads/estados/ficha_32.pdf",
+      "xlsx": "downloads/estados/ficha_32.xlsx",
+      "png": "downloads/estados/ficha_32.png",
+      "firmas": {
+        "pdf": "3c1a62b9d0d75aaff2064692d97bff5e5a73c14416d94d2da45a51ae563ee423",
+        "xlsx": "36ff88ef080ea8d9f2d7e5993f337031a1793f3f32cb0b8e828d7cc01a5fe4b2",
+        "png": "586893f2ec5d8995b5250c1d1472b2c91adbf7f05a67cd07dca0e583b0c20d34"
+      },
+      "sha256": {
+        "pdf": "e4f497196184c452399eb7a08ce64a6794a3c96972234c03b86de6bcba7c7356",
+        "xlsx": "7b0fcce96ee3098e87a7cf6a25c4209f752aa0f0d4246dc9d5243b2c5551f329",
+        "png": "5dd7a2051762f969bd7834e2aa0b86c440e7c834a377ca223e5ae399d9adb7ac"
+      }
+    }
+  }
 }

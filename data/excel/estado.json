@@ -52,7 +52,7 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "54cd7ac1035198977641cd281526e882a7465cb115df8f3cb835962b58e5cf72"
+    "sha256": "8d8ed155a521fb43e32e3b45a3113dfb345954b311a49296a7ce6222a8a289b0"
   },
   "PIBSEC": {
     "sheets": 2,
@@ -206,7 +206,7 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "953be39c5609291b16d86c6d85f9f4e20450236ab6957a19001ceab1be30e2d2"
+    "sha256": "1e2ed8adccec59860f15a19d8ebb06036eaf49eebcd147a4923892bbfeca8820"
   },
   "SIC": {
     "sheets": 1,
@@ -219,8 +219,8 @@
         "column": 0,
         "label": "Indicador Coincidente (puntos)",
         "first": "1980-01-01",
-        "last": "2026-08-01",
-        "count": 560
+        "last": "2026-09-01",
+        "count": 561
       },
       {
         "key": "SIC",
@@ -228,8 +228,8 @@
         "column": 2,
         "label": "Dif. mensual Coincidente (puntos)",
         "first": "1980-02-01",
-        "last": "2026-08-01",
-        "count": 559
+        "last": "2026-09-01",
+        "count": 560
       },
       {
         "key": "SIC",
@@ -237,8 +237,8 @@
         "column": 3,
         "label": "Dif. a 12 meses Coincidente (puntos)",
         "first": "1981-01-01",
-        "last": "2026-08-01",
-        "count": 548
+        "last": "2026-09-01",
+        "count": 549
       },
       {
         "key": "SIC",
@@ -273,8 +273,8 @@
         "column": 9,
         "label": "Comp. Coincidente: Asegurados permanentes en el IMSS (puntos)",
         "first": "1980-01-01",
-        "last": "2026-09-01",
-        "count": 561
+        "last": "2026-10-01",
+        "count": 562
       },
       {
         "key": "SIC",
@@ -282,8 +282,8 @@
         "column": 10,
         "label": "Comp. Coincidente: Tasa de desocupación urbana (serie inversa, puntos)",
         "first": "1987-01-01",
-        "last": "2026-09-01",
-        "count": 477
+        "last": "2026-10-01",
+        "count": 478
       },
       {
         "key": "SIC",
@@ -291,8 +291,8 @@
         "column": 11,
         "label": "Comp. Coincidente: Importaciones totales (puntos)",
         "first": "1980-01-01",
-        "last": "2026-09-01",
-        "count": 561
+        "last": "2026-10-01",
+        "count": 562
       },
       {
         "key": "SIC",
@@ -300,8 +300,8 @@
         "column": 1,
         "label": "Indicador Adelantado (puntos)",
         "first": "1980-01-01",
-        "last": "2026-09-01",
-        "count": 561
+        "last": "2026-10-01",
+        "count": 562
       },
       {
         "key": "SIC",
@@ -309,8 +309,8 @@
         "column": 4,
         "label": "Dif. mensual Adelantado (puntos)",
         "first": "1980-02-01",
-        "last": "2026-09-01",
-        "count": 560
+        "last": "2026-10-01",
+        "count": 561
       },
       {
         "key": "SIC",
@@ -318,8 +318,8 @@
         "column": 5,
         "label": "Dif. a 12 meses Adelantado (puntos)",
         "first": "1981-01-01",
-        "last": "2026-09-01",
-        "count": 549
+        "last": "2026-10-01",
+        "count": 550
       },
       {
         "key": "SIC",
@@ -327,8 +327,8 @@
         "column": 12,
         "label": "Comp. Adelantado: Tendencia del empleo en las manufacturas (puntos)",
         "first": "1980-01-01",
-        "last": "2026-09-01",
-        "count": 561
+        "last": "2026-10-01",
+        "count": 562
       },
       {
         "key": "SIC",
@@ -336,8 +336,8 @@
         "column": 13,
         "label": "Comp. Adelantado: Momento adecuado para invertir (puntos)",
         "first": "2004-01-01",
-        "last": "2026-09-01",
-        "count": 273
+        "last": "2026-10-01",
+        "count": 274
       },
       {
         "key": "SIC",
@@ -345,8 +345,8 @@
         "column": 14,
         "label": "Comp. Adelantado: Índice de Precios y Cotizaciones de la BMV real (puntos)",
         "first": "1981-01-01",
-        "last": "2026-09-01",
-        "count": 549
+        "last": "2026-10-01",
+        "count": 550
       },
       {
         "key": "SIC",
@@ -354,8 +354,8 @@
         "column": 15,
         "label": "Comp. Adelantado: Tipo de cambio real bilateral con EUA (serie inversa, puntos)",
         "first": "1980-01-01",
-        "last": "2026-09-01",
-        "count": 561
+        "last": "2026-10-01",
+        "count": 562
       },
       {
         "key": "SIC",
@@ -363,8 +363,8 @@
         "column": 16,
         "label": "Comp. Adelantado: TIIE (serie inversa, puntos)",
         "first": "1980-01-01",
-        "last": "2026-09-01",
-        "count": 561
+        "last": "2026-10-01",
+        "count": 562
       },
       {
         "key": "SIC",
@@ -372,13 +372,13 @@
         "column": 17,
         "label": "Comp. Adelantado: S&P 500 de EUA (puntos)",
         "first": "1980-01-01",
-        "last": "2026-09-01",
-        "count": 561
+        "last": "2026-10-01",
+        "count": 562
       }
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "0370cbddcff80448c8c073fa21ecc68737ef99f3a714df906e568133e9f8e542"
+    "sha256": "1d3366eb236e8b0c119a6b643b8fa6293f15007d3e49652dbbcf83f6a9fd410f"
   },
   "IOAE": {
     "sheets": 1,
@@ -505,7 +505,7 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "2d50b55f2bc2cd87de3213c7b7458d4494b648cdc66dc0f04b3cd9ab65bf5012"
+    "sha256": "832eb877c6c2f0e9666970ebc6ecc86bbe5bcdef273fdf92572f4f27615d9390"
   },
   "IGAE": {
     "sheets": 1,
@@ -605,7 +605,7 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "8ef0c5e35dcd3629cf478e99698e0d8aed1c0b3e027f598303ec994edb76982d"
+    "sha256": "3407137efeacf742859b9acd17a5913d083685cd44f237e28da811a8aaad0e6b"
   },
   "IMAI": {
     "sheets": 3,
@@ -777,7 +777,7 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "086f1f1548990b0b14b6ee226887294c9187e8587caabe960e02596589dc098a"
+    "sha256": "ad1166f31090a9947272325f3fc934f4db30bae525aea362f2ee3907001f18e5"
   },
   "IMOAM": {
     "sheets": 1,
@@ -841,7 +841,7 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "564b0556afb32752351b08fec3c73d8314fdecafe95921a2e2044d11e4f0e3ca"
+    "sha256": "a9818ac547d0a6fe220b9a356d183c6ac8abcf30e81c94cce82b8ce84316603e"
   },
   "EMIM": {
     "sheets": 2,
@@ -1013,7 +1013,7 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "e02feba50a28a38832dd873c63ecd468dfa3ce207bc4634413ad7679359a7708"
+    "sha256": "aca90b4c081150e182fe952f0a942f1729af47d29d72f0f224270cd2bb2e4ad3"
   },
   "EMOE": {
     "sheets": 1,
@@ -1026,8 +1026,8 @@
         "column": 0,
         "label": "IGOEC (desest.)",
         "first": "2018-01-01",
-        "last": "2026-10-01",
-        "count": 106
+        "last": "2026-11-01",
+        "count": 107
       },
       {
         "key": "EMOE",
@@ -1035,8 +1035,8 @@
         "column": 1,
         "label": "Cambio mensual IGOEC desest. (puntos)",
         "first": "2018-01-01",
-        "last": "2026-10-01",
-        "count": 106
+        "last": "2026-11-01",
+        "count": 107
       },
       {
         "key": "EMOE",
@@ -1044,8 +1044,8 @@
         "column": 2,
         "label": "Cambio anual IGOEC desest. (puntos)",
         "first": "2018-01-01",
-        "last": "2026-10-01",
-        "count": 106
+        "last": "2026-11-01",
+        "count": 107
       },
       {
         "key": "EMOE",
@@ -1053,8 +1053,8 @@
         "column": 3,
         "label": "Manufacturas (desest.)",
         "first": "2018-01-01",
-        "last": "2026-10-01",
-        "count": 106
+        "last": "2026-11-01",
+        "count": 107
       },
       {
         "key": "EMOE",
@@ -1062,8 +1062,8 @@
         "column": 4,
         "label": "Construcción (original)",
         "first": "2018-01-01",
-        "last": "2026-10-01",
-        "count": 106
+        "last": "2026-11-01",
+        "count": 107
       },
       {
         "key": "EMOE",
@@ -1071,8 +1071,8 @@
         "column": 5,
         "label": "Comercio (original)",
         "first": "2018-01-01",
-        "last": "2026-10-01",
-        "count": 106
+        "last": "2026-11-01",
+        "count": 107
       },
       {
         "key": "EMOE",
@@ -1080,13 +1080,13 @@
         "column": 6,
         "label": "Servicios privados no financieros (original)",
         "first": "2018-01-01",
-        "last": "2026-10-01",
-        "count": 106
+        "last": "2026-11-01",
+        "count": 107
       }
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "761447d2b923d0db6dad2be8f8483e180baa2b13688d85ec1844422610198d84"
+    "sha256": "feec6ac0bb92b59aa59928329f9eb479ff545d564acf872012f465e68dd842e1"
   },
   "DESOCUP": {
     "sheets": 2,
@@ -1143,7 +1143,7 @@
       "4": "Misma población expresada en millones; se conserva la serie en personas."
     },
     "data_variant": null,
-    "sha256": "2d9e1b94c0e12a5497b7031c12be6e74c29c4a7e076445ae3410e5dbda3c442c"
+    "sha256": "fbdd47769cf3f4a5fe976e1f98dc10ac6c62652bca4cd0812aaa2f9b5c23cde9"
   },
   "INPC": {
     "sheets": 1,
@@ -1315,7 +1315,7 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "6f083f6ccce04a1dc072c56f2a08ae117dfc1ecb15750501e58ace641ab2d0c6"
+    "sha256": "643cbc6175d7151b4cea8c9e8be326f4b65b5e9b1408db454deab22b23a7a297"
   },
   "INPP": {
     "sheets": 1,
@@ -1460,7 +1460,7 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "d0eae07122d94df202c09b4f4e0ce64f59525cac4626c9bc84b3400747355076"
+    "sha256": "2e2500d0a1de86648b98991abe28aa75a981836f19d8b9513c7ace6587d062bf"
   },
   "CONSUMO": {
     "sheets": 2,
@@ -1473,8 +1473,8 @@
         "column": 0,
         "label": "Índice de volumen físico (desest.)",
         "first": "2024-10-01",
-        "last": "2026-08-01",
-        "count": 23
+        "last": "2026-09-01",
+        "count": 24
       },
       {
         "key": "CONSUMO",
@@ -1482,8 +1482,8 @@
         "column": 1,
         "label": "Var. mensual desest. total (%)",
         "first": "2024-10-01",
-        "last": "2026-08-01",
-        "count": 23
+        "last": "2026-09-01",
+        "count": 24
       },
       {
         "key": "CONSUMO",
@@ -1491,8 +1491,8 @@
         "column": 2,
         "label": "Var. anual desest. total (%)",
         "first": "2024-10-01",
-        "last": "2026-08-01",
-        "count": 23
+        "last": "2026-09-01",
+        "count": 24
       },
       {
         "key": "CONSUMO",
@@ -1500,8 +1500,8 @@
         "column": 5,
         "label": "Var. mensual desest. nacional (%)",
         "first": "2024-10-01",
-        "last": "2026-08-01",
-        "count": 23
+        "last": "2026-09-01",
+        "count": 24
       },
       {
         "key": "CONSUMO",
@@ -1509,8 +1509,8 @@
         "column": 6,
         "label": "Var. anual desest. nacional (%)",
         "first": "2024-10-01",
-        "last": "2026-08-01",
-        "count": 23
+        "last": "2026-09-01",
+        "count": 24
       },
       {
         "key": "CONSUMO",
@@ -1518,8 +1518,8 @@
         "column": 11,
         "label": "Var. mensual desest. importado (%)",
         "first": "2024-10-01",
-        "last": "2026-08-01",
-        "count": 23
+        "last": "2026-09-01",
+        "count": 24
       },
       {
         "key": "CONSUMO",
@@ -1527,8 +1527,8 @@
         "column": 12,
         "label": "Var. anual desest. importado (%)",
         "first": "2024-10-01",
-        "last": "2026-08-01",
-        "count": 23
+        "last": "2026-09-01",
+        "count": 24
       },
       {
         "key": "CONSUMO",
@@ -1536,8 +1536,8 @@
         "column": 7,
         "label": "Var. mensual desest. bienes nacionales (%)",
         "first": "2024-10-01",
-        "last": "2026-08-01",
-        "count": 23
+        "last": "2026-09-01",
+        "count": 24
       },
       {
         "key": "CONSUMO",
@@ -1545,8 +1545,8 @@
         "column": 8,
         "label": "Var. anual desest. bienes nacionales (%)",
         "first": "2024-10-01",
-        "last": "2026-08-01",
-        "count": 23
+        "last": "2026-09-01",
+        "count": 24
       },
       {
         "key": "CONSUMO",
@@ -1554,8 +1554,8 @@
         "column": 9,
         "label": "Var. mensual desest. servicios nacionales (%)",
         "first": "2024-10-01",
-        "last": "2026-08-01",
-        "count": 23
+        "last": "2026-09-01",
+        "count": 24
       },
       {
         "key": "CONSUMO",
@@ -1563,8 +1563,8 @@
         "column": 10,
         "label": "Var. anual desest. servicios nacionales (%)",
         "first": "2024-10-01",
-        "last": "2026-08-01",
-        "count": 23
+        "last": "2026-09-01",
+        "count": 24
       },
       {
         "key": "CONSUMO",
@@ -1572,8 +1572,8 @@
         "column": 13,
         "label": "Var. mensual desest. bienes importados (%)",
         "first": "2024-10-01",
-        "last": "2026-08-01",
-        "count": 23
+        "last": "2026-09-01",
+        "count": 24
       },
       {
         "key": "CONSUMO",
@@ -1581,8 +1581,8 @@
         "column": 14,
         "label": "Var. anual desest. bienes importados (%)",
         "first": "2024-10-01",
-        "last": "2026-08-01",
-        "count": 23
+        "last": "2026-09-01",
+        "count": 24
       },
       {
         "key": "CONSUMO",
@@ -1590,8 +1590,8 @@
         "column": 3,
         "label": "Var. anual original total (%)",
         "first": "2024-11-01",
-        "last": "2026-08-01",
-        "count": 20
+        "last": "2026-09-01",
+        "count": 21
       },
       {
         "key": "CONSUMO",
@@ -1599,8 +1599,8 @@
         "column": 4,
         "label": "Acumulado ene-mes total (%)",
         "first": "2024-11-01",
-        "last": "2026-08-01",
-        "count": 20
+        "last": "2026-09-01",
+        "count": 21
       },
       {
         "key": "CONSUMO",
@@ -1608,8 +1608,8 @@
         "column": 15,
         "label": "Var. anual original nacional (%)",
         "first": "2024-10-01",
-        "last": "2026-08-01",
-        "count": 21
+        "last": "2026-09-01",
+        "count": 22
       },
       {
         "key": "CONSUMO",
@@ -1617,8 +1617,8 @@
         "column": 16,
         "label": "Acumulado ene-mes nacional (%)",
         "first": "2024-10-01",
-        "last": "2026-08-01",
-        "count": 21
+        "last": "2026-09-01",
+        "count": 22
       },
       {
         "key": "CONSUMO",
@@ -1626,8 +1626,8 @@
         "column": 17,
         "label": "Var. anual original bienes nacionales (%)",
         "first": "2024-10-01",
-        "last": "2026-08-01",
-        "count": 21
+        "last": "2026-09-01",
+        "count": 22
       },
       {
         "key": "CONSUMO",
@@ -1635,8 +1635,8 @@
         "column": 18,
         "label": "Acumulado ene-mes bienes nacionales (%)",
         "first": "2024-10-01",
-        "last": "2026-08-01",
-        "count": 21
+        "last": "2026-09-01",
+        "count": 22
       },
       {
         "key": "CONSUMO",
@@ -1644,8 +1644,8 @@
         "column": 19,
         "label": "Var. anual original servicios nacionales (%)",
         "first": "2024-10-01",
-        "last": "2026-08-01",
-        "count": 21
+        "last": "2026-09-01",
+        "count": 22
       },
       {
         "key": "CONSUMO",
@@ -1653,8 +1653,8 @@
         "column": 20,
         "label": "Acumulado ene-mes servicios nacionales (%)",
         "first": "2024-10-01",
-        "last": "2026-08-01",
-        "count": 21
+        "last": "2026-09-01",
+        "count": 22
       },
       {
         "key": "CONSUMO",
@@ -1662,8 +1662,8 @@
         "column": 21,
         "label": "Var. anual original importado (%)",
         "first": "2024-10-01",
-        "last": "2026-08-01",
-        "count": 21
+        "last": "2026-09-01",
+        "count": 22
       },
       {
         "key": "CONSUMO",
@@ -1671,8 +1671,8 @@
         "column": 22,
         "label": "Acumulado ene-mes importado (%)",
         "first": "2024-10-01",
-        "last": "2026-08-01",
-        "count": 21
+        "last": "2026-09-01",
+        "count": 22
       },
       {
         "key": "CONSUMO",
@@ -1680,8 +1680,8 @@
         "column": 23,
         "label": "Var. anual original bienes importados (%)",
         "first": "2024-10-01",
-        "last": "2026-08-01",
-        "count": 21
+        "last": "2026-09-01",
+        "count": 22
       },
       {
         "key": "CONSUMO",
@@ -1689,8 +1689,8 @@
         "column": 24,
         "label": "Acumulado ene-mes bienes importados (%)",
         "first": "2024-10-01",
-        "last": "2026-08-01",
-        "count": 21
+        "last": "2026-09-01",
+        "count": 22
       },
       {
         "key": "CONSUMO",
@@ -1698,8 +1698,8 @@
         "column": 25,
         "label": "Var. anual original bienes duraderos nacionales (%)",
         "first": "2024-10-01",
-        "last": "2026-08-01",
-        "count": 21
+        "last": "2026-09-01",
+        "count": 22
       },
       {
         "key": "CONSUMO",
@@ -1707,8 +1707,8 @@
         "column": 26,
         "label": "Acumulado ene-mes bienes duraderos nacionales (%)",
         "first": "2024-10-01",
-        "last": "2026-08-01",
-        "count": 21
+        "last": "2026-09-01",
+        "count": 22
       },
       {
         "key": "CONSUMO",
@@ -1716,8 +1716,8 @@
         "column": 27,
         "label": "Var. anual original bienes semi duraderos nacionales (%)",
         "first": "2024-10-01",
-        "last": "2026-08-01",
-        "count": 21
+        "last": "2026-09-01",
+        "count": 22
       },
       {
         "key": "CONSUMO",
@@ -1725,8 +1725,8 @@
         "column": 28,
         "label": "Acumulado ene-mes bienes semi duraderos nacionales (%)",
         "first": "2024-10-01",
-        "last": "2026-08-01",
-        "count": 21
+        "last": "2026-09-01",
+        "count": 22
       },
       {
         "key": "CONSUMO",
@@ -1734,8 +1734,8 @@
         "column": 29,
         "label": "Var. anual original bienes no duraderos nacionales (%)",
         "first": "2024-10-01",
-        "last": "2026-08-01",
-        "count": 21
+        "last": "2026-09-01",
+        "count": 22
       },
       {
         "key": "CONSUMO",
@@ -1743,8 +1743,8 @@
         "column": 30,
         "label": "Acumulado ene-mes bienes no duraderos nacionales (%)",
         "first": "2024-10-01",
-        "last": "2026-08-01",
-        "count": 21
+        "last": "2026-09-01",
+        "count": 22
       },
       {
         "key": "CONSUMO",
@@ -1752,8 +1752,8 @@
         "column": 31,
         "label": "Var. anual original bienes duraderos importados (%)",
         "first": "2024-10-01",
-        "last": "2026-08-01",
-        "count": 21
+        "last": "2026-09-01",
+        "count": 22
       },
       {
         "key": "CONSUMO",
@@ -1761,8 +1761,8 @@
         "column": 32,
         "label": "Acumulado ene-mes bienes duraderos importados (%)",
         "first": "2024-10-01",
-        "last": "2026-08-01",
-        "count": 21
+        "last": "2026-09-01",
+        "count": 22
       },
       {
         "key": "CONSUMO",
@@ -1770,8 +1770,8 @@
         "column": 33,
         "label": "Var. anual original bienes semi duraderos importados (%)",
         "first": "2024-10-01",
-        "last": "2026-08-01",
-        "count": 21
+        "last": "2026-09-01",
+        "count": 22
       },
       {
         "key": "CONSUMO",
@@ -1779,8 +1779,8 @@
         "column": 34,
         "label": "Acumulado ene-mes bienes semi duraderos importados (%)",
         "first": "2024-10-01",
-        "last": "2026-08-01",
-        "count": 21
+        "last": "2026-09-01",
+        "count": 22
       },
       {
         "key": "CONSUMO",
@@ -1788,8 +1788,8 @@
         "column": 35,
         "label": "Var. anual original bienes no duraderos importados (%)",
         "first": "2024-10-01",
-        "last": "2026-08-01",
-        "count": 21
+        "last": "2026-09-01",
+        "count": 22
       },
       {
         "key": "CONSUMO",
@@ -1797,13 +1797,13 @@
         "column": 36,
         "label": "Acumulado ene-mes bienes no duraderos importados (%)",
         "first": "2024-10-01",
-        "last": "2026-08-01",
-        "count": 21
+        "last": "2026-09-01",
+        "count": 22
       }
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "4baa550b2bc9ba4a6aa2d51edfec079e4f3663ccfe94889b3b4ee5ff4bec8838"
+    "sha256": "7bf511727c7ac21f304fee8177d79ab272b3bf460097e0b3e461c51e1c968f61"
   },
   "IMFBCF": {
     "sheets": 3,
@@ -1816,8 +1816,8 @@
         "column": 0,
         "label": "Índice total (desest.)",
         "first": "1993-01-01",
-        "last": "2026-08-01",
-        "count": 404
+        "last": "2026-09-01",
+        "count": 405
       },
       {
         "key": "IMFBCF",
@@ -1825,8 +1825,8 @@
         "column": 3,
         "label": "Índice construcción (desest.)",
         "first": "1993-01-01",
-        "last": "2026-08-01",
-        "count": 404
+        "last": "2026-09-01",
+        "count": 405
       },
       {
         "key": "IMFBCF",
@@ -1834,8 +1834,8 @@
         "column": 6,
         "label": "Índice maquinaria y equipo (desest.)",
         "first": "1993-01-01",
-        "last": "2026-08-01",
-        "count": 404
+        "last": "2026-09-01",
+        "count": 405
       },
       {
         "key": "IMFBCF",
@@ -1843,8 +1843,8 @@
         "column": 9,
         "label": "Índice residencial (desest.)",
         "first": "1993-01-01",
-        "last": "2026-08-01",
-        "count": 404
+        "last": "2026-09-01",
+        "count": 405
       },
       {
         "key": "IMFBCF",
@@ -1852,8 +1852,8 @@
         "column": 11,
         "label": "Índice no residencial (desest.)",
         "first": "1993-01-01",
-        "last": "2026-08-01",
-        "count": 404
+        "last": "2026-09-01",
+        "count": 405
       },
       {
         "key": "IMFBCF",
@@ -1861,8 +1861,8 @@
         "column": 13,
         "label": "Índice maquinaria y equipo nacional (desest.)",
         "first": "1993-01-01",
-        "last": "2026-08-01",
-        "count": 404
+        "last": "2026-09-01",
+        "count": 405
       },
       {
         "key": "IMFBCF",
@@ -1870,8 +1870,8 @@
         "column": 15,
         "label": "Índice equipo de transporte nacional (desest.)",
         "first": "1993-01-01",
-        "last": "2026-08-01",
-        "count": 404
+        "last": "2026-09-01",
+        "count": 405
       },
       {
         "key": "IMFBCF",
@@ -1879,8 +1879,8 @@
         "column": 17,
         "label": "Índice maquinaria, equipo y otros bienes nacionales (desest.)",
         "first": "1993-01-01",
-        "last": "2026-08-01",
-        "count": 404
+        "last": "2026-09-01",
+        "count": 405
       },
       {
         "key": "IMFBCF",
@@ -1888,8 +1888,8 @@
         "column": 19,
         "label": "Índice maquinaria y equipo importado (desest.)",
         "first": "1993-01-01",
-        "last": "2026-08-01",
-        "count": 404
+        "last": "2026-09-01",
+        "count": 405
       },
       {
         "key": "IMFBCF",
@@ -1897,8 +1897,8 @@
         "column": 21,
         "label": "Índice equipo de transporte importado (desest.)",
         "first": "1993-01-01",
-        "last": "2026-08-01",
-        "count": 404
+        "last": "2026-09-01",
+        "count": 405
       },
       {
         "key": "IMFBCF",
@@ -1906,8 +1906,8 @@
         "column": 23,
         "label": "Índice maquinaria, equipo y otros bienes importados (desest.)",
         "first": "1993-01-01",
-        "last": "2026-08-01",
-        "count": 404
+        "last": "2026-09-01",
+        "count": 405
       },
       {
         "key": "IMFBCF",
@@ -1915,8 +1915,8 @@
         "column": 1,
         "label": "Var. mensual total (%)",
         "first": "1993-02-01",
-        "last": "2026-08-01",
-        "count": 403
+        "last": "2026-09-01",
+        "count": 404
       },
       {
         "key": "IMFBCF",
@@ -1924,8 +1924,8 @@
         "column": 2,
         "label": "Var. anual total (%)",
         "first": "1994-01-01",
-        "last": "2026-08-01",
-        "count": 392
+        "last": "2026-09-01",
+        "count": 393
       },
       {
         "key": "IMFBCF",
@@ -1933,8 +1933,8 @@
         "column": 4,
         "label": "Var. mensual construcción (%)",
         "first": "1993-02-01",
-        "last": "2026-08-01",
-        "count": 403
+        "last": "2026-09-01",
+        "count": 404
       },
       {
         "key": "IMFBCF",
@@ -1942,8 +1942,8 @@
         "column": 5,
         "label": "Var. anual construcción (%)",
         "first": "1994-01-01",
-        "last": "2026-08-01",
-        "count": 392
+        "last": "2026-09-01",
+        "count": 393
       },
       {
         "key": "IMFBCF",
@@ -1951,8 +1951,8 @@
         "column": 7,
         "label": "Var. mensual maquinaria y equipo (%)",
         "first": "1993-02-01",
-        "last": "2026-08-01",
-        "count": 403
+        "last": "2026-09-01",
+        "count": 404
       },
       {
         "key": "IMFBCF",
@@ -1960,8 +1960,8 @@
         "column": 8,
         "label": "Var. anual maquinaria y equipo (%)",
         "first": "1994-01-01",
-        "last": "2026-08-01",
-        "count": 392
+        "last": "2026-09-01",
+        "count": 393
       },
       {
         "key": "IMFBCF",
@@ -1969,8 +1969,8 @@
         "column": 10,
         "label": "Var. anual residencial (%)",
         "first": "1994-01-01",
-        "last": "2026-08-01",
-        "count": 392
+        "last": "2026-09-01",
+        "count": 393
       },
       {
         "key": "IMFBCF",
@@ -1978,8 +1978,8 @@
         "column": 12,
         "label": "Var. anual no residencial (%)",
         "first": "1994-01-01",
-        "last": "2026-08-01",
-        "count": 392
+        "last": "2026-09-01",
+        "count": 393
       },
       {
         "key": "IMFBCF",
@@ -1987,8 +1987,8 @@
         "column": 14,
         "label": "Var. anual maquinaria y equipo nacional (%)",
         "first": "1994-01-01",
-        "last": "2026-08-01",
-        "count": 392
+        "last": "2026-09-01",
+        "count": 393
       },
       {
         "key": "IMFBCF",
@@ -1996,8 +1996,8 @@
         "column": 16,
         "label": "Var. anual equipo de transporte nacional (%)",
         "first": "1994-01-01",
-        "last": "2026-08-01",
-        "count": 392
+        "last": "2026-09-01",
+        "count": 393
       },
       {
         "key": "IMFBCF",
@@ -2005,8 +2005,8 @@
         "column": 18,
         "label": "Var. anual maquinaria, equipo y otros bienes nacionales (%)",
         "first": "1994-01-01",
-        "last": "2026-08-01",
-        "count": 392
+        "last": "2026-09-01",
+        "count": 393
       },
       {
         "key": "IMFBCF",
@@ -2014,8 +2014,8 @@
         "column": 20,
         "label": "Var. anual maquinaria y equipo importado (%)",
         "first": "1994-01-01",
-        "last": "2026-08-01",
-        "count": 392
+        "last": "2026-09-01",
+        "count": 393
       },
       {
         "key": "IMFBCF",
@@ -2023,8 +2023,8 @@
         "column": 22,
         "label": "Var. anual equipo de transporte importado (%)",
         "first": "1994-01-01",
-        "last": "2026-08-01",
-        "count": 392
+        "last": "2026-09-01",
+        "count": 393
       },
       {
         "key": "IMFBCF",
@@ -2032,8 +2032,8 @@
         "column": 24,
         "label": "Var. anual maquinaria, equipo y otros bienes importados (%)",
         "first": "1994-01-01",
-        "last": "2026-08-01",
-        "count": 392
+        "last": "2026-09-01",
+        "count": 393
       },
       {
         "key": "IMFBCF",
@@ -2041,8 +2041,8 @@
         "column": 25,
         "label": "Índice total (original)",
         "first": "1993-01-01",
-        "last": "2026-08-01",
-        "count": 404
+        "last": "2026-09-01",
+        "count": 405
       },
       {
         "key": "IMFBCF",
@@ -2050,8 +2050,8 @@
         "column": 28,
         "label": "Índice construcción (original)",
         "first": "1993-01-01",
-        "last": "2026-08-01",
-        "count": 404
+        "last": "2026-09-01",
+        "count": 405
       },
       {
         "key": "IMFBCF",
@@ -2059,8 +2059,8 @@
         "column": 31,
         "label": "Índice residencial (original)",
         "first": "1993-01-01",
-        "last": "2026-08-01",
-        "count": 404
+        "last": "2026-09-01",
+        "count": 405
       },
       {
         "key": "IMFBCF",
@@ -2068,8 +2068,8 @@
         "column": 34,
         "label": "Índice no residencial (original)",
         "first": "1993-01-01",
-        "last": "2026-08-01",
-        "count": 404
+        "last": "2026-09-01",
+        "count": 405
       },
       {
         "key": "IMFBCF",
@@ -2077,8 +2077,8 @@
         "column": 37,
         "label": "Índice maquinaria y equipo (original)",
         "first": "1993-01-01",
-        "last": "2026-08-01",
-        "count": 404
+        "last": "2026-09-01",
+        "count": 405
       },
       {
         "key": "IMFBCF",
@@ -2086,8 +2086,8 @@
         "column": 26,
         "label": "Var. anual original total (%)",
         "first": "1994-01-01",
-        "last": "2026-08-01",
-        "count": 392
+        "last": "2026-09-01",
+        "count": 393
       },
       {
         "key": "IMFBCF",
@@ -2095,8 +2095,8 @@
         "column": 27,
         "label": "Acumulado ene-mes total (%)",
         "first": "1994-01-01",
-        "last": "2026-08-01",
-        "count": 392
+        "last": "2026-09-01",
+        "count": 393
       },
       {
         "key": "IMFBCF",
@@ -2104,8 +2104,8 @@
         "column": 29,
         "label": "Var. anual original construcción (%)",
         "first": "1994-01-01",
-        "last": "2026-08-01",
-        "count": 392
+        "last": "2026-09-01",
+        "count": 393
       },
       {
         "key": "IMFBCF",
@@ -2113,8 +2113,8 @@
         "column": 30,
         "label": "Acumulado ene-mes construcción (%)",
         "first": "1994-01-01",
-        "last": "2026-08-01",
-        "count": 392
+        "last": "2026-09-01",
+        "count": 393
       },
       {
         "key": "IMFBCF",
@@ -2122,8 +2122,8 @@
         "column": 32,
         "label": "Var. anual original residencial (%)",
         "first": "1994-01-01",
-        "last": "2026-08-01",
-        "count": 392
+        "last": "2026-09-01",
+        "count": 393
       },
       {
         "key": "IMFBCF",
@@ -2131,8 +2131,8 @@
         "column": 33,
         "label": "Acumulado ene-mes residencial (%)",
         "first": "1994-01-01",
-        "last": "2026-08-01",
-        "count": 392
+        "last": "2026-09-01",
+        "count": 393
       },
       {
         "key": "IMFBCF",
@@ -2140,8 +2140,8 @@
         "column": 35,
         "label": "Var. anual original no residencial (%)",
         "first": "1994-01-01",
-        "last": "2026-08-01",
-        "count": 392
+        "last": "2026-09-01",
+        "count": 393
       },
       {
         "key": "IMFBCF",
@@ -2149,8 +2149,8 @@
         "column": 36,
         "label": "Acumulado ene-mes no residencial (%)",
         "first": "1994-01-01",
-        "last": "2026-08-01",
-        "count": 392
+        "last": "2026-09-01",
+        "count": 393
       },
       {
         "key": "IMFBCF",
@@ -2158,8 +2158,8 @@
         "column": 38,
         "label": "Var. anual original maquinaria y equipo (%)",
         "first": "1994-01-01",
-        "last": "2026-08-01",
-        "count": 392
+        "last": "2026-09-01",
+        "count": 393
       },
       {
         "key": "IMFBCF",
@@ -2167,13 +2167,13 @@
         "column": 39,
         "label": "Acumulado ene-mes maquinaria y equipo (%)",
         "first": "1994-01-01",
-        "last": "2026-08-01",
-        "count": 392
+        "last": "2026-09-01",
+        "count": 393
       }
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "0a9d3fa2847126c5b1b541abf211170eca2f140215b368055c2bfeeb8a74d9e7"
+    "sha256": "f51b8704dc0e2233168865b0ebe4b0934f11709cbc02fa62d68e868263391f10"
   },
   "BCMM": {
     "sheets": 3,
@@ -2437,7 +2437,7 @@
       "5": "Se evita la tasa porcentual del saldo; no es interpretable al cambiar de signo."
     },
     "data_variant": null,
-    "sha256": "695f1d0f9da299076d14ecc4053cfda4985a67450862646b1929d0ffc544e0f9"
+    "sha256": "83a2d782a73fc6252c6440c4cd8d8c84ba8fe1fbba8872223e2fc2294a7eb79e"
   },
   "IED": {
     "sheets": 6,
@@ -2539,7 +2539,7 @@
     "data_variant": null,
     "state_source_sha256": "7db4a5ee6a470c62bf0b20ba12761fd422f2e32d9e244288f3461aadc3ed6bf2",
     "state_period": "3T-2026",
-    "sha256": "b69600ce24a6d99c2b77ae86e1ed0d78ccb98771146a9184985ea68e96764c9c"
+    "sha256": "f5acc8a90fd3c5b382283c3efdb9009c8ffd2b9c8e9c8e197c6e9f6294508542"
   },
   "TIPOCAMBIO": {
     "sheets": 1,
@@ -2552,13 +2552,13 @@
         "column": 0,
         "label": "Tipo de cambio FIX",
         "first": "1991-11-12",
-        "last": "2026-11-30",
-        "count": 8809
+        "last": "2026-12-03",
+        "count": 8812
       }
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "87f802138636fa49ffe4a9aa245a88c2c4ccccfd6460ba9ce16b5f24e32ed0c9"
+    "sha256": "c8337694da6ecae3f892cdeb08de6fef4953341ac0bd900abb5d14bc4e83f68e"
   },
   "TASA": {
     "sheets": 2,
@@ -2571,8 +2571,8 @@
         "column": 0,
         "label": "Tasa objetivo (%)",
         "first": "2008-01-21",
-        "last": "2026-12-01",
-        "count": 6794
+        "last": "2026-12-04",
+        "count": 6797
       },
       {
         "key": "TASA_Decisiones",
@@ -2622,7 +2622,7 @@
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "c77b2568d630d63adb9ff86bb8f2861ba26e0694f4cf251e003d14aefd2438b1"
+    "sha256": "0033c9b77372c7c1d4a339c1b55a627ea34080d9fb5209969e9af2b2a2a1c10e"
   },
   "RESERVAS": {
     "sheets": 1,
@@ -2635,8 +2635,8 @@
         "column": 0,
         "label": "Reserva internacional",
         "first": "1995-12-29",
-        "last": "2026-11-20",
-        "count": 1613
+        "last": "2026-11-27",
+        "count": 1614
       },
       {
         "key": "RESERVAS",
@@ -2644,8 +2644,8 @@
         "column": 1,
         "label": "Cambio semanal",
         "first": "1996-01-05",
-        "last": "2026-11-20",
-        "count": 1612
+        "last": "2026-11-27",
+        "count": 1613
       },
       {
         "key": "RESERVAS",
@@ -2653,8 +2653,8 @@
         "column": 2,
         "label": "Cambio YTD",
         "first": "1996-01-05",
-        "last": "2026-11-20",
-        "count": 1612
+        "last": "2026-11-27",
+        "count": 1613
       },
       {
         "key": "RESERVAS",
@@ -2662,13 +2662,13 @@
         "column": 3,
         "label": "Variación anual",
         "first": "1996-12-27",
-        "last": "2026-11-20",
-        "count": 1561
+        "last": "2026-11-27",
+        "count": 1562
       }
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "3b10a87eb032adc625f03065117160b7b85b2979a1e97c694b7842bcaf443ac2"
+    "sha256": "c719a8d4ffba6491e76d9306af57cb23fb3ba301b58f756215c79f1d66c74882"
   },
   "REMESAS": {
     "sheets": 1,
@@ -2681,8 +2681,8 @@
         "column": 0,
         "label": "Remesas totales (mdd)",
         "first": "1995-01-01",
-        "last": "2026-09-01",
-        "count": 381
+        "last": "2026-10-01",
+        "count": 382
       },
       {
         "key": "REMESAS",
@@ -2690,8 +2690,8 @@
         "column": 1,
         "label": "Variación anual original (%)",
         "first": "1996-01-01",
-        "last": "2026-09-01",
-        "count": 369
+        "last": "2026-10-01",
+        "count": 370
       },
       {
         "key": "REMESAS",
@@ -2699,8 +2699,8 @@
         "column": 2,
         "label": "Acumulado enero–mes (mdd)",
         "first": "1995-01-01",
-        "last": "2026-09-01",
-        "count": 381
+        "last": "2026-10-01",
+        "count": 382
       },
       {
         "key": "REMESAS",
@@ -2708,21 +2708,21 @@
         "column": 3,
         "label": "Variación anual del acumulado (%)",
         "first": "1996-01-01",
-        "last": "2026-09-01",
-        "count": 369
+        "last": "2026-10-01",
+        "count": 370
       }
     ],
     "omitted_redundancy": {},
     "data_variant": null,
-    "sha256": "054bdd0062849d1638adf4894a564dfee7aac2f27313f991df60b8749bd208c4"
+    "sha256": "55f28ad66d168cd12500c3806bf53371c8507c1b2df9bf8cdf5e4f0536e1120b"
   },
   "general": {
     "sheets": 27,
     "charts": 40,
     "formulas": 3441,
-    "input_sha256": "8d4f1c7d2d67ff4b78370bf9aeed2c4d9a64aa7136aab956ce025ceb913bee7d",
+    "input_sha256": "a8a89f8337eee9ecf06ff3228614e9c37d00c9c455a63cba1055fa8048ee5147",
     "state_source_sha256": "7db4a5ee6a470c62bf0b20ba12761fd422f2e32d9e244288f3461aadc3ed6bf2",
     "state_period": "3T-2026",
-    "sha256": "b7a4907a18bf83ad77e5cf4b1b83695236c7c34c567bcbfba8b7347d62df56c1"
+    "sha256": "27976b767a44efadd5ca2cfa630e4c73c4686945e86007a68527733c0b77b677"
   }
 }
