@@ -140,7 +140,12 @@ jobs:
 
       - name: Regenerar Excel
         if: ${{ github.event_name != 'push' || !contains(github.event.head_commit.message, '[notes-only]') }}
-        run: python scripts/build_excel.py
+        env:
+          REUTILIZAR: ${{ vars.INST_EXCEL_SELECTIVO }}
+        run: |
+          args=()
+          if [[ "$REUTILIZAR" == "true" ]]; then args+=(--selectiva); fi
+          python scripts/build_excel.py "${args[@]}"
 
       - name: Validar Excel históricos y extensión de series
         if: ${{ github.event_name != 'push' || !contains(github.event.head_commit.message, '[notes-only]') }}

@@ -14,6 +14,7 @@ import json
 import math
 import os
 import re
+import shutil
 import tempfile
 import zipfile
 import xml.etree.ElementTree as ET
@@ -499,38 +500,142 @@ def _save_staged(workbook,path):
         stream.write(content);stream.flush();os.fsync(stream.fileno())
 
 
-def generate(payload,out_dir=None):
+def _digest(value):
+    encoded = json.dumps(value, ensure_ascii=False, separators=(',', ':'), sort_keys=True, allow_nan=False)
+    return hashlib.sha256(encoded.encode()).hexdigest()
+
+
+def workbook_signatures(indicators):
+    """Dependencias del libro individual y orden de las hojas del maestro."""
+    generator = [hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
+                 for name in ('build_excel.py', 'excel_layout.py')]
+    generator.append(openpyxl.__version__)
+    signatures = {}
+    for ind in indicators:
+        key = ind['key']
+        inputs = {field: ind.get(field) for field in ('key', 'nombre', 'frecuencia', 'unidad',
+                  'columns', 'observations', 'data_variant', '_excel_frequency')}
+        source = ind.get('fuente', {})
+        inputs['source'] = [source.get('nombre'), source.get('link') or ind.get('url_fuente_oficial')
+                            or ind.get('url_boletin_oficial')]
+        inputs['publication'] = ind.get('fecha_publicacion') or ind.get('fecha_publicacion_oficial')
+        inputs['consultation'] = ind.get('fecha_consulta') or ind.get('last_checked') or ind.get('last_updated')
+        if key == 'TASA':
+            inputs['decisions'] = ind.get('policy_decisions')
+        if key == 'CONSUMO':
+            history = ind.get('imcp_history') or {}
+            inputs['revised'] = [history.get(k) for k in ('observations', 'fuente', 'consultado_en')]
+        if key == 'IED':
+            inputs['accumulated'] = ind.get('observations_acumulado')
+            inputs['cut'] = ind.get('metrics', {}).get('acumulado', {}).get('corte')
+            inputs['state_builder'] = hashlib.sha256((ROOT / 'scripts/ied_estatal.py').read_bytes()).hexdigest()
+            for filename in ('ied_estatal.json', 'ied_estatal_actualizada.json'):
+                path = ROOT / 'data' / filename
+                if path.exists():
+                    states = json.loads(path.read_bytes())
+                    inputs[filename] = [states['source_url'], states['periods']]
+                    if filename == 'ied_estatal.json':
+                        inputs[filename].append([row['state'] for row in states['ranking']['rows']])
+        signatures[key] = _digest([generator, inputs])
+    signatures['general'] = _digest(list(signatures.items()))
+    return signatures
+
+
+def can_reuse(target, previous, signature):
+    return (isinstance(previous, dict) and previous.get('workbook_signature') == signature
+            and isinstance(previous.get('sheets'), int) and isinstance(previous.get('charts'), int)
+            and isinstance(previous.get('formulas'), int) and target.is_file()
+            and hashlib.sha256(target.read_bytes()).hexdigest() == previous.get('sha256'))
+
+
+def replace_edition_files(staged, stage):
+    """Restaura el lote anterior si falla un reemplazo, incluido el manifiesto."""
+    backups = {}
+    replaced = []
+    try:
+        for source, target in staged:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            if target.exists():
+                backup = stage / f'{len(backups)}.previous'
+                shutil.copy2(target, backup)
+                backups[target] = backup
+            os.replace(source, target)
+            replaced.append(target)
+    except OSError:
+        for target in reversed(replaced):
+            if target in backups:
+                os.replace(backups[target], target)
+            else:
+                target.unlink(missing_ok=True)
+        raise
+
+
+def mark_workbooks_available(payload, report):
+    for key in report:
+        if key != 'general':
+            payload['indicators'][key].update(xlsx_disponible=True, xlsx_causa=None,
+                url_excel_individual=f'downloads/indicadores/{key}/{key}_datos.xlsx')
+
+
+def generate(payload,out_dir=None, *, previous_edition=None, publication_inputs=None):
     """Construye y valida todo en staging antes de reemplazar el conjunto vigente."""
     out_dir=Path(out_dir or OUT_DIR);out_dir.mkdir(parents=True,exist_ok=True)
     order=payload.get('order') or list(payload['indicators'])
     missing=[k for k in order if not payload['indicators'].get(k,{}).get('observations')]
     if missing:raise ValueError('Sin historia para: '+', '.join(missing))
     indicators=[payload['indicators'][k] for k in order]
+    selective = previous_edition is not None
+    if selective:
+        missing_books = previous_edition.keys() - set(order) - {'general'}
+        if missing_books:
+            raise ValueError('Faltan indicadores de la edición anterior: ' + ', '.join(sorted(missing_books)))
+    signatures = workbook_signatures(indicators) if selective else {}
     report={};staged=[]
     with tempfile.TemporaryDirectory(prefix='.excel-',dir=out_dir) as tmp:
         stage=Path(tmp)
         for ind in indicators:
-            key=ind['key'];model=build_workbook([ind]);path=stage/f'{key}_datos.xlsx';_save_staged(model.wb,path)
+            key = ind['key']
+            path = stage / f'{key}_datos.xlsx'
+            target = out_dir / 'indicadores' / key / path.name
+            if selective:
+                prior = previous_edition.get(key)
+                if can_reuse(target, prior, signatures[key]) and isinstance(prior.get('coverage'), list):
+                    report[key] = prior.copy()
+                    continue
+            model = build_workbook([ind])
+            _save_staged(model.wb, path)
             report[key]={**validate_workbook(path),'coverage':model.coverage,'omitted_redundancy':EXCLUDED.get(key,{}),'data_variant':ind.get('data_variant')}
-            staged.append((path,out_dir/'indicadores'/key/path.name))
-        master=build_workbook(indicators,general=True);path=stage/OUT_XLSX.name;_save_staged(master.wb,path)
-        report['general']=validate_workbook(path)
+            staged.append((path,target))
+        path = stage / OUT_XLSX.name
+        target = out_dir / path.name
+        prior = previous_edition.get('general') if selective else None
+        if selective and can_reuse(target, prior, signatures['general']):
+            report['general'] = prior.copy()
+        else:
+            master = build_workbook(indicators, general=True)
+            _save_staged(master.wb, path)
+            report['general'] = validate_workbook(path)
+            staged.append((path, target))
         source_fields=('columns','observations','observations_acumulado','policy_decisions')
         snapshot={i['key']:{f:i.get(f) for f in source_fields} for i in indicators}
         report['general']['input_sha256']=hashlib.sha256(json.dumps(snapshot,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
-        if (ROOT/'data/ied_estatal.json').exists():
+        if 'IED' in report and (ROOT/'data/ied_estatal.json').exists():
             states=json.loads((ROOT/'data/ied_estatal.json').read_text())
             for k in ('IED','general'):
                 report[k]['state_source_sha256']=states['source_sha256']
                 report[k]['state_period']=states['ranking']['period']
-        staged.append((path,out_dir/path.name))
+        if selective:
+            for key, item in report.items():
+                item['workbook_signature'] = signatures[key]
         for source,target in staged:
             validate_workbook(source)
             report_key='general' if source.name==OUT_XLSX.name else source.stem.removesuffix('_datos')
             report[report_key]['sha256']=hashlib.sha256(source.read_bytes()).hexdigest()
         previous_path=L.DATA_DIR/'excel'/'estado.json'
-        if out_dir==OUT_DIR and previous_path.exists():
-            previous=json.loads(previous_path.read_text())
+        previous = previous_edition or {}
+        if out_dir == OUT_DIR and publication_inputs is None and previous_path.exists():
+            previous = json.loads(previous_path.read_text())
+        if previous:
             for key,item in report.items():
                 if key=='IED':
                     from ied_original import original_transition
@@ -538,6 +643,10 @@ def generate(payload,out_dir=None):
                         item['previous_variant_archive']='data/ied_nacional_legado.json'
                         continue
                 old={(c['key'],c['column']):c for c in previous.get(key,{}).get('coverage',[])}
+                if selective:
+                    retained = {(c['key'], c['column']) for c in item.get('coverage', [])}
+                    if old.keys() - retained:
+                        raise ValueError(f'{key}: desapareció una serie completa; se conserva la edición anterior')
                 for c in item.get('coverage',[]):
                     if (c['key'],c['column']) in old:
                         was=old[c['key'],c['column']]
@@ -549,9 +658,28 @@ def generate(payload,out_dir=None):
                             continue
                         if c['first']>was['first'] or c['last']<was['last'] or c['count']<was['count']:
                             raise ValueError(f'{key}: se acortó la historia de {c["label"]}; se conserva la publicación anterior')
-        # Ningún archivo se sustituye si falló alguna generación o validación anterior.
-        for source,target in staged:
-            target.parent.mkdir(parents=True,exist_ok=True);os.replace(source,target)
+        if selective:
+            if report != previous_edition:
+                manifest = stage / 'estado_excel.json'
+                with manifest.open('w', encoding='utf-8') as stream:
+                    json.dump(report, stream, ensure_ascii=False)
+                    stream.flush()
+                    os.fsync(stream.fileno())
+                staged.append((manifest, previous_path if publication_inputs is not None else out_dir / manifest.name))
+            if publication_inputs is not None:
+                initial_data, initial_state = publication_inputs
+                mark_workbooks_available(payload, report)
+                if payload != json.loads(initial_data):
+                    snapshot = stage / 'indicadores.json'
+                    snapshot.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+                    staged.append((snapshot, L.DATA_FILE))
+                live_state = previous_path.read_bytes() if previous_path.exists() else None
+                if L.DATA_FILE.read_bytes() != initial_data or live_state != initial_state:
+                    raise ValueError('La edición institucional cambió mientras se preparaban los Excel')
+            replace_edition_files(staged, stage)
+        else:
+            for source,target in staged:
+                target.parent.mkdir(parents=True,exist_ok=True);os.replace(source,target)
     return report
 
 
@@ -565,17 +693,63 @@ def build_individual_files(payload,pilot=None):
         ind.update(xlsx_disponible=True,xlsx_causa=None,url_excel_individual=f'downloads/indicadores/{key}/{key}_datos.xlsx')
 
 
+def generate_selective_preview(payload, out_dir):
+    """Mantiene la edición de prueba fuera del directorio de descargas publicado."""
+    import fcntl
+    out_dir = Path(out_dir).resolve()
+    if out_dir.is_relative_to(OUT_DIR.resolve()) or out_dir == ROOT:
+        raise ValueError('La prueba selectiva requiere un directorio separado de las descargas publicadas')
+    out_dir.mkdir(parents=True, exist_ok=True)
+    state = out_dir / 'estado_excel.json'
+    with (out_dir / '.excel.lock').open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        try:
+            previous = json.loads(state.read_bytes())
+        except (FileNotFoundError, ValueError):
+            previous = {}
+        if not isinstance(previous, dict):
+            previous = {}
+        previous = {key: entry for key, entry in previous.items() if isinstance(entry, dict)}
+        return generate(payload, out_dir, previous_edition=previous)
+
+
+def generate_published_selective():
+    import fcntl
+    lock_dir = ROOT / '.notes-work'
+    lock_dir.mkdir(parents=True, exist_ok=True)
+    with (lock_dir / '.excel.lock').open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        data = L.DATA_FILE.read_bytes()
+        path = L.DATA_DIR / 'excel/estado.json'
+        state = path.read_bytes() if path.exists() else None
+        previous = json.loads(state) if state is not None else {}
+        if not isinstance(previous, dict) or not all(isinstance(v, dict) for v in previous.values()):
+            raise ValueError('Manifiesto de Excel inválido')
+        return generate(json.loads(data), OUT_DIR, previous_edition=previous, publication_inputs=(data, state))
+
+
 def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output-dir',type=Path,default=OUT_DIR)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--selectiva', action='store_true', help='Reutilizar libros vigentes en la edición institucional')
+    mode.add_argument('--prueba-selectiva', action='store_true',
+                        help='Reutilizar libros validados en un directorio de prueba con --output-dir')
     args=parser.parse_args(argv if argv is not None else ([] if 'pytest' in sys.modules else None))
+    if args.selectiva:
+        if args.output_dir != OUT_DIR:
+            parser.error('--selectiva usa el directorio de descargas institucional')
+        report = generate_published_selective()
+        print(f'Excel institucionales verificados: {len(report) - 1} individuales y el maestro.')
+        return 0
     payload=L.load_data()
-    report=generate(payload,args.output_dir)
+    if args.prueba_selectiva:
+        report = generate_selective_preview(payload, args.output_dir)
+    else:
+        report = generate(payload, args.output_dir)
     if args.output_dir==OUT_DIR:
         before=json.dumps(payload,ensure_ascii=False)
-        for key in report:
-            if key=='general':continue
-            payload['indicators'][key].update(xlsx_disponible=True,xlsx_causa=None,url_excel_individual=f'downloads/indicadores/{key}/{key}_datos.xlsx')
+        mark_workbooks_available(payload, report)
         if json.dumps(payload,ensure_ascii=False)!=before:
             L.DATA_FILE.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+'\n')
         report_path=L.DATA_DIR/'excel'/'estado.json';report_path.parent.mkdir(parents=True,exist_ok=True)
