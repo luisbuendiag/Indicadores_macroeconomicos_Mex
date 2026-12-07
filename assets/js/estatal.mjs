@@ -47,10 +47,14 @@ const fmtCelda = (ind, v) => v == null ? "—" : ind.formato === "mdp" ? milesMd
 const labelValue = (ind) => ({pct: ind.clave === "ENOE" ? "Tasa %" : "Var. %", mdp: "Miles de mdp",
   mdd: "mdd", num: "Puestos"})[ind.formato];
 const months = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
+export function periodoLargo(period) {
+  const match = /^(1T|1S|9M)-(\d{4})$/.exec(period);
+  return match ? `ene–${({"1T":"mar", "1S":"jun", "9M":"sep"})[match[1]]} ${match[2]}` : period;
+}
 function displayPeriod(ind) {
   const period = ind.periodo || "";
   const match = ["IMSS", "INPC"].includes(ind.clave) && /^(\d{4})-(0[1-9]|1[0-2])$/.exec(period);
-  return match ? `${months[Number(match[2]) - 1]} ${match[1]}` : period;
+  return match ? `${months[Number(match[2]) - 1]} ${match[1]}` : periodoLargo(period);
 }
 const ord = (n) => n == null ? "—" : `${n}°`;
 
@@ -92,8 +96,47 @@ export function fuentesDe(indicadores) {
   return nombres.length > 1 ? `${nombres.slice(0, -1).join(", ")} y ${nombres.at(-1)}` : (nombres[0] || "");
 }
 
+// Comparador (2 a 4 entidades): un renglón por indicador publicado, una columna por estado y México.
+// Cada celda lleva el valor, el detalle que ya muestra la ficha (variación y participación) y el lugar
+// entre 32. Las barras solo se dibujan en montos (la escala de una tasa no se compara por longitud).
+export const MAX_COMPARAR = 4;
+export function filasComparador(data, claves) {
+  const ents = claves.map((c) => data.entidades.find((e) => e.clave === c)).filter(Boolean);
+  const pct1 = (v) => (v == null ? null : `${nf(1).format(v)} %`);
+  return data.indicadores.filter((ind) => ind.estatus !== "pendiente").map((ind) => {
+    const k = ind.clave, nac = data.nacional?.[k];
+    const detalle = (d) => {
+      if (!d) return [];
+      const out = [];
+      if (["PIB", "ETEF", "IED", "IMSS", "REMESAS"].includes(k) && d.var != null) out.push(`${conSigno(d.var)} % anual`);
+      if (k === "IED" && d.var == null && d.cambio != null) out.push(`${conSigno(d.cambio)} mdd vs. un año antes`);
+      if (["PIB", "ETEF", "IED", "IMSS", "REMESAS"].includes(k) && d.part != null && d.part !== 100) out.push(`${pct1(d.part)} del país`);
+      if (k === "INPC" && Number.isFinite(d.variacion_mensual)) out.push(`${fmtVal(ind, d.variacion_mensual)} mensual`);
+      if (k === "ENOE" && d.tasas?.["Informalidad laboral (TIL1)"]) out.push(`informalidad ${pct1(d.tasas["Informalidad laboral (TIL1)"][0])}`);
+      return out;
+    };
+    const monto = ["mdd", "mdp", "num"].includes(ind.formato);
+    const celdas = ents.map((e) => { const d = e.ind?.[k]; return { clave: e.clave, valor: d?.valor ?? null, texto: fmtVal(ind, d?.valor ?? null), detalle: detalle(d), lugar: d?.lugar ?? null }; });
+    const max = monto ? Math.max(0, ...celdas.map((c) => Math.abs(c.valor ?? 0))) : 0;
+    celdas.forEach((c) => { c.barra = monto && max > 0 && c.valor != null ? Math.max(0, c.valor) / max : null; });
+    return {
+      clave: k, nombre: ind.nombre, periodo: displayPeriod(ind), medida: ind.medida, fuente: ind.fuente,
+      lugarPor: ind.lugar_por === "no_aplica" ? null : k === "ENOE" ? "1.º = desocupación más alta" : null,
+      celdas, nacional: { texto: fmtVal(ind, nac?.valor ?? null), detalle: detalle(nac) },
+    };
+  });
+}
+export const rutaComparar = (claves) => `cmp-${claves.join("-")}`;
+export function clavesComparar(route, entidades) {
+  const m = /^cmp((?:-\d{2}){0,4})$/.exec(route || "");
+  if (!m) return null;
+  const validas = new Set(entidades.map((e) => e.clave));
+  return [...new Set(m[1].slice(1).split("-"))].filter((c) => validas.has(c)).slice(0, MAX_COMPARAR);
+}
+
+
 export function renderEstatal(root, data, geo, opts = {}) {
-  const st = { ind: (data.indicadores.find((i) => i.estatus !== "pendiente") || data.indicadores[0]).clave, abierta: opts.clave || null, sortAsc: false };
+  const st = { ind: (data.indicadores.find((i) => i.estatus !== "pendiente") || data.indicadores[0]).clave, abierta: opts.clave || null, sortAsc: false, comparar: opts.comparar ? clavesComparar(opts.comparar, data.entidades) : null };
   const byClave = Object.fromEntries(data.entidades.map((e) => [e.clave, e]));
   const indOf = (k) => data.indicadores.find((i) => i.clave === k);
   const activos = data.indicadores.filter((i) => i.estatus !== "pendiente");
@@ -112,7 +155,7 @@ export function renderEstatal(root, data, geo, opts = {}) {
   document.body.append(tip);
 
   function openFicha(clave, push = true) {
-    st.abierta = clave; hideTip();
+    st.comparar = null; st.abierta = clave; hideTip();
     if (push && opts.onRoute) opts.onRoute(clave);
     draw();
     root.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -223,7 +266,7 @@ export function renderEstatal(root, data, geo, opts = {}) {
     const imssNote = ind.clave === "IMSS"
       ? h("p", { class: "pe-src" }, `Último cuadro disponible del IMSS: ${displayPeriod(ind)}.`)
       : null;
-    body.replaceChildren(selector, h("div", { class: "pe-grid" },
+    body.replaceChildren(selector, h("button", { type: "button", class: "pe-btn ghost pe-cmp-open", onclick: () => abrirComparador([]) }, "Comparar estados"), h("div", { class: "pe-grid" },
       h("div", { class: "pe-mapwrap" }, svg, legend, src),
       h("div", { class: "pe-tablewrap" }, table, imssNote)));
   }
@@ -247,6 +290,7 @@ export function renderEstatal(root, data, geo, opts = {}) {
     const nav = (k) => data.entidades[(idx + k + 32) % 32];
     const top = h("div", { class: "pe-f-top" },
       h("button", { type: "button", class: "pe-back", onclick: closeFicha }, "← Mapa de los 32 estados"),
+      h("button", { type: "button", class: "pe-btn ghost", onclick: () => abrirComparador([clave]) }, "Comparar con otros estados"),
       h("div", { class: "pe-f-nav" },
         h("button", { type: "button", class: "pe-back", onclick: () => openFicha(nav(-1).clave), "aria-label": `Anterior: ${nav(-1).nombre}` }, `‹ ${nav(-1).nombre}`),
         h("button", { type: "button", class: "pe-back", onclick: () => openFicha(nav(1).clave), "aria-label": `Siguiente: ${nav(1).nombre}` }, `${nav(1).nombre} ›`)));
@@ -309,7 +353,67 @@ export function renderEstatal(root, data, geo, opts = {}) {
     return svg;
   }
 
-  function draw() { hideTip(); if (st.abierta) drawFicha(st.abierta); else drawMapa(); }
+  function abrirComparador(claves, push = true) {
+    st.abierta = null;
+    st.comparar = claves.slice(0, MAX_COMPARAR);
+    if (push && opts.onRoute) opts.onRoute(st.comparar.length ? rutaComparar(st.comparar) : "cmp");
+    draw();
+    window.scrollTo?.({ top: root.offsetTop - 12, behavior: "smooth" });
+  }
+  function cambiarComparar(claves, i) {
+    st.comparar = claves;
+    if (opts.onRoute) opts.onRoute(claves.length ? rutaComparar(claves) : "cmp");
+    draw();
+    body.querySelectorAll(".pe-cmp-pick select")[i]?.focus({preventScroll:true});
+  }
+
+  function drawComparador() {
+    const sel = st.comparar;
+    const ordenadas = [...data.entidades].sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
+    const picker = (actual, i) => h("label", { class: "pe-cmp-pick" },
+      h("span", { class: "pe-sr" }, `Estado ${i + 1}`),
+      h("select", { "aria-label": `Estado ${i + 1}`, onchange: (ev) => {
+        const v = ev.target.value, nuevo = [...sel];
+        if (!v) nuevo.splice(i, 1); else if (i < nuevo.length) nuevo[i] = v; else nuevo.push(v);
+        cambiarComparar([...new Set(nuevo)], i);
+      } },
+        h("option", { value: "" }, i < sel.length ? "— Quitar —" : "Agregar estado…"),
+        ...ordenadas.map((e) => h("option", { value: e.clave, selected: e.clave === actual ? true : null, disabled: sel.includes(e.clave) && e.clave !== actual ? true : null }, e.nombre))));
+    const pickers = h("div", { class: "pe-cmp-picks" }, ...sel.map((c, i) => picker(c, i)), sel.length < MAX_COMPARAR ? picker(null, sel.length) : null);
+    const head = h("div", { class: "pe-f-top" },
+      h("button", { type: "button", class: "pe-back", onclick: () => { st.comparar = null; if (opts.onRoute) opts.onRoute(null); draw(); } }, "← Mapa de los 32 estados"));
+    const blocks = [head, h("h3", { class: "pe-cmp-title" }, "Comparar estados"),
+      h("p", { class: "pe-caption" }, `Elige de 2 a ${MAX_COMPARAR} entidades. Último dato publicado de cada fuente; el enlace de esta página conserva la selección.`), pickers];
+    if (sel.length < 2) {
+      blocks.push(h("p", { class: "pe-src" }, "Agrega al menos dos estados para ver la comparación."));
+      body.replaceChildren(...blocks);
+      return;
+    }
+    const ents = sel.map((c) => byClave[c]);
+    const filas = filasComparador(data, sel);
+    const celda = (c) => h("td", {},
+      h("div", { class: "pe-cmp-v" }, String(c.texto).replace(/^-/, "−")),
+      c.barra != null ? h("div", { class: "pe-cmp-bar", "aria-hidden": "true" }, h("i", { style: `width:${(c.barra * 100).toFixed(1)}%` })) : null,
+      ...c.detalle.map((t) => h("div", { class: "pe-cmp-d" }, t)),
+      c.lugar ? h("div", { class: "pe-cmp-l" }, `${c.lugar}.º de 32`) : null);
+    const tabla = h("div", { class: "pe-tablewrap pe-cmp-wrap", tabindex: "0", role: "region", "aria-label": "Comparación entre estados" },
+      h("table", { class: "pe-table pe-cmp" },
+        h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "Indicador"),
+          ...ents.map((e) => h("th", { scope: "col" }, h("button", { type: "button", class: "pe-cmp-link", onclick: () => openFicha(e.clave) }, e.nombre))),
+          h("th", { scope: "col", class: "pe-cmp-mx" }, "México"))),
+        h("tbody", {}, ...filas.map((f) => h("tr", {},
+          h("th", { scope: "row" }, h("b", {}, f.nombre), h("div", { class: "pe-cmp-d" }, f.periodo), f.lugarPor ? h("div", { class: "pe-cmp-d" }, f.lugarPor) : null),
+          ...f.celdas.map(celda),
+          h("td", { class: "pe-cmp-mx" }, h("div", { class: "pe-cmp-v" }, String(f.nacional.texto).replace(/^-/, "−")), ...f.nacional.detalle.map((t) => h("div", { class: "pe-cmp-d" }, t))))))));
+    blocks.push(tabla,
+      h("p", { class: "pe-src" }, "Lugar entre 32 entidades, de mayor a menor (en desocupación, el 1.º es la tasa más alta). Las barras comparan solo los montos de los estados elegidos. Variaciones anuales del último periodo de cada fuente. IED: cifras originalmente publicadas, acumuladas desde enero."),
+      h("p", { class: "pe-src" }, `Fuentes: ${fuentesDe(activos)}.`));
+
+    body.replaceChildren(...blocks);
+  }
+
+  function draw() { hideTip(); if (st.abierta) drawFicha(st.abierta); else if (st.comparar) drawComparador(); else drawMapa(); }
   draw();
-  return { open: (c) => openFicha(c, false), close: () => { st.abierta = null; draw(); } };
+  return { open: (c) => { st.comparar = null; openFicha(c, false); }, close: () => { st.abierta = null; st.comparar = null; draw(); },
+    compare: (route) => abrirComparador(clavesComparar(route, data.entidades) || [], false) };
 }

@@ -330,7 +330,7 @@ function renderNav() {
 function setView(id) {
   if(id === "entorno") id="banxico";
   state.active = id;
-  const mundial = /^mundial(?:-([A-Z]{3}|SIE-SE[0-9]+))?$/.exec(id);
+  const mundial = /^mundial(?:-([A-Z]{3}|SIE-SE[0-9]+|cmp(?:-(?:[A-Z]{3}|SIE-SE[0-9]+)){0,4}))?$/.exec(id);
   if (mundial) {
     const host = document.getElementById("world-map-host");
     if (!host.firstChild) {
@@ -340,13 +340,13 @@ function setView(id) {
     host.firstChild.setAttribute("socio", mundial[1] || "");
   }
   // N-040: Panorama Estatal (#estatal y #estatal-14), con su pestaña en la navegación.
-  const estatalMatch = /^estatal(?:-(\d\d))?$/.exec(id);
+  const estatalMatch = /^estatal(?:-(\d\d|cmp(?:-\d\d){0,4}))?$/.exec(id);
   if (estatalMatch) ensureEstatal(estatalMatch[1] || null);
   const section=mundial ? "mundial" : estatalMatch ? "estatal" : sourceView(id);
   document.querySelectorAll(".tab").forEach(t=>{
     const selected=t.id === `tab-${section}`;
     t.setAttribute("aria-selected",String(selected));
-    t.setAttribute("aria-controls",selected ? `view-${mundial ? "mundial" : id}` : `view-${t.id.slice(4)}`);
+    t.setAttribute("aria-controls",selected ? `view-${mundial ? "mundial" : estatalMatch ? "estatal" : id}` : `view-${t.id.slice(4)}`);
   });
   const viewId = mundial ? "mundial" : estatalMatch ? "estatal" : id;
   document.querySelectorAll(".view").forEach((s) => s.classList.toggle("active", s.id === `view-${viewId}`));
@@ -359,13 +359,14 @@ function setView(id) {
   });
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
-const validView = (id) => /^mundial(?:-(?:[A-Z]{3}|SIE-SE[0-9]+))?$/.test(id) || VIEWS.some((v) => v.id === id) || /^estatal(-\d\d)?$/.test(id);
+const validView = (id) => /^mundial(?:-(?:[A-Z]{3}|SIE-SE[0-9]+|cmp(?:-(?:[A-Z]{3}|SIE-SE[0-9]+)){0,4}))?$/.test(id) || VIEWS.some((v) => v.id === id) || /^estatal(?:-(?:\d\d|cmp(?:-\d\d){0,4}))?$/.test(id);
 
 // ---------------- Panorama Estatal (N-040) ----------------
 // Se carga solo al abrir la vista: módulo, datos de los 32 estados y geometría.
 let estatalApi = null, estatalLoading = null;
 async function ensureEstatal(clave) {
-  if (estatalApi) { clave ? estatalApi.open(clave) : estatalApi.close(); return; }
+  const comparar = clave?.startsWith("cmp") ? clave : null;
+  if (estatalApi) { comparar ? estatalApi.compare(comparar) : clave ? estatalApi.open(clave) : estatalApi.close(); return; }
   if (estatalLoading) return estatalLoading;
   estatalLoading = (async () => {
     const root = document.getElementById("view-estatal");
@@ -377,7 +378,7 @@ async function ensureEstatal(clave) {
       const [{ renderEstatal }, data, geo] = await Promise.all([
         import("./estatal.mjs?v=n040"), loadJSON("data/estados.json"), loadJSON("assets/geo/mexico_estados.json"),
       ]);
-      estatalApi = renderEstatal(root, data, geo, { clave, onRoute: (c) => { const h = c ? `estatal-${c}` : "estatal"; state.active = h; try { history.replaceState(null, "", `#${h}`); } catch (e) { /* file:// */ } } });
+      estatalApi = renderEstatal(root, data, geo, { clave: comparar ? null : clave, comparar, onRoute: (c) => { const h = c ? `estatal-${c}` : "estatal"; state.active = h; try { history.replaceState(null, "", `#${h}`); } catch (e) { /* file:// */ } } });
     } catch (e) {
       root.replaceChildren(el("p", { class: "muted" }, "El Panorama Estatal todavía no tiene datos publicados."));
     }

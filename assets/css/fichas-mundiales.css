@@ -176,3 +176,33 @@
 .pm-ied-tipo b { font-variant-numeric: tabular-nums; }
 .pm-ied-grid .pm-ic-r { white-space: normal; }
 @media (max-width: 600px) { .pm-ied-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Comparador de socios (2 a 4) */
+.pm-cmp-open{margin-left:auto;align-self:center}
+.pm-cmp-title{margin:4px 0 2px;font-size:22px;color:var(--pm-cafe)}
+.pm-cmp-picks{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px}
+.pm-cmp-pick select{min-width:200px;padding:7px 10px;border:1px solid var(--pm-line);border-radius:8px;background:#fff;font:inherit;font-size:14px;color:var(--pm-cafe)}
+.pm-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pm-cmp-wrap{overflow-x:auto;padding:0}
+.pm-cmp{width:100%;min-width:560px;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.pm-cmp th,.pm-cmp td{padding:8px 10px;border-bottom:1px solid #DCE4E0;text-align:left;vertical-align:top}
+.pm-cmp thead th{font-size:12px;color:var(--pm-muted)}
+.pm-cmp th[scope=row]{position:sticky;left:0;background:#fff;font-weight:600;color:var(--pm-cafe);min-width:140px;box-shadow:1px 0 0 #DCE4E0}
+.pm-cmp-v{font-weight:700;font-size:14px;color:var(--pm-cafe);white-space:nowrap}
+.pm-cmp-v.neg{color:#8A2E3B}
+.pm-cmp-lista .pm-cmp-v{white-space:normal;font-weight:600;font-size:13px}
+.pm-cmp-d{font-size:12px;color:var(--pm-muted)}
+.pm-cmp-bar{height:5px;background:#E4EDE9;border-radius:3px;margin:4px 0 3px;max-width:150px}
+.pm-cmp-bar i{display:block;height:100%;background:#155B4E;border-radius:3px}
+.pm-cmp-link{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--pm-cafe);text-decoration:underline;cursor:pointer}
+@media (max-width:560px){.pm-cmp-pick,.pm-cmp-pick select{width:100%}.pm-cmp th[scope=row]{min-width:110px;max-width:120px}.pm-cmp-open{margin-left:0}}
+.pm-cmp-wrap { max-width:100%; overflow-x:auto; }
+.pm-cmp th { white-space:normal; text-align:left; }
+.pm-cmp th[scope=row] { top:auto; }
+.pm-cmp td { min-width:145px; text-align:left; }
+.pm-cmp-pick, .pm-cmp-pick select { max-width:100%; box-sizing:border-box; }
+.pm-cmp-pick { min-width:0; }
+@media(max-width:600px) {
+  .pm-cmp-pick, .pm-cmp-pick select { width:100%; }
+  .pm-cmp th[scope=row] { min-width:105px; max-width:110px; overflow-wrap:anywhere; }
+}

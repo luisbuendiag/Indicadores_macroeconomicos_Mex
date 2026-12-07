@@ -87,7 +87,7 @@ class PanoramaMundial extends HTMLElement {
   }
 
   syncRoute = () => {
-    const match = /^#mundial(?:-([A-Z]{3}|SIE-SE[0-9]+))?$/.exec(location.hash);
+    const match = /^#mundial(?:-([A-Z]{3}|SIE-SE[0-9]+|cmp(?:-(?:[A-Z]{3}|SIE-SE[0-9]+)){0,4}))?$/.exec(location.hash);
     if (match) this.show(match[1]);
     else if (this.hasAttribute("socio")) this.show(this.getAttribute("socio"));
   };
@@ -96,6 +96,11 @@ class PanoramaMundial extends HTMLElement {
 
   show(iso) {
     if (!this.api) return;
+    if (iso?.startsWith("cmp")) {
+      if (this.country !== iso) this.api.compare(iso);
+      this.country = iso;
+      return;
+    }
     const selected = iso && Object.hasOwn(this.countries, iso) ? iso : null;
     if (selected === (this.country || null)) return;
     this.country = selected;
