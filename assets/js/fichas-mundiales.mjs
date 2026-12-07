@@ -1,3 +1,4 @@
+import { botonExcel, socios as excelSocios } from "./comparacion-excel.mjs";
 // Panorama Mundial de la Secretaría de Economía. Los importes del histórico se expresan en miles de USD.
 
 const NS = "http://www.w3.org/2000/svg";
@@ -719,6 +720,7 @@ export function renderMundial(root, data, geo, acuerdos, opts = {}) {
       body.replaceChildren(...blocks); return;
     }
     const filas = filasCmpMundial(R, sel, { acuerdos, ied: data.ied });
+    blocks.push(botonExcel(h, "pm-btn ghost", () => excelSocios(R, sel, filas, sel.map(k => modeloIed(data.ied, k)), periodo, fuenteTxt)));
     const celda = (c, clave) => h("td", { class: c.lista ? "pm-cmp-lista" : "" },
       h("div", { class: `pm-cmp-v${clave === "B" && c.valor < 0 ? " neg" : ""}` }, c.texto),
       c.barra != null ? h("div", { class: "pm-cmp-bar", "aria-hidden": "true" }, h("i", { style: `width:${(c.barra * 100).toFixed(1)}%` })) : null,
