@@ -563,16 +563,16 @@ export function renderMundial(root, data, geo, acuerdos, opts = {}) {
 
     const prod = data.descargas?.[iso];
     const botones = prod ? [
-      prod.pdf ? h("a", { class: "pm-btn", href: prod.pdf, download: "" }, "Descargar PDF") : null,
-      prod.xlsx ? h("a", { class: "pm-btn ghost", href: prod.xlsx, download: "" }, "Excel") : null,
-      prod.png ? h("a", { class: "pm-btn ghost", href: prod.png, download: "" }, "Tarjeta") : null,
+      prod.pdf ? h("a", { class: "pm-btn", href: prod.pdf, download: `Ficha_Mexico_${iso}_${R.fin}.pdf` }, "Descargar PDF") : null,
+      prod.xlsx ? h("a", { class: "pm-btn ghost", href: prod.xlsx, download: `Comercio_Mexico_${iso}_${R.fin}.xlsx` }, "Excel") : null,
+      prod.png ? h("a", { class: "pm-btn ghost", href: prod.png, download: `Comercio_Mexico_${iso}_${R.fin}.png` }, "Tarjeta") : null,
     ].filter(Boolean) : [];
 
     const hero = h("div", { class: "pm-hero" }, silueta(iso),
       h("div", {}, h("h3", { class: "pm-hero-t" }, f.nombre),
         h("p", { class: "pm-hero-s" }, f.lugar ? `${f.lugar}.º socio comercial de México${f.part != null ? ` · ${nf(2).format(f.part)} % del comercio total` : ""} (${periodo})` : `Comercio con México · ${pais.region || ""}`),
         h("div", { class: "pm-tags" }, ...(vigentes.length ? vigentes.map((a) => h("span", { class: "pm-tag" }, `${a.corto} · ${a.vigor.slice(0, 4)}`)) : [h("span", { class: "pm-tag pm-tag-gris" }, !acuerdos ? "Catálogo de acuerdos no disponible" : (acuerdos.en_negociacion || []).some((x) => x.paises?.includes(iso)) ? "TLC en negociación" : "Sin acuerdo comercial catalogado")]))),
-      h("div", { class: "pm-desc" }, ...(botones.length ? botones : [h("span", {class: "pm-src"}, "Descargas disponibles para socios con doce meses completos y al menos 100 mdd de comercio.")])));
+      h("div", { class: "pm-desc" }, ...(botones.length ? botones : [h("span", {class: "pm-src"}, "Consulta la serie de este socio en la base histórica completa.")])));
 
     const frases = inc
       ? [`La serie de Banxico tiene datos incompletos en ${inc.faltan.map(mesLargo).join(", ")} para ${f.nombre}. Por eso esta ficha no suma los últimos 12 meses ni calcula su lugar ni su participación; las gráficas muestran ese hueco.`]

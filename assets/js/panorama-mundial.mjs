@@ -10,14 +10,19 @@ async function get(url) {
   return response;
 }
 
-async function loadHistory(edition) {
-  const expected = edition.archivos[historyFile];
+async function editionBytes(edition, file) {
+  const expected = edition.archivos[file];
   if (!expected) throw new Error("Esta edición aún no incluye el histórico web");
-  const response = await get(new URL(historyFile, editionBase));
+  const response = await get(new URL(file, editionBase));
   const bytes = new Uint8Array(await response.arrayBuffer());
   const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
   const hex = Array.from(digest, byte => byte.toString(16).padStart(2, "0")).join("");
   if (hex !== expected) throw new Error("El histórico pertenece a otra edición");
+  return bytes;
+}
+
+async function loadHistory(edition) {
+  const bytes = await editionBytes(edition, historyFile);
   const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
   const data = await new Response(stream).json();
   if (data.periodo_ultimo !== edition.periodo || data.unidad !== "miles de USD") {
@@ -53,13 +58,15 @@ class PanoramaMundial extends HTMLElement {
       document.head.append(css);
     }
     try {
-      const [edition, geo, agreements, ied] = await Promise.all([
+      const [edition, geo, agreements] = await Promise.all([
         get(new URL("edicion.json", editionBase)).then(r => r.json()),
         get(new URL("geo/mundo_110m.json", assets)).then(r => r.json()),
         get(new URL("mundial/acuerdos.json", assets)).then(r => r.json()).catch(() => null),
-        get(new URL("../../data/mundial_ied.json", import.meta.url)).then(r => r.json()).catch(() => null)
       ]);
-      const comercio = await loadHistory(edition);
+      const investment = edition.archivos["ied.json"]
+        ? editionBytes(edition, "ied.json").then(bytes => new Response(bytes).json())
+        : get(new URL("../../data/mundial_ied.json", import.meta.url)).then(r => r.json());
+      const [comercio, ied] = await Promise.all([loadHistory(edition), investment.catch(() => null)]);
       if (!this.isConnected) return;
       this.countries = comercio.paises;
       this.api = renderMundial(this, { comercio, ied, descargas: downloadLinks(edition, this.countries) }, geo, agreements, {

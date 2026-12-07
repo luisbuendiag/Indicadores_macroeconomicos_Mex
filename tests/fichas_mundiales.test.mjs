@@ -27,7 +27,9 @@ test("El histórico, el mapa y las descargas pertenecen a la misma edición", ()
     }
     const eligible = row.T != null && row.T / 1000 >= 100;
     for (const ext of ["base.xlsx", "ficha.pdf", "tarjeta.png"]) {
-      assert.equal(Object.hasOwn(edition.archivos, `${partner.iso}/${ext}`), eligible);
+      const available = ext === "base.xlsx" && edition.socios_con_excel != null
+        ? /^[A-Z]{3}$/.test(partner.iso) : eligible;
+      assert.equal(Object.hasOwn(edition.archivos, `${partner.iso}/${ext}`), available);
     }
   }
 });

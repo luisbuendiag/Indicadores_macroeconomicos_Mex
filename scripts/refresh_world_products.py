@@ -37,6 +37,7 @@ def refresh(root):
         date.fromisoformat(period+"-01")
         files = [snapshot, catalog, Path(__file__), root/"scripts/build_world_products.py",
                  root/"scripts/build_world_workbook.py", root/"scripts/verify_world_sources.py",
+                 root/"scripts/world_partner.py", root/"data/mundial_ied.json", root/"assets/mundial/acuerdos.json",
                  root/"data/source/notas_machote/_PLANTILLA_MAESTRA.docx", root/"assets/fonts/NotoSans.ttf"]
         # La fecha de consulta del productor no modifica los productos si los datos son idénticos.
         # El libro maestro imprime la edición: regenerarla solo para una edición materialmente nueva.
@@ -58,6 +59,7 @@ def refresh(root):
         staged = work/"nueva"
         count = build(snapshot, catalog, work/"CE86", work/"CE85", staged)
         manifest = {"periodo": period, "socios_con_ficha": count, "firma": signature,
+                    "socios_con_excel": len(list(staged.glob("*/base.xlsx"))),
                     "archivos": {str(p.relative_to(staged)): hashlib.sha256(p.read_bytes()).hexdigest()
                                  for p in sorted(staged.rglob("*")) if p.is_file()}}
         (staged/"edicion.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2))

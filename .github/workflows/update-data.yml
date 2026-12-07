@@ -256,11 +256,11 @@ jobs:
       - name: Generar fichas, bases y tarjetas estatales
         run: python scripts/build_state_products.py
 
-      - name: Actualizar Panorama Mundial con cotejo de Banxico
-        run: python scripts/refresh_world_products.py || echo "::warning::Panorama Mundial sin actualizar; se conserva la última edición verificada"
-
       - name: Verificar IED por país con los cuadros del RNIE
         run: python scripts/refresh_world_ied.py || echo "::warning::IED por origen sin actualizar. Se conserva la edición anterior."
+
+      - name: Actualizar Panorama Mundial con cotejo de Banxico
+        run: python scripts/refresh_world_products.py || echo "::warning::Panorama Mundial sin actualizar; se conserva la última edición verificada"
 
       - name: Commit de artefactos actualizados
         run: |
