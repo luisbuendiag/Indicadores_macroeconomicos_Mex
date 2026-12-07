@@ -1,5 +1,5 @@
 {
-  "started_at": "2026-12-07T16:40:14+00:00",
+  "started_at": "2026-12-07T17:30:24+00:00",
   "mode": "online",
   "network_calls": true,
   "warnings": [
@@ -121,7 +121,6 @@
   ],
   "changes": [
     "IGAE: fuente normalizada a serie total 737121",
-    "TIPOCAMBIO: actualizado nombre",
     "TIPOCAMBIO: actualizado fuente",
     "TASA: actualizado descripcion",
     "TASA: actualizado fuente",
@@ -325,7 +324,7 @@
     "imoam: actualizado IMOAM (última obs Oct 26, sin cambio de periodo)",
     "banxico: actualizado TIPOCAMBIO (última obs 2026-12-04, sin cambio de periodo)",
     "banxico: actualizado REMESAS (última obs Oct 26, sin cambio de periodo)",
-    "banxico: actualizado TASA (última obs 2026-12-07, dato nuevo)",
+    "banxico: actualizado TASA (última obs 2026-12-07, sin cambio de periodo)",
     "banxico: actualizado RESERVAS (última obs 2026-11-27, sin cambio de periodo)",
     "inegi: actualizado PIB (última obs 3T-26, dato nuevo)",
     "inegi: actualizado PIBSEC (última obs 3T-26, sin cambio de periodo)",
@@ -544,7 +543,7 @@
     "frescura: IMOAM -> ACTUALIZADO",
     "frescura: REMESAS -> ACTUALIZADO",
     "métricas: data/metrics.json regenerado",
-    "meta: last_update_ct=2026-12-07T10:54:18-06:00",
+    "meta: last_update_ct=2026-12-07T11:45:26-06:00",
     "notas: 15 vigentes (0 provisionadas desde machote)"
   ],
   "consultas": [
@@ -2443,9 +2442,9 @@
       "observaciones": 6800,
       "ultima_observacion": "2026-12-07",
       "ultimo_valor": 6.25,
-      "observacion_previa": "2026-12-05",
+      "observacion_previa": "2026-12-07",
       "actualizacion_fuente": null,
-      "dato_nuevo": true,
+      "dato_nuevo": false,
       "resultado": "consulta válida"
     },
     {
@@ -4198,11 +4197,11 @@
           }
         }
       },
-      "TASA": {
+      "RESERVAS": {
         "decision": "directo",
         "motivo": "fuente oficial configurada"
       },
-      "RESERVAS": {
+      "TASA": {
         "decision": "directo",
         "motivo": "fuente oficial configurada"
       }
@@ -4216,5 +4215,5 @@
     "pendientes": []
   },
   "result": "OK",
-  "finished_at": "2026-12-07T16:54:24+00:00"
+  "finished_at": "2026-12-07T17:45:33+00:00"
 }
