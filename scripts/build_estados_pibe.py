@@ -33,6 +33,16 @@ def _num(texto: str) -> float:
     return float(texto.replace("−", "-").replace("–", "-"))
 
 
+def _variacion(fila, indice):
+    """El Cuadro 1 puede separar el signo de la primera tasa (PIBE 2025)."""
+    texto = fila[indice]["text"]
+    if indice and fila[indice - 1]["text"] in ("-", "−", "–"):
+        if not texto[0].isdigit():
+            raise ValueError("Signo duplicado en la variación del PIBE")
+        texto = "-" + texto
+    return _num(texto)
+
+
 def _enteros(palabras):
     """Une «3» + «806» en 3806 cuando están pegados; separa columnas cuando hay aire."""
     numeros, actual, fin = [], "", None
@@ -74,7 +84,7 @@ def leer_cuadro(pdf: bytes, entidades: list[dict]) -> dict:
             niveles = _enteros(antes)
             if len(niveles) != 2:
                 raise ValueError(f"Renglón del PIBE sin dos niveles legibles: {' '.join(w['text'] for w in r)}")
-            con_cifras.append((niveles[0], niveles[1], _num(primero["text"])))
+            con_cifras.append((niveles[0], niveles[1], _variacion(r, r.index(primero))))
     if len(con_cifras) != 33:
         raise ValueError(f"El Cuadro 1 del PIBE debe tener 33 renglones con cifras; tiene {len(con_cifras)}")
 
