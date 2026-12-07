@@ -84,3 +84,15 @@
 
 .pe-downloads { margin: 0 0 14px; flex-wrap: wrap; }
 .pe-downloads a { display: inline-block; text-decoration: none; }
+
+/* La tabla global mantiene los encabezados en una línea. Las fichas incluyen
+   periodos y unidades largas que necesitan distribuirse en varias líneas. */
+.pe-ftable :is(th, td) { white-space: normal; }
+.pe-ftable th { position: static; }
+.pe-ftable { scroll-margin-top: 84px; }
+@media (max-width: 600px) {
+  .pe-f-nav { flex-wrap: wrap; }
+  .pe-f-name, .pe-ftable th { overflow-wrap: anywhere; }
+  .pe-ftable :is(thead th, th[scope="row"], td) { padding: 7px 4px; }
+  .pe-ftable thead th { font-size: 12px; }
+}
