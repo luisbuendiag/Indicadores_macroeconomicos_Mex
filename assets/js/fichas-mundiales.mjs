@@ -26,8 +26,21 @@ const s = (tag, attrs = {}) => { const n = document.createElementNS(NS, tag); fo
 
 const nf = (d) => new Intl.NumberFormat("es-MX", { minimumFractionDigits: d, maximumFractionDigits: d });
 /** Miles de USD → millones de dólares, con signo tipográfico. */
-export const mdd = (milesUsd, d = 1) => (milesUsd == null ? "—" : `${milesUsd < 0 ? "−" : ""}${nf(d).format(Math.abs(milesUsd) / 1000)}`);
+export function mdd(milesUsd, d = 1) {
+  if (milesUsd == null) return "—";
+  const monto = Math.abs(milesUsd) / 1000;
+  const digits = monto && monto < 1 ? Math.max(3, d) : d;
+  return (milesUsd < 0 ? "−" : "") + nf(digits).format(monto);
+}
+export const participacionComercial = (v) => v > 0 && v < 0.01 ? "menos de 0.01 %" : nf(2).format(v) + " %";
 export const pct = (v, d = 1) => (v == null || !Number.isFinite(v) ? "—" : `${v > 0 ? "+" : v < 0 ? "−" : ""}${nf(d).format(Math.abs(v))} %`);
+export function valIed(celda) {
+  if (celda?.estado === "confidencial") return "Confidencial";
+  if (celda?.mdd == null) return "Sin dato";
+  const monto = Math.abs(celda.mdd);
+  const decimales = monto === 0 ? 0 : monto < 0.01 ? 6 : monto < 1 ? 3 : 1;
+  return `${nf(decimales).format(celda.mdd)} mdd`;
+}
 export const normaliza = (t) => String(t).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
 
 /** "2026-09" → "sep 2026" */
@@ -73,7 +86,7 @@ export function resumir(data) {
 
 /** Lectura automática: solo lugar, tamaño, dirección del saldo y cambio anual. Sin adjetivos. */
 export function lectura(f, n, periodo) {
-  const partes = [`${f.nombre} es el ${f.lugar}.º socio comercial de México entre ${n} economías: en los 12 meses a ${periodo} el comercio sumó ${mdd(f.T)} millones de dólares${f.part == null ? "." : `, ${nf(2).format(f.part)} % del total.`}`];
+  const partes = [`${f.nombre} es el ${f.lugar}.º socio comercial de México entre ${n} economías: en los 12 meses a ${periodo} el comercio sumó ${mdd(f.T)} millones de dólares${f.part == null ? "." : `, ${participacionComercial(f.part)} del total.`}`];
   if (f.X > 0 && f.M > 0) {
     const r = f.M > f.X ? f.M / f.X : f.X / f.M;
     if (r >= 1.5) partes.push(f.M > f.X ? `México le compra ${nf(1).format(r)} veces lo que le vende.` : `México le vende ${nf(1).format(r)} veces lo que le compra.`);
@@ -461,13 +474,6 @@ export function renderMundial(root, data, geo, acuerdos, opts = {}) {
   }
   const pieLugar = (k, iso, txt) => h("div", { class: "pm-ic-r" }, tira(k, iso), h("span", {}, `${lugarDe(k, iso)}.º ${txt}`));
 
-  function valIed(celda) {
-    if (celda?.estado === "confidencial") return "Confidencial";
-    if (celda?.mdd == null) return "Sin dato";
-    const monto = Math.abs(celda.mdd);
-    const decimales = monto === 0 ? 0 : monto < 0.1 ? 3 : 1;
-    return `${nf(decimales).format(celda.mdd)} mdd`;
-  }
   const partIed = (v) => (v < 0.01 ? "menos de 0.01 %" : `${nf(v < 0.1 ? 2 : 1).format(v)} %`);
 
   // Barras anuales de IED (años completos, serie revisada). Negativos bajo el eje; C y sin dato sin barra.
@@ -570,7 +576,7 @@ export function renderMundial(root, data, geo, acuerdos, opts = {}) {
 
     const hero = h("div", { class: "pm-hero" }, silueta(iso),
       h("div", {}, h("h3", { class: "pm-hero-t" }, f.nombre),
-        h("p", { class: "pm-hero-s" }, f.lugar ? `${f.lugar}.º socio comercial de México${f.part != null ? ` · ${nf(2).format(f.part)} % del comercio total` : ""} (${periodo})` : `Comercio con México · ${pais.region || ""}`),
+        h("p", { class: "pm-hero-s" }, f.lugar ? `${f.lugar}.º socio comercial de México${f.part != null ? ` · ${participacionComercial(f.part)} del comercio total` : ""} (${periodo})` : `Comercio con México · ${pais.region || ""}`),
         h("div", { class: "pm-tags" }, ...(vigentes.length ? vigentes.map((a) => h("span", { class: "pm-tag" }, `${a.corto} · ${a.vigor.slice(0, 4)}`)) : [h("span", { class: "pm-tag pm-tag-gris" }, !acuerdos ? "Catálogo de acuerdos no disponible" : (acuerdos.en_negociacion || []).some((x) => x.paises?.includes(iso)) ? "TLC en negociación" : "Sin acuerdo comercial catalogado")]))),
       h("div", { class: "pm-desc" }, ...(botones.length ? botones : [h("span", {class: "pm-src"}, "Consulta la serie de este socio en la base histórica completa.")])));
 
@@ -587,7 +593,7 @@ export function renderMundial(root, data, geo, acuerdos, opts = {}) {
       ic("Importaciones de México", per12, `${mdd(f.M, 0)} mdd`, chipVar(f.vM), `lo que México le compra a ${f.nombre}`, pieLugar("M", iso, "origen")),
       ic("Saldo de México", per12, h("span", { class: f.B < 0 ? "neg" : f.B > 0 ? "pos" : "" }, `${f.B > 0 ? "+" : ""}${mdd(f.B, 0)} mdd`), "",
         f.B < 0 ? "déficit: México compra más de lo que vende" : f.B > 0 ? "superávit: México vende más de lo que compra" : "equilibrio", pieLugar("B", iso, f.B < 0 ? "mayor déficit" : "mayor superávit")),
-      ic("Participación", per12, f.part == null ? "—" : `${nf(2).format(f.part)} %`, "", f.part == null ? "falta un mes del total nacional" : "del comercio total de México",
+      ic("Participación", per12, f.part == null ? "—" : `${participacionComercial(f.part)}`, "", f.part == null ? "falta un mes del total nacional" : "del comercio total de México",
         f.part == null ? null : h("div", { class: "pm-bar" }, h("i", { style: `width:${Math.max(1, Math.min(100, f.part)).toFixed(1)}%` }))),
       ic("Último mes", mesLargo(um), tMes == null ? "—" : `${mdd(tMes, 0)} mdd`, tMes != null && tAnt ? chipVar((tMes / tAnt - 1) * 100, `vs. ${mesLargo(`${+um.slice(0, 4) - 1}${um.slice(4)}`)}`) : "",
         d.X != null && d.M != null ? `exportaciones ${mdd(d.X, 0)} · importaciones ${mdd(d.M, 0)} mdd` : "sin dato completo del mes"));

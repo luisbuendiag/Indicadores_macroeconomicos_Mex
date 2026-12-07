@@ -12,6 +12,8 @@ from openpyxl.utils import get_column_letter
 GREEN = "10312B"
 WINE = "861F41"
 AMOUNT = '#,##0.0##;[Red](#,##0.0##);0'
+IED_AMOUNT = '#,##0.0#####;[Red](#,##0.0#####);0'
+PRECISE_RATE = '0.0#########%;[Red](0.0#########%);0.0%'
 RATE = '0.0%;[Red](0.0%);0.0%'
 MONTHS = "ene feb mar abr may jun jul ago sep oct nov dic".split()
 TYPES = {"total": "Inversión total", "nuevas": "Nuevas inversiones",
@@ -37,6 +39,11 @@ def totals(series, months):
 
 def amounts(row):
     return [v / 1000 if v is not None else None for v in row]
+
+
+def rate_format(value):
+    # Las fracciones pequeñas necesitan más decimales para distinguirse de 0 %.
+    return PRECISE_RATE if value is not None and 0 < abs(value) < .001 else RATE
 
 
 def share(value, total):
@@ -119,18 +126,18 @@ def write_investment(book, name, inv):
     for key, label in TYPES.items():
         cell = inv["cells"].get(key)
         ws.append([label, cell["mdd"] if cell else None, STATES[cell["estado"]] if cell else "Sin dato", inv["cut"]])
-        ws.cell(ws.max_row, 2).number_format = AMOUNT
+        ws.cell(ws.max_row, 2).number_format = IED_AMOUNT
     for label, value, note in [("Variación anual", inv["growth"], "vs. " + inv["prior"]),
                                ("Participación en la IED nacional", inv["share"], inv["cut"]),
                                ("Lugar entre orígenes positivos", inv["rank"], f"de {inv['count']} orígenes")]:
         ws.append([label, value, "Calculado" if value is not None else "No aplica", note])
         if value is not None and label != "Lugar entre orígenes positivos":
-            ws.cell(ws.max_row, 2).number_format = RATE
+            ws.cell(ws.max_row, 2).number_format = rate_format(value)
     ws.append([])
     header(ws, ["Año completo", "Monto (mdd)", "Estado", "Corte de revisión"])
     for year, cell in sorted(inv["annual"].items()):
         ws.append([int(year), cell["mdd"], STATES[cell["estado"]], inv["revised"]])
-        ws.cell(ws.max_row, 2).number_format = AMOUNT
+        ws.cell(ws.max_row, 2).number_format = IED_AMOUNT
     finish(ws)
 
 
@@ -154,10 +161,10 @@ def country_book(path, code, data, ranks, agreements, source, inv, logo):
         ws.cell(ws.max_row, 2).number_format = AMOUNT
     for key in (2, 0, 1):
         ws.append(["Var. anual · " + indicators[key].lower(), change(recent[key], prior[key]), "%", period])
-        ws.cell(ws.max_row, 2).number_format = RATE
+        ws.cell(ws.max_row, 2).number_format = rate_format(ws.cell(ws.max_row, 2).value)
     ws.append(["Lugar como socio comercial", ranks.get(code), f"de {len(ranks)} socios", period])
     ws.append(["Participación en el comercio de México", share(recent[2], totals(national, current)[2]), "%", period])
-    ws.cell(ws.max_row, 2).number_format = RATE
+    ws.cell(ws.max_row, 2).number_format = rate_format(ws.cell(ws.max_row, 2).value)
     ws.append([])
     header(ws, ["Instrumento con México", "Tipo", "Estatus", "En vigor desde"])
     agreement_list = [a for a in agreements if code in a["paises"]]
@@ -200,7 +207,7 @@ def country_book(path, code, data, ranks, agreements, source, inv, logo):
     for sheet, first in ((annual, 3), (monthly, 2)):
         for row in sheet.iter_rows(min_row=5, min_col=first, max_col=8):
             for cell in row:
-                cell.number_format = AMOUNT if cell.column < first + 4 else RATE
+                cell.number_format = AMOUNT if cell.column < first + 4 else rate_format(cell.value)
         finish(sheet, "H")
     if len(years[int(months[-1][:4])]) < 12:
         row = annual.max_row + 1
@@ -244,7 +251,8 @@ def investment_page(name, inv, logo):
     def amount(cell):
         if cell is None or cell["mdd"] is None:
             return STATES[cell["estado"]] if cell else "Sin dato"
-        return f"{cell['mdd']:,.3f}"
+        value = cell["mdd"]
+        return f"{value:,.6f}" if 0 < abs(value) < .01 else f"{value:,.3f}"
 
     line(.08, .81, "INVERSIÓN EXTRANJERA DIRECTA EN MÉXICO", 13, "735E32", weight="bold")
     line(.08, .75, name, 20, weight="bold")
@@ -272,7 +280,7 @@ def investment_page(name, inv, logo):
         else:
             ax.bar(i, val, color="#155B4E" if val > 0 else "#" + WINE, width=.63)
     ax.set_xlim(-.6, len(years) - .4)
-    ax.yaxis.set_major_formatter(lambda value, _: f"{value:,.3f}".rstrip("0").rstrip("."))
+    ax.yaxis.set_major_formatter(lambda value, _: f"{value:,.6f}".rstrip("0").rstrip("."))
     ax.axhline(0, color="#51625C", lw=.8)
     ax.set_xticks(range(len(years)), years)
     ax.spines[["top", "left", "right", "bottom"]].set_visible(False)

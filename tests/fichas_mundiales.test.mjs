@@ -73,3 +73,22 @@ test("IED comparable por tramo, cobertura y confidencialidad del RNIE", async ()
   assert.equal(modeloIed(fuente, "JPN").total.mdd, -10);
   assert.equal(modeloIed(fuente, "JPN").variacion, null);
 });
+
+test("El formato de IED distingue dólares, flujos negativos, cero y reserva", async () => {
+  const { valIed } = await import("../assets/js/fichas-mundiales.mjs");
+  assert.equal(valIed({mdd: 0.000468}), "0.000468 mdd");
+  assert.equal(valIed({mdd: -0.000001}), "-0.000001 mdd");
+  assert.equal(valIed({mdd: 0}), "0 mdd");
+  assert.equal(valIed({mdd: null, estado: "confidencial"}), "Confidencial");
+  assert.equal(valIed(null), "Sin dato");
+});
+
+test("Comercio menor a un millón y participaciones mínimas se distinguen de cero", async () => {
+  const { participacionComercial } = await import("../assets/js/fichas-mundiales.mjs");
+  assert.equal(mdd(-1, 0), "−0.001");
+  assert.equal(mdd(9), "0.009");
+  assert.equal(mdd(0, 0), "0");
+  assert.equal(participacionComercial(0.00003), "menos de 0.01 %");
+  assert.equal(participacionComercial(0), "0.00 %");
+  assert.equal(participacionComercial(0.01), "0.01 %");
+});

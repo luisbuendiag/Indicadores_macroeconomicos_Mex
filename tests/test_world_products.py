@@ -31,3 +31,22 @@ def test_ied_origin_confidential_and_negative_are_not_ranked():
         model = investment_model(source, "AND")
         assert model["growth"] is model["share"] is model["rank"] is None
         assert model["cells"]["total"]["mdd"] == value
+
+
+def test_montos_pequenos_y_participaciones_en_los_productos():
+    from world_partner import rate_format, PRECISE_RATE, RATE, write_investment
+    from openpyxl import Workbook
+    assert format_mdd(1) == "0.001"
+    assert format_mdd(-11) == "-0.011"
+    assert rate_format(0.00000001) == PRECISE_RATE
+    assert rate_format(0) == rate_format(None) == RATE
+    book = Workbook()
+    flujo = {"estado": "publicado", "mdd": .000468}
+    write_investment(book, "Bermudas", dict(cut="ene–sep 2026", prior="ene–sep 2025",
+                     cells={"total": flujo}, annual={"2019": flujo}, growth=None, rank=1,
+                     count=1, revised="2026-T3", share=.00000001))
+    ws = book["IED"]
+    for key in ("B5", "B14"):
+        assert ws[key].value == .000468
+        assert "0.0#####" in ws[key].number_format
+    assert ws["B10"].number_format == PRECISE_RATE

@@ -31,8 +31,10 @@ def period_label(period):
 
 
 def format_mdd(thousands):
-    """Expresa miles de USD en mdd a un decimal, como Intl.NumberFormat en la ficha."""
+    """Muestra el detalle en miles para los flujos inferiores a un millón."""
     millions = Decimal(str(thousands)) / 1000
+    if 0 < abs(millions) < 1:
+        return f"{millions:,.3f}"
     return f"{millions.quantize(Decimal('0.1'), rounding=ROUND_HALF_UP):,.1f}"
 
 

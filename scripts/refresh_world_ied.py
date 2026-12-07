@@ -111,12 +111,15 @@ def read(path, mode, origin_map):
 NA = {"mdd": None, "estado": "sin_dato"}
 
 
-def _r(entry):
-    """Redondea a miles de dólares sin tocar el estado (C ≠ 0 ≠ sin dato)."""
-    return {**entry, "mdd": None if entry["mdd"] is None else round(entry["mdd"], 3)}
+def _r(entry, digits=6):
+    """Redondea a dólares sin tocar el estado (C ≠ 0 ≠ sin dato)."""
+    return {**entry, "mdd": None if entry["mdd"] is None else round(entry["mdd"], digits)}
 
 
-def construir(original, revisada, url_original, url_revisada):
+def construir(original, revisada, url_original, url_revisada, *, digits=6):
+    def amount(entry):
+        return _r(entry, digits)
+
     if original["modo"] != "original" or revisada["modo"] != "actualizada":
         raise ValueError("Series cruzadas")
     y, q = map(int, original["corte"].split("-T"))
@@ -136,9 +139,9 @@ def construir(original, revisada, url_original, url_revisada):
         actual = o.get(original["corte"])
         paises[iso] = {
             "origen": original["paises"].get(iso, revisada["paises"].get(iso))["origen_RNIE"],
-            "reciente": {k: _r(actual[k]) for k in FIELDS} if actual else None,
-            "previo": _r(o[previo]["total"]) if previo in o else None,
-            "anual": {str(a): _r(r.get(f"{a}-T4", {}).get("total", NA)) for a in anios},
+            "reciente": {k: amount(actual[k]) for k in FIELDS} if actual else None,
+            "previo": amount(o[previo]["total"]) if previo in o else None,
+            "anual": {str(a): amount(r.get(f"{a}-T4", {}).get("total", NA)) for a in anios},
         }
     # Lugar entre los orígenes con flujo positivo publicado en el tramo reciente: C, sin dato,
     # cero y desinversiones netas no reciben lugar (un «61.º» con cero no informa nada).
@@ -149,11 +152,11 @@ def construir(original, revisada, url_original, url_revisada):
     return {
         "version": 1, "fuente": FUENTE, "pagina": PAGINA, "unidad": "millones de dólares corrientes",
         "original": {"corte": original["corte"], "previo": previo, "url": url_original, "sha256": original["fuente_sha256"],
-                     "total_mexico": _r(original["total_mexico"][original["corte"]]),
-                     "total_mexico_previo": _r(original["total_mexico"][previo]) if previo in original["total_mexico"] else None,
+                     "total_mexico": amount(original["total_mexico"][original["corte"]]),
+                     "total_mexico_previo": amount(original["total_mexico"][previo]) if previo in original["total_mexico"] else None,
                      "origenes_positivos": len(con_dato)},
         "revisada": {"corte": revisada["corte"], "url": url_revisada, "sha256": revisada["fuente_sha256"], "anios": anios,
-                     "total_mexico": {str(a): _r(revisada["total_mexico"][f"{a}-T4"]) for a in anios}},
+                     "total_mexico": {str(a): amount(revisada["total_mexico"][f"{a}-T4"]) for a in anios}},
         "excluidos_de_iso3": sorted(set(original["origenes_excluidos_de_iso3"]) | set(revisada["origenes_excluidos_de_iso3"])),
         "paises": paises,
     }
@@ -190,9 +193,14 @@ def refresh(destino=SALIDA, mapa=MAPA, fetch=http_get_bytes):
             archivo = Path(tmp) / (key + ".xlsx")
             archivo.write_bytes(contenido)
             cuadros.append(read(archivo, modo, catalogo))
-        confirmado = construir(*cuadros, candidato["original"]["url"], candidato["revisada"]["url"])
-        if confirmado != candidato:
+        urls = candidato["original"]["url"], candidato["revisada"]["url"]
+        confirmado = construir(*cuadros, *urls)
+        # El índice anterior redondeaba a miles. Exigir coincidencia íntegra con
+        # una de las dos ediciones reconstruidas y guardar siempre la de dólares.
+        if confirmado != candidato and construir(*cuadros, *urls, digits=3) != candidato:
             raise ValueError("Las cifras o los metadatos por país difieren del RNIE")
+        if confirmado == previo:
+            return False
         salida = Path(tmp) / destino.name
         salida.write_text(json.dumps(confirmado, ensure_ascii=False, separators=(",", ":"), allow_nan=False) + "\n", encoding="utf-8")
         os.replace(salida, destino)
