@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+from copy import deepcopy
 from datetime import date, datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -28,6 +29,8 @@ import lib_freshness
 import lib_kpicfg
 import lib_metrics
 import lib_notas
+import shared_pibt
+import shared_banxico
 from ioae_comparison import align_igae_observed
 from pilot_queries import PILOT_KEYS, pilot_selection
 from sources import (banxico, banxico_policy, banxico_sie, ied, inegi,
@@ -1278,6 +1281,8 @@ def run(
     defer_product_validation: bool = False,
     pilot_keys=None,
     bulletin_archive: Path | None = None,
+    reuse_pibt: bool = False,
+    shared_banxico_keys=(),
 ) -> int:
     log = {"started_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "mode": "offline" if offline else "online",
@@ -1295,10 +1300,46 @@ def run(
         config = {**config, "banxico": {key: config["banxico"][key] for key in sorted(selected)}}
     prev_obs = {k: v.get("last_observation") for k, v in payload.get("indicators", {}).items()}
 
-    # Limpiar banderas de validación previas para permitir revalidar boletines
-    # con el periodo actual en cada ejecución.
-    for ind in payload.get("indicators", {}).values():
-        ind.pop("boletin_validado", None)
+    if set(shared_banxico_keys) - set(shared_banxico.KEYS) or (shared_banxico_keys and offline):
+        raise ValueError("La selección de Banxico requiere series compatibles y una consulta en línea")
+    # El perfil reemplaza temporalmente la fuente y frecuencia del FIX al preparar
+    # la corrida. El recibo se debe comparar con la última edición publicada.
+    banxico_publicado = {"indicators": {
+        key: deepcopy(payload["indicators"][key]) for key in shared_banxico_keys
+        if key in payload["indicators"]
+    }}
+    run_started = datetime.fromisoformat(log["started_at"])
+    release = None
+
+    def read_release(*, check_receipt):
+        nonlocal release
+        if release is None:
+            release = shared_pibt.load_release(check_receipt=check_receipt)
+        else:
+            check_receipt(release[1])
+        return release
+
+    pibt_source = None
+    if reuse_pibt:
+        if offline or selected is not None:
+            raise ValueError("La base compartida se prueba únicamente en una corrida institucional completa")
+        pibt_source, provenance = shared_pibt.choose(payload, lib_freshness.load_calendar(), now=run_started, loader=read_release)
+        log["shared_pibt"] = {"used": pibt_source is not None, "provenance": provenance}
+        if pibt_source is not None:
+            payload["indicators"]["PIBSEC"]["observations"] = pibt_source["observations"]
+            config = shared_pibt.without_pibt(config)
+            log["changes"].append("PIBSEC: se reutilizó el histórico público validado de MacroMéxico")
+
+    # Limpiar banderas de validación previas para permitir revalidar boletines.
+    for key, ind in payload.get("indicators", {}).items():
+        if key != "PIBSEC" or pibt_source is None:
+            ind.pop("boletin_validado", None)
+
+    bulletin_options = {}
+    if bulletin_archive is not None:
+        bulletin_options["archive_dir"] = bulletin_archive
+    if pibt_source is not None:
+        bulletin_options["include_pibt"] = False
 
     pibt_bulletins = []
     log["changes"].extend(prepare_pibsec_for_separated_rates(payload))
@@ -1328,8 +1369,15 @@ def run(
         for name, mod in sources:
             log["network_calls"] = True
             try:
-                if name == "inegi_bulletin" and bulletin_archive is not None:
-                    res = mod.fetch(config, archive_dir=bulletin_archive)
+                if mod is banxico and shared_banxico_keys:
+                    tracing = log["shared_banxico"] = {}
+                    res = shared_banxico.fetch(banxico_publicado, config, banxico.fetch, tracing,
+                                               enabled=shared_banxico_keys, now=run_started, loader=read_release)
+                    for key in tracing["pendientes"]:
+                        log.setdefault("isolated_failures", {})[key] = {
+                            "phase": "data", "reason": "Sin consulta válida de Banxico. Se conservó la edición anterior."}
+                elif mod is inegi_bulletin:
+                    res = mod.fetch(config, **bulletin_options)
                 else:
                     res = mod.fetch(config)
             except Exception as e:  # noqa: BLE001 - resiliencia total del pipeline
@@ -1376,6 +1424,8 @@ def run(
                             "dato_nuevo": nueva is not None and nueva != prev_obs.get(key),
                             "resultado": "consulta válida",
                         }
+                    if name == "banxico" and log.get("shared_banxico", {}).get("rutas", {}).get(key) == "captura compartida":
+                        consulta.update(procedencia="captura compartida", release_id=log["shared_banxico"]["release_id"])
                     log["consultas"].append(consulta)
                     log["changes"].append(
                         f"{name}: actualizado {key} (última obs {consulta['ultima_observacion']}"
@@ -1670,9 +1720,14 @@ def main():
     ap.add_argument("--pilot-key", choices=PILOT_KEYS, action="append")
     ap.add_argument("--bulletin-archive", type=Path,
                     help="Reuse validated historical IOAE and EOPIBT readings in this directory.")
+    ap.add_argument("--shared-pibt", action="store_true",
+                    help="Probar el histórico equivalente de MacroMéxico durante una corrida completa")
+    ap.add_argument("--shared-banxico", choices=shared_banxico.KEYS, action="append", default=[],
+                    help="Serie que puede usar la captura verificada. Las otras se consultan directamente.")
     args = ap.parse_args()
     raise SystemExit(run(offline=args.offline, defer_product_validation=args.defer_product_validation,
-                         pilot_keys=args.pilot_key, bulletin_archive=args.bulletin_archive))
+                         pilot_keys=args.pilot_key, bulletin_archive=args.bulletin_archive,
+                         reuse_pibt=args.shared_pibt, shared_banxico_keys=args.shared_banxico))
 
 
 if __name__ == "__main__":

@@ -112,11 +112,17 @@ jobs:
       - name: Ejecutar pipeline de datos
         if: ${{ github.event_name != 'push' || !contains(github.event.head_commit.message, '[notes-only]') }}
         env:
+          REUSE_FIX: ${{ vars.INST_REUTILIZAR_FIX || 'true' }}
+          REUSE_REMESAS: ${{ vars.INST_REUTILIZAR_REMESAS || 'true' }}
+          REUSE_PIBT: ${{ vars.INST_REUTILIZAR_PIBT || 'true' }}
           INEGI_TOKEN: ${{ secrets.INEGI_TOKEN }}
           BANXICO_TOKEN: ${{ secrets.BANXICO_TOKEN }}
           INEGI_BULLETIN_ARCHIVE_ENABLED: ${{ steps.reserva.outcome == 'success' && 'true' || steps.boletines.outputs.enabled }}
         run: |
           args=()
+          if [[ "$REUSE_FIX" == "true" ]]; then args+=(--shared-banxico TIPOCAMBIO); fi
+          if [[ "$REUSE_REMESAS" == "true" ]]; then args+=(--shared-banxico REMESAS); fi
+          if [[ "$REUSE_PIBT" == "true" ]]; then args+=(--shared-pibt); fi
           if [[ "$INEGI_BULLETIN_ARCHIVE_ENABLED" == true ]]; then
             args+=(--bulletin-archive "$RUNNER_TEMP/inegi-bulletin-archive")
           fi
@@ -140,7 +146,12 @@ jobs:
 
       - name: Regenerar Excel
         if: ${{ github.event_name != 'push' || !contains(github.event.head_commit.message, '[notes-only]') }}
-        run: python scripts/build_excel.py
+        env:
+          REUTILIZAR: ${{ vars.INST_EXCEL_SELECTIVO || 'true' }}
+        run: |
+          args=()
+          if [[ "$REUTILIZAR" == "true" ]]; then args+=(--selectiva); fi
+          python scripts/build_excel.py "${args[@]}"
 
       - name: Validar Excel históricos y extensión de series
         if: ${{ github.event_name != 'push' || !contains(github.event.head_commit.message, '[notes-only]') }}
@@ -236,7 +247,12 @@ jobs:
         run: python scripts/build_trade_notes.py --publish
 
       - name: Generar notas individuales de Banxico e IED
-        run: python scripts/build_financial_notes.py
+        env:
+          REUTILIZAR: ${{ vars.INST_NOTAS_FINANCIERAS_SELECTIVAS || 'true' }}
+        run: |
+          args=()
+          if [[ "$REUTILIZAR" == "true" ]]; then args+=(--selectiva); fi
+          python scripts/build_financial_notes.py "${args[@]}"
 
       - name: Conservar revisión del piloto de notas
         if: ${{ always() && vars.NOTES_PILOT_ENABLED != 'false' }}
@@ -255,6 +271,9 @@ jobs:
 
       - name: Generar fichas, bases y tarjetas estatales
         run: python scripts/build_state_products.py
+
+      - name: Verificar IED por país con los cuadros del RNIE
+        run: python scripts/refresh_world_ied.py || echo "::warning::IED por origen sin actualizar. Se conserva la edición anterior."
 
       - name: Actualizar Panorama Mundial con cotejo de Banxico
         run: python scripts/refresh_world_products.py || echo "::warning::Panorama Mundial sin actualizar; se conserva la última edición verificada"

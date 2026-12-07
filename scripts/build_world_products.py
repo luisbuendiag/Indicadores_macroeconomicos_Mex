@@ -14,9 +14,8 @@ from pathlib import Path
 
 from matplotlib import font_manager, rc_context
 from matplotlib.figure import Figure
-from openpyxl import Workbook
-from openpyxl.drawing.image import Image as SheetImage
-from openpyxl.styles import Font
+from matplotlib.backends.backend_pdf import PdfPages
+from world_partner import country_book, investment_model, investment_page, totals
 from PIL import Image
 
 from build_world_workbook import generate
@@ -32,12 +31,14 @@ def period_label(period):
 
 
 def format_mdd(thousands):
-    """Expresa miles de USD en mdd a un decimal, como Intl.NumberFormat en la ficha."""
+    """Muestra el detalle en miles para los flujos inferiores a un millón."""
     millions = Decimal(str(thousands)) / 1000
+    if 0 < abs(millions) < 1:
+        return f"{millions:,.3f}"
     return f"{millions.quantize(Decimal('0.1'), rounding=ROUND_HALF_UP):,.1f}"
 
 
-def make_visual(folder, name, months, exports, imports, header):
+def make_visual(folder, name, months, exports, imports, header, inv):
     fig = Figure(figsize=(8, 10))
     ax = fig.add_axes([.06, .82, .88, .16])
     ax.imshow(header)
@@ -61,33 +62,11 @@ def make_visual(folder, name, months, exports, imports, header):
     chart.tick_params(labelsize=9)
     chart.legend(loc="lower left", bbox_to_anchor=(0,1), ncol=2, frameon=False, fontsize=9)
     label(.08, .047, "Fuente: Banco de México, SIE, cuadros CE86 y CE85. Cifras preliminares.", 9)
-    fig.savefig(folder / "ficha.pdf", metadata={"CreationDate": None})
+    with PdfPages(folder / "ficha.pdf", metadata={"CreationDate": None}) as pdf:
+        pdf.savefig(fig)
+        if inv:
+            pdf.savefig(investment_page(name, inv, header))
     fig.savefig(folder / "tarjeta.png", dpi=135)
-
-
-def country_book(path, name, pairs, logo):
-    book = Workbook()
-    ws = book.active
-    ws.title = "Comercio mensual"
-    banner = SheetImage(io.BytesIO(logo))
-    banner.width, banner.height = 410, 80
-    ws.add_image(banner, "A1")
-    ws.row_dimensions[1].height = 62
-    ws.append([None])
-    ws.append([f"México · {name}"])
-    ws.append(["Banco de México (CE86 y CE85). Miles de dólares."])
-    ws.append(["Mes", "Exportaciones", "Importaciones", "Saldo"])
-    for month, p in sorted(pairs.items()):
-        x, m = p.get("X"), p.get("M")
-        ws.append([month, x, m, None if x is None or m is None else x-m])
-    ws.freeze_panes = "B5"
-    ws.auto_filter.ref = f"A4:D{ws.max_row}"
-    for col in "ABCD":
-        ws.column_dimensions[col].width = 21
-    for row in ws.iter_rows():
-        for cell in row:
-            cell.font = Font(name="Noto Sans", size=10, bold=cell.row in (2,4), color="10312B")
-    book.save(path)
 
 
 def write_web_history(path, data):
@@ -123,7 +102,7 @@ def build(snapshot, catalog, ce86, ce85, output):
     with zipfile.ZipFile(ROOT/"data/source/notas_machote/_PLANTILLA_MAESTRA.docx") as template:
         logo = template.read("word/media/image1.jpg")
     font_manager.fontManager.addfont(ROOT/"assets/fonts/NotoSans.ttf")
-    with tempfile.TemporaryDirectory(dir=output.parent) as temp, rc_context({"font.family":"Noto Sans","pdf.fonttype":42}):
+    with tempfile.TemporaryDirectory(dir=output.parent) as temp, rc_context({"font.family":"Noto Sans","pdf.fonttype":42, "axes.unicode_minus":False}):
         stage = Path(temp)/"edicion"
         stage.mkdir()
         generate(snapshot, catalog, stage/"base_mundial.xlsx")
@@ -131,34 +110,48 @@ def build(snapshot, catalog, ce86, ce85, output):
         header = Image.open(io.BytesIO(logo))
         write_web_history(stage/"historial.json.gz", data)
         (stage/"mapa.json").write_text(json.dumps(map_data(data, months), ensure_ascii=False, allow_nan=False))
+        source_path = ROOT / "data/mundial_ied.json"
+        source = json.loads(source_path.read_bytes())
+        (stage / "ied.json").write_bytes(source_path.read_bytes())
+        agreements = json.loads((ROOT / "assets/mundial/acuerdos.json").read_bytes())["acuerdos"]
+        partners = data["paises"]
+        trade = {key: totals(p["mensual"], months)[2] for key, p in partners.items()}
+        ranking = sorted((key for key in trade if trade[key] is not None), key=trade.get, reverse=True)
+        ranks = {key: i for i, key in enumerate(ranking, 1)}
         rows = []
-        for key, partner in data["paises"].items():
-            if not re.fullmatch(r"[A-Z]{3}|SIE-SE[0-9]+", key):
+        visuals = 0
+        for key, partner in partners.items():
+            if re.fullmatch(r"SIE-SE[0-9]+", key):
+                continue
+            if not re.fullmatch(r"[A-Z]{3}", key):
                 raise ValueError("Clave de socio inválida")
-            values = partner["mensual"]
-            if any(values[m].get(s) is None for m in months for s in ("X","M")):
-                continue
-            exports = [values[m]["X"] for m in months]
-            imports = [values[m]["M"] for m in months]
-            trade = sum(exports)+sum(imports)
-            if trade < 100_000:
-                continue
-            folder = stage/key
+            folder = stage / key
             folder.mkdir()
             name = partner["nombre"]
-            country_book(folder/"base.xlsx",name,values,logo)
-            make_visual(folder,name,months,exports,imports,header)
-            rows.append((trade, f'<tr><th scope="row">{escape(name)}</th><td>{format_mdd(trade)}</td><td><a href="{key}/ficha.pdf">Ficha PDF</a> · <a href="{key}/base.xlsx">Excel</a> · <a href="{key}/tarjeta.png" download>Tarjeta PNG</a></td></tr>'))
+            values = partner["mensual"]
+            inv = investment_model(source, key)
+            country_book(folder / "base.xlsx", key, data, ranks, agreements, source, inv, logo)
+            links = [f'<a href="{key}/base.xlsx" download="Comercio_Mexico_{key}_{months[-1]}.xlsx">Excel</a>']
+            if trade[key] is not None and trade[key] >= 100_000:
+                exports = [values[m]["X"] for m in months]
+                imports = [values[m]["M"] for m in months]
+                make_visual(folder, name, months, exports, imports, header, inv)
+                visuals += 1
+                links.extend([f'<a href="{key}/ficha.pdf" download="Ficha_Mexico_{key}_{months[-1]}.pdf">Ficha PDF</a>',
+                              f'<a href="{key}/tarjeta.png" download="Comercio_Mexico_{key}_{months[-1]}.png">Tarjeta PNG</a>'])
+            label = format_mdd(trade[key]) if trade[key] is not None else "Sin dato completo"
+            row = f'<tr><th scope="row">{escape(name)}</th><td>{label}</td><td>{" · ".join(links)}</td></tr>'
+            rows.append((ranks.get(key, len(ranks) + 1), row))
         page = f"""<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Panorama Mundial · Economía</title><style>
         @font-face{{font-family:Noto;src:url(../../assets/fonts/NotoSans.ttf)}}body{{font:16px Noto,"Noto Sans",sans-serif;max-width:900px;margin:auto;padding:1rem;color:#10312b}}img{{width:min(100%,540px)}}table{{border-collapse:collapse;width:100%}}th,td{{padding:.7rem;text-align:left;border-bottom:1px solid #ced8d2}}td:nth-child(2){{text-align:right}}a{{color:#155b4e}}@media(max-width:550px){{td,th{{padding:.35rem}}}}</style>
         <header><img src="encabezado.jpg" alt="Secretaría de Economía"></header><main><p><a href="../../index.html#panorama">Volver al dashboard institucional</a></p><h1>Panorama Mundial</h1><p>Comercio de México por socio, de {period_label(months[0])} a {period_label(months[-1])}. Millones de dólares.</p>
         <panorama-mundial></panorama-mundial><script type="module" src="../../assets/js/panorama-mundial.mjs"></script>
-        <p><a href="base_mundial.xlsx">Descargar base histórica completa</a></p><p>Fichas de socios con doce meses completos y comercio de al menos 100 millones de dólares.</p>
-        <table id="directorio"><thead><tr><th>Socio</th><th>Comercio total</th><th>Descargas</th></tr></thead><tbody>{''.join(row for _,row in sorted(rows,reverse=True))}</tbody></table>
+        <p><a href="base_mundial.xlsx">Descargar base histórica completa</a></p><p>Excel por país. Las fichas PDF y las tarjetas requieren doce meses completos y al menos 100 millones de dólares de comercio.</p>
+        <table id="directorio"><thead><tr><th>Socio</th><th>Comercio total</th><th>Descargas</th></tr></thead><tbody>{''.join(row for _,row in sorted(rows))}</tbody></table>
         <p>Fuente: Banco de México, SIE, cuadros CE86 y CE85.</p></main></html>"""
         (stage/"index.html").write_text(page)
         stage.rename(output)
-    return len(rows)
+    return visuals
 
 
 if __name__ == "__main__":

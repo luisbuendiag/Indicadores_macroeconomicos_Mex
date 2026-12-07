@@ -26,8 +26,21 @@ const s = (tag, attrs = {}) => { const n = document.createElementNS(NS, tag); fo
 
 const nf = (d) => new Intl.NumberFormat("es-MX", { minimumFractionDigits: d, maximumFractionDigits: d });
 /** Miles de USD → millones de dólares, con signo tipográfico. */
-export const mdd = (milesUsd, d = 1) => (milesUsd == null ? "—" : `${milesUsd < 0 ? "−" : ""}${nf(d).format(Math.abs(milesUsd) / 1000)}`);
+export function mdd(milesUsd, d = 1) {
+  if (milesUsd == null) return "—";
+  const monto = Math.abs(milesUsd) / 1000;
+  const digits = monto && monto < 1 ? Math.max(3, d) : d;
+  return (milesUsd < 0 ? "−" : "") + nf(digits).format(monto);
+}
+export const participacionComercial = (v) => v > 0 && v < 0.01 ? "menos de 0.01 %" : nf(2).format(v) + " %";
 export const pct = (v, d = 1) => (v == null || !Number.isFinite(v) ? "—" : `${v > 0 ? "+" : v < 0 ? "−" : ""}${nf(d).format(Math.abs(v))} %`);
+export function valIed(celda) {
+  if (celda?.estado === "confidencial") return "Confidencial";
+  if (celda?.mdd == null) return "Sin dato";
+  const monto = Math.abs(celda.mdd);
+  const decimales = monto === 0 ? 0 : monto < 0.01 ? 6 : monto < 1 ? 3 : 1;
+  return `${nf(decimales).format(celda.mdd)} mdd`;
+}
 export const normaliza = (t) => String(t).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
 
 /** "2026-09" → "sep 2026" */
@@ -73,7 +86,7 @@ export function resumir(data) {
 
 /** Lectura automática: solo lugar, tamaño, dirección del saldo y cambio anual. Sin adjetivos. */
 export function lectura(f, n, periodo) {
-  const partes = [`${f.nombre} es el ${f.lugar}.º socio comercial de México entre ${n} economías: en los 12 meses a ${periodo} el comercio sumó ${mdd(f.T)} millones de dólares${f.part == null ? "." : `, ${nf(2).format(f.part)} % del total.`}`];
+  const partes = [`${f.nombre} es el ${f.lugar}.º socio comercial de México entre ${n} economías: en los 12 meses a ${periodo} el comercio sumó ${mdd(f.T)} millones de dólares${f.part == null ? "." : `, ${participacionComercial(f.part)} del total.`}`];
   if (f.X > 0 && f.M > 0) {
     const r = f.M > f.X ? f.M / f.X : f.X / f.M;
     if (r >= 1.5) partes.push(f.M > f.X ? `México le compra ${nf(1).format(r)} veces lo que le vende.` : `México le vende ${nf(1).format(r)} veces lo que le compra.`);
@@ -131,6 +144,35 @@ export function anuales(mensual, fin) {
   }
   out.forEach((f, i) => { const a = out[i - 1]; if (a && !f.parcial && !a.parcial && a.T && f.T != null) f.vT = (f.T / a.T - 1) * 100; });
   return out;
+}
+
+const TRIM_MES = { 1: "mar", 2: "jun", 3: "sep", 4: "dic" };
+/** "2026-T3" → "ene–sep 2026" */
+export const tramoIed = (corte) => { const [y, q] = corte.split("-T"); return `ene–${TRIM_MES[+q]} ${y}`; };
+
+/**
+ * IED del país de origen del inversionista directo. Fuente: RNIE de la SE.
+ * Devuelve null si el país no tiene ninguna cifra publicada ni confidencial que mostrar.
+ * La variación solo compara el mismo tramo de la misma serie original; nunca cruza series
+ * ni trata «confidencial» o «sin dato» como cero.
+ */
+export function modeloIed(ied, iso) {
+  const p = ied?.version === 1 ? ied.paises?.[iso] : null;
+  if (!p) return null;
+  const celdas = [...Object.values(p.reciente || {}), ...Object.values(p.anual || {})];
+  if (!celdas.some((c) => c.estado === "publicado" || c.estado === "confidencial")) return null;
+  const tot = p.reciente?.total, prev = p.previo, totMx = ied.original.total_mexico?.mdd;
+  const ok = (c) => c?.estado === "publicado" && c.mdd != null;
+  return {
+    tramo: tramoIed(ied.original.corte), tramoPrevio: tramoIed(ied.original.previo),
+    total: tot || { mdd: null, estado: "sin_dato" },
+    tipos: p.reciente ? [["Nuevas inversiones", p.reciente.nuevas], ["Reinversión de utilidades", p.reciente.reinversion], ["Cuentas entre compañías", p.reciente.cuentas]] : [],
+    variacion: ok(tot) && ok(prev) && prev.mdd > 0 && tot.mdd >= 0 ? (tot.mdd / prev.mdd - 1) * 100 : null,
+    participacion: ok(tot) && tot.mdd > 0 && totMx > 0 ? (tot.mdd / totMx) * 100 : null,
+    lugar: p.lugar ?? null, positivos: ied.original.origenes_positivos,
+    anual: ied.revisada.anios.map((a) => ({ anio: a, ...(p.anual?.[String(a)] || { mdd: null, estado: "sin_dato" }) })),
+    revision: ied.revisada.corte,
+  };
 }
 
 export function renderMundial(root, data, geo, acuerdos, opts = {}) {
@@ -432,6 +474,83 @@ export function renderMundial(root, data, geo, acuerdos, opts = {}) {
   }
   const pieLugar = (k, iso, txt) => h("div", { class: "pm-ic-r" }, tira(k, iso), h("span", {}, `${lugarDe(k, iso)}.º ${txt}`));
 
+  const partIed = (v) => (v < 0.01 ? "menos de 0.01 %" : `${nf(v < 0.1 ? 2 : 1).format(v)} %`);
+
+  // Barras anuales de IED (años completos, serie revisada). Negativos bajo el eje; C y sin dato sin barra.
+  function graficaIed(m, nombre, ancho) {
+    const W = Math.max(300, Math.round(ancho || 760)), H = W < 520 ? 200 : 230, L = 52, B = 30, T = 24, Rr = 8;
+    const vals = m.anual.map((a) => a.mdd).filter((v) => v != null);
+    const top = Math.max(0, ...vals), bot = Math.min(0, ...vals);
+    const paso = (() => { const r = Math.max(1, (top - bot) / 4), e = 10 ** Math.floor(Math.log10(r)); return [1, 2, 2.5, 5, 10].map((k) => k * e).find((k) => k >= r); })();
+    const max = Math.ceil(top / paso) * paso || paso, min = Math.floor(bot / paso) * paso;
+    const y = (v) => T + (H - B - T) * (max - v) / (max - min);
+    const bw = (W - L - Rr) / m.anual.length;
+    const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, class: "pm-chart", role: "img", "aria-label": `Inversión extranjera directa de ${nombre} en México por año, ${m.anual[0].anio}–${m.anual.at(-1).anio}` });
+    { const t = s("text", { x: 4, y: 12, class: "pm-ax" }); t.textContent = "Millones de dólares"; svg.append(t); }
+    for (let v = min; v <= max + 1e-9; v += paso) {
+      const yy = y(v);
+      svg.append(s("line", { x1: L, x2: W - Rr, y1: yy, y2: yy, stroke: Math.abs(v) < 1e-9 ? "#CDBFB1" : "#F1EAE1" }));
+      const t = s("text", { x: L - 8, y: yy + 4, "text-anchor": "end", class: "pm-ax" }); t.textContent = `${v < 0 ? "−" : ""}${nf(0).format(Math.abs(v))}`; svg.append(t);
+    }
+    m.anual.forEach((a, i) => {
+      const x0 = L + i * bw, w = Math.max(4, bw * 0.56), g = s("g", { class: "pm-anio" });
+      g.append(s("rect", { x: x0, y: T, width: bw, height: H - B - T, fill: "transparent", class: "pm-hit" }));
+      if (a.mdd != null && a.mdd !== 0) g.append(s("rect", { x: x0 + (bw - w) / 2, y: Math.min(y(a.mdd), y(0)), width: w, height: Math.max(1, Math.abs(y(a.mdd) - y(0))), rx: Math.min(3, w / 3), fill: a.mdd < 0 ? PAL.div.neg1 : PAL.x }));
+      else { const t = s("text", { x: x0 + bw / 2, y: y(0) - 4, "text-anchor": "middle", class: "pm-ax" }); t.textContent = a.estado === "confidencial" ? "C" : a.mdd === 0 ? "0" : "s/d"; g.append(t); }
+      const t = s("text", { x: x0 + bw / 2, y: H - 10, "text-anchor": "middle", class: "pm-ax" }); t.textContent = bw < 34 ? `’${String(a.anio).slice(2)}` : String(a.anio); g.append(t);
+      const nodos = [h("div", { class: "pm-tip-name" }, String(a.anio)), filaTip(`IED de ${nombre}`, valIed(a), a.mdd < 0 ? "neg" : "")];
+      g.addEventListener("mousemove", (e) => { g.classList.add("on"); tipEn(nodos, e.clientX, e.clientY); });
+      g.addEventListener("mouseleave", () => { g.classList.remove("on"); tip.hidden = true; });
+      svg.append(g);
+    });
+    return svg;
+  }
+
+  function seccionIed(iso, nombre) {
+    const m = modeloIed(data.ied, iso);
+    if (!m) return [];
+    const t = m.total;
+    const tipos = h("div", { class: "pm-ied-tipos" }, ...m.tipos.map(([etq, c]) => h("div", { class: "pm-ied-tipo" }, h("span", {}, etq), h("b", { class: c?.mdd < 0 ? "neg" : "" }, valIed(c)))));
+    const tarjetas = h("div", { class: "pm-ic-grid pm-ied-grid" },
+      ic(`IED de ${nombre}`, m.tramo, h("span", { class: t.mdd < 0 ? "neg" : "" }, valIed(t)),
+        m.variacion == null ? "" : chipVar(m.variacion, `vs. ${m.tramoPrevio}`),
+        t.estado === "confidencial" ? "la SE no publica la cifra para proteger la confidencialidad" : t.mdd < 0 ? "desinversión neta en el periodo" : "acumulado del año, cifra originalmente publicada",
+        m.lugar ? h("div", { class: "pm-ic-r" }, h("span", {}, `${m.lugar}.º origen de ${m.positivos} con inversión positiva${m.participacion != null ? ` · ${partIed(m.participacion)} del total` : ""}`)) : null),
+      h("div", { class: "pm-ic" }, h("div", { class: "pm-ic-h" }, h("b", {}, "Por tipo de inversión"), h("span", {}, m.tramo)), tipos,
+        h("div", { class: "pm-ic-n" }, "La reinversión y las cuentas entre compañías pueden ser negativas.")));
+    // Sin ningún flujo anual distinto de cero, una gráfica vacía no informa: se dice en texto.
+    const conBarras = m.anual.some((a) => a.mdd != null && a.mdd !== 0);
+    const conf = m.anual.filter((a) => a.estado === "confidencial").map((a) => a.anio);
+    const box = h("div", { class: "pm-chart-box" });
+    if (conBarras) {
+      const pintar = () => box.replaceChildren(graficaIed(m, nombre, box.clientWidth));
+      requestAnimationFrame(pintar);
+      let ancho = 0;
+      if (typeof ResizeObserver === "function") {
+        iedObserver = new ResizeObserver(() => {
+          const w = box.clientWidth;
+          if (w && Math.abs(w - ancho) > 8) { ancho = w; pintar(); }
+        });
+        iedObserver.observe(box);
+      }
+    } else {
+      box.append(h("p", { class: "pm-src" }, `${m.anual.some(a => a.mdd === 0) ? "Los flujos anuales publicados son cero." : "El RNIE no ofrece montos anuales públicos para este origen en el periodo."}${conf.length ? ` El RNIE reserva la cifra de ${conf.join(", ")}.` : ""}`));
+    }
+    const tabla = h("details", {class:"pm-datos"}, h("summary", {}, "Ver cifras anuales de IED"),
+      h("table", {class:"pm-tabla"}, h("thead", {}, h("tr", {}, h("th", {scope:"col"}, "Año"), h("th", {scope:"col"}, "IED en millones de dólares"))),
+        h("tbody", {}, ...m.anual.map(a => h("tr", {}, h("th", {scope:"row"}, String(a.anio)), h("td", {}, valIed(a)))))));
+    const [ry, rq] = m.revision.split("-T");
+    return [
+      h("h4", { class: "pm-f-h4" }, `Inversión extranjera directa de ${nombre} en México`), tarjetas,
+      h("section", { class: "pm-box pm-sec" }, h("b", {}, `Por año, ${m.anual[0].anio}–${m.anual.at(-1).anio}`), box, tabla,
+        h("p", { class: "pm-src" }, "Fuente: Secretaría de Economía, Registro Nacional de Inversiones Extranjeras (",
+          h("a", { href: data.ied.pagina, target: "_blank", rel: "noopener" }, "RNIE"),
+          `). ${m.tramo}: cifras originalmente publicadas (`, h("a", { href: data.ied.original.url, target: "_blank", rel: "noopener" }, "cuadro"),
+          `); años completos: cifras actualizadas al ${rq}.º trimestre de ${ry} (`, h("a", { href: data.ied.revisada.url, target: "_blank", rel: "noopener" }, "cuadro"),
+          "). El país corresponde al origen del inversionista directo. Montos en millones de dólares corrientes. La letra C identifica cifras confidenciales.")),
+    ];
+  }
+
   function drawFicha(iso) {
     const pais = data.comercio.paises[iso], acs = acuerdosDe(acuerdos, iso);
     const inc = R.incompletos[iso];
@@ -450,16 +569,16 @@ export function renderMundial(root, data, geo, acuerdos, opts = {}) {
 
     const prod = data.descargas?.[iso];
     const botones = prod ? [
-      prod.pdf ? h("a", { class: "pm-btn", href: prod.pdf, download: "" }, "Descargar PDF") : null,
-      prod.xlsx ? h("a", { class: "pm-btn ghost", href: prod.xlsx, download: "" }, "Excel") : null,
-      prod.png ? h("a", { class: "pm-btn ghost", href: prod.png, download: "" }, "Tarjeta") : null,
+      prod.pdf ? h("a", { class: "pm-btn", href: prod.pdf, download: `Ficha_Mexico_${iso}_${R.fin}.pdf` }, "Descargar PDF") : null,
+      prod.xlsx ? h("a", { class: "pm-btn ghost", href: prod.xlsx, download: `Comercio_Mexico_${iso}_${R.fin}.xlsx` }, "Excel") : null,
+      prod.png ? h("a", { class: "pm-btn ghost", href: prod.png, download: `Comercio_Mexico_${iso}_${R.fin}.png` }, "Tarjeta") : null,
     ].filter(Boolean) : [];
 
     const hero = h("div", { class: "pm-hero" }, silueta(iso),
       h("div", {}, h("h3", { class: "pm-hero-t" }, f.nombre),
-        h("p", { class: "pm-hero-s" }, f.lugar ? `${f.lugar}.º socio comercial de México${f.part != null ? ` · ${nf(2).format(f.part)} % del comercio total` : ""} (${periodo})` : `Comercio con México · ${pais.region || ""}`),
+        h("p", { class: "pm-hero-s" }, f.lugar ? `${f.lugar}.º socio comercial de México${f.part != null ? ` · ${participacionComercial(f.part)} del comercio total` : ""} (${periodo})` : `Comercio con México · ${pais.region || ""}`),
         h("div", { class: "pm-tags" }, ...(vigentes.length ? vigentes.map((a) => h("span", { class: "pm-tag" }, `${a.corto} · ${a.vigor.slice(0, 4)}`)) : [h("span", { class: "pm-tag pm-tag-gris" }, !acuerdos ? "Catálogo de acuerdos no disponible" : (acuerdos.en_negociacion || []).some((x) => x.paises?.includes(iso)) ? "TLC en negociación" : "Sin acuerdo comercial catalogado")]))),
-      h("div", { class: "pm-desc" }, ...(botones.length ? botones : [h("span", {class: "pm-src"}, "Descargas disponibles para socios con doce meses completos y al menos 100 mdd de comercio.")])));
+      h("div", { class: "pm-desc" }, ...(botones.length ? botones : [h("span", {class: "pm-src"}, "Consulta la serie de este socio en la base histórica completa.")])));
 
     const frases = inc
       ? [`La serie de Banxico tiene datos incompletos en ${inc.faltan.map(mesLargo).join(", ")} para ${f.nombre}. Por eso esta ficha no suma los últimos 12 meses ni calcula su lugar ni su participación; las gráficas muestran ese hueco.`]
@@ -474,7 +593,7 @@ export function renderMundial(root, data, geo, acuerdos, opts = {}) {
       ic("Importaciones de México", per12, `${mdd(f.M, 0)} mdd`, chipVar(f.vM), `lo que México le compra a ${f.nombre}`, pieLugar("M", iso, "origen")),
       ic("Saldo de México", per12, h("span", { class: f.B < 0 ? "neg" : f.B > 0 ? "pos" : "" }, `${f.B > 0 ? "+" : ""}${mdd(f.B, 0)} mdd`), "",
         f.B < 0 ? "déficit: México compra más de lo que vende" : f.B > 0 ? "superávit: México vende más de lo que compra" : "equilibrio", pieLugar("B", iso, f.B < 0 ? "mayor déficit" : "mayor superávit")),
-      ic("Participación", per12, f.part == null ? "—" : `${nf(2).format(f.part)} %`, "", f.part == null ? "falta un mes del total nacional" : "del comercio total de México",
+      ic("Participación", per12, f.part == null ? "—" : `${participacionComercial(f.part)}`, "", f.part == null ? "falta un mes del total nacional" : "del comercio total de México",
         f.part == null ? null : h("div", { class: "pm-bar" }, h("i", { style: `width:${Math.max(1, Math.min(100, f.part)).toFixed(1)}%` }))),
       ic("Último mes", mesLargo(um), tMes == null ? "—" : `${mdd(tMes, 0)} mdd`, tMes != null && tAnt ? chipVar((tMes / tAnt - 1) * 100, `vs. ${mesLargo(`${+um.slice(0, 4) - 1}${um.slice(4)}`)}`) : "",
         d.X != null && d.M != null ? `exportaciones ${mdd(d.X, 0)} · importaciones ${mdd(d.M, 0)} mdd` : "sin dato completo del mes"));
@@ -483,7 +602,11 @@ export function renderMundial(root, data, geo, acuerdos, opts = {}) {
     let modo = "anual";
     const chartBox = h("div", { class: "pm-chart-box" }), notaG = h("p", { class: "pm-nota-g" });
     const ley = h("div", { class: "pm-legend" }, h("span", {}, h("i", { class: "pm-sw", style: `background:${PAL.x}` }), "Exportaciones de México"), h("span", {}, h("i", { class: "pm-sw", style: `background:${PAL.m}` }), "Importaciones de México"));
-    const pintar = () => { tip.hidden = true; const g = modo === "anual" ? graficaAnual(iso, chartBox.clientWidth) : graficaMensual(iso, modo === "todo" ? "todo" : "36", chartBox.clientWidth); chartBox.replaceChildren(g.svg); notaG.textContent = g.nota; };
+    const pintar = () => { tip.hidden = true; const g = modo === "anual" ? graficaAnual(iso, chartBox.clientWidth) : graficaMensual(iso, modo === "todo" ? "todo" : "36", chartBox.clientWidth); chartBox.replaceChildren(g.svg); notaG.replaceChildren(g.nota);
+      if (modo !== "36" && Object.entries(pais.mensual).some(([mes, fila]) => mes < "2002-01" && fila.X != null)) {
+        notaG.append(" Banxico registra las exportaciones por país comprador hasta 2001 y por país de destino desde 2002. ",
+          h("a", {href: "https://www.banxico.org.mx/SieInternet/consultarDirectorioInternetAction.do?accion=consultarCuadroAnalitico&idCuadro=CA7", target: "_blank", rel: "noopener"}, "Nota de Banxico"));
+      } };
     const modos = h("div", { class: "pm-chips", role: "radiogroup", "aria-label": "Vista de la gráfica" },
       ...[["anual", "Anual"], ["36", "Mensual · 3 años"], ["todo", `Mensual · desde ${Object.keys(pais.mensual).sort()[0]?.slice(0, 4) || ""}`]].map(([k, t]) => h("button", { type: "button", role: "radio", class: "pm-chip", "aria-checked": String(k === modo), onclick: (e) => { modo = k; modos.querySelectorAll("button").forEach((b) => b.setAttribute("aria-checked", String(b === e.currentTarget))); pintar(); } }, t)));
     pintar();
@@ -507,23 +630,25 @@ export function renderMundial(root, data, geo, acuerdos, opts = {}) {
       : [h("p", { class: "pm-src" }, acuerdos ? "Sin acuerdos registrados para este socio en el catálogo consultado." : "El catálogo de acuerdos no está disponible.")];
 
     body.replaceChildren(top, hero, lec,
-      cards ? h("h4", { class: "pm-f-h4" }, `Comercio con México · últimos 12 meses`) : null, cards,
+      ...(cards ? [h("h4", { class: "pm-f-h4" }, "Comercio con México · últimos 12 meses"), cards] : []),
       h("h4", { class: "pm-f-h4" }, "Comercio a lo largo del tiempo"),
       h("section", { class: "pm-box pm-sec" }, h("div", { class: "pm-g-top" }, modos, ley), chartBox, notaG, tablaMes),
+      ...seccionIed(iso, f.nombre),
       h("h4", { class: "pm-f-h4" }, "Marco comercial"),
       h("section", { class: "pm-box pm-sec" }, ...marco,
         h("p", { class: "pm-src" }, "Fuentes: Secretaría de Economía (tratados y acuerdos), OMC (acuerdos regionales), ALADI y UNCTAD (acuerdos de inversión).")),
-      h("p", { class: "pm-src pm-f-src" }, `Comercio: ${fuenteTxt} (exportaciones por país de destino e importaciones por país de origen), dólares corrientes. El acumulado requiere doce meses completos. Corte: ${mesLargo(R.fin)}. ${geo.fuente}.`));
+      h("p", { class: "pm-src pm-f-src" }, `Comercio: ${fuenteTxt}, dólares corrientes. Importaciones por país de origen. El acumulado requiere doce meses completos. Corte: ${mesLargo(R.fin)}. ${geo.fuente}.`));
   }
 
-  let ro = null;
+  let ro = null, iedObserver = null;
   function draw() {
     ro?.disconnect();
-    ro = null;
+    iedObserver?.disconnect();
+    ro = iedObserver = null;
     quitarFoto();
     if (st.abierta && data.comercio.paises[st.abierta]) { const iso = st.abierta; drawFicha(iso); fotosListas.then(() => ponerFoto(iso)); }
     else { st.abierta = null; drawMapa(); }
   }
   draw();
-  return { open: (iso) => abrir(iso, false), close: () => { st.abierta = null; draw(); }, resumen: R, destroy: () => { ro?.disconnect(); tip.remove(); } };
+  return { open: (iso) => abrir(iso, false), close: () => { st.abierta = null; draw(); }, resumen: R, destroy: () => { ro?.disconnect(); iedObserver?.disconnect(); tip.remove(); } };
 }
