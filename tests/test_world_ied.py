@@ -41,3 +41,34 @@ def test_ied_conserva_edicion_anterior(tmp_path, situacion):
             refresh(destino, fetch=descargar)
     assert len(llamadas) == (2 if situacion == "huella" else 1)
     assert destino.read_bytes() == publicado
+
+
+def test_precision_en_dolares_y_estados():
+    from refresh_world_ied import _r
+    assert _r(cell(0.00046791)) == cell(0.000468)
+    assert _r(cell(-0.0000011)) == cell(-0.000001)
+    assert _r(cell(0.000468), 3) == cell(0)
+    for value in (0, "C", None):
+        assert _r(cell(value)) == cell(value)
+
+
+def test_indice_anterior_exige_reconstruccion_exacta(tmp_path, monkeypatch):
+    import refresh_world_ied as rnie
+    original = json.loads(rnie.SALIDA.read_bytes())
+    for key in ("original", "revisada"):
+        original[key]["sha256"] = hashlib.sha256(b"cuadro").hexdigest()
+    def build(*args, digits=6):
+        return dict(original, prueba=rnie._r(cell(0.000468), digits))
+    monkeypatch.setattr(rnie, "read", lambda *args: {})
+    monkeypatch.setattr(rnie, "construir", build)
+    index = build(digits=3)
+    def fetch(url):
+        return json.dumps(index).encode() if "macromexico.com" in url else b"cuadro"
+    output = tmp_path / "ied.json"
+    assert refresh(output, fetch=fetch)
+    assert json.loads(output.read_bytes()) == build()
+    assert not refresh(output, fetch=fetch)
+    index["prueba"]["mdd"] = 0.000469
+    with pytest.raises(ValueError, match="difieren"):
+        refresh(output, fetch=fetch)
+    assert json.loads(output.read_bytes()) == build()

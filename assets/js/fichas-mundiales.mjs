@@ -28,6 +28,13 @@ const nf = (d) => new Intl.NumberFormat("es-MX", { minimumFractionDigits: d, max
 /** Miles de USD → millones de dólares, con signo tipográfico. */
 export const mdd = (milesUsd, d = 1) => (milesUsd == null ? "—" : `${milesUsd < 0 ? "−" : ""}${nf(d).format(Math.abs(milesUsd) / 1000)}`);
 export const pct = (v, d = 1) => (v == null || !Number.isFinite(v) ? "—" : `${v > 0 ? "+" : v < 0 ? "−" : ""}${nf(d).format(Math.abs(v))} %`);
+export function valIed(celda) {
+  if (celda?.estado === "confidencial") return "Confidencial";
+  if (celda?.mdd == null) return "Sin dato";
+  const monto = Math.abs(celda.mdd);
+  const decimales = monto === 0 ? 0 : monto < 0.01 ? 6 : monto < 1 ? 3 : 1;
+  return `${nf(decimales).format(celda.mdd)} mdd`;
+}
 export const normaliza = (t) => String(t).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
 
 /** "2026-09" → "sep 2026" */
@@ -461,13 +468,6 @@ export function renderMundial(root, data, geo, acuerdos, opts = {}) {
   }
   const pieLugar = (k, iso, txt) => h("div", { class: "pm-ic-r" }, tira(k, iso), h("span", {}, `${lugarDe(k, iso)}.º ${txt}`));
 
-  function valIed(celda) {
-    if (celda?.estado === "confidencial") return "Confidencial";
-    if (celda?.mdd == null) return "Sin dato";
-    const monto = Math.abs(celda.mdd);
-    const decimales = monto === 0 ? 0 : monto < 0.1 ? 3 : 1;
-    return `${nf(decimales).format(celda.mdd)} mdd`;
-  }
   const partIed = (v) => (v < 0.01 ? "menos de 0.01 %" : `${nf(v < 0.1 ? 2 : 1).format(v)} %`);
 
   // Barras anuales de IED (años completos, serie revisada). Negativos bajo el eje; C y sin dato sin barra.
