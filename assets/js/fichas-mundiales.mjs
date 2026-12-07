@@ -175,9 +175,50 @@ export function modeloIed(ied, iso) {
   };
 }
 
+// Comparador de socios (2 a 4): un renglón por medida, una columna por socio. Solo socios con los
+// 12 meses completos (los mismos del ranking). Barras solo en montos, relativas a los elegidos.
+export const MAX_SOCIOS = 4;
+export function clavesCmpMundial(route, R) {
+  const m = /^cmp((?:-(?:SIE-SE[0-9]+|[A-Z]{3})){0,4})$/.exec(route || "");
+  if (!m) return null;
+  return [...new Set((m[1].match(/SIE-SE[0-9]+|[A-Z]{3}/g) || []))].filter((iso) => R.porIso[iso]).slice(0, MAX_SOCIOS);
+}
+export function filasCmpMundial(R, isos, { acuerdos = null, ied = null } = {}) {
+  const fs = isos.map((iso) => R.porIso[iso]).filter(Boolean);
+  const pct = (v, d = 1) => (v == null ? null : `${v > 0 ? "▲ +" : v < 0 ? "▼ −" : ""}${nf(d).format(Math.abs(v))} % anual`);
+  const fila = (clave, nombre, valor, detalle, barra = true) => {
+    const vals = fs.map(valor);
+    const max = barra ? Math.max(0, ...vals.map((v) => Math.abs(v ?? 0))) : 0;
+    return { clave, nombre, celdas: fs.map((f, i) => ({ iso: f.iso, valor: vals[i], texto: vals[i] == null ? "—" : `${mdd(vals[i], Math.abs(vals[i]) < 100_000 ? 1 : 0)} mdd`,
+      detalle: detalle(f).filter(Boolean), barra: barra && max > 0 && vals[i] != null ? Math.max(0, vals[i]) / max : null })) };
+  };
+  const filas = [
+    fila("T", "Comercio total", (f) => f.T, (f) => [pct(f.vT), f.part != null ? `${participacionComercial(f.part)} del comercio de México` : null, `${f.lugar}.º socio de ${R.filas.length}`]),
+    fila("X", "Exportaciones de México", (f) => f.X, (f) => [pct(f.vX)]),
+    fila("M", "Importaciones de México", (f) => f.M, (f) => [pct(f.vM)]),
+    fila("B", "Saldo de México", (f) => f.B, (f) => [f.B > 0 ? "superávit" : f.B < 0 ? "déficit" : null], false),
+  ];
+  if (ied?.version === 1) {
+    const ms = fs.map((f) => modeloIed(ied, f.iso));
+    const t = (m) => m?.total ? valIed(m.total) : "—";
+    const max = Math.max(0, ...ms.map((m) => m?.total?.mdd ?? 0));
+    filas.push({ clave: "IED", nombre: `IED en México, ${ms.find(Boolean)?.tramo || tramoIed(ied.original.corte)}`, celdas: fs.map((f, i) => ({ iso: f.iso, valor: ms[i]?.total?.mdd ?? null, texto: t(ms[i]),
+      detalle: [ms[i]?.variacion != null ? pct(ms[i].variacion).replace(" anual", ` vs. ${ms[i].tramoPrevio}`) : null, ms[i]?.lugar ? `${ms[i].lugar}.º origen de ${ms[i].positivos}` : null].filter(Boolean),
+      barra: max > 0 && (ms[i]?.total?.mdd ?? null) != null ? Math.max(0, ms[i].total.mdd) / max : null })) });
+  }
+  if (acuerdos) {
+    filas.push({ clave: "ACU", nombre: "Acuerdos vigentes", celdas: fs.map((f) => {
+      const v = acuerdosDe(acuerdos, f.iso).filter((a) => a.estatus === "vigente");
+      return { iso: f.iso, valor: v.length, texto: v.length ? v.map((a) => a.corto).join(" · ") : "Sin acuerdos vigentes catalogados", detalle: [], barra: null, lista: true };
+    }) });
+  }
+  return filas;
+}
+
+
 export function renderMundial(root, data, geo, acuerdos, opts = {}) {
   const R = resumir(data);
-  const st = { capa: "T", abierta: null, todos: false };
+  const st = { capa: "T", abierta: null, todos: false, comparar: null };
   const periodo = `${mesLargo(R.inicio)}–${mesLargo(R.fin)}`;
   // "Banxico CE86" y "Banxico CE85" → "Banxico, cuadros CE86 y CE85"
   const fx = String(data.comercio.fuente.X).replace(/^Banxico\s*/, ""), fm = String(data.comercio.fuente.M).replace(/^Banxico\s*/, "");
@@ -286,7 +327,8 @@ export function renderMundial(root, data, geo, acuerdos, opts = {}) {
     const nInc = Object.keys(R.incompletos).length;
     const mas = h("button", { type: "button", class: "pm-mas", onclick: () => { st.todos = !st.todos; draw(); } }, st.todos ? "Ver solo los 20 principales" : `Ver los ${R.filas.length + nInc} países`);
     body.replaceChildren(
-      h("div", { class: "pm-ctrl" }, chips, h("div", { class: "pm-buscador" }, input, sug)),
+      h("div", { class: "pm-ctrl" }, chips, h("div", { class: "pm-buscador" }, input, sug),
+        h("button", { type: "button", class: "pm-btn ghost pm-cmp-open", onclick: () => abrirCmp([]) }, "Comparar socios")),
       h("div", { class: "pm-grid" },
         h("div", { class: "pm-box" }, svg, ley, h("p", { class: "pm-src" }, `Fuente: ${fuenteTxt}. Millones de dólares, ${periodo}. ${geo.fuente}. Gris: sin dato publicado.`)),
         h("div", { class: "pm-box pm-tabla-box" }, tabla, mas, h("p", { class: "pm-src" }, `# = lugar por comercio total entre ${R.filas.length} economías que Banxico desglosa con 12 meses completos.`))));
@@ -574,6 +616,7 @@ export function renderMundial(root, data, geo, acuerdos, opts = {}) {
       prod.png ? h("a", { class: "pm-btn ghost", href: prod.png, download: `Comercio_Mexico_${iso}_${R.fin}.png` }, "Tarjeta") : null,
     ].filter(Boolean) : [];
 
+    if (R.porIso[iso]) botones.push(h("button", { type: "button", class: "pm-btn ghost", onclick: () => abrirCmp([iso]) }, "Comparar"));
     const hero = h("div", { class: "pm-hero" }, silueta(iso),
       h("div", {}, h("h3", { class: "pm-hero-t" }, f.nombre),
         h("p", { class: "pm-hero-s" }, f.lugar ? `${f.lugar}.º socio comercial de México${f.part != null ? ` · ${participacionComercial(f.part)} del comercio total` : ""} (${periodo})` : `Comercio con México · ${pais.region || ""}`),
@@ -641,14 +684,63 @@ export function renderMundial(root, data, geo, acuerdos, opts = {}) {
   }
 
   let ro = null, iedObserver = null;
+  function abrirCmp(isos, push = true) {
+    st.abierta = null; st.comparar = isos.slice(0, MAX_SOCIOS); tip.hidden = true;
+    if (push && opts.onRoute) opts.onRoute(st.comparar.length ? `cmp-${st.comparar.join("-")}` : "cmp");
+    draw(); root.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  function cambiarCmp(isos, i) {
+    st.comparar = isos;
+    if (opts.onRoute) opts.onRoute(isos.length ? `cmp-${isos.join("-")}` : "cmp");
+    draw();
+    body.querySelectorAll(".pm-cmp-pick select")[i]?.focus({preventScroll: true});
+  }
+
+  function drawCmp() {
+    const sel = st.comparar;
+    const opciones = [...R.filas].sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
+    const picker = (actual, i) => h("label", { class: "pm-cmp-pick" },
+      h("span", { class: "pm-sr" }, `Socio ${i + 1}`),
+      h("select", { "aria-label": `Socio ${i + 1}`, onchange: (ev) => {
+        const v = ev.target.value, nuevo = [...sel];
+        if (!v) nuevo.splice(i, 1); else if (i < nuevo.length) nuevo[i] = v; else nuevo.push(v);
+        cambiarCmp([...new Set(nuevo)], i);
+      } },
+        h("option", { value: "" }, i < sel.length ? "— Quitar —" : "Agregar socio…"),
+        ...opciones.map((f) => h("option", { value: f.iso, selected: f.iso === actual ? true : null, disabled: sel.includes(f.iso) && f.iso !== actual ? true : null }, f.nombre))));
+    const blocks = [
+      h("div", { class: "pm-f-top" }, h("button", { type: "button", class: "pm-volver", onclick: () => { st.comparar = null; if (opts.onRoute) opts.onRoute(null); draw(); } }, "← Mapa de socios")),
+      h("h3", { class: "pm-cmp-title" }, "Comparar socios comerciales"),
+      h("p", { class: "pm-caption" }, `Elige de 2 a ${MAX_SOCIOS} economías. Últimos 12 meses (${periodo}); el enlace de esta página conserva la selección.`),
+      h("div", { class: "pm-cmp-picks" }, ...sel.map((c, i) => picker(c, i)), sel.length < MAX_SOCIOS ? picker(null, sel.length) : null),
+    ];
+    if (sel.length < 2) {
+      blocks.push(h("p", { class: "pm-src" }, "Agrega al menos dos socios para ver la comparación."));
+      body.replaceChildren(...blocks); return;
+    }
+    const filas = filasCmpMundial(R, sel, { acuerdos, ied: data.ied });
+    const celda = (c, clave) => h("td", { class: c.lista ? "pm-cmp-lista" : "" },
+      h("div", { class: `pm-cmp-v${clave === "B" && c.valor < 0 ? " neg" : ""}` }, c.texto),
+      c.barra != null ? h("div", { class: "pm-cmp-bar", "aria-hidden": "true" }, h("i", { style: `width:${(c.barra * 100).toFixed(1)}%` })) : null,
+      ...c.detalle.map((t) => h("div", { class: "pm-cmp-d" }, t)));
+    blocks.push(h("div", { class: "pm-box pm-cmp-wrap", tabindex: "0", role: "region", "aria-label": "Comparación entre socios" },
+      h("table", { class: "pm-cmp" },
+        h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "Medida"), ...sel.map((iso) => h("th", { scope: "col" },
+          h("button", { type: "button", class: "pm-cmp-link", onclick: () => abrir(iso) }, R.porIso[iso].nombre))))),
+        h("tbody", {}, ...filas.map((f) => h("tr", {}, h("th", { scope: "row" }, f.nombre), ...f.celdas.map((c) => celda(c, f.clave))))))),
+      h("p", { class: "pm-src" }, `Comercio: ${fuenteTxt}, millones de dólares, ${periodo}; variación frente a los 12 meses previos. Lugar entre ${R.filas.length} economías con 12 meses completos. Las barras comparan solo a los socios elegidos.${data.ied ? " IED: Secretaría de Economía (RNIE), cifras originalmente publicadas, acumuladas desde enero; «Confidencial» no es cero." : ""} Acuerdos: Secretaría de Economía.`));
+    body.replaceChildren(...blocks);
+  }
+
   function draw() {
     ro?.disconnect();
     iedObserver?.disconnect();
     ro = iedObserver = null;
     quitarFoto();
-    if (st.abierta && data.comercio.paises[st.abierta]) { const iso = st.abierta; drawFicha(iso); fotosListas.then(() => ponerFoto(iso)); }
+    if (st.abierta && data.comercio.paises[st.abierta]) { st.comparar = null; const iso = st.abierta; drawFicha(iso); fotosListas.then(() => ponerFoto(iso)); }
+    else if (st.comparar) drawCmp();
     else { st.abierta = null; drawMapa(); }
   }
   draw();
-  return { open: (iso) => abrir(iso, false), close: () => { st.abierta = null; draw(); }, resumen: R, destroy: () => { ro?.disconnect(); iedObserver?.disconnect(); tip.remove(); } };
+  return { compare: route => abrirCmp(clavesCmpMundial(route, R) || [], false), open: (iso) => abrir(iso, false), close: () => { st.comparar = null; st.abierta = null; draw(); }, resumen: R, destroy: () => { ro?.disconnect(); iedObserver?.disconnect(); tip.remove(); } };
 }
