@@ -1,5 +1,5 @@
 {
-  "started_at": "2026-12-07T18:13:36+00:00",
+  "started_at": "2026-12-07T18:37:39+00:00",
   "mode": "online",
   "network_calls": true,
   "warnings": [
@@ -121,6 +121,7 @@
   ],
   "changes": [
     "IGAE: fuente normalizada a serie total 737121",
+    "TIPOCAMBIO: actualizado nombre",
     "TIPOCAMBIO: actualizado fuente",
     "TASA: actualizado descripcion",
     "TASA: actualizado fuente",
@@ -323,7 +324,7 @@
     "imoam: actualizado IMOAM (última obs Oct 26, sin cambio de periodo)",
     "imoam: actualizado IMOAM (última obs Oct 26, sin cambio de periodo)",
     "banxico: actualizado REMESAS (última obs Oct 26, sin cambio de periodo)",
-    "banxico: actualizado TIPOCAMBIO (última obs 2026-12-07, dato nuevo)",
+    "banxico: actualizado TIPOCAMBIO (última obs 2026-12-07, sin cambio de periodo)",
     "banxico: actualizado TASA (última obs 2026-12-07, sin cambio de periodo)",
     "banxico: actualizado RESERVAS (última obs 2026-11-27, sin cambio de periodo)",
     "inegi: actualizado PIB (última obs 3T-26, dato nuevo)",
@@ -544,7 +545,7 @@
     "frescura: IMOAM -> ACTUALIZADO",
     "frescura: REMESAS -> ACTUALIZADO",
     "métricas: data/metrics.json regenerado",
-    "meta: last_update_ct=2026-12-07T12:30:53-06:00",
+    "meta: last_update_ct=2026-12-07T12:53:31-06:00",
     "notas: 15 vigentes (0 provisionadas desde machote)"
   ],
   "consultas": [
@@ -2429,9 +2430,9 @@
       "observaciones": 8814,
       "ultima_observacion": "2026-12-07",
       "ultimo_valor": 19.8195,
-      "observacion_previa": "2026-12-04",
+      "observacion_previa": "2026-12-07",
       "actualizacion_fuente": null,
-      "dato_nuevo": true,
+      "dato_nuevo": false,
       "resultado": "consulta válida"
     },
     {
@@ -4174,8 +4175,8 @@
     "decisiones": {
       "TIPOCAMBIO": {
         "decision": "conservar",
-        "corte": "2026-12-04",
-        "motivo": "FIX atrasado para la ventana de consulta de Banxico"
+        "corte": "2026-12-07",
+        "motivo": "observations: corte comercial atrasado"
       },
       "REMESAS": {
         "decision": "equivalente",
@@ -4187,11 +4188,11 @@
           }
         }
       },
-      "RESERVAS": {
+      "TASA": {
         "decision": "directo",
         "motivo": "fuente oficial configurada"
       },
-      "TASA": {
+      "RESERVAS": {
         "decision": "directo",
         "motivo": "fuente oficial configurada"
       }
@@ -4205,5 +4206,5 @@
     "pendientes": []
   },
   "result": "OK",
-  "finished_at": "2026-12-07T18:31:01+00:00"
+  "finished_at": "2026-12-07T18:53:40+00:00"
 }
