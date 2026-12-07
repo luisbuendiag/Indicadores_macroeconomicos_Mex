@@ -11,6 +11,10 @@ El [PR #28](https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/pull
 - **Tipos:** D = datos, F = presentación, N = función nueva, O = operación. **Prioridades:** 1 = urgente o bloqueante, 2 = importante, 3 = mejora. Para cruzar proyectos, enlazar al ticket de origen en lugar de copiarlo.
 - **Formato:** CSV UTF-8. No crear otro registro manual para la misma lista; una eventual vista Excel debe generarse desde el CSV, no mantenerse aparte.
 
+## Regla obligatoria: primero MacroMéxico
+
+Antes de tomar una función nueva, verifica que ya se implementó y pasó pruebas en MacroMéxico. En «Depende de» registra su ticket o PR de origen, y en «Evidencia» la prueba aprobada. Sin esos dos elementos, la función permanece «Bloqueada» y no se inicia su desarrollo institucional. Consulta la [regla completa en AGENTS.md](../../AGENTS.md#regla-obligatoria-primero-macroméxico).
+
 ## Límites del proyecto
 
 Este repositorio es público: solo estado técnico ya publicable. No copiar insumos internos ni coordinar trabajo comercial aquí. Cualquier push a `main` activa `update-data.yml` y puede publicar, incluso si solo cambia documentación.

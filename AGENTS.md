@@ -1,5 +1,11 @@
 # Convenciones del proyecto
 
+## Regla obligatoria: primero MacroMéxico
+
+Ninguna función nueva se desarrolla, integra ni activa en el Dashboard Institucional sin que antes se haya implementado y probado con éxito en [MacroMéxico](https://github.com/luisbuendiag/Panorama_Economico_App). Aplica a todos los agentes y a todo ticket de función nueva, incluso si no está etiquetado como tipo N.
+
+Antes de empezar la adaptación institucional, registra en el ticket el enlace al PR o commit de MacroMéxico y la evidencia de las pruebas aprobadas. Una propuesta, un PR abierto sin pruebas o una prueba hecha solo en el Institucional no cumple el requisito. Si falta esa evidencia, deja la función bloqueada por su equivalente en MacroMéxico. La adaptación conserva la identidad, las fuentes y los formatos institucionales; no se trasladan credenciales ni insumos internos o no públicos entre proyectos.
+
 ## Porcentajes y escalas
 
 - **Variaciones porcentuales** (variación trimestral, anual, acumulada, anual original y las de actividades económicas del PIB/EOPIBT) se almacenan internamente como **fracciones**.
