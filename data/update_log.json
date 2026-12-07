@@ -1,5 +1,5 @@
 {
-  "started_at": "2026-12-04T22:31:06+00:00",
+  "started_at": "2026-12-07T16:40:14+00:00",
   "mode": "online",
   "network_calls": true,
   "warnings": [
@@ -324,9 +324,9 @@
     "imoam: actualizado IMOAM (última obs Oct 26, sin cambio de periodo)",
     "imoam: actualizado IMOAM (última obs Oct 26, sin cambio de periodo)",
     "banxico: actualizado TIPOCAMBIO (última obs 2026-12-04, sin cambio de periodo)",
-    "banxico: actualizado TASA (última obs 2026-12-05, sin cambio de periodo)",
-    "banxico: actualizado RESERVAS (última obs 2026-11-27, sin cambio de periodo)",
     "banxico: actualizado REMESAS (última obs Oct 26, sin cambio de periodo)",
+    "banxico: actualizado TASA (última obs 2026-12-07, dato nuevo)",
+    "banxico: actualizado RESERVAS (última obs 2026-11-27, sin cambio de periodo)",
     "inegi: actualizado PIB (última obs 3T-26, dato nuevo)",
     "inegi: actualizado PIBSEC (última obs 3T-26, sin cambio de periodo)",
     "inegi: actualizado PIBSEC (última obs 3T-26, sin cambio de periodo)",
@@ -462,7 +462,6 @@
     "inegi_inpp: actualizado INPP (última obs Oct 26, sin cambio de periodo)",
     "ied: actualizado IED (última obs 3T-26, sin cambio de periodo)",
     "columnas override REMESAS: 4 columnas",
-    "columnas padding REMESAS: 3 columnas nuevas",
     "columnas override PIB: 5 columnas",
     "columnas override PIBSEC: 16 columnas",
     "columnas override SIC: 18 columnas",
@@ -504,7 +503,6 @@
     "columna label IOAE col8: IC95 inferior terciarias (%) -> IC95 inferior terciarias (%)",
     "columna label IOAE col9: IC95 superior terciarias (%) -> IC95 superior terciarias (%)",
     "columna label IOAE col12: IGAE observado anual (%) -> IGAE observado anual (%)",
-    "columna label TIPOCAMBIO col0: Tipo de cambio FIX -> Tipo de cambio FIX",
     "columna label TASA col0: Tasa objetivo (%) -> Tasa objetivo (%)",
     "PIBSEC: se conservan las tasas del último boletín PIBT",
     "IGAE: variaciones anuales calculadas para 1572 celdas",
@@ -520,7 +518,7 @@
     "TASA: 15 decisiones de politica monetaria construidas",
     "TASA: 73 regímenes detectados",
     "SIC: 1 periodo(s) finales sin cifra de los indicadores compuestos; se conservan sólo dentro del periodo de referencia del boletín oficial",
-    "calendario: regenerado con as_of=2026-12-04",
+    "calendario: regenerado con as_of=2026-12-07",
     "frescura: PIB -> ACTUALIZADO",
     "frescura: PIBSEC -> ACTUALIZADO",
     "frescura: IGAE -> ACTUALIZADO",
@@ -546,7 +544,7 @@
     "frescura: IMOAM -> ACTUALIZADO",
     "frescura: REMESAS -> ACTUALIZADO",
     "métricas: data/metrics.json regenerado",
-    "meta: last_update_ct=2026-12-04T16:44:32-06:00",
+    "meta: last_update_ct=2026-12-07T10:54:18-06:00",
     "notas: 15 vigentes (0 provisionadas desde machote)"
   ],
   "consultas": [
@@ -2420,18 +2418,34 @@
       "observacion_previa": "2026-12-04",
       "actualizacion_fuente": null,
       "dato_nuevo": false,
-      "resultado": "consulta válida"
+      "resultado": "consulta válida",
+      "procedencia": "captura compartida",
+      "release_id": "6be58175ef8f05495415f9a97a66f215375eda574b090a5e9641d58bf74c8f95"
+    },
+    {
+      "fuente": "banxico",
+      "indicador": "REMESAS",
+      "serie": "SE27803",
+      "observaciones": 382,
+      "ultima_observacion": "Oct 26",
+      "ultimo_valor": 6068.6605,
+      "observacion_previa": "Oct 26",
+      "actualizacion_fuente": null,
+      "dato_nuevo": false,
+      "resultado": "consulta válida",
+      "procedencia": "captura compartida",
+      "release_id": "6be58175ef8f05495415f9a97a66f215375eda574b090a5e9641d58bf74c8f95"
     },
     {
       "fuente": "banxico",
       "indicador": "TASA",
       "serie": "SF61745",
-      "observaciones": 6798,
-      "ultima_observacion": "2026-12-05",
+      "observaciones": 6800,
+      "ultima_observacion": "2026-12-07",
       "ultimo_valor": 6.25,
       "observacion_previa": "2026-12-05",
       "actualizacion_fuente": null,
-      "dato_nuevo": false,
+      "dato_nuevo": true,
       "resultado": "consulta válida"
     },
     {
@@ -2442,18 +2456,6 @@
       "ultima_observacion": "2026-11-27",
       "ultimo_valor": 256112.8,
       "observacion_previa": "2026-11-27",
-      "actualizacion_fuente": null,
-      "dato_nuevo": false,
-      "resultado": "consulta válida"
-    },
-    {
-      "fuente": "banxico",
-      "indicador": "REMESAS",
-      "serie": "SE27803",
-      "observaciones": 382,
-      "ultima_observacion": "Oct 26",
-      "ultimo_valor": 6068.6605,
-      "observacion_previa": "Oct 26",
       "actualizacion_fuente": null,
       "dato_nuevo": false,
       "resultado": "consulta válida"
@@ -4164,6 +4166,55 @@
     }
   ],
   "critical": [],
+  "shared_pibt": {
+    "used": false,
+    "provenance": "INEGI directo: el piloto de PIBT requiere una captura del mediodía"
+  },
+  "shared_banxico": {
+    "release_id": "6be58175ef8f05495415f9a97a66f215375eda574b090a5e9641d58bf74c8f95",
+    "captura_consultada": "2026-12-07T12:29:17+00:00",
+    "decisiones": {
+      "TIPOCAMBIO": {
+        "decision": "equivalente",
+        "corte": "2026-12-04",
+        "series": {
+          "observations": {
+            "nuevos": 0,
+            "revisados": 0
+          },
+          "observations_mensual": {
+            "nuevos": 0,
+            "revisados": 0
+          }
+        }
+      },
+      "REMESAS": {
+        "decision": "equivalente",
+        "corte": "Oct 26",
+        "series": {
+          "observations": {
+            "nuevos": 0,
+            "revisados": 0
+          }
+        }
+      },
+      "TASA": {
+        "decision": "directo",
+        "motivo": "fuente oficial configurada"
+      },
+      "RESERVAS": {
+        "decision": "directo",
+        "motivo": "fuente oficial configurada"
+      }
+    },
+    "rutas": {
+      "TIPOCAMBIO": "captura compartida",
+      "REMESAS": "captura compartida",
+      "TASA": "Banxico directo",
+      "RESERVAS": "Banxico directo"
+    },
+    "pendientes": []
+  },
   "result": "OK",
-  "finished_at": "2026-12-04T22:44:39+00:00"
+  "finished_at": "2026-12-07T16:54:24+00:00"
 }
