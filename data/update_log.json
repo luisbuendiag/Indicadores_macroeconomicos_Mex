@@ -1,5 +1,5 @@
 {
-  "started_at": "2026-12-07T17:30:24+00:00",
+  "started_at": "2026-12-07T18:13:36+00:00",
   "mode": "online",
   "network_calls": true,
   "warnings": [
@@ -322,8 +322,8 @@
     "imoam: actualizado IMOAM (última obs Oct 26, sin cambio de periodo)",
     "imoam: actualizado IMOAM (última obs Oct 26, sin cambio de periodo)",
     "imoam: actualizado IMOAM (última obs Oct 26, sin cambio de periodo)",
-    "banxico: actualizado TIPOCAMBIO (última obs 2026-12-04, sin cambio de periodo)",
     "banxico: actualizado REMESAS (última obs Oct 26, sin cambio de periodo)",
+    "banxico: actualizado TIPOCAMBIO (última obs 2026-12-07, dato nuevo)",
     "banxico: actualizado TASA (última obs 2026-12-07, sin cambio de periodo)",
     "banxico: actualizado RESERVAS (última obs 2026-11-27, sin cambio de periodo)",
     "inegi: actualizado PIB (última obs 3T-26, dato nuevo)",
@@ -502,6 +502,7 @@
     "columna label IOAE col8: IC95 inferior terciarias (%) -> IC95 inferior terciarias (%)",
     "columna label IOAE col9: IC95 superior terciarias (%) -> IC95 superior terciarias (%)",
     "columna label IOAE col12: IGAE observado anual (%) -> IGAE observado anual (%)",
+    "columna label TIPOCAMBIO col0: Tipo de cambio FIX -> Tipo de cambio FIX",
     "columna label TASA col0: Tasa objetivo (%) -> Tasa objetivo (%)",
     "PIBSEC: se conservan las tasas del último boletín PIBT",
     "IGAE: variaciones anuales calculadas para 1572 celdas",
@@ -543,7 +544,7 @@
     "frescura: IMOAM -> ACTUALIZADO",
     "frescura: REMESAS -> ACTUALIZADO",
     "métricas: data/metrics.json regenerado",
-    "meta: last_update_ct=2026-12-07T11:45:26-06:00",
+    "meta: last_update_ct=2026-12-07T12:30:53-06:00",
     "notas: 15 vigentes (0 provisionadas desde machote)"
   ],
   "consultas": [
@@ -2409,20 +2410,6 @@
     },
     {
       "fuente": "banxico",
-      "indicador": "TIPOCAMBIO",
-      "serie": "SF43718",
-      "observaciones": 8813,
-      "ultima_observacion": "2026-12-04",
-      "ultimo_valor": 19.7427,
-      "observacion_previa": "2026-12-04",
-      "actualizacion_fuente": null,
-      "dato_nuevo": false,
-      "resultado": "consulta válida",
-      "procedencia": "captura compartida",
-      "release_id": "6be58175ef8f05495415f9a97a66f215375eda574b090a5e9641d58bf74c8f95"
-    },
-    {
-      "fuente": "banxico",
       "indicador": "REMESAS",
       "serie": "SE27803",
       "observaciones": 382,
@@ -2434,6 +2421,18 @@
       "resultado": "consulta válida",
       "procedencia": "captura compartida",
       "release_id": "6be58175ef8f05495415f9a97a66f215375eda574b090a5e9641d58bf74c8f95"
+    },
+    {
+      "fuente": "banxico",
+      "indicador": "TIPOCAMBIO",
+      "serie": "SF43718",
+      "observaciones": 8814,
+      "ultima_observacion": "2026-12-07",
+      "ultimo_valor": 19.8195,
+      "observacion_previa": "2026-12-04",
+      "actualizacion_fuente": null,
+      "dato_nuevo": true,
+      "resultado": "consulta válida"
     },
     {
       "fuente": "banxico",
@@ -4167,25 +4166,16 @@
   "critical": [],
   "shared_pibt": {
     "used": false,
-    "provenance": "INEGI directo: el piloto de PIBT requiere una captura del mediodía"
+    "provenance": "INEGI directo: la edición compartida no acredita equivalencia y vigencia"
   },
   "shared_banxico": {
     "release_id": "6be58175ef8f05495415f9a97a66f215375eda574b090a5e9641d58bf74c8f95",
     "captura_consultada": "2026-12-07T12:29:17+00:00",
     "decisiones": {
       "TIPOCAMBIO": {
-        "decision": "equivalente",
+        "decision": "conservar",
         "corte": "2026-12-04",
-        "series": {
-          "observations": {
-            "nuevos": 0,
-            "revisados": 0
-          },
-          "observations_mensual": {
-            "nuevos": 0,
-            "revisados": 0
-          }
-        }
+        "motivo": "FIX atrasado para la ventana de consulta de Banxico"
       },
       "REMESAS": {
         "decision": "equivalente",
@@ -4207,13 +4197,13 @@
       }
     },
     "rutas": {
-      "TIPOCAMBIO": "captura compartida",
       "REMESAS": "captura compartida",
+      "TIPOCAMBIO": "Banxico directo",
       "TASA": "Banxico directo",
       "RESERVAS": "Banxico directo"
     },
     "pendientes": []
   },
   "result": "OK",
-  "finished_at": "2026-12-07T17:45:33+00:00"
+  "finished_at": "2026-12-07T18:31:01+00:00"
 }
