@@ -1,3 +1,4 @@
+import { botonExcel, estados as excelEstados } from "./comparacion-excel.mjs";
 // N-040 · Panorama Estatal: mapa de los 32 estados, tabla ordenable y ficha por estado.
 // Lee data/estados.json (contrato de N-039) y assets/geo/mexico_estados.json.
 // Módulo autónomo: no depende de app.js; recibe la raíz donde se dibuja.
@@ -405,6 +406,7 @@ export function renderEstatal(root, data, geo, opts = {}) {
           h("th", { scope: "row" }, h("b", {}, f.nombre), h("div", { class: "pe-cmp-d" }, f.periodo), f.lugarPor ? h("div", { class: "pe-cmp-d" }, f.lugarPor) : null),
           ...f.celdas.map(celda),
           h("td", { class: "pe-cmp-mx" }, h("div", { class: "pe-cmp-v" }, String(f.nacional.texto).replace(/^-/, "−")), ...f.nacional.detalle.map((t) => h("div", { class: "pe-cmp-d" }, t))))))));
+    blocks.push(botonExcel(h, "pe-btn ghost", () => excelEstados(data, sel, filas)));
     blocks.push(tabla,
       h("p", { class: "pe-src" }, "Lugar entre 32 entidades, de mayor a menor (en desocupación, el 1.º es la tasa más alta). Las barras comparan solo los montos de los estados elegidos. Variaciones anuales del último periodo de cada fuente. IED: cifras originalmente publicadas, acumuladas desde enero."),
       h("p", { class: "pe-src" }, `Fuentes: ${fuentesDe(activos)}.`));
