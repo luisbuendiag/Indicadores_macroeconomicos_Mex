@@ -38,7 +38,7 @@ export function socios(R, sel, filas, modelos, periodo, fuente) {
     } else if (f.clave === "IED") {
       const tramo = modelos.find(Boolean)?.tramo || f.nombre.split(", ")[1];
       add("IED en México","mdd",f.celdas.map(c => c.valor ?? c.texto),tramo);
-      add("IED · variación anual","%",modelos.map(m => m?.variacion),tramo);
+      add("IED · variación vs. mismo periodo del año anterior","%",modelos.map(m => m?.variacion),tramo);
       add("IED · lugar como origen","Posición",modelos.map(m => m?.lugar),tramo);
       notes.push("IED · Secretaría de Economía, RNIE. Cifras originalmente publicadas desde enero. Lugar entre orígenes con inversión positiva.");
     } else {
@@ -76,7 +76,7 @@ export async function libro({title,cols,rows,notes}) {
       const ref=col(j)+n;
       if (!Number.isFinite(v)) return `<c r="${ref}" s="${heading?1:0}" t="inlineStr"><is><t>${xml(v??"Sin dato")}</t></is></c>`;
       const pct=row[2]==="%";
-      return `<c r="${ref}" s="${pct?3:["Posición","Puestos"].includes(row[2])?4:2}"><v>${pct?v/100:v}</v></c>`;
+      return `<c r="${ref}" s="${pct?3:["Posición","Puestos"].includes(row[2])?4:2}"><v>${pct?Number((v/100).toPrecision(15)):v}</v></c>`;
     }).join("");
     return `<row r="${n}" ht="${row[2]==="Acuerdos"?100:45}" customHeight="1">${cells}</row>`;
   }).join("");

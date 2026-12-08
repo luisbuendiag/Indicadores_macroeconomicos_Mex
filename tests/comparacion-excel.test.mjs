@@ -25,3 +25,16 @@ test("Comercio en miles pasa a millones, IED conserva millones y reserva", () =>
   assert.deepEqual(m.rows[0].slice(3),[-1.2,0]);
   assert.deepEqual(m.rows[1].slice(1),["ene–sep","mdd",1.2,"Confidencial"]);
 });
+
+test("IED identifica el periodo comparable y exporta porcentajes numéricos sin ruido", async () => {
+  const R = {filas:[{},{}],porIso:{AAA:{nombre:"A"},BBB:{nombre:"B"}},fin:"2026-09"};
+  const m = socios(R,["AAA","BBB"],[
+    {clave:"IED",nombre:"IED",celdas:[{valor:12.345678},{valor:null,texto:"Confidencial"}]}
+  ],[{tramo:"ene–sep 2026",variacion:-0.7},null],"12 meses","Banxico");
+  const row = m.rows.find(r => r[0] === "IED · variación vs. mismo periodo del año anterior");
+  assert.equal(row[1],"ene–sep 2026");
+  const xml = strFromU8(unzipSync(await libro(m))["xl/worksheets/sheet1.xml"]);
+  assert.match(xml,/<v>-0.007<\/v>/);
+  assert.match(xml,/<v>12.345678<\/v>/);
+  assert.match(xml,/Confidencial/);
+});
