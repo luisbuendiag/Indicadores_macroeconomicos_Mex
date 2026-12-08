@@ -2,7 +2,7 @@
   "_comment": "Generado por scripts/build_calendar.py a partir de fuentes oficiales y respaldos. No editar a mano.",
   "fuente": "INEGI Sala de Prensa | Banco de México calendario | Secretaría de Economía (manual)",
   "actualizado": "2026-12-08",
-  "as_of": "2026-12-07",
+  "as_of": "2026-12-08",
   "anios": [
     2025,
     2026,
@@ -8274,8 +8274,9 @@
       "anio": 2026,
       "mes": 12,
       "periodo_referencia": "4 de diciembre de 2026",
-      "estatus": "próximo",
-      "url_boletin": "https://www.banxico.org.mx/publicaciones-y-prensa/reservas-internacionales/"
+      "estatus": "publicado",
+      "publication_verification": "fuera_de_alcance",
+      "url_boletin": "https://www.banxico.org.mx/publicaciones-y-prensa/estado-de-cuenta-semanal/{2CAF228B-1E01-6893-37D7-EFC3FED17BF2}.pdf"
     },
     {
       "clave": "BCMM",

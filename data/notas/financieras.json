@@ -8,17 +8,17 @@
   },
   "TASA": {
     "period": "2026-12-08",
-    "docx_sha256": "3b6a425b8ca42c4d374667ccdd7b3187914b20e968c4b4b2b86b0da65c56b9d6",
+    "docx_sha256": "abbd1488cf23d659697514f850993e7be7d75f663dff8f45330e2f8a7dfb34d4",
     "source": "https://www.banxico.org.mx/mercados/tasas-de-referencia.html",
-    "generated_at": "2026-12-07T20:04:30.371235+00:00",
-    "input_sha256": "1646eaa1f2d0c6a70b925116bd641941a8d0dcc3dafb9a32a2f3292b84dc8b74"
+    "generated_at": "2026-12-08T17:04:34.823632+00:00",
+    "input_sha256": "b1adfccaab849fd6ba1d272e7d57179344a53aa28d874d8bbc6b7a26f6f1b602"
   },
   "RESERVAS": {
-    "period": "2026-11-27",
-    "docx_sha256": "37131eadd8739819828588f4a9bf0ca4c9cfe864b1a697ccbb3f01b22289c4ce",
+    "period": "2026-12-04",
+    "docx_sha256": "b66327699b22825227a2a8b6501167d595f17319c559757f4ba070320e54ce7b",
     "source": "https://www.banxico.org.mx/publicaciones-y-prensa/estado-de-cuenta-semanal/estado-cuenta-semanal-reserva.html",
-    "generated_at": "2026-12-07T16:57:43.759823+00:00",
-    "input_sha256": "3e337b8800754730c324cb52d31ea002d55f85639d54449112746b41828aca70"
+    "generated_at": "2026-12-08T17:04:35.725790+00:00",
+    "input_sha256": "552747d089d232d55f9b3bc93ea8b6c1ac107d9d99083cadee44f7233472e970"
   },
   "IED": {
     "period": "3T-26",
