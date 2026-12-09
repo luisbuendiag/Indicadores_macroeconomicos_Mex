@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-09T01:33:10+00:00",
-  "last_update_ct": "2026-12-08T18:19:15-06:00",
+  "generated_at": "2026-12-09T22:40:24+00:00",
+  "last_update_ct": "2026-12-08T19:33:10-06:00",
   "indicators": {
     "PIB": {
       "kpi": {
@@ -2975,11 +2975,11 @@
       "kpi": {
         "assessment": "neutral",
         "dir": "up",
-        "ultimoFmt": "3.75%",
-        "ultimoRaw": 3.75,
-        "ultimoP": "Oct 26",
-        "varText": "+0.3 puntos porcentuales",
-        "varMag": 0.2999999999999998,
+        "ultimoFmt": "3.88%",
+        "ultimoRaw": 3.88,
+        "ultimoP": "Nov 26",
+        "varText": "+0.1 puntos porcentuales",
+        "varMag": 0.1299999999999999,
         "pos": true,
         "varColor": "#1e5b4f",
         "varLabel": "Cambio de la inflación anual respecto al mes previo",
@@ -2989,7 +2989,7 @@
         "minFmt": "2.15%",
         "minRaw": 2.148149,
         "minP": "Abr 20",
-        "lastI": 105,
+        "lastI": 106,
         "series": [
           5.545835,
           5.339217,
@@ -3096,7 +3096,8 @@
           3.12,
           3.26,
           3.45,
-          3.75
+          3.75,
+          3.88
         ],
         "periods": [
           "Ene 18",
@@ -3204,18 +3205,19 @@
           "Jul 26",
           "Ago 26",
           "Sep 26",
-          "Oct 26"
+          "Oct 26",
+          "Nov 26"
         ],
         "semaforo": "estable",
         "yoyText": "—",
         "yoyLabel": "—"
       },
       "analysis": [
-        "En octubre de 2026, la inflación general anual se ubicó en 3.75%, con una variación de +0.3 puntos porcentuales frente al mes previo. La inflación anual aumentó respecto del mes previo. Se ubicó por debajo del promedio del periodo mostrado (4.84%).",
+        "En noviembre de 2026, la inflación general anual se ubicó en 3.88%, con una variación de +0.1 puntos porcentuales frente al mes previo. La inflación anual aumentó respecto del mes previo. Se ubicó por debajo del promedio del periodo mostrado (4.83%).",
         "A lo largo de la serie mostrada, el indicador osciló entre un máximo de 8.70% (septiembre de 2022) y un mínimo de 2.15% (abril de 2020). El resultado más reciente se ubicó por debajo del promedio del periodo mostrado. El último dato fue superior al del inicio del periodo mostrado. Con ello, la inflación se mantiene dentro del intervalo de variabilidad del Banco de México (3 % ±1 punto), aunque todavía por encima de la meta puntual de 3 %."
       ],
       "resumen": [
-        "En octubre de 2026, la inflación general anual se ubicó en 3.75%. El valor de cambio de la inflación anual respecto al mes previo fue de +0.3 puntos porcentuales frente al mes previo.",
+        "En noviembre de 2026, la inflación general anual se ubicó en 3.88%. El valor de cambio de la inflación anual respecto al mes previo fue de +0.1 puntos porcentuales frente al mes previo.",
         "En la serie mostrada, el indicador oscila entre un máximo de 8.70% (septiembre de 2022) y un mínimo de 2.15% (abril de 2020). El último dato se ubica dentro del rango observado en el periodo mostrado.",
         "La variación no tiene una clasificación clara de favorable/adversa sin contexto adicional."
       ],
@@ -4960,20 +4962,20 @@
     },
     "TIPOCAMBIO": {
       "kpi": {
-        "ultimoP": "8 Dic 26",
-        "ultimoRaw": 19.9158,
-        "ultimoFmt": "$19.92",
-        "varText": "+0.49%",
-        "varMag": 0.004859,
+        "ultimoP": "9 Dic 26",
+        "ultimoRaw": 19.759,
+        "ultimoFmt": "$19.76",
+        "varText": "-0.79%",
+        "varMag": -0.007873,
         "varLabel": "Cambio diario",
-        "pos": true,
-        "varColor": "#1e5b4f",
-        "monthlyText": "+0.96%",
+        "pos": false,
+        "varColor": "#9b2247",
+        "monthlyText": "+0.16%",
         "monthlyLabel": "Cambio mensual",
-        "yoyText": "+9.21%",
+        "yoyText": "+8.60%",
         "yoyLabel": "Cambio anual",
-        "yoyRaw": 0.092073,
-        "yoyMag": 0.092073,
+        "yoyRaw": 0.086017,
+        "yoyMag": 0.086017,
         "yoyPos": true,
         "yoyColor": "#1e5b4f",
         "range12mText": "$16.87 — $19.92",
@@ -4984,7 +4986,7 @@
         "minP": "4 Mar 92",
         "maxFmt": "$25.12",
         "minFmt": "$3.06",
-        "lastI": 8814,
+        "lastI": 8815,
         "series": [
           3.0735,
           3.0712,
@@ -13800,7 +13802,8 @@
           19.6772,
           19.7427,
           19.8195,
-          19.9158
+          19.9158,
+          19.759
         ],
         "periods": [
           "1991-11-12",
@@ -22617,29 +22620,30 @@
           "2026-12-03",
           "2026-12-04",
           "2026-12-07",
-          "2026-12-08"
+          "2026-12-08",
+          "2026-12-09"
         ],
         "assessment": "neutral",
-        "dir": "up",
+        "dir": "down",
         "semaforo": "estable"
       },
       "yoy": {
-        "mag": 0.092073,
+        "mag": 0.086017,
         "pos": true,
-        "text": "+9.21%",
+        "text": "+8.60%",
         "label": "Cambio anual"
       },
       "annualVar": {
-        "mag": 0.092073,
+        "mag": 0.086017,
         "pos": true,
-        "text": "+9.21%",
+        "text": "+8.60%",
         "label": "Cambio anual"
       },
       "resumen": [
-        "En 8 de diciembre de 2026, el tipo de cambio FIX se ubicó en $19.92 (pesos por dólar).",
-        "El cambio diario fue de +0.49% respecto al día hábil previo.",
-        "Respecto al último día hábil del mes previo, el FIX registró un cambio mensual de +0.96%.",
-        "A tasa anual, el FIX varió +9.21%; en los últimos 12 meses osciló entre $16.87 — $19.92."
+        "En 9 de diciembre de 2026, el tipo de cambio FIX se ubicó en $19.76 (pesos por dólar).",
+        "El cambio diario fue de -0.79% respecto al día hábil previo.",
+        "Respecto al último día hábil del mes previo, el FIX registró un cambio mensual de +0.16%.",
+        "A tasa anual, el FIX varió +8.60%; en los últimos 12 meses osciló entre $16.87 — $19.92."
       ],
       "analysis": []
     },
@@ -27630,14 +27634,14 @@
     "INPP": {
       "kpi": {
         "assessment": "neutral",
-        "dir": "up",
-        "ultimoFmt": "5.6%",
-        "ultimoRaw": 5.603828,
-        "ultimoP": "Oct 26",
-        "varText": "+1.9%",
-        "varMag": 1.919892,
-        "pos": true,
-        "varColor": "#1e5b4f",
+        "dir": "down",
+        "ultimoFmt": "5.1%",
+        "ultimoRaw": 5.0719,
+        "ultimoP": "Nov 26",
+        "varText": "-0.1%",
+        "varMag": -0.066791,
+        "pos": false,
+        "varColor": "#9b2247",
         "varLabel": "Var. mensual",
         "maxFmt": "10.5%",
         "maxRaw": 10.49687,
@@ -27645,7 +27649,7 @@
         "minFmt": "-0.8%",
         "minRaw": -0.840709,
         "minP": "Jun 23",
-        "lastI": 105,
+        "lastI": 106,
         "series": [
           null,
           null,
@@ -27752,7 +27756,8 @@
           2.562589,
           2.882708,
           3.881633,
-          5.603828
+          5.541558,
+          5.0719
         ],
         "periods": [
           "Ene 18",
@@ -27860,26 +27865,27 @@
           "Jul 26",
           "Ago 26",
           "Sep 26",
-          "Oct 26"
+          "Oct 26",
+          "Nov 26"
         ],
         "semaforo": "estable",
-        "yoyText": "+5.6%",
+        "yoyText": "+5.1%",
         "yoyLabel": "Var. anual"
       },
       "analysis": [
-        "En octubre de 2026, el Índice Nacional de Precios Productor se ubicó en 5.6%, con una variación anual de +1.92% frente al mes previo. La variación anual de precios productor aumentó respecto del mes previo. Se ubicó por encima del promedio del periodo mostrado (4.5%).",
+        "En noviembre de 2026, el Índice Nacional de Precios Productor se ubicó en 5.1%, con una variación anual de -0.07% frente al mes previo. La variación anual de precios productor disminuyó respecto del mes previo. Se ubicó por encima del promedio del periodo mostrado (4.5%).",
         "A lo largo de la serie mostrada, el indicador osciló entre un máximo de 10.5% (abril de 2022) y un mínimo de -0.8% (junio de 2023). El resultado más reciente se ubicó por encima del promedio del periodo mostrado. El último dato fue superior al del inicio del periodo mostrado."
       ],
       "resumen": [
-        "En octubre de 2026, el Índice Nacional de Precios Productor se ubicó en 5.6%. El valor de var. mensual fue de +1.9% frente al mes previo.",
-        "La var. anual se situó en +5.6%, lo que refleja la comparación contra octubre de 2026 del año previo.",
+        "En noviembre de 2026, el Índice Nacional de Precios Productor se ubicó en 5.1%. El valor de var. mensual fue de -0.1% frente al mes previo.",
+        "La var. anual se situó en +5.1%, lo que refleja la comparación contra noviembre de 2026 del año previo.",
         "En la serie mostrada, el indicador oscila entre un máximo de 10.5% (abril de 2022) y un mínimo de -0.8% (junio de 2023). El último dato se ubica dentro del rango observado en el periodo mostrado.",
         "La variación no tiene una clasificación clara de favorable/adversa sin contexto adicional."
       ],
       "annualVar": {
-        "mag": 5.603828,
+        "mag": 5.0719,
         "pos": true,
-        "text": "+5.6%",
+        "text": "+5.1%",
         "label": "Var. anual"
       }
     },
