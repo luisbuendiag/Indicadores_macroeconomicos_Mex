@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T00:18:16+00:00",
+  "generated_at": "2026-12-11T06:53:41+00:00",
   "indicadores": [
     {
       "indicador": "Estimación Oportuna del Producto Interno Bruto Trimestral",
@@ -37,8 +37,8 @@
       "ultima_observacion": "3T-26",
       "periodo_referencia": "3T-26",
       "fecha_publicacion": "23 de noviembre de 2026",
-      "fecha_consulta": "2026-12-10",
-      "fecha_actualizacion_archivo": "2026-12-10",
+      "fecha_consulta": "2026-12-11",
+      "fecha_actualizacion_archivo": "2026-12-11",
       "metodo_actualizacion": "INEGI boletín PDF",
       "estado": "ACTUALIZADO",
       "origen_dato": "api",
@@ -386,7 +386,7 @@
       "observaciones": ""
     },
     {
-      "indicador": "Tipo de cambio FIX",
+      "indicador": "Tipo de cambio FIX (pesos por dólar)",
       "clave": "TIPOCAMBIO",
       "clasificacion": "complementario",
       "fuente": "Banco de México (SIE)",
