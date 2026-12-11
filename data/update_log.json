@@ -1,5 +1,5 @@
 {
-  "started_at": "2026-12-11T06:37:25+00:00",
+  "started_at": "2026-12-11T07:38:01+00:00",
   "mode": "online",
   "network_calls": true,
   "warnings": [
@@ -120,6 +120,7 @@
   ],
   "changes": [
     "IGAE: fuente normalizada a serie total 737121",
+    "TIPOCAMBIO: actualizado nombre",
     "TIPOCAMBIO: actualizado fuente",
     "TASA: actualizado descripcion",
     "TASA: actualizado fuente",
@@ -544,7 +545,7 @@
     "frescura: IMOAM -> ACTUALIZADO",
     "frescura: REMESAS -> ACTUALIZADO",
     "métricas: data/metrics.json regenerado",
-    "meta: last_update_ct=2026-12-11T00:53:29-06:00",
+    "meta: last_update_ct=2026-12-11T01:52:00-06:00",
     "notas: 15 vigentes (0 provisionadas desde machote)"
   ],
   "consultas": [
@@ -4194,5 +4195,5 @@
     "pendientes": []
   },
   "result": "OK",
-  "finished_at": "2026-12-11T06:53:41+00:00"
+  "finished_at": "2026-12-11T07:52:08+00:00"
 }
