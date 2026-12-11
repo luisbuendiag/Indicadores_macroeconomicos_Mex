@@ -18,17 +18,17 @@
   "IMAI": {
     "status": "vigente",
     "message": "Nota generada y validada por reglas Python",
-    "target_period": "Sep 26",
+    "target_period": "Oct 26",
     "published": {
-      "periodo": "Sep 26",
-      "generated_at": "2026-11-11T16:55:25+00:00",
-      "source_sha256": "752a376f185b405fa393dcd359c8375c38098f8681a593a5768787b8bc40efe4",
-      "fingerprint": "d061f07aebd13e3eea4e09bb259eddff77475f50f753e8005f21907e4a3b8dde",
-      "docx_sha256": "54c12c071479e3c4abf9f8c3a1632e7c9166a447fa6187e5f0441713427e7c0c",
-      "source_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imai/imai2026_11.pdf",
+      "periodo": "Oct 26",
+      "generated_at": "2026-12-11T16:16:27+00:00",
+      "source_sha256": "33a31f3f64919f3e20786e1e622104ab32a1a2fcb96e2efb1a1272185dba5778",
+      "fingerprint": "cf1b3df86fc942f2c95bc259a2dccc74f9fdf545885e1ef48bc030b5f7bff215",
+      "docx_sha256": "4eadb407a8f474e7ec732a3cb944fe9ad5b3b041cdaa21cc333b7b3c580d3969",
+      "source_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imai/imai2026_12.pdf",
       "review_model": "actividad-python-1",
       "review_kind": "reglas_python",
-      "archive": "data/notas/IMAI/d061f07aebd13e3eea4e09bb259eddff77475f50f753e8005f21907e4a3b8dde-54c12c071479"
+      "archive": "data/notas/IMAI/cf1b3df86fc942f2c95bc259a2dccc74f9fdf545885e1ef48bc030b5f7bff215-4eadb407a8f4"
     }
   },
   "IGAE": {

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T07:52:18+00:00",
+  "generated_at": "2026-12-11T16:12:22+00:00",
   "as_of": "2026-12-11",
   "fuente": "Calendario oficial de difusión",
   "sources": {
@@ -18243,21 +18243,37 @@
       "category": "Actividad económica",
       "sigla": "IMAI",
       "type": "event",
-      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imai/imai2026_12.pdf",
       "deliverables": [
         {
           "type": "comunicado",
-          "format": "html",
-          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
-          "label": "Boletín / página oficial",
-          "size": null
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imai/imai2026_12.pdf",
+          "label": "Boletín PDF",
+          "size": "0.25 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imai/imai2026_12.docx",
+          "label": "Boletín Word",
+          "size": "0.23 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "excel",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imai/imai2026_12.xlsx",
+          "label": "Boletín Excel",
+          "size": "0.16 MB"
         }
       ],
       "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
       "anio": 2026,
       "mes": 12,
       "fecha_iso": "2026-12-11",
-      "publication_confirmed": false
+      "publication_confirmed": true,
+      "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imai/imai2026_12.pdf",
+      "publication_evidence_date": "2026-12-11"
     },
     {
       "indicator": "RESERVAS",
@@ -23657,6 +23673,52 @@
   ],
   "recent": [
     {
+      "indicator": "IMAI",
+      "program": "Indicador Mensual de la Actividad Industrial (IMAI). Año base 2018. Cifras preliminares",
+      "product": "Indicador Mensual de la Actividad Industrial",
+      "publication_date": "2026-12-11",
+      "publication_date_display": "11 de diciembre de 2026",
+      "reference_period": "Octubre de 2026",
+      "frequency": "Mensual",
+      "status": "publicado",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "IMAI",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imai/imai2026_12.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imai/imai2026_12.pdf",
+          "label": "Boletín PDF",
+          "size": "0.25 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imai/imai2026_12.docx",
+          "label": "Boletín Word",
+          "size": "0.23 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "excel",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imai/imai2026_12.xlsx",
+          "label": "Boletín Excel",
+          "size": "0.16 MB"
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2026,
+      "mes": 12,
+      "fecha_iso": "2026-12-11",
+      "publication_confirmed": true,
+      "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imai/imai2026_12.pdf",
+      "publication_evidence_date": "2026-12-11"
+    },
+    {
       "indicator": "INPC",
       "program": "Índice Nacional de Precios al Consumidor (INPC). Base 2ª Quincena Julio 2018. Actualización de Canasta y Ponderadores 2024. Mensual. Cifras definitivas",
       "product": "Índice Nacional de Precios al Consumidor",
@@ -24375,49 +24437,6 @@
       "anio": 2026,
       "mes": 11,
       "fecha_iso": "2026-11-17"
-    },
-    {
-      "indicator": "IMAI",
-      "program": "Indicador Mensual de la Actividad Industrial (IMAI). Año base 2018. Cifras preliminares",
-      "product": "Indicador Mensual de la Actividad Industrial",
-      "publication_date": "2026-11-11",
-      "publication_date_display": "11 de noviembre de 2026",
-      "reference_period": "Septiembre de 2026",
-      "frequency": "Mensual",
-      "status": "publicado",
-      "source": "INEGI Sala de Prensa",
-      "institution": "INEGI",
-      "category": "Actividad económica",
-      "sigla": "IMAI",
-      "type": "event",
-      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imai/imai2026_11.pdf",
-      "deliverables": [
-        {
-          "type": "comunicado",
-          "format": "pdf",
-          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imai/imai2026_11.pdf",
-          "label": "Boletín PDF",
-          "size": "0.26 MB"
-        },
-        {
-          "type": "comunicado",
-          "format": "word",
-          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imai/imai2026_11.docx",
-          "label": "Boletín Word",
-          "size": "0.24 MB"
-        },
-        {
-          "type": "comunicado",
-          "format": "excel",
-          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imai/imai2026_11.xlsx",
-          "label": "Boletín Excel",
-          "size": "0.16 MB"
-        }
-      ],
-      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
-      "anio": 2026,
-      "mes": 11,
-      "fecha_iso": "2026-11-11"
     }
   ],
   "categories": {

@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-11T07:52:00+00:00",
-  "last_update_ct": "2026-12-11T00:53:29-06:00",
+  "generated_at": "2026-12-11T16:12:00+00:00",
+  "last_update_ct": "2026-12-11T01:52:00-06:00",
   "indicators": {
     "PIB": {
       "kpi": {
@@ -1389,15 +1389,15 @@
     },
     "IMAI": {
       "kpi": {
-        "assessment": "adverso",
-        "dir": "down",
-        "ultimoFmt": "101.5",
-        "ultimoRaw": 101.45752,
-        "ultimoP": "Sep 26",
-        "varText": "-1.4%",
-        "varMag": -1.4113,
-        "pos": false,
-        "varColor": "#9b2247",
+        "assessment": "favorable",
+        "dir": "up",
+        "ultimoFmt": "103.3",
+        "ultimoRaw": 103.3,
+        "ultimoP": "Oct 26",
+        "varText": "+1.3%",
+        "varMag": 1.3,
+        "pos": true,
+        "varColor": "#1e5b4f",
         "varLabel": "Var. mensual desest.",
         "maxFmt": "104.8",
         "maxRaw": 104.768647,
@@ -1405,7 +1405,7 @@
         "minFmt": "58.6",
         "minRaw": 58.555457,
         "minP": "Oct 95",
-        "lastI": 404,
+        "lastI": 405,
         "series": [
           63.287526,
           65.758968,
@@ -1811,7 +1811,8 @@
           102.128018,
           102.660592,
           102.909875,
-          101.45752
+          101.45752,
+          103.3
         ],
         "periods": [
           "Ene 93",
@@ -2218,70 +2219,71 @@
           "Jun 26",
           "Jul 26",
           "Ago 26",
-          "Sep 26"
+          "Sep 26",
+          "Oct 26"
         ],
-        "semaforo": "malo",
-        "yoyText": "+1.0%",
+        "semaforo": "bueno",
+        "yoyText": "+2.5%",
         "yoyLabel": "Var. anual original",
-        "acumRaw": 0.011,
-        "acumText": "+1.1%",
+        "acumRaw": 0.013,
+        "acumText": "+1.3%",
         "acumLabel": "Acumulado ene-mes",
         "cards": [
           {
             "name": "Minería",
-            "nivelRaw": 86.251304,
-            "nivelText": "86.3",
-            "momRaw": 0.00384,
-            "momText": "0.4%",
-            "yoyRaw": -0.015102,
-            "yoyText": "-1.5%"
+            "nivelRaw": null,
+            "nivelText": "—",
+            "momRaw": 0.005,
+            "momText": "0.5%",
+            "yoyRaw": -0.014,
+            "yoyText": "-1.4%"
           },
           {
             "name": "Energía, agua y gas",
-            "nivelRaw": 66.67891,
-            "nivelText": "66.7",
-            "momRaw": 0.014499,
-            "momText": "1.4%",
-            "yoyRaw": 0.033652,
-            "yoyText": "3.4%"
+            "nivelRaw": null,
+            "nivelText": "—",
+            "momRaw": -0.007,
+            "momText": "-0.7%",
+            "yoyRaw": 0.019,
+            "yoyText": "1.9%"
           },
           {
             "name": "Construcción",
-            "nivelRaw": 106.550482,
-            "nivelText": "106.6",
-            "momRaw": -0.020084,
-            "momText": "-2.0%",
-            "yoyRaw": 0.063772,
-            "yoyText": "6.4%"
+            "nivelRaw": null,
+            "nivelText": "—",
+            "momRaw": 0.046,
+            "momText": "4.6%",
+            "yoyRaw": 0.106,
+            "yoyText": "10.6%"
           },
           {
             "name": "Industrias manufactureras",
-            "nivelRaw": 106.324657,
-            "nivelText": "106.3",
-            "momRaw": -0.016716,
-            "momText": "-1.7%",
-            "yoyRaw": 0.0047,
-            "yoyText": "0.5%"
+            "nivelRaw": null,
+            "nivelText": "—",
+            "momRaw": 0.005,
+            "momText": "0.5%",
+            "yoyRaw": 0.016,
+            "yoyText": "1.6%"
           }
         ]
       },
       "yoy": {
-        "mag": 0.9867000000000001,
+        "mag": 2.5,
         "pos": true,
-        "text": "+1.0%",
+        "text": "+2.5%",
         "label": "Var. anual original"
       },
       "annualVar": {
-        "mag": 0.9867000000000001,
+        "mag": 2.5,
         "pos": true,
-        "text": "+1.0%",
+        "text": "+2.5%",
         "label": "Var. anual original"
       },
       "resumen": [
-        "En septiembre de 2026, el IMAI se ubicó en 101.5 puntos (índice base 2018=100). La variación mensual desestacionalizada fue de -1.4% respecto al mes previo, por lo que el indicador retrocedió.",
-        "A tasa anual con cifras originales, el IMAI avanzó +1.0%.",
-        "El acumulado ene-sep, en cifras originales, fue de +1.1%.",
-        "A tasa anual desestacionalizada, Construcción (6.4%) y Energía, agua y gas (3.4%) avanzaron, mientras que Minería (-1.5%) retrocedieron."
+        "En octubre de 2026, el IMAI se ubicó en 103.3 puntos (índice base 2018=100). La variación mensual desestacionalizada fue de +1.3% respecto al mes previo, por lo que el indicador avanzó.",
+        "A tasa anual con cifras originales, el IMAI avanzó +2.5%.",
+        "El acumulado ene-oct, en cifras originales, fue de +1.3%.",
+        "A tasa anual desestacionalizada, Construcción (10.6%) y Energía, agua y gas (1.9%) avanzaron, mientras que Minería (-1.4%) retrocedieron."
       ],
       "analysis": []
     },
@@ -29073,12 +29075,12 @@
       "resumen": [
         "En septiembre de 2026, el Indicador Coincidente se ubicó en 100.0 puntos, por encima de su tendencia de largo plazo (100 puntos), y registró una baja de 0.00 puntos respecto a agosto de 2026.",
         "En octubre de 2026, el Indicador Adelantado se ubicó en 100.6 puntos, por encima de su tendencia de largo plazo, con una baja de 0.04 puntos respecto a septiembre de 2026; este indicador busca anticipar los puntos de giro del Coincidente.",
-        "Entre los componentes del Coincidente, las mayores alzas mensuales correspondieron a la tasa de desocupación urbana (+0.23 puntos), y el mayor descenso fue el de el indicador de la actividad industrial (−0.04 puntos)."
+        "Entre los componentes del Coincidente, las mayores alzas mensuales correspondieron a la tasa de desocupación urbana (+0.23 puntos), y el mayor descenso fue el de los ingresos por suministro al por menor (−0.00 puntos)."
       ],
       "analysis": [
         "En septiembre de 2026, el Indicador Coincidente se ubicó en 100.0 puntos, por encima de su tendencia de largo plazo (100 puntos), y registró una baja de 0.00 puntos respecto a agosto de 2026.",
         "En octubre de 2026, el Indicador Adelantado se ubicó en 100.6 puntos, por encima de su tendencia de largo plazo, con una baja de 0.04 puntos respecto a septiembre de 2026; este indicador busca anticipar los puntos de giro del Coincidente.",
-        "Entre los componentes del Coincidente, las mayores alzas mensuales correspondieron a la tasa de desocupación urbana (+0.23 puntos), y el mayor descenso fue el de el indicador de la actividad industrial (−0.04 puntos)."
+        "Entre los componentes del Coincidente, las mayores alzas mensuales correspondieron a la tasa de desocupación urbana (+0.23 puntos), y el mayor descenso fue el de los ingresos por suministro al por menor (−0.00 puntos)."
       ]
     },
     "IMOAM": {
