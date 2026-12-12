@@ -1,7 +1,7 @@
 {
   "version": 1,
   "estado": "oficial",
-  "actualizado": "2026-12-10T18:31:27+00:00",
+  "actualizado": "2026-12-12T00:09:52+00:00",
   "indicadores": [
     {
       "clave": "ITAEE",
@@ -70,12 +70,12 @@
       "sigla": "IMSS",
       "fuente": "IMSS (Informe de Afiliación, cuadro A.6)",
       "medida": "Puestos registrados al cierre del mes",
-      "periodo": "2026-10",
+      "periodo": "2026-11",
       "formato": "num",
       "escala": "secuencial",
       "lugar_por": "numero de puestos",
       "estatus": "oficial",
-      "url_fuente": "https://www.imss.gob.mx/sites/all/statics/pdf/informes/afiliacion/2026/10_Nota_Indicadores_HCT_2026-10-31.pdf"
+      "url_fuente": "https://www.imss.gob.mx/sites/all/statics/pdf/informes/afiliacion/2026/11_Nota_Indicadores_HCT_2026-11-30.pdf"
     },
     {
       "clave": "ENOE",
@@ -309,9 +309,9 @@
       ]
     },
     "IMSS": {
-      "valor": 23088353,
-      "var": 1.3,
-      "cambio": 299180,
+      "valor": 23246917,
+      "var": 1.8,
+      "cambio": 409149,
       "part": 100.0
     },
     "ENOE": {
@@ -925,10 +925,10 @@
           ]
         },
         "IMSS": {
-          "valor": 367029,
-          "var": -0.7,
-          "cambio": -2439,
-          "part": 1.5896716409351503,
+          "valor": 367964,
+          "var": -0.1,
+          "cambio": -324,
+          "part": 1.5828507496284345,
           "lugar": 19
         },
         "ENOE": {
@@ -1545,10 +1545,10 @@
           ]
         },
         "IMSS": {
-          "valor": 1005047,
-          "var": -1.7,
-          "cambio": -16945,
-          "part": 4.353047616692278,
+          "valor": 1013502,
+          "var": -0.4,
+          "cambio": -4539,
+          "part": 4.359726496205927,
           "lugar": 6
         },
         "ENOE": {
@@ -2165,10 +2165,10 @@
           ]
         },
         "IMSS": {
-          "valor": 226955,
-          "var": -1.1,
-          "cambio": -2425,
-          "part": 0.9829847975730447,
+          "valor": 228497,
+          "var": -0.8,
+          "cambio": -1821,
+          "part": 0.9829131320940321,
           "lugar": 24
         },
         "ENOE": {
@@ -2785,10 +2785,10 @@
           ]
         },
         "IMSS": {
-          "valor": 131779,
-          "var": 4.2,
-          "cambio": 5320,
-          "part": 0.5707596379871704,
+          "valor": 139493,
+          "var": 8.8,
+          "cambio": 11231,
+          "part": 0.6000494603219859,
           "lugar": 31
         },
         "ENOE": {
@@ -3405,10 +3405,10 @@
           ]
         },
         "IMSS": {
-          "valor": 875531,
-          "var": 1.8,
-          "cambio": 15250,
-          "part": 3.792089457398715,
+          "valor": 880140,
+          "var": 2.6,
+          "cambio": 22301,
+          "part": 3.786050425525243,
           "lugar": 8
         },
         "ENOE": {
@@ -4025,11 +4025,11 @@
           ]
         },
         "IMSS": {
-          "valor": 161056,
-          "var": 2.9,
-          "cambio": 4610,
-          "part": 0.6975638322924117,
-          "lugar": 30
+          "valor": 176160,
+          "var": 12.3,
+          "cambio": 19225,
+          "part": 0.7577779023343182,
+          "lugar": 29
         },
         "ENOE": {
           "valor": 1.6,
@@ -4645,11 +4645,11 @@
           ]
         },
         "IMSS": {
-          "valor": 316364,
-          "var": 20.2,
-          "cambio": 53070,
-          "part": 1.3702319953268214,
-          "lugar": 20
+          "valor": 298365,
+          "var": 14.7,
+          "cambio": 38200,
+          "part": 1.2834605122046936,
+          "lugar": 21
         },
         "ENOE": {
           "valor": 2.3,
@@ -5265,10 +5265,10 @@
           ]
         },
         "IMSS": {
-          "valor": 972447,
-          "var": -0.2,
-          "cambio": -1783,
-          "part": 4.211850884296511,
+          "valor": 990920,
+          "var": 1.8,
+          "cambio": 17324,
+          "part": 4.262586733544065,
           "lugar": 7
         },
         "ENOE": {
@@ -5885,10 +5885,10 @@
           ]
         },
         "IMSS": {
-          "valor": 3669372,
-          "var": 0.1,
-          "cambio": 4900,
-          "part": 15.892740378666248,
+          "valor": 3728662,
+          "var": 0.8,
+          "cambio": 31366,
+          "part": 16.039382770627174,
           "lugar": 1
         },
         "ENOE": {
@@ -6505,10 +6505,10 @@
           ]
         },
         "IMSS": {
-          "valor": 271420,
-          "var": 3.7,
-          "cambio": 9606,
-          "part": 1.1755710768975163,
+          "valor": 287204,
+          "var": 9.9,
+          "cambio": 25814,
+          "part": 1.2354498448116797,
           "lugar": 22
         },
         "ENOE": {
@@ -7125,10 +7125,10 @@
           ]
         },
         "IMSS": {
-          "valor": 1140250,
-          "var": 0.7,
-          "cambio": 7710,
-          "part": 4.938637242769114,
+          "valor": 1146913,
+          "var": 1.4,
+          "cambio": 16146,
+          "part": 4.933613347524749,
           "lugar": 5
         },
         "ENOE": {
@@ -7745,11 +7745,11 @@
           ]
         },
         "IMSS": {
-          "valor": 162858,
-          "var": 0.0,
-          "cambio": -1,
-          "part": 0.7053686332671716,
-          "lugar": 29
+          "valor": 164286,
+          "var": -0.2,
+          "cambio": -320,
+          "part": 0.7067001615741132,
+          "lugar": 30
         },
         "ENOE": {
           "valor": 1.1,
@@ -8365,11 +8365,11 @@
           ]
         },
         "IMSS": {
-          "valor": 308734,
-          "var": 4.7,
-          "cambio": 13745,
-          "part": 1.3371850300452353,
-          "lugar": 21
+          "valor": 312606,
+          "var": 5.8,
+          "cambio": 17136,
+          "part": 1.3447202482806644,
+          "lugar": 20
         },
         "ENOE": {
           "valor": 2.3,
@@ -8985,11 +8985,11 @@
           ]
         },
         "IMSS": {
-          "valor": 2089574,
-          "var": 1.2,
-          "cambio": 25593,
-          "part": 9.050338064391168,
-          "lugar": 2
+          "valor": 2078786,
+          "var": 0.2,
+          "cambio": 4647,
+          "part": 8.94220080882123,
+          "lugar": 3
         },
         "ENOE": {
           "valor": 2.4,
@@ -9605,11 +9605,11 @@
           ]
         },
         "IMSS": {
-          "valor": 2088394,
-          "var": 3.1,
-          "cambio": 62757,
-          "part": 9.045227262421013,
-          "lugar": 3
+          "valor": 2092950,
+          "var": 3.5,
+          "cambio": 70314,
+          "part": 9.003129318180127,
+          "lugar": 2
         },
         "ENOE": {
           "valor": 3.2,
@@ -10225,10 +10225,10 @@
           ]
         },
         "IMSS": {
-          "valor": 494560,
-          "var": -0.6,
-          "cambio": -3199,
-          "part": 2.142032391829768,
+          "valor": 501597,
+          "var": 1.3,
+          "cambio": 6668,
+          "part": 2.157692566287392,
           "lugar": 16
         },
         "ENOE": {
@@ -10845,10 +10845,10 @@
           ]
         },
         "IMSS": {
-          "valor": 216590,
-          "var": -2.3,
-          "cambio": -5009,
-          "part": 0.9380920328097894,
+          "valor": 218634,
+          "var": -1.4,
+          "cambio": -3195,
+          "part": 0.9404860007888358,
           "lugar": 25
         },
         "ENOE": {
@@ -11465,10 +11465,10 @@
           ]
         },
         "IMSS": {
-          "valor": 188116,
-          "var": 0.0,
-          "cambio": 45,
-          "part": 0.8147657825571187,
+          "valor": 189472,
+          "var": 0.4,
+          "cambio": 733,
+          "part": 0.8150414095770204,
           "lugar": 28
         },
         "ENOE": {
@@ -12085,10 +12085,10 @@
           ]
         },
         "IMSS": {
-          "valor": 2009010,
-          "var": 2.0,
-          "cambio": 39295,
-          "part": 8.701400225472991,
+          "valor": 2034593,
+          "var": 2.9,
+          "cambio": 56948,
+          "part": 8.75209818144918,
           "lugar": 4
         },
         "ENOE": {
@@ -12705,10 +12705,10 @@
           ]
         },
         "IMSS": {
-          "valor": 250325,
-          "var": 7.8,
-          "cambio": 18188,
-          "part": 1.0842046637107463,
+          "valor": 248659,
+          "var": 5.9,
+          "cambio": 13891,
+          "part": 1.0696429122192848,
           "lugar": 23
         },
         "ENOE": {
@@ -13325,11 +13325,11 @@
           ]
         },
         "IMSS": {
-          "valor": 661417,
-          "var": -0.2,
-          "cambio": -1382,
-          "part": 2.8647214463500275,
-          "lugar": 13
+          "valor": 662496,
+          "var": -1.5,
+          "cambio": -10371,
+          "part": 2.849823053955929,
+          "lugar": 12
         },
         "ENOE": {
           "valor": 2.1,
@@ -13945,10 +13945,10 @@
           ]
         },
         "IMSS": {
-          "valor": 733381,
-          "var": 1.1,
-          "cambio": 7812,
-          "part": 3.1764110675196275,
+          "valor": 741920,
+          "var": 2.4,
+          "cambio": 17605,
+          "part": 3.1914769601491675,
           "lugar": 10
         },
         "ENOE": {
@@ -14565,10 +14565,10 @@
           ]
         },
         "IMSS": {
-          "valor": 535242,
-          "var": -0.1,
-          "cambio": -749,
-          "part": 2.3182337865329763,
+          "valor": 535014,
+          "var": 0.9,
+          "cambio": 4955,
+          "part": 2.301440659851799,
           "lugar": 15
         },
         "ENOE": {
@@ -15185,10 +15185,10 @@
           ]
         },
         "IMSS": {
-          "valor": 488388,
-          "var": 0.4,
-          "cambio": 1888,
-          "part": 2.1153002988129987,
+          "valor": 489231,
+          "var": 0.7,
+          "cambio": 3570,
+          "part": 2.104498415854455,
           "lugar": 17
         },
         "ENOE": {
@@ -15805,10 +15805,10 @@
           ]
         },
         "IMSS": {
-          "valor": 598453,
-          "var": 1.7,
-          "cambio": 9910,
-          "part": 2.592012518173124,
+          "valor": 585602,
+          "var": -1.9,
+          "cambio": -11589,
+          "part": 2.5190523113236907,
           "lugar": 14
         },
         "ENOE": {
@@ -16425,11 +16425,11 @@
           ]
         },
         "IMSS": {
-          "valor": 669758,
-          "var": 2.3,
-          "cambio": 15322,
-          "part": 2.9008478863780365,
-          "lugar": 12
+          "valor": 658337,
+          "var": 1.7,
+          "cambio": 11132,
+          "part": 2.8319325095882606,
+          "lugar": 13
         },
         "ENOE": {
           "valor": 4.3,
@@ -17045,10 +17045,10 @@
           ]
         },
         "IMSS": {
-          "valor": 210182,
-          "var": 3.8,
-          "cambio": 7601,
-          "part": 0.9103377793989896,
+          "valor": 212637,
+          "var": 6.7,
+          "cambio": 13293,
+          "part": 0.9146890316681563,
           "lugar": 26
         },
         "ENOE": {
@@ -17665,10 +17665,10 @@
           ]
         },
         "IMSS": {
-          "valor": 685331,
-          "var": -0.7,
-          "cambio": -4895,
-          "part": 2.968297478819732,
+          "valor": 686999,
+          "var": -0.6,
+          "cambio": -4334,
+          "part": 2.9552262779619336,
           "lugar": 11
         },
         "ENOE": {
@@ -18285,10 +18285,10 @@
           ]
         },
         "IMSS": {
-          "valor": 118041,
-          "var": 0.1,
-          "cambio": 84,
-          "part": 0.5112577757278746,
+          "valor": 119123,
+          "var": -1.8,
+          "cambio": -2140,
+          "part": 0.5124249378960659,
           "lugar": 32
         },
         "ENOE": {
@@ -18905,10 +18905,10 @@
           ]
         },
         "IMSS": {
-          "valor": 804577,
-          "var": 3.6,
-          "cambio": 28009,
-          "part": 3.484774336220518,
+          "valor": 821195,
+          "var": 5.7,
+          "cambio": 44122,
+          "part": 3.5324899211366394,
           "lugar": 9
         },
         "ENOE": {
@@ -19525,10 +19525,10 @@
           ]
         },
         "IMSS": {
-          "valor": 441680,
-          "var": 0.3,
-          "cambio": 1373,
-          "part": 1.9129991645571254,
+          "valor": 440182,
+          "var": -0.4,
+          "cambio": -1719,
+          "part": 1.8935069970783653,
           "lugar": 18
         },
         "ENOE": {
@@ -20145,10 +20145,10 @@
           ]
         },
         "IMSS": {
-          "valor": 196492,
-          "var": 3.1,
-          "cambio": 5919,
-          "part": 0.8510438141689881,
+          "valor": 194778,
+          "var": 1.5,
+          "cambio": 2880,
+          "part": 0.8378659415353873,
           "lugar": 27
         },
         "ENOE": {
@@ -20578,14 +20578,14 @@
       "xlsx": "downloads/estados/ficha_01.xlsx",
       "png": "downloads/estados/ficha_01.png",
       "firmas": {
-        "pdf": "bf6ae0da33feb822d91da799a86de1c646fcc0860c44681e50737db00ba71d57",
-        "xlsx": "53fa5c4cf0534c66e757e78f4061b6443a83e054f4cad1f800ec4ca0a6089ce0",
-        "png": "467c51b8b061d88304a8ba2677d2c128894949fed12df4000cff6eb8f9116913"
+        "pdf": "d2215734bfed72c6751282b690c049795da100e593de4302e0c42376d608c801",
+        "xlsx": "daf117331bf1c03922aba05dbad89c6b05f29acde5f997eb6b10e3d90303635e",
+        "png": "f953ad6d9cfce5c64184cf197ca52483627d9fd3e88c84a9f5b55b0e7f087b85"
       },
       "sha256": {
-        "pdf": "2e4d77d86a806374372be046d4950f096282065fe7120524b38b19a8344a2519",
-        "xlsx": "07cf72d4e115ef885ae0c6dc96b32f6b7de8bfeb6628dc9e196a5f875c7d3d0d",
-        "png": "ccfe3daed92b1950d451401b4be25bd2218fda4e9f5153589d5578abaffec1b1"
+        "pdf": "d6f1631813f0bec3f5509e5838a25e39fd6034d5eada5b47e981379022fb7f94",
+        "xlsx": "93b1ce310953445b49c7594405f57e825c9c48bd9ff5e575872b89cd9462e080",
+        "png": "68543564780db22c9407dcd2a81f15aa17ca3a314d90b4cce18bbd460279e10d"
       }
     },
     "02": {
@@ -20593,14 +20593,14 @@
       "xlsx": "downloads/estados/ficha_02.xlsx",
       "png": "downloads/estados/ficha_02.png",
       "firmas": {
-        "pdf": "42882730bfbeb671e435372c35b85c43da64070cb1305db83fb44d6db66c53eb",
-        "xlsx": "d775dcf925fa22928ad5887c171efc3a58eba040ac308b1b487ea38ed941926f",
-        "png": "cc9d1e48a62d6b5e26341be890128114052dc0b46abd4ebe68398c83f7c60d11"
+        "pdf": "5488a2f72414e804392fa105a99b142c3600ab7fdc7afd3be0736878696bdf2e",
+        "xlsx": "6fcb6f7a0ccfeec90f79acdaca83cef20b21428aa5a565394bec4def3cfee031",
+        "png": "1c757e6cc3828b60d293ecfe3d50bac4e702118d30786435ab76d3e723fae98d"
       },
       "sha256": {
-        "pdf": "0a31d6919b34e1fc503dc2f0cc2ce16000dc8066a0e88a0e6a6e3b6b38e38e46",
-        "xlsx": "4b2ff143fa32cc86eaa838de63fdd0d1ec18a90de281954219fc0bc12d3d61ee",
-        "png": "98ab5b810913bc76f06aad0ec8f836cb20f1d0838ba7914a1dba4a2642238c33"
+        "pdf": "2913b3a2470161344c2725379180f1812c2c8c7c07ad8633a0af1ad228a34327",
+        "xlsx": "6a558cf90300c49467d207d0dec107ef470efea19c85b3dfbf9cfa34a9ab2629",
+        "png": "300a55196cf10c4f217e2daa80372d12d197711c13629806ff715776e22bc858"
       }
     },
     "03": {
@@ -20608,14 +20608,14 @@
       "xlsx": "downloads/estados/ficha_03.xlsx",
       "png": "downloads/estados/ficha_03.png",
       "firmas": {
-        "pdf": "77441f7c67d6d71b14827e892a28014e9d022355cc1de3c1d2dfb3b37e7da047",
-        "xlsx": "99a3fa3a93e854072a3043d4fe03497397a92de0cdadf0e01f2c476a3bd62b70",
-        "png": "a2de807660c84e32257d67cccf184cc5a7396c85df05141eceeee71d3a0235cb"
+        "pdf": "6290158fe85af291b8b76ca37ed85f55a6d9aa715c419ad625b9a13de36b98be",
+        "xlsx": "c38ab34d6838ff8851cb11d447ddb83f0e9acccbf328b45dd853909e218a9f6a",
+        "png": "d2facac046d3209bab3b5421902b05e0fab8dfb79f3a5fabb29cee29068d2f95"
       },
       "sha256": {
-        "pdf": "7b6d53877f303dd0b5fe33fcffef7845ccebe7348ff329c09d1037b47274a389",
-        "xlsx": "968afc8c611856dc7b13d009408396c127b559a871c4c1de918d4eb3f8a7cb1c",
-        "png": "9f0db778d50f69cb837c67b6dccc95e6b9c211931a794bfbe91cd61116ef943a"
+        "pdf": "0d6e8b321d8a6d7e2322111bba3ee857b4b92a383e8df6d37e85c58a7a5fc970",
+        "xlsx": "28881ab69507d8f97edaae399947736c3b686454ba32c469a97e48e6f6019747",
+        "png": "cb91e0d6ac6a5e5f85203ef50e14d4ee09918d6cb997e9dfb597a2a93fe01672"
       }
     },
     "04": {
@@ -20623,14 +20623,14 @@
       "xlsx": "downloads/estados/ficha_04.xlsx",
       "png": "downloads/estados/ficha_04.png",
       "firmas": {
-        "pdf": "85e64c5a723ca7b98b53290a5c9b38e4e4f63b9cb43ac5a67230965e8bae64cc",
-        "xlsx": "1e999b92edea7cf163c2fe03c78ec9b6d84fe3acdbdd3b5ca7f6ef9df43cfd1f",
-        "png": "28f10fce00c92f121276d488169573b9894bd20940be408cf788c6c0411800d7"
+        "pdf": "4d429ad47b0f505b0aa54014651373754c83745ea8e92a1764cc5d2676c03c13",
+        "xlsx": "3d6e795c4eb912208c13a30ad6983ab8924f356b8a5876d88c28fac5644a4096",
+        "png": "718aad09bd1d37f3df3d6cffa112fa96160fa3fa676f2560cc382156898e3bba"
       },
       "sha256": {
-        "pdf": "591d0c52ded0af03447a6f69b71de16b3a3995a8ce18fd5f360e32e8d0ff68d0",
-        "xlsx": "770c16116ceeaa00b09200b1f331ee82548add2bec1a60414a0c9c4145df8653",
-        "png": "76357ce0ed69ff4d51c3857a5f2e8c4c0e9245d622c2fd76b2aff2632363f87a"
+        "pdf": "133bc2b87362831ac152a9d653aa6a63500c036dbea3b8f4f4c1a650158a0e3f",
+        "xlsx": "9060af2879df319474f6c6d1e94bd46b1e26ce5b53af1add79bbca081c3e8f42",
+        "png": "0395c29f6767b52b1274b622bdbd8826a4c4b26710c7375acc29a3f186bb83f7"
       }
     },
     "05": {
@@ -20638,14 +20638,14 @@
       "xlsx": "downloads/estados/ficha_05.xlsx",
       "png": "downloads/estados/ficha_05.png",
       "firmas": {
-        "pdf": "78d68de7aa0e8d337d3384ec152791e33fe2a8c18975cf37c4d62c59c71a6091",
-        "xlsx": "afee9134c61f8a3fdee5defdfe5da9a0e7c92c3bda55194501b8ebb7c6838588",
-        "png": "a36f7da6881c8a2f55d1df09783300f483508cede44774a60882583db868f771"
+        "pdf": "06741f4d7501cedac896e0add760913152ced9b31763b3b5605be85cc75a3610",
+        "xlsx": "726c75778c74f10efd23090e76d9c4ec6f7675e03bcd4e1a0b7aa7c50783b567",
+        "png": "c15cfcd06a3b192b4805e0a1a2809d2dea582deaba6008f87794b40b88963098"
       },
       "sha256": {
-        "pdf": "b4802eea787a5ad95919aeb8d241b05c21045ab13bba191a2f6688e559845f1d",
-        "xlsx": "fb204034a2601bb2a8d1b895abcf187e3c7dbeecccf50f1231a0b12d3e74a253",
-        "png": "625ee96c7bab4d4ed2c4ed14d269a3c9b0be479bdb0c81f243335b511a657440"
+        "pdf": "c78a7a687e73628843fdadd73155f9744cf18a40438dc23925ba894d14a60344",
+        "xlsx": "248d1c8b1ffef1b14d6e3638156597e0403dbd578b3e839e683d421a69dd0086",
+        "png": "9a115a5147230618db25ac9aa20c2aae412bdf5da5a512975c59b84479904015"
       }
     },
     "06": {
@@ -20653,14 +20653,14 @@
       "xlsx": "downloads/estados/ficha_06.xlsx",
       "png": "downloads/estados/ficha_06.png",
       "firmas": {
-        "pdf": "f17440b511a60e12bd64228725f31be2138aa865db250f464be05675b59350d2",
-        "xlsx": "ef65b4c4dc0c9b83fb4925eb3f0b031816219c23b8b597d58d811c2bdf432a7d",
-        "png": "6dfa125a1e5796e3fd551667cc06a334b41d3871049115fd9db2f72488adb09b"
+        "pdf": "89137e4331ed288ece2774a78b12ec5a0aee6f26f8c4a5f17b729aca2c1aa47e",
+        "xlsx": "5e504e2791e0bd77ccc58113ed64f3163bfd1d599a369cc40c30d0467b3c7956",
+        "png": "43c2a5ef483c32b486c3c1713a18845aa7615abb42ca85e921bcf94d4999ab64"
       },
       "sha256": {
-        "pdf": "df6255b62f466e98efaf3ca2a85a01bf11aa73e84f31717825a8fdb7a62466e7",
-        "xlsx": "fa5c15ed2476a51199a1ce1642ca59695867a6c37dc2429bbfc270432eaa4047",
-        "png": "4c2b1272d81273dd8c1c720d2eeef90077797488ba920d60b9eb9e8b6196e608"
+        "pdf": "f4d3b3001ecf605b2d9e3b8c6fd2dbff67d36dcf3a6d0040ca55eb2a76f16577",
+        "xlsx": "bce73d161ef7a6cad039dae11745733e046cb00dac58e8d25895e688298cf982",
+        "png": "4f807419abd3546666dac03692156e0d6e302e59bcf78d7dea8ca764de43de77"
       }
     },
     "07": {
@@ -20668,14 +20668,14 @@
       "xlsx": "downloads/estados/ficha_07.xlsx",
       "png": "downloads/estados/ficha_07.png",
       "firmas": {
-        "pdf": "08ddbee5355b3aa59159c9b7e002ea729653e04662b77984156fa98cd9b6fdb4",
-        "xlsx": "8f4c69895acfe2e5c37172e52bd3ca78b7dbcc8d0feb7a86eff74a5386da1ccb",
-        "png": "db8b08d9ce1cdf12f97e27fc16be71b01a75bfe365a5121678b061eb07e49af3"
+        "pdf": "61cd929edc885b6a754b48e6194f7109c7d0679fa638d17a0c11f61f2c1fea5e",
+        "xlsx": "128c6f44dba3f97f451ee305566e99706c1dea3c18673ece668524bcc5d7bd5c",
+        "png": "75a9428cee4fafe55f7351a3ea90b85f2be655e2168ff35bab4a561736a3c500"
       },
       "sha256": {
-        "pdf": "3b01393f518c8072c9afca8b6c2b56c92050ff285b692a7bdb8245a24fcaf0d8",
-        "xlsx": "a9ad7023562da431879311f454146b0b382fded41d86e2d9f07cd8bd90a0920c",
-        "png": "9527b1c780aeeab87f36a822ec5fadba9c962637881aaf312cb5ff4422a72624"
+        "pdf": "c8fe55853c1416dc00fd1d668c92ace0aa6ed266444bab4f2040e072bd094424",
+        "xlsx": "99333e10622cc7777ea54298d156c35f5788719c492c15eb87a9c023879b01ab",
+        "png": "cb807cee796a420fe3256cfdfc42ab79f706d938b259acb454ca09772ef1ae22"
       }
     },
     "08": {
@@ -20683,14 +20683,14 @@
       "xlsx": "downloads/estados/ficha_08.xlsx",
       "png": "downloads/estados/ficha_08.png",
       "firmas": {
-        "pdf": "221bb4ea0c1a8908011fde17c78b0ab0ed6cb5973a58e207c34eaf4f1c42873d",
-        "xlsx": "b2a7cfa62d5df99a43854f474e66b3159eaf1d865ee91d2ea3975baa9c53d428",
-        "png": "cae984e30a852041d28285f4f5da79ca50f5b0d4ce856379ed117bff7205dceb"
+        "pdf": "2187bc33782e0a19e7b074661f27de942e7f2bab0d4405c3f9e85906303a141e",
+        "xlsx": "eed0ae9c888ef67c979449e5035151907ce5dae60f1287ecabcceaf664858bdd",
+        "png": "03771ea1465d916542654a1b6554cf88f1788f6627968d2a569cdac82bd56bd6"
       },
       "sha256": {
-        "pdf": "b35ccccdc3c45461bc26c253f536b612ed4075099fbdb9d52bcc47c0baa19297",
-        "xlsx": "993df61e67ad043e4964f16e0492e9a91c7d91561ae964af846e95b467400d84",
-        "png": "b868da2b0084d0b57219c32926ff1d6db3d1dffc343f85ff16311f07b262094a"
+        "pdf": "dfb0b370a8f66cd0c8fe55b7b47c718fe211a1f8691bf8bc423cdfb69a593f57",
+        "xlsx": "b01c8c1352402ccea59a198f2764e3dfee9d9f3ad6936fc3f09b390902052845",
+        "png": "c87321897cc2a95a2ca02a60aee57d06a1972d150046c884b5c30d1feb7b321c"
       }
     },
     "09": {
@@ -20698,14 +20698,14 @@
       "xlsx": "downloads/estados/ficha_09.xlsx",
       "png": "downloads/estados/ficha_09.png",
       "firmas": {
-        "pdf": "9eecdd51e3d5fe78ffe1773f0367d6f11159e5edf751ddf99c08c900f45db2e7",
-        "xlsx": "ca2e8000db94a2c37812ae09870441ec49eb088b30861ec5cf263a88fa44b60d",
-        "png": "95d9e1c51763136935bb22bed8343f20fd646f4e9a7b34dc8e9a3e75926f88a8"
+        "pdf": "90b6aef78d7016b227db89c1b6a4fb5b1fc34fce2326228dba26abec7bc793bb",
+        "xlsx": "167b0ba68ea3c65b82aaff3ed40f8cbf1880f3a1d49405f4f453089bdf81528e",
+        "png": "dedbcfb7b92eae54905fd3592c4d7d64d1b52b62a13eb883e2454ebd206bf99a"
       },
       "sha256": {
-        "pdf": "abe89fbaf26012f2afd16512f9ff67b9a29f427d15f1ba26e2a58dc1e93171fa",
-        "xlsx": "14631bdf16dea8b5b056a48aeac7ae7c33de52cc3ccfde98410597540c0cfe53",
-        "png": "fbbb2883cedde586b4b77efc3cdb06b6e6095d598a5067ce740b1f4b6153c0d4"
+        "pdf": "7baaaf6c8e99c4a9503e71312d4cd2f715e405a37d5e0c6a52677ac4f50302e8",
+        "xlsx": "5a0a23ddc698bc91821143856b3abf59b8e15cc4c54e34c451ef8f7e3a220698",
+        "png": "d890712334a6fca3f2c37f00125ec8e6ed8a7d05389c82dfe01b0b3af424af70"
       }
     },
     "10": {
@@ -20713,14 +20713,14 @@
       "xlsx": "downloads/estados/ficha_10.xlsx",
       "png": "downloads/estados/ficha_10.png",
       "firmas": {
-        "pdf": "63240238aecd1dd29c2a88d7358d52e289b0cabd9f7b358cb54943f972b8eb19",
-        "xlsx": "9c5a28cbb70c370e4c643539e63d8670632f2afe25f46905637f545bed65a927",
-        "png": "990f43c924a0d1f6250dfc27f5d0434eb579360500f0e79a8fc0d9bc965ea050"
+        "pdf": "515cf69c08a9863fdf65c274ee23719a1d048383c5b4ebfdaa0bff97dba52ff7",
+        "xlsx": "7143836ff00adf62dc98e7b6f1bd5575dce4fc1384ddc138cdab183ac76002a3",
+        "png": "e9b26729fe55c511e6864a6438b138c2607ce0c81cac82ddd82cb1778b3ad1b6"
       },
       "sha256": {
-        "pdf": "12b45f9e63f6e08fdef92835fde3227985eab6ebfd6662e76820b373f4fe1572",
-        "xlsx": "f76ba450d96f7e7c46a6bdccb2cf1364c7ebb40f4cc4c7c9d6fac1d12de10c44",
-        "png": "1c9f73e7e377c58ed9b5fb714b65851b85d316f1e9ae2cb0c26cd5edaf5a26f8"
+        "pdf": "c365cfff63e550cd174fa2ab34b69b1807d4639db25f28b1cb314e9f85cc8367",
+        "xlsx": "d0826c897ce1d245713018077a5cad9d42eaad99714797aab03a68bbc915f124",
+        "png": "ebd2d24ee83d253c02763e9a3e26171d66197da89fec773dfadad5f37c727a2b"
       }
     },
     "11": {
@@ -20728,14 +20728,14 @@
       "xlsx": "downloads/estados/ficha_11.xlsx",
       "png": "downloads/estados/ficha_11.png",
       "firmas": {
-        "pdf": "1ac2709e124bec0ba24e07da83949feb42e81e1392a76ae7e120aa9dd4599082",
-        "xlsx": "cc05065d3bbd69c93bd6bc86dd06fd71f8d401073be9b2a01a8b759ae0d63b77",
-        "png": "5a9b862a1f3d647d45171d25a67f767db84c1c4258171a2f865638c3c9065120"
+        "pdf": "2e62497bc19e920bc53b088945be11167dd512486f82dc2edd43927ab4219eea",
+        "xlsx": "da4d40594a66b153fa48653d8bc9c2baaf4c767678fa0f5eb77e59cac2d72003",
+        "png": "b8920d4f16f60c756cedee38047fe9b7199779e9e7736f06fe6f0e78b4a291c6"
       },
       "sha256": {
-        "pdf": "1e75ad658048d3828f7c99dfa20cc96ba0ebca72ba1726c5e5e73da9e959d143",
-        "xlsx": "51cea5b985a453f75ac92870b91d3031c625c8bf72cc6b3d50ba72d9d16d8bbb",
-        "png": "2567c2392a92004665737d8c258ff2f6ab07497d569ff7ef38356c19e0ebff9a"
+        "pdf": "7baf81f295ce147bfbc4396a86adb5eb95bd2a053073db16bc86ea8b2b755721",
+        "xlsx": "9cddd8629039ebe16e6db385502159313efeb37794db66350832592772d92dae",
+        "png": "db857971ef436ddcd185b4d635aa68c4f62c3c570affc394f7334e6be183466b"
       }
     },
     "12": {
@@ -20743,14 +20743,14 @@
       "xlsx": "downloads/estados/ficha_12.xlsx",
       "png": "downloads/estados/ficha_12.png",
       "firmas": {
-        "pdf": "a0292b86df6c705dfe0b8b26d704997a2b00bbf60c1a8891d695f63683d93079",
-        "xlsx": "4a788843d2501f94f0c35184a0eb8b662deb21bd868e1c6641a43bdb59e831c9",
-        "png": "ad05485f03bb0643551bbfa3664928364e1215d3ecbd74cde1139c581844d697"
+        "pdf": "e5c09b286cf4594333b64ff866ea6b0bb01a12fb8bff85a71524a69a3ce63d76",
+        "xlsx": "724b2760563b918b924ab4fb1bcd2d8ca8c2065d5b0a828033a76c5aaf12ab3b",
+        "png": "ead53ccd0190b9f2e919995650923bed378931bfd52cbc4fa8710c16c663d4cb"
       },
       "sha256": {
-        "pdf": "41eeb68a29b3baf9f3fc10ca6f2eb42d0ce64b5ccf613abdef0e39fe71f9d4c1",
-        "xlsx": "d6e656e8acae67dbda2634156b8056445cfd3aea49ef03cf86da4106b52b7db8",
-        "png": "6be5478db1542e1078e53b219a3c35c0e4efad8afbcd90a817f2cd069f97ae55"
+        "pdf": "1ed508b6d7c0fecaa740a4a284b7ece4b73a2d9b438be6460f5b98f5ccd77884",
+        "xlsx": "4cd80d37c46e1f478f30033836047b3f36030633dcea65c52d5b072031490438",
+        "png": "02659560942a7648b8c92f70f6b412e1e1d6cf3908906c40445b0b28b4b405b5"
       }
     },
     "13": {
@@ -20758,14 +20758,14 @@
       "xlsx": "downloads/estados/ficha_13.xlsx",
       "png": "downloads/estados/ficha_13.png",
       "firmas": {
-        "pdf": "dd087d471aae393428978366da64f774993a2daea144ff5f295719c474bf342a",
-        "xlsx": "5a3601c3257daae8c06a33ae19cfad86eb71ff968a80f0d2853a8e8061c4a2b9",
-        "png": "2422dd2577ca11f97b30e8f74b7eb7138237fabcd97db6d59edf67c103d18697"
+        "pdf": "13e69babd82adfc58cdde5595780a6e9627b4e9c0aec80a050f935bc95d6935a",
+        "xlsx": "d2208061ad37b89fbfb964a1eafe29214f6ed9a09d16db84d30a33b433460aba",
+        "png": "0138086fd53fcc84106cae247dcad1d0e76f6b102f2620e5f564edd6a4475746"
       },
       "sha256": {
-        "pdf": "8d6398c13af5742f3c1c26a7713e4dd863db69abf2151d5ca8fb8ad6663d7a43",
-        "xlsx": "1219a1e40a8dcfd625b92a6d80d2c79068da40bd2fab457fa598e5589a8db70e",
-        "png": "629d74236a3f5eb883eddaadfbaa46aad9bebe258558281121aef17ff49f8568"
+        "pdf": "96c33124563d79b1d6e27fcbd9575974bbeed76d4a9446471cca5adf873ad734",
+        "xlsx": "4f3facb7c96123e1744e809434312dd4384a3494f3ce4361d21ebb0ed7710324",
+        "png": "c8955705e06fbe582b5f7985e65d92d26b1434571b929e19a5d0969afd523e62"
       }
     },
     "14": {
@@ -20773,14 +20773,14 @@
       "xlsx": "downloads/estados/ficha_14.xlsx",
       "png": "downloads/estados/ficha_14.png",
       "firmas": {
-        "pdf": "a1dcaf3d81cf624515ed999eaf83a9c5157e5e88a38db8df77a95d3ce59b52d8",
-        "xlsx": "e76414c9fee1cf0e841095feb7ff7ce593cc1054541e269874b1e60ffe955ae5",
-        "png": "5324756a57fcc52f1d1c66e0b22d2c6ff31d4fba4f13234ad6cc17b71aa95f21"
+        "pdf": "417aeba2c1e72c24e28caa3c9930cd428af8aa1f7cade640595c2823e2589104",
+        "xlsx": "e9e88945c999318f65ee3b69f21372618589342ced647c44c74627ef0517a8f7",
+        "png": "1701cf4cbffdb4779edb3ebbdb5c16f50b30391d72fa57f601297d616bb31bc6"
       },
       "sha256": {
-        "pdf": "85a1aee2ba685cda9e1bf5b9264adf42f2ca4902c71ddb5121865b7443004f43",
-        "xlsx": "86b47675e2482ea96c97454fad156f5b2612f0d5fae9a0afdc8b767375c29496",
-        "png": "c1670403855ce01e896d7e83dff48e771637d831dd8f114400b16df5a8d0f1b6"
+        "pdf": "25b94f7bc6533b926a468970e31746cc178122b4c3912c1a52198669d0f7e867",
+        "xlsx": "1e59b3afee9626fb21332efaa71250379416d6e6933e3e5642b1c3e57315abd6",
+        "png": "ad5457861589390de1cbeba5d7539bd53c67c6d620e57c96668b1f53c9bc06c5"
       }
     },
     "15": {
@@ -20788,14 +20788,14 @@
       "xlsx": "downloads/estados/ficha_15.xlsx",
       "png": "downloads/estados/ficha_15.png",
       "firmas": {
-        "pdf": "2e575454311b1b48b74cb2f395192dc302f61383b3c5536fb04ff8fec48b311f",
-        "xlsx": "01e6a01ac904f906acd5dbdac1ffeaa9a319763ed89c49aaa705d8f385d4c69e",
-        "png": "5cc75aa7b5241b5237bfd0cd01ccf4334b9704c57e34fbdf17e5b91dfcbc63cd"
+        "pdf": "08bedf92752a569787d35f6efc25fc84cf7ab93a4059b2a03ce583351ab7641c",
+        "xlsx": "56224f010abe1e285745ac3804f1e34a1d73207412a4281c5cf2b583033fc38f",
+        "png": "78004254fcd5f061acdbedd772e4a282b5eeb9b342dc027bea6c5ea1aa87459f"
       },
       "sha256": {
-        "pdf": "ef408f931388e88290cc2e7987fc927f931f30efcc12bdc5ff8905ae0fe4d66c",
-        "xlsx": "63740df37915d5103e25bc36eea2fcaec86b4d8895154d39ab16c1dcd79039b5",
-        "png": "972afd81ba66803e18edd8e2fc5df66cbb6dc126ecc158ab18803909bb3cdc90"
+        "pdf": "d98e63b91e51c60a644ca91eaaf4f6ae50aa43f8bbb5753f67509320d2f5c53d",
+        "xlsx": "59fce34043af72e95c29c5838c3445cc1583bcbc3edf7cc16c0cb5dfb2a4bff8",
+        "png": "4f64e0b4827228da4133f939b8a6fdf050010c4bdf85d8da5e031c4d960713ef"
       }
     },
     "16": {
@@ -20803,14 +20803,14 @@
       "xlsx": "downloads/estados/ficha_16.xlsx",
       "png": "downloads/estados/ficha_16.png",
       "firmas": {
-        "pdf": "622921a596be0386c21deae9c9fc6baea521b368136c91c8c74fc6b72ad04b6b",
-        "xlsx": "fa5ce215a8f162217eca2870e4fa0d2cb47ba7ee3a7c67942b22f486b906d4b8",
-        "png": "e40886a285d5faacdfb778e0a74a8dbea86d73a460e1dac2c50206f3ee2cd675"
+        "pdf": "58cd8b9863ce8265bd7ef8d278072a6f11b4cc6d2cf1255132cff26223270b40",
+        "xlsx": "63e8e5eb795ead217de01be91d0dba0a432f9fd2be353112f6ed3f7a317b4f5d",
+        "png": "3972a6b853dcc877495c6d65f84f5f64841ac92d9a364bf56a219c8be6bbca00"
       },
       "sha256": {
-        "pdf": "7f4594d0a60770fcd46012b496a712385817b3cece53bcaf7e1e584dfd7c59f4",
-        "xlsx": "32334c007272f5ea6c18cdd4f0a9361aecb4095b3f28ad2bd9778fdca0391584",
-        "png": "e26756f3a69a4bad13a01b2543fced7642be493608aa86dcad9481e7f3567a50"
+        "pdf": "ccd6db2d7f8a937e94302e74c888a6e0c3db73f01c32ad2c0d777a568f676d52",
+        "xlsx": "fe57281d49e5303b08e847f386101bd32de279124ede198de71465c5e4891d22",
+        "png": "a846556cfddfe8d6dcf292e8b7be3293f32231da54c91cab3d10511fd1256ff1"
       }
     },
     "17": {
@@ -20818,14 +20818,14 @@
       "xlsx": "downloads/estados/ficha_17.xlsx",
       "png": "downloads/estados/ficha_17.png",
       "firmas": {
-        "pdf": "551551d08dab707bd0f6e52d87733962e54857a20d66b7b3881959bbcf82ebb0",
-        "xlsx": "3c4a50db32281a3be5042113393e4a034bd05acfebd282039db031dcb4b66b8d",
-        "png": "ecad8e462c7a4eb3dbbb2be18db38cc07591d71cc845de4e3fc7ae802634c2e0"
+        "pdf": "2c6a785f56fff380f646fd93452312036354f39bf43a96337d0bbcc6a1506f75",
+        "xlsx": "d38436b06b20f9d5362fceae83457f2a2e282b474b32c5c4b4a2353950696e3b",
+        "png": "d7c86fb9698ec25c1323804a384fbd9abf18ab57f83fdbeae5527799bf13e179"
       },
       "sha256": {
-        "pdf": "79bb4fba10c7d0b141dce393c6a3ecb3a2c07b5ddb29a22ee60fa785ff3d0cbf",
-        "xlsx": "d8491fa47c86db21983fc3188e14aae50300672c628b1fd02ca16c5102f258a9",
-        "png": "ea057bd7275ef295ff979b6d13a7435500b6dc2c78b559797a6e59bc2642d802"
+        "pdf": "8c0cbac58254483500e86cefdaecbd63a53acdd8932018a7da10f385bb2a33e9",
+        "xlsx": "3fa2fca1664c43441e6f8db2099d0c175d08b3d0fecec45d90d51b7c56442018",
+        "png": "840438dfd3162dc6482bfebc4b7be0e539a67ba371caedf3470f8b1441483503"
       }
     },
     "18": {
@@ -20833,14 +20833,14 @@
       "xlsx": "downloads/estados/ficha_18.xlsx",
       "png": "downloads/estados/ficha_18.png",
       "firmas": {
-        "pdf": "450aa2b1e46ef27585dd90925b88706962bd103753bc710a0d02b44e747d39a2",
-        "xlsx": "704852a5a54edb89cfe039d1a96895281b6ff8bf723ebc710af84dc0b0cece87",
-        "png": "ba55952548313657103630565544018d46c71637bfdf4ce993d7ec8e56ba1e42"
+        "pdf": "129d45e1b3866b637a5872ad7c159ff41011e33278c217f048b5b65d5f3497fc",
+        "xlsx": "c953095b9cc5b50eef160e6c74b74c29a5ad0bc0ebd5ce3b0c253cc0d1113705",
+        "png": "ada453355db044c49156a53693f796dadcc06080645d65c2482560c72c5c8d81"
       },
       "sha256": {
-        "pdf": "fa87b0b82352bf138fa8ae978a35386d36bdc24e275ccc8462f6bb120476d801",
-        "xlsx": "ccb29e81806f90fd973f2895a3d1b8232e8e856637917a2a7a2c95aa421d4f99",
-        "png": "b30a40cc4130409b6702d779541bc48dd6605fe66ce66978065ae9df40516cd0"
+        "pdf": "9d2c2eae5b22e8c56b91dfdd1753281ca6db0cd2aebdaab854e8cbbe28ed31ca",
+        "xlsx": "93c367555bc9e4362b0b8fabc0f831ecfe417b8df9361558de48241d66f82f7a",
+        "png": "836a70707ccb7ddb4b4fda223526abf08a5d0920bff46660b84c2083b003ed21"
       }
     },
     "19": {
@@ -20848,14 +20848,14 @@
       "xlsx": "downloads/estados/ficha_19.xlsx",
       "png": "downloads/estados/ficha_19.png",
       "firmas": {
-        "pdf": "344b3bf9d3dfe47126b4148f1acff086d8b1562764ab7e31b6bb52cc7604638f",
-        "xlsx": "a462ba60c9b02cb2907ff5beb1f7cd1c0c18dacc397b8e2e1aeb8e9e9eb58d4d",
-        "png": "5c112cd975c0e7a7bb64897498160cfa7cc69e47b102ec30f0392fe607c2f163"
+        "pdf": "27e14f36d22235159919a67896d8b30a3b36809da36f2bc7de96abc836755d59",
+        "xlsx": "7d76ca8df514e483547ddf400ca008c7ef02fa35c2e80b58c9376ce5b737a86f",
+        "png": "aecb5b1521107aed3b69411bc2c7909a38a035ed984ebf5f4c8ddb1462d0f3f4"
       },
       "sha256": {
-        "pdf": "5d301837eb8ab24a92a8ce6c057715850ad65cd968750c20ecb570daa071ab47",
-        "xlsx": "d62510586672765e328ae17594e1b9524ce208717ca79436a8bf56dea6bbd8c5",
-        "png": "69501baf195f43227f8cd6fcc040ed4eecafae0f694bd9db2adfea28ab4e78bd"
+        "pdf": "aa7ed012fa8e2887a3a2041cdce3d76532ea5b51259eb64a1e2b282f6624bde1",
+        "xlsx": "695b9cf0c6371b25040a643c60518ad3f88b39a632672c0653e550abbf0950a0",
+        "png": "6fb5b1f6ff44906b2c9d0337d4640bf0ed5bfb250a9e28b00af214dea5427492"
       }
     },
     "20": {
@@ -20863,14 +20863,14 @@
       "xlsx": "downloads/estados/ficha_20.xlsx",
       "png": "downloads/estados/ficha_20.png",
       "firmas": {
-        "pdf": "3d28ebb7cf06f2419aeda4e1d8b7f3dc8f57d1bcb64991e1edfb7b02ebcd19bc",
-        "xlsx": "195be6a7fee7ee75ff66b8156e9a8a38d991a88508971efef45fb74b425eff33",
-        "png": "ef3e47954f9c9352f2297824c92cc34a4093e1d750af2a7a6b612ad2c6764e26"
+        "pdf": "e94ae7e450dcb829dc9b25c9e4a22cae97508aa524a7df297068d037211fa418",
+        "xlsx": "8c9e232a19aa9b1e09c1458aceddf72c06cbed7ad71a231feb304b50e7e48958",
+        "png": "88b9fa6626c015353dae5e448c800207ec7194b38adba286910695820ddf4ae8"
       },
       "sha256": {
-        "pdf": "743d43dff5b8f541421d2f0e872399fa3a1888b10cd30519ee32d935d2eb5a27",
-        "xlsx": "5e5c06b13d57da34a78fb15ae007a4f96d78656e1e6ec6006cf5b94c66e49889",
-        "png": "e2ea2239476f398a06e7ececaeb91db439f37565be3b2fd3855723d8a5ead1b1"
+        "pdf": "8d1eb9232557da2ea48e8a48a4d20f8cd4918b337fbddefe0cebacc0f962d006",
+        "xlsx": "f36a062ab479192d6da0ecb53f91b2391bc57ea7cdb0b9f975134fe1a04fdf2d",
+        "png": "2fd175b1ee51b78313a5dd70d3c16a4c2869729cef2883ce0ee2464d549352b5"
       }
     },
     "21": {
@@ -20878,14 +20878,14 @@
       "xlsx": "downloads/estados/ficha_21.xlsx",
       "png": "downloads/estados/ficha_21.png",
       "firmas": {
-        "pdf": "56acdf3e5a461aa567209ced52a629d60e688959b0a113e3e237e16928757613",
-        "xlsx": "f4b0f6029db4e2bb29e8f00bd6dfcca3657021b65ea59f6189e5e69a66dd06ab",
-        "png": "5af856fdd299de5ffa0885e2001fdf247724589385d05665ab5534d8800ba260"
+        "pdf": "1a638b71eb9b7a1aa46e788c6f5c5248428167cdca6362b18b844887faf7cf13",
+        "xlsx": "7620fdf83b8dc67486ba8fa056176f5295f92c525f09cc7885a4e1eecca1e295",
+        "png": "10a7d794c0144c1f0b85642ab47a24b4a07817c2449aca3659541db4b91fa640"
       },
       "sha256": {
-        "pdf": "4a0f01b7aacf289ce0ed0cede155aeaca9063aa39edd2fe3fecb11004a188920",
-        "xlsx": "78bb909d80ea8c86ddc0e18ddcb93e097bd403e8a745015f4c8ab0edf5b79985",
-        "png": "3bc388f8406973e8f8fb84758a2af9c0991dbe9802594ad0105bee275531514b"
+        "pdf": "cfe3ebca4eeb33da6e1f6e1694ebcf760c7d083c21b8299e2133250a9acce748",
+        "xlsx": "a86f2e80105a8a5db94c60968a1ff7ff974d6282442d1505e4fcc907f7efedaf",
+        "png": "4b66a165835f247d466053fd76707fae530ae6f5b2fef7f899c558f6c4e39e67"
       }
     },
     "22": {
@@ -20893,14 +20893,14 @@
       "xlsx": "downloads/estados/ficha_22.xlsx",
       "png": "downloads/estados/ficha_22.png",
       "firmas": {
-        "pdf": "dabcc2c91afec49732e0887f61dc728d52bd25c3ac04e9cbf65c3a25a297facd",
-        "xlsx": "90467df37264e52d3a42a6d8adf9fafd939ffc6096e4e755eb855cb6b0cd03b1",
-        "png": "72ef3a49d435fac4e69e076ce3b7c0074bab5408b6d37cd9dae3e86155a2badc"
+        "pdf": "8e8f0d6b7c0e137ae245f9f7966f1e8c04b0656b6d41b707cda4c80faa22eefc",
+        "xlsx": "bb316abd333b9adca54a303b9042368798dd228aa142a7e0c0cd8b728edb933a",
+        "png": "ebe22492e2ac51f4d8e2c192325c374246881ca1a899ba16601084d19686deef"
       },
       "sha256": {
-        "pdf": "01791d6dd441d11e7deaf96d836c758c0186aad67d7f98467e3d8d5ceab6b6bd",
-        "xlsx": "7121f8d1d9f5b8f0df46bceb7528495b17f4b57d25ee8734b5e37856c556b088",
-        "png": "f0690de4cf4c02c24823d2f1f80ff1efdd14c85008ac593b415d7b8214cb55d2"
+        "pdf": "f23c36ae64ce48e332a5d227933de575c3d4740b71fc39418b4f42b27b392f03",
+        "xlsx": "1ae4d5eb06e9f9c53934fb31e5baa32bbcdf82904894e71ea0ba2254891a193a",
+        "png": "ea6bb5cc6a01715291d02ed7a5114be52c344c59ae5a4d67c4c1d1b616f10fa9"
       }
     },
     "23": {
@@ -20908,14 +20908,14 @@
       "xlsx": "downloads/estados/ficha_23.xlsx",
       "png": "downloads/estados/ficha_23.png",
       "firmas": {
-        "pdf": "d3529d23c00581a6b7104abb97997a3e5b8242ff5c2f3a20b6b21e6030c8f2e2",
-        "xlsx": "9fccdc91e1f9be9bf8469fb0f2d42361eae602ba8cef0f6616860414f8c5f6d3",
-        "png": "67f3bad3e2b3cb541c657ee81061bdb6c73f5013c6bccc0c76fa674690fc06ed"
+        "pdf": "72e3ab3d83ac2a483db5a4f3827433c6a2fb2542032792d9bfef11efe8339cdf",
+        "xlsx": "a50615abb86c1c1230f2ab1c0e0fb09bd05aac948c78f40f8a1eeebc2eb2a9fd",
+        "png": "7a3e019f15160a1a95426a4301c71cae8f2885e36c351d4fde1d35fb8c491eea"
       },
       "sha256": {
-        "pdf": "efa1bdeaa7c838ec02dab77a67f1d19d92d5755a54dd18950fb791bc53a09b34",
-        "xlsx": "2f8b326db0782b8059b4b933727f0aba9b9f6be1a8715196c8f952d35de7f464",
-        "png": "0a836a4defdeef980dda11a2f80392a5edec069d4f6bd453b9725be693cd2f6b"
+        "pdf": "b6115284fe37d5258ddfe6ee608e3ca92bd3c801e9f9587ec05c8772305f718d",
+        "xlsx": "b51c71e2cfc5cd83907708f3e3b94f9087bc479eb5f5f5385812c5c30e40e2bd",
+        "png": "eb1a220545e46479790ba37fee8d13eea7c1c3c9409f6f90863701b263167d51"
       }
     },
     "24": {
@@ -20923,14 +20923,14 @@
       "xlsx": "downloads/estados/ficha_24.xlsx",
       "png": "downloads/estados/ficha_24.png",
       "firmas": {
-        "pdf": "da76aa6f8a3c8172989c25e0a390e7c160b888f04e465c780b9084721f6fb729",
-        "xlsx": "26456a5806d07ac91be7a2db28d661bf1d3c3174ad6776a278ccb8436844121b",
-        "png": "6e7e872ddbc2be3888d9237ef10ee520e14cbf8004cceb6d46df7ffa2e70c117"
+        "pdf": "be080d0dfebcb94f03eb9cc1b59f0f4c163f55238752c833f7b8e43359dbc27b",
+        "xlsx": "e30e56d52ee6d95a07fa2147e670b236f490d91aa05a25e811cf7107d385eec7",
+        "png": "d0e1b91fedb1efe2c6a279447ca03e170f35d2620ac2939819768cedd9dbcc03"
       },
       "sha256": {
-        "pdf": "8ebcf56e4ad696036cfbc97567a86bf7b3ef2ded10a8281ed2a3de0fa0e917bd",
-        "xlsx": "90c0ee5295fd9983011c3f3a26a94987e24acb90df8513541570d7d4ee14a54b",
-        "png": "1c55670ebcd41ed46754213a43cc6cf3e34fadc08dcf21cd7cfee935cd20fd27"
+        "pdf": "1d11f32bb8c70b125b3ce59798407e786ed22f3f5860ad3b9340ced1071f3e7c",
+        "xlsx": "7e550fa87ddbff547dd1c5d4e01bed36f415a94a159fd485e945282b82ae96f0",
+        "png": "8021a20e6c8e686f8c0e924cedbb65522b36ba8a3c579a501635ca97dd281d7b"
       }
     },
     "25": {
@@ -20938,14 +20938,14 @@
       "xlsx": "downloads/estados/ficha_25.xlsx",
       "png": "downloads/estados/ficha_25.png",
       "firmas": {
-        "pdf": "9e47d6e1bc967115f480cb6546cf1186e50335776e6b61593f50f01d76c09b21",
-        "xlsx": "78ffff741de4ae46e2d21cf67450277f2293ffc484ca8ecc67dea90a2ae0d145",
-        "png": "69bb72eafe8cfc20aa65db05bf980d9de361931d3b6ef2f7ff9f877cbfd7e345"
+        "pdf": "f4390ddfb2fba1cce3a383afa35be2ea928cfee34d04efe955136acbfb986ee3",
+        "xlsx": "018d42b5635d4db1b61a4c753f0f69cc4780f964fb1bc9960e8261b9bc87fb8a",
+        "png": "cbd81a5c48f5b517cf2e9a202fa546a43c3954702fd2cc3585912bb150740eb2"
       },
       "sha256": {
-        "pdf": "6e81886e8c879ee87b6ab7e47c796f747151ede64facd1e0e7140319184c2f9c",
-        "xlsx": "74ceb27f7c725ea515ad9faa170edfae7c67b787c12daa943f3404fc53dcc271",
-        "png": "d45a09e457f63190ca392b809e77e7c0c3de736c9c23e468ca427ec8e277fd66"
+        "pdf": "f0e21680af476036484546d2cb57688f22242176a37712c3e5cd95568e6c13d3",
+        "xlsx": "532100d42bd7433a36999beeb9d761ccb6882c35f88dddaaa371747ff12be8e6",
+        "png": "b64ed122cd2dea7f8de0ea9f9345d42ef2350f6624b63b2b7ac8ae3ba0b099d8"
       }
     },
     "26": {
@@ -20953,14 +20953,14 @@
       "xlsx": "downloads/estados/ficha_26.xlsx",
       "png": "downloads/estados/ficha_26.png",
       "firmas": {
-        "pdf": "901d3a23d5d9e0b1297799df119079d3a08abdc5b3f235a3a021651db9164cf4",
-        "xlsx": "2ac7e2bfb7115a7c4c4785d8bb8aad7badfd8a8c1658dabcb5e205633a42a729",
-        "png": "64ffa3d0340813fb958e205f5bdf3a23ca192c5ea9cb2b8c92054e08547c2126"
+        "pdf": "e63c14c84579a2f7650931939bfba17faa6d78a2db0597fa02f5a3ea32485ba9",
+        "xlsx": "a669d23604a16db05f26c9dec80e2bd9dad31786023c5bbb77afec88615891f3",
+        "png": "d3bdd8aa4201012ce7419330dfa5db17f281b4863126cc185ceda50fab6d72a9"
       },
       "sha256": {
-        "pdf": "3fb91dbf9b8a57693a6dfa249f4e844b7590fb07c2675300eed154c4270c14a5",
-        "xlsx": "928ee9506c16e00c583230a19c8fc963e9497edc6488c98cd03853c7b2c3f864",
-        "png": "965cb53979ff58bd1f5bd4c279f53725b5ffed38b009a1e94701a67ddf6161fc"
+        "pdf": "0e30d7904b3ae0d371caab900f11752ca6420a59ead9260830cec59fc7e61b0d",
+        "xlsx": "f23a9a828259139be6f66987f56842f58398696053f8503cc504707287d09d7b",
+        "png": "0157eda66f5594e8d3debee8bbdf66d4ef94f8c26100e579ea16ebef0445da13"
       }
     },
     "27": {
@@ -20968,14 +20968,14 @@
       "xlsx": "downloads/estados/ficha_27.xlsx",
       "png": "downloads/estados/ficha_27.png",
       "firmas": {
-        "pdf": "c0c5c2acd5b36696578467aec6ad5a043a0f7b974e6e6ed5cf3cbe87020998ce",
-        "xlsx": "667af13f3fcdcf141de9832b6693a72d537248fe52f337ec1cecf108b60fd2c2",
-        "png": "1434ae3bea87db8248a5e9959be3679c444dc9bf30fba6a51b4f85be63e6e822"
+        "pdf": "fe652935baa8f4250ae91404ae5f9bb15f4f8c4e5ea50714c98e64846176a198",
+        "xlsx": "f31434d600ca286f630985d51f3a9ac2e670e80530fcf9d815bc6787144fb3d1",
+        "png": "b75ce83e63027f87767938c13f0c22af2ae934bfa09a1791b1d89f7bb0d33e9b"
       },
       "sha256": {
-        "pdf": "0fb8f8398cad8a5fa73387173ee3b75399e10287ba6fb1140db972b90c61ef75",
-        "xlsx": "55c4d7420be71e8992e1e2a1e8775473f78763743d095ef1cbbe9e86d6902f06",
-        "png": "553bd15adb73a258963102979a966694b38300aab435f57d99308150285a15e1"
+        "pdf": "b5cdb9b3b7b650844e278bdc4175509de9b627cc786fb482346e893730746e1b",
+        "xlsx": "dfa03051697589c829906c77b6eb8878b2494e75eef44567ac37c68da6fe5498",
+        "png": "44ff0e3fe84cbacbbfd7d58103aa163c96d3e9c0321a6c0bed88fe995c8547ca"
       }
     },
     "28": {
@@ -20983,14 +20983,14 @@
       "xlsx": "downloads/estados/ficha_28.xlsx",
       "png": "downloads/estados/ficha_28.png",
       "firmas": {
-        "pdf": "37f3671a8c100d869b67322e512db7ff0de3878cd4788bcb92652f14c07fc62e",
-        "xlsx": "f26b1b18634b4a455322e9bd38fb745ee31738a4e273319fa06c3f03ae5ce6f3",
-        "png": "ceebf6081b8e97f33d2b61d68abe093d8e498fbb4e9ba6fcbdfad9c5227dc927"
+        "pdf": "4a45fcf03c8785e0a460c355383c12aeab25f0a7adf49f5bf8c50ba4882e61fb",
+        "xlsx": "911ffe2958972087ce1744be44af5a4f2cd7dabb50087ab72035a8f3b9871fdd",
+        "png": "11a3bd7cb6f782a537efbc991e8862e0cbe1ea01c41b7081049b397925532389"
       },
       "sha256": {
-        "pdf": "abf1449463d811c8498b5c2a8375c971553f15d0829b4bfc38528bcd24ab092b",
-        "xlsx": "f52fceda172277d1cc416c93211ab8c581944931835fcaf8510fc5a1bad30d01",
-        "png": "25d3a81fe8218e0b6ab0dcc544fb3be67434b2d2283081b9e3951b3b0f2c720f"
+        "pdf": "78756f193560b1cfb71b7b2814b8d39d60f87160e8b90a68ef37091af52421b5",
+        "xlsx": "f16f3f78baef4fcc3650b2a8c113bc62b87cf4804de687b25bdc9955f2979e79",
+        "png": "8be75e9ff05300b9b851eecf5f0ef61aa928f766249fd839ecb50c509dbab9ed"
       }
     },
     "29": {
@@ -20998,14 +20998,14 @@
       "xlsx": "downloads/estados/ficha_29.xlsx",
       "png": "downloads/estados/ficha_29.png",
       "firmas": {
-        "pdf": "5d653fd086e74a18ed312f954084dd20a70a991aed4f000dc7730225a8b8444a",
-        "xlsx": "30235299087bbfdde2e82e380c64b49159118c8522d2bcfa539ebc066d031486",
-        "png": "8b12f98cae95102e70f37ceb4edef1bb78c6ff3cccf6646ba5b5f0a45dc120b4"
+        "pdf": "698ec110aea5e55a37d21dfbb1e43194973b0eb4439f03d12c2c3be6c5d7c81e",
+        "xlsx": "480b4aef7f5f982b39607dba2078b132f110c1974293c66e87318abe99a59b79",
+        "png": "02e9d56375dfd6ea0f0052ac8dd05f9fad99cb1e757ac00ee358398a7f710de6"
       },
       "sha256": {
-        "pdf": "6d33a99055bc891f48226da4c0a5c282ce19aade17f12455a0fd86171cfc76eb",
-        "xlsx": "4b61551c5b075c53e0dec264b5f4cfdc2ed5a11224484d35b11f85273b884279",
-        "png": "c4c6bc7247ca36f041545a49ca65d69aca34b762095b5c090aea4fc0c9d3ecad"
+        "pdf": "c79127945826de4f16930317671af3a9bb146d6fe5c8e2563257dd6a07e97525",
+        "xlsx": "de19ad9a5f87863aacea37f17c2876fcd1dda8e955343a5014d9a090cf858824",
+        "png": "3d18c59f3be084f4f67898ff97c40156f75d9531561d34e4f2bd0f5f32df2527"
       }
     },
     "30": {
@@ -21013,14 +21013,14 @@
       "xlsx": "downloads/estados/ficha_30.xlsx",
       "png": "downloads/estados/ficha_30.png",
       "firmas": {
-        "pdf": "281ef80f188636a2969b3d8541bfdefae8f033fb3460f5c8b0ef5d709b18bd71",
-        "xlsx": "541bc57a08dd6e6d1e73e15f927503cd28aa2a102c6a283945358fb6a5e2f5c3",
-        "png": "b5f25928093490f0cdf757586a272fd452fa0aaad7f44b2b8a4b0d016a576d63"
+        "pdf": "77c5039943dccda40f2daade32c69baf7cd8ec56920bff3055c0875e1581a923",
+        "xlsx": "e5797d63f9b066a520ce8f87db96b333108df536e2423677c2c943bd1c1f6e2a",
+        "png": "fa8e5ad78d60f5cce2b9b7a761cab2ca52c6178c500b895c706a06947d7ed148"
       },
       "sha256": {
-        "pdf": "7c4a0aa059d919a58e7982a52365bff4564013d954846a9947e22139229634ce",
-        "xlsx": "5adf4706d28e6676c925fc793aa7b664c596908491a1ab42c83c0e77e53fbc25",
-        "png": "b6c3f2daaa2c93b3879e903e115f0ea584addc4d7c4ebb77b80b992acb10e455"
+        "pdf": "197b40aadce4162ed98f6b31151050db29a6acc7778534fbe7bc4a1694f2fc6f",
+        "xlsx": "3a66d593d12ab57e986b7ff7b46d732f2f3546eda7f1260b2a48d9680d0db399",
+        "png": "5c7267337a73e421561c5f5b509619818ff67abe84ccbdd618ea4077d5a02451"
       }
     },
     "31": {
@@ -21028,14 +21028,14 @@
       "xlsx": "downloads/estados/ficha_31.xlsx",
       "png": "downloads/estados/ficha_31.png",
       "firmas": {
-        "pdf": "729a3313bd18fdf0dc8009dd942bf721fa6b3a8ef851a49e5fc2e641eaf7060d",
-        "xlsx": "758c80bb1fd71b95ecbda9a3e096d699bab7b070d9fc40fa0830ac57ba5f9308",
-        "png": "b6e3e37d5a727cbfe04b70ca8309e0242bd85724fda342ae474abf49d83eed4f"
+        "pdf": "e2cff8c431f7dcbd686ec6db1bd91a5627ef8b61dab9f731b1c5f23e8700d52f",
+        "xlsx": "c3527f8d0f247f306e0869e7eb67d6ea0c1ae50fc877bbcabc24bc6ae1e91952",
+        "png": "4f0c8bb12742448b5633ccb04175888991329ead3564b91c0130c09fdb2a62b5"
       },
       "sha256": {
-        "pdf": "92b40ecf69c7ab874bcee18606a61cc57c7530d85b14ae139feaebc6b987d3ef",
-        "xlsx": "70009b1510cc37e6de27157f13b1b697d4ed753bc99fed683983253d946fcf5d",
-        "png": "d9a70e080b5a5c9afffd9fff465da3fbd36e0b36181a16ee3075a06945ca09e2"
+        "pdf": "52262a2ec53251f5213e7715318fe3c22692633412a8cdd4d378ac7cd822c105",
+        "xlsx": "50d715c69fd843ad806b002d3400788b00d3faa1a2b5672c70ea9578362aa3d9",
+        "png": "404a66bfab63bcff070441be91f6d4c033e98e9a77ece05ac51c49a6165fd924"
       }
     },
     "32": {
@@ -21043,14 +21043,14 @@
       "xlsx": "downloads/estados/ficha_32.xlsx",
       "png": "downloads/estados/ficha_32.png",
       "firmas": {
-        "pdf": "079df1f818d43849ea12386843c767bf8c15b7d34c17c0c89227747f119bd40c",
-        "xlsx": "08f4f0b6e5c25b682ad71c0da6e1d1ce94c8b9d6bad4658ccc13ba72932a0bcf",
-        "png": "586893f2ec5d8995b5250c1d1472b2c91adbf7f05a67cd07dca0e583b0c20d34"
+        "pdf": "1fbfcdf831d5a61474e1316fc5c2f0eb0d2b5788187b53b5e2b23bc4ef7d6c0b",
+        "xlsx": "9ca17a6f25dac5c788535fcf5664777572218fcd8f5410b8be0a383be7e53200",
+        "png": "dcfd4f3c32269f932284dfe3cfe1ddad981d10dad1655af9ef1c8896675c5b28"
       },
       "sha256": {
-        "pdf": "a8eb0a0752d2606ac2a51eb96f594df94cf5cd4b838d85d3b405bc33fb54e791",
-        "xlsx": "5fdbf5ac0676b4a5378ec1af3718fede30f934ff9aab1ae250a759de9b431b6c",
-        "png": "5dd7a2051762f969bd7834e2aa0b86c440e7c834a377ca223e5ae399d9adb7ac"
+        "pdf": "ca01806d5359f56e1ed4c49c73b4f8140f9c4bb00da23ce5591d4e865df9d2c0",
+        "xlsx": "ff30687d8b8f86f15e3c51eb99182ba3e8752b6aed1831161f00ac6bd5d09758",
+        "png": "6ad937e507c54e5aaa23a6492e96c8d235c6ba62933d93c2b23f02c64187b9fe"
       }
     }
   }

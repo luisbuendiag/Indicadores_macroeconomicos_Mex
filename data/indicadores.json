@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-11T16:12:00+00:00",
+    "generated_at": "2026-12-12T00:09:28+00:00",
     "base_year": 2018,
     "default_window": "since_2018",
     "windows": [
@@ -10,7 +10,7 @@
       "max"
     ],
     "note": "Datos inicializados desde el dashboard legado; el pipeline los actualiza.",
-    "last_update_ct": "2026-12-11T10:12:00-06:00",
+    "last_update_ct": "2026-12-11T18:09:28-06:00",
     "periodo_referencia_reciente": {
       "period": "Nov 26",
       "period_long": "Nov 26"
@@ -558,8 +558,8 @@
         }
       ],
       "last_observation": "3T-26 P",
-      "last_updated": "2026-12-11",
-      "last_checked": "2026-12-11",
+      "last_updated": "2026-12-12",
+      "last_checked": "2026-12-12",
       "source_origin": "api",
       "requiere_token": "INEGI",
       "serie_confirmada": true,
@@ -568,7 +568,7 @@
       "origen_dato": "api",
       "fecha_publicacion": "30 de octubre de 2026",
       "periodo_referencia": "3T-26 P",
-      "fecha_consulta": "2026-12-11",
+      "fecha_consulta": "2026-12-12",
       "periodo_referencia_oficial": "Tercer trimestre de 2026",
       "fecha_publicacion_oficial": "30 de octubre de 2026",
       "proxima_publicacion": {
@@ -11187,8 +11187,8 @@
         }
       ],
       "last_observation": "Sep 26",
-      "last_updated": "2026-12-11",
-      "last_checked": "2026-12-11",
+      "last_updated": "2026-12-12",
+      "last_checked": "2026-12-12",
       "source_origin": "api",
       "requiere_token": "INEGI",
       "serie_confirmada": true,
@@ -11197,7 +11197,7 @@
       "origen_dato": "api",
       "fecha_publicacion": "23 de noviembre de 2026",
       "periodo_referencia": "Sep 26",
-      "fecha_consulta": "2026-12-11",
+      "fecha_consulta": "2026-12-12",
       "metrics": {
         "kpi": {
           "assessment": "adverso",
@@ -21937,8 +21937,8 @@
         }
       ],
       "last_observation": "Oct 26",
-      "last_updated": "2026-12-11",
-      "last_checked": "2026-12-11",
+      "last_updated": "2026-12-12",
+      "last_checked": "2026-12-12",
       "source_origin": "api",
       "data_quality": [],
       "requiere_token": "INEGI",
@@ -21948,7 +21948,7 @@
       "origen_dato": "api",
       "fecha_publicacion": "11 de diciembre de 2026",
       "periodo_referencia": "Oct 26",
-      "fecha_consulta": "2026-12-11",
+      "fecha_consulta": "2026-12-12",
       "metrics": {
         "kpi": {
           "assessment": "favorable",
@@ -26333,8 +26333,8 @@
         }
       ],
       "last_observation": "Sep 26",
-      "last_updated": "2026-12-11",
-      "last_checked": "2026-12-11",
+      "last_updated": "2026-12-12",
+      "last_checked": "2026-12-12",
       "source_origin": "api",
       "data_quality": [],
       "requiere_token": "INEGI",
@@ -26344,7 +26344,7 @@
       "origen_dato": "api",
       "fecha_publicacion": "4 de diciembre de 2026",
       "periodo_referencia": "Sep 26",
-      "fecha_consulta": "2026-12-11",
+      "fecha_consulta": "2026-12-12",
       "metrics": {
         "kpi": {
           "assessment": "favorable",
@@ -27747,8 +27747,8 @@
         }
       ],
       "last_observation": "3T-26",
-      "last_updated": "2026-12-11",
-      "last_checked": "2026-12-11",
+      "last_updated": "2026-12-12",
+      "last_checked": "2026-12-12",
       "source_origin": "api",
       "requiere_token": null,
       "serie_confirmada": false,
@@ -27757,7 +27757,7 @@
       "origen_dato": "respaldo",
       "fecha_publicacion": "24 de noviembre de 2026",
       "periodo_referencia": "3T-26",
-      "fecha_consulta": "2026-12-11",
+      "fecha_consulta": "2026-12-12",
       "metrics": {
         "acumulado": {
           "periodo": "Ene-Sep 26",
@@ -29771,8 +29771,8 @@
         }
       ],
       "last_observation": "Oct 26",
-      "last_updated": "2026-12-11",
-      "last_checked": "2026-12-11",
+      "last_updated": "2026-12-12",
+      "last_checked": "2026-12-12",
       "source_origin": "api",
       "requiere_token": "INEGI",
       "serie_confirmada": true,
@@ -29781,7 +29781,7 @@
       "origen_dato": "api",
       "fecha_publicacion": "26 de noviembre de 2026",
       "periodo_referencia": "Oct 26",
-      "fecha_consulta": "2026-12-11",
+      "fecha_consulta": "2026-12-12",
       "metrics": {
         "kpi": {
           "ultimoP": "Oct 26",
@@ -32767,8 +32767,8 @@
         }
       ],
       "last_observation": "Nov 26",
-      "last_updated": "2026-12-11",
-      "last_checked": "2026-12-11",
+      "last_updated": "2026-12-12",
+      "last_checked": "2026-12-12",
       "source_origin": "api",
       "requiere_token": "INEGI",
       "serie_confirmada": true,
@@ -32777,7 +32777,7 @@
       "origen_dato": "api",
       "fecha_publicacion": "9 de diciembre de 2026",
       "periodo_referencia": "Nov 26",
-      "fecha_consulta": "2026-12-11",
+      "fecha_consulta": "2026-12-12",
       "metrics": {
         "kpi": {
           "assessment": "neutral",
@@ -51538,8 +51538,8 @@
         }
       ],
       "last_observation": "Sep 26",
-      "last_updated": "2026-12-11",
-      "last_checked": "2026-12-11",
+      "last_updated": "2026-12-12",
+      "last_checked": "2026-12-12",
       "requiere_token": null,
       "serie_confirmada": true,
       "clasificacion": "principal",
@@ -51547,7 +51547,7 @@
       "origen_dato": "api",
       "fecha_publicacion": "4 de diciembre de 2026",
       "periodo_referencia": "Sep 26",
-      "fecha_consulta": "2026-12-11",
+      "fecha_consulta": "2026-12-12",
       "source_origin": "api",
       "metrics": {
         "kpi": {
@@ -53906,8 +53906,8 @@
         }
       ],
       "last_observation": "Oct 26",
-      "last_updated": "2026-12-11",
-      "last_checked": "2026-12-11",
+      "last_updated": "2026-12-12",
+      "last_checked": "2026-12-12",
       "requiere_token": null,
       "serie_confirmada": true,
       "clasificacion": "principal",
@@ -53915,7 +53915,7 @@
       "origen_dato": "api",
       "fecha_publicacion": "19 de noviembre de 2026",
       "periodo_referencia": "Oct 26",
-      "fecha_consulta": "2026-12-11",
+      "fecha_consulta": "2026-12-12",
       "source_origin": "api",
       "metrics": {
         "kpi": {
@@ -59845,8 +59845,8 @@
         }
       ],
       "last_observation": "Sep 26",
-      "last_updated": "2026-12-11",
-      "last_checked": "2026-12-11",
+      "last_updated": "2026-12-12",
+      "last_checked": "2026-12-12",
       "requiere_token": "INEGI",
       "serie_confirmada": true,
       "clasificacion": "principal",
@@ -59854,7 +59854,7 @@
       "origen_dato": "api",
       "fecha_publicacion": "17 de noviembre de 2026",
       "periodo_referencia": "Sep 26",
-      "fecha_consulta": "2026-12-11",
+      "fecha_consulta": "2026-12-12",
       "source_origin": "api",
       "metrics": {
         "kpi": {
@@ -113691,36 +113691,42 @@
           "values": [
             19.8703
           ]
+        },
+        {
+          "period": "2026-12-11",
+          "values": [
+            19.9222
+          ]
         }
       ],
-      "last_observation": "2026-12-10",
-      "last_updated": "2026-12-11",
-      "last_checked": "2026-12-11",
+      "last_observation": "2026-12-11",
+      "last_updated": "2026-12-12",
+      "last_checked": "2026-12-12",
       "requiere_token": "BANXICO",
       "serie_confirmada": true,
       "clasificacion": "complementario",
       "estado": "ACTUALIZADO",
       "origen_dato": "api",
       "fecha_publicacion": null,
-      "periodo_referencia": "2026-12-10",
-      "fecha_consulta": "2026-12-11",
+      "periodo_referencia": "2026-12-11",
+      "fecha_consulta": "2026-12-12",
       "source_origin": "api",
       "metrics": {
         "kpi": {
-          "ultimoP": "10 Dic 26",
-          "ultimoRaw": 19.8703,
-          "ultimoFmt": "$19.87",
-          "varText": "+0.56%",
-          "varMag": 0.005633,
+          "ultimoP": "11 Dic 26",
+          "ultimoRaw": 19.9222,
+          "ultimoFmt": "$19.92",
+          "varText": "+0.26%",
+          "varMag": 0.002612,
           "varLabel": "Cambio diario",
           "pos": true,
           "varColor": "#1e5b4f",
-          "monthlyText": "+0.73%",
+          "monthlyText": "+0.99%",
           "monthlyLabel": "Cambio mensual",
-          "yoyText": "+9.13%",
+          "yoyText": "+10.35%",
           "yoyLabel": "Cambio anual",
-          "yoyRaw": 0.091265,
-          "yoyMag": 0.091265,
+          "yoyRaw": 0.10346,
+          "yoyMag": 0.10346,
           "yoyPos": true,
           "yoyColor": "#1e5b4f",
           "range12mText": "$16.87 — $19.92",
@@ -113731,7 +113737,7 @@
           "minP": "4 Mar 92",
           "maxFmt": "$25.12",
           "minFmt": "$3.06",
-          "lastI": 8816,
+          "lastI": 8817,
           "series": [
             3.0735,
             3.0712,
@@ -122549,7 +122555,8 @@
             19.8195,
             19.9158,
             19.759,
-            19.8703
+            19.8703,
+            19.9222
           ],
           "periods": [
             "1991-11-12",
@@ -131368,29 +131375,30 @@
             "2026-12-07",
             "2026-12-08",
             "2026-12-09",
-            "2026-12-10"
+            "2026-12-10",
+            "2026-12-11"
           ],
           "assessment": "neutral",
           "dir": "up",
           "semaforo": "estable"
         },
         "yoy": {
-          "mag": 0.091265,
+          "mag": 0.10346,
           "pos": true,
-          "text": "+9.13%",
+          "text": "+10.35%",
           "label": "Cambio anual"
         },
         "resumen": [
-          "En 10 de diciembre de 2026, el tipo de cambio FIX se ubicó en $19.87 (pesos por dólar).",
-          "El cambio diario fue de +0.56% respecto al día hábil previo.",
-          "Respecto al último día hábil del mes previo, el FIX registró un cambio mensual de +0.73%.",
-          "A tasa anual, el FIX varió +9.13%; en los últimos 12 meses osciló entre $16.87 — $19.92."
+          "En 11 de diciembre de 2026, el tipo de cambio FIX se ubicó en $19.92 (pesos por dólar).",
+          "El cambio diario fue de +0.26% respecto al día hábil previo.",
+          "Respecto al último día hábil del mes previo, el FIX registró un cambio mensual de +0.99%.",
+          "A tasa anual, el FIX varió +10.35%; en los últimos 12 meses osciló entre $16.87 — $19.92."
         ]
       },
       "periodo_referencia_oficial": "Dic 26",
       "fecha_publicacion_oficial": null,
       "proxima_publicacion": null,
-      "motivo_frescura": "El periodo cargado (2026-12-10) coincide con el último periodo esperado (Dic 26).",
+      "motivo_frescura": "El periodo cargado (2026-12-11) coincide con el último periodo esperado (Dic 26).",
       "url_boletin_oficial": "https://www.banxico.org.mx/tipcamb/tipCamMIAction.do",
       "xlsx_disponible": true,
       "url_excel_individual": "downloads/indicadores/TIPOCAMBIO/TIPOCAMBIO_datos.xlsx",
@@ -131399,7 +131407,7 @@
       "nota_causa": null,
       "url_nota_individual": "downloads/indicadores/TIPOCAMBIO/nota/TIPOCAMBIO_nota.docx",
       "frecuencia_original": "Diaria",
-      "fecha_ultima_observacion": "2026-12-10",
+      "fecha_ultima_observacion": "2026-12-11",
       "url_fuente_oficial": "https://www.banxico.org.mx/tipcamb/tipCamMIAction.do",
       "fecha_ultima_publicacion": null,
       "regla_publicacion": null,
@@ -133965,7 +133973,7 @@
         {
           "period": "Dic 26",
           "values": [
-            19.8703
+            19.9222
           ]
         }
       ],
@@ -133974,7 +133982,7 @@
         "format": "docx",
         "automatic": false,
         "generated_from": "snapshot_oficial",
-        "periodo": "2026-12-10",
+        "periodo": "2026-12-11",
         "path": "downloads/indicadores/TIPOCAMBIO/nota/TIPOCAMBIO_nota.docx",
         "status": "vigente"
       }
@@ -174826,19 +174834,25 @@
           "values": [
             6.25
           ]
+        },
+        {
+          "period": "2026-12-12",
+          "values": [
+            6.25
+          ]
         }
       ],
-      "last_observation": "2026-12-11",
-      "last_updated": "2026-12-11",
-      "last_checked": "2026-12-11",
+      "last_observation": "2026-12-12",
+      "last_updated": "2026-12-12",
+      "last_checked": "2026-12-12",
       "requiere_token": "BANXICO",
       "serie_confirmada": true,
       "clasificacion": "complementario",
       "estado": "ACTUALIZADO",
       "origen_dato": "api",
       "fecha_publicacion": null,
-      "periodo_referencia": "2026-12-11",
-      "fecha_consulta": "2026-12-11",
+      "periodo_referencia": "2026-12-12",
+      "fecha_consulta": "2026-12-12",
       "source_origin": "api",
       "metrics": {
         "kpi": {
@@ -174918,7 +174932,7 @@
       "periodo_referencia_oficial": "Dic 26",
       "fecha_publicacion_oficial": null,
       "proxima_publicacion": null,
-      "motivo_frescura": "El periodo cargado (2026-12-11) coincide con el último periodo esperado (Dic 26).",
+      "motivo_frescura": "El periodo cargado (2026-12-12) coincide con el último periodo esperado (Dic 26).",
       "url_boletin_oficial": "https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/{43236252-D06E-5231-27E8-058810A86A52}.pdf",
       "xlsx_disponible": true,
       "url_excel_individual": "downloads/indicadores/TASA/TASA_datos.xlsx",
@@ -174927,7 +174941,7 @@
       "nota_causa": null,
       "url_nota_individual": "downloads/indicadores/TASA/nota/TASA_nota.docx",
       "frecuencia_original": "Diaria",
-      "fecha_ultima_observacion": "2026-12-11",
+      "fecha_ultima_observacion": "2026-12-12",
       "url_fuente_oficial": "https://www.banxico.org.mx/mercados/tasas-de-referencia.html",
       "fecha_ultima_publicacion": null,
       "regla_publicacion": null,
@@ -177655,7 +177669,7 @@
         "format": "docx",
         "automatic": false,
         "generated_from": "snapshot_oficial",
-        "periodo": "2026-12-11",
+        "periodo": "2026-12-12",
         "path": "downloads/indicadores/TASA/nota/TASA_nota.docx",
         "status": "vigente"
       }
@@ -192236,8 +192250,8 @@
         }
       ],
       "last_observation": "2026-12-04",
-      "last_updated": "2026-12-11",
-      "last_checked": "2026-12-11",
+      "last_updated": "2026-12-12",
+      "last_checked": "2026-12-12",
       "requiere_token": "BANXICO",
       "serie_confirmada": true,
       "clasificacion": "complementario",
@@ -192245,7 +192259,7 @@
       "origen_dato": "api",
       "fecha_publicacion": null,
       "periodo_referencia": "Semana al 4 Dic 26",
-      "fecha_consulta": "2026-12-11",
+      "fecha_consulta": "2026-12-12",
       "source_origin": "api",
       "metrics": {
         "kpi": {
@@ -199152,8 +199166,8 @@
         }
       ],
       "last_observation": "Nov 26",
-      "last_updated": "2026-12-11",
-      "last_checked": "2026-12-11",
+      "last_updated": "2026-12-12",
+      "last_checked": "2026-12-12",
       "requiere_token": "INEGI",
       "serie_confirmada": true,
       "clasificacion": "principal",
@@ -199161,7 +199175,7 @@
       "origen_dato": "api",
       "fecha_publicacion": "1 de diciembre de 2026",
       "periodo_referencia": "Nov 26",
-      "fecha_consulta": "2026-12-11",
+      "fecha_consulta": "2026-12-12",
       "metrics": {
         "kpi": {
           "assessment": "neutral",
@@ -218733,8 +218747,8 @@
         }
       ],
       "last_observation": "Oct 26",
-      "last_updated": "2026-12-11",
-      "last_checked": "2026-12-11",
+      "last_updated": "2026-12-12",
+      "last_checked": "2026-12-12",
       "requiere_token": "INEGI",
       "serie_confirmada": true,
       "clasificacion": "principal",
@@ -218742,7 +218756,7 @@
       "origen_dato": "api",
       "fecha_publicacion": "27 de noviembre de 2026",
       "periodo_referencia": "Oct 26",
-      "fecha_consulta": "2026-12-11",
+      "fecha_consulta": "2026-12-12",
       "metrics": {
         "kpi": {
           "ultimoRaw": 298.238,
@@ -222242,8 +222256,8 @@
         }
       ],
       "last_observation": "Nov 26",
-      "last_updated": "2026-12-11",
-      "last_checked": "2026-12-11",
+      "last_updated": "2026-12-12",
+      "last_checked": "2026-12-12",
       "requiere_token": "INEGI",
       "serie_confirmada": true,
       "clasificacion": "principal",
@@ -222278,7 +222292,7 @@
       "origen_dato": "api",
       "fecha_publicacion": "9 de diciembre de 2026",
       "periodo_referencia": "Nov 26",
-      "fecha_consulta": "2026-12-11",
+      "fecha_consulta": "2026-12-12",
       "source_origin": "api",
       "metrics": {
         "kpi": {
@@ -235609,8 +235623,8 @@
         }
       ],
       "last_observation": "Sep 26",
-      "last_updated": "2026-12-11",
-      "last_checked": "2026-12-11",
+      "last_updated": "2026-12-12",
+      "last_checked": "2026-12-12",
       "requiere_token": "INEGI",
       "serie_confirmada": true,
       "clasificacion": "principal",
@@ -235645,7 +235659,7 @@
       "origen_dato": "api",
       "fecha_publicacion": "2026-12-03",
       "periodo_referencia": "Sep 26",
-      "fecha_consulta": "2026-12-11",
+      "fecha_consulta": "2026-12-12",
       "source_origin": "api",
       "metrics": {
         "kpi": {
@@ -237433,8 +237447,8 @@
         }
       ],
       "last_observation": "Oct 26",
-      "last_updated": "2026-12-11",
-      "last_checked": "2026-12-11",
+      "last_updated": "2026-12-12",
+      "last_checked": "2026-12-12",
       "requiere_token": null,
       "serie_confirmada": true,
       "clasificacion": "principal",
@@ -237443,7 +237457,7 @@
       "origen_dato": "api",
       "fecha_publicacion": "26 de noviembre de 2026",
       "periodo_referencia": "Oct 26",
-      "fecha_consulta": "2026-12-11",
+      "fecha_consulta": "2026-12-12",
       "source_origin": "api",
       "url_boletin_oficial": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imoam/imoam2026_11.pdf",
       "periodo_boletin": "Oct 26",
@@ -241073,8 +241087,8 @@
         }
       ],
       "last_observation": "Oct 26",
-      "last_updated": "2026-12-11",
-      "last_checked": "2026-12-11",
+      "last_updated": "2026-12-12",
+      "last_checked": "2026-12-12",
       "requiere_token": "BANXICO",
       "serie_confirmada": true,
       "clasificacion": "complementario",
@@ -241082,7 +241096,7 @@
       "origen_dato": "api",
       "fecha_publicacion": "1 de diciembre de 2026",
       "periodo_referencia": "Oct 26",
-      "fecha_consulta": "2026-12-11",
+      "fecha_consulta": "2026-12-12",
       "observations_mensual": [],
       "fecha_ultima_observacion": "Oct 26",
       "source_origin": "api",
