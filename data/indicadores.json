@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-12T00:40:52+00:00",
+    "generated_at": "2026-12-12T06:48:13+00:00",
     "base_year": 2018,
     "default_window": "since_2018",
     "windows": [
@@ -10,7 +10,7 @@
       "max"
     ],
     "note": "Datos inicializados desde el dashboard legado; el pipeline los actualiza.",
-    "last_update_ct": "2026-12-11T18:40:52-06:00",
+    "last_update_ct": "2026-12-12T00:48:13-06:00",
     "periodo_referencia_reciente": {
       "period": "Nov 26",
       "period_long": "Nov 26"
@@ -4572,8 +4572,8 @@
         }
       ],
       "last_observation": "3T-26",
-      "last_updated": "2026-12-11",
-      "last_checked": "2026-12-11",
+      "last_updated": "2026-12-12",
+      "last_checked": "2026-12-12",
       "source_origin": "api",
       "requiere_token": "INEGI",
       "serie_confirmada": true,
@@ -4582,7 +4582,7 @@
       "origen_dato": "api",
       "fecha_publicacion": "23 de noviembre de 2026",
       "periodo_referencia": "3T-26",
-      "fecha_consulta": "2026-12-11",
+      "fecha_consulta": "2026-12-12",
       "metrics": {
         "kpi": {
           "assessment": "favorable",
@@ -60768,7 +60768,7 @@
     },
     "TIPOCAMBIO": {
       "key": "TIPOCAMBIO",
-      "nombre": "Tipo de cambio FIX",
+      "nombre": "Tipo de cambio FIX (pesos por dólar)",
       "descripcion": "Tipo de cambio de referencia (peso por dólar) determinado por el Banco de México, utilizado para solventar obligaciones denominadas en dólares.",
       "frecuencia": "Diaria",
       "unidad": "Pesos por dólar",
