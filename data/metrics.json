@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-15T14:39:13+00:00",
-  "last_update_ct": "2026-12-15T06:13:51-06:00",
+  "generated_at": "2026-12-15T16:39:24+00:00",
+  "last_update_ct": "2026-12-15T08:39:13-06:00",
   "indicators": {
     "PIB": {
       "kpi": {
@@ -22901,24 +22901,24 @@
     },
     "RESERVAS": {
       "kpi": {
-        "ultimoP": "Semana al 4 Dic 26",
-        "ultimoRaw": 256232.5,
-        "ultimoFmt": "256,233 mdd",
-        "varText": "+120 mdd",
-        "varMag": 119.7,
+        "ultimoP": "Semana al 11 Dic 26",
+        "ultimoRaw": 256644.2,
+        "ultimoFmt": "256,644 mdd",
+        "varText": "+412 mdd",
+        "varMag": 411.7,
         "varLabel": "Cambio semanal",
         "pos": true,
         "varColor": "#1e5b4f",
-        "yoyText": "+2.3%",
+        "yoyText": "+2.4%",
         "yoyLabel": "Variación anual",
-        "yoyRaw": 0.023081,
-        "yoyMag": 0.023081,
+        "yoyRaw": 0.024427,
+        "yoyMag": 0.024427,
         "yoyPos": true,
         "yoyColor": "#1e5b4f",
-        "acumText": "+4,103 mdd",
-        "acumPctText": "+1.6%",
+        "acumText": "+4,515 mdd",
+        "acumPctText": "+1.8%",
         "acumLabel": "Cambio YTD",
-        "lastI": 1614,
+        "lastI": 1615,
         "series": [
           15741.0,
           15671.9,
@@ -24534,7 +24534,8 @@
           256329.6,
           255668.2,
           256112.8,
-          256232.5
+          256232.5,
+          256644.2
         ],
         "periods": [
           "1995-12-29",
@@ -26151,29 +26152,30 @@
           "2026-11-13",
           "2026-11-20",
           "2026-11-27",
-          "2026-12-04"
+          "2026-12-04",
+          "2026-12-11"
         ],
         "assessment": "neutral",
         "dir": "up",
         "semaforo": "estable"
       },
       "yoy": {
-        "mag": 0.023081,
+        "mag": 0.024427,
         "pos": true,
-        "text": "+2.3%",
+        "text": "+2.4%",
         "label": "Variación anual"
       },
       "annualVar": {
-        "mag": 0.023081,
+        "mag": 0.024427,
         "pos": true,
-        "text": "+2.3%",
+        "text": "+2.4%",
         "label": "Variación anual"
       },
       "resumen": [
-        "Al 4 de diciembre de 2026, la reserva internacional se ubicó en 256,233 mdd.",
-        "La variación semanal fue de +120 mdd respecto a la semana previa.",
-        "A tasa anual, la reserva varió +2.3%.",
-        "En lo que va del año, el cambio acumulado fue de +4,103 mdd (+1.6%) respecto al cierre del año previo."
+        "Al 11 de diciembre de 2026, la reserva internacional se ubicó en 256,644 mdd.",
+        "La variación semanal fue de +412 mdd respecto a la semana previa.",
+        "A tasa anual, la reserva varió +2.4%.",
+        "En lo que va del año, el cambio acumulado fue de +4,515 mdd (+1.8%) respecto al cierre del año previo."
       ],
       "analysis": []
     },
