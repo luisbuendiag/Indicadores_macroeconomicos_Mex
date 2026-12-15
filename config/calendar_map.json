@@ -15,6 +15,85 @@
     },
     "exclude_substrings": ["por Entidad Federativa", "1a quincena", "Primera quincena", "Tabulados interactivos", "Países y zonas geográficas", "modo de transporte"],
     "indicators": {
+      "MEITEF": {
+        "acronyms": [
+          "MEITEF"
+        ],
+        "program_contains": [
+          "Mediciones de la Economía Informal Trimestral por Entidad Federativa"
+        ],
+        "product": "Mediciones de la Economía Informal Trimestral por Entidad Federativa",
+        "frequency": "Trimestral",
+        "category": "Actividad económica",
+        "institution": "INEGI",
+        "sigla": "MEITEF",
+        "solo_agenda": true,
+        "usar_para_frescura": false,
+        "allow_excluded_substrings": [
+          "por Entidad Federativa"
+        ]
+      },
+      "MTPTREF": {
+        "acronyms": [
+          "MTPTREF"
+        ],
+        "program_contains": [
+          "Mediciones Trimestrales de los Puestos de Trabajo y sus Remuneraciones por Entidad Federativa"
+        ],
+        "product": "Mediciones Trimestrales de los Puestos de Trabajo y sus Remuneraciones por Entidad Federativa",
+        "frequency": "Trimestral",
+        "category": "Mercado laboral",
+        "institution": "INEGI",
+        "sigla": "MTPTREF",
+        "solo_agenda": true,
+        "usar_para_frescura": false,
+        "allow_excluded_substrings": [
+          "por Entidad Federativa"
+        ]
+      },
+      "CNGE": {
+        "acronyms": [
+          "CNGE"
+        ],
+        "program_contains": [
+          "Censo Nacional de Gobiernos Estatales"
+        ],
+        "product": "Censo Nacional de Gobiernos Estatales",
+        "frequency": "Anual",
+        "category": "Gobierno",
+        "institution": "INEGI",
+        "sigla": "CNGE",
+        "solo_agenda": true,
+        "usar_para_frescura": false
+      },
+      "CNGF": {
+        "acronyms": [
+          "CNGF"
+        ],
+        "program_contains": [
+          "Censo Nacional de Gobierno Federal"
+        ],
+        "product": "Censo Nacional de Gobierno Federal",
+        "frequency": "Anual",
+        "category": "Gobierno",
+        "institution": "INEGI",
+        "sigla": "CNGF",
+        "solo_agenda": true,
+        "usar_para_frescura": false
+      },
+      "RAIAVL": {
+        "acronyms": ["RAIAVL"],
+        "program_contains": ["Registro Administrativo de la Industria Automotriz de Vehículos Ligeros"],
+        "program_require": ["Reporte del registro de la industria automotriz"],
+        "program_exclude": ["Avance"],
+        "product": "Vehículos ligeros · Reporte mensual",
+        "frequency": "Mensual",
+        "category": "Actividad económica",
+        "institution": "INEGI",
+        "sigla": "RAIAVL",
+        "solo_agenda": true,
+        "usar_para_frescura": false
+      },
       "PIB": {
         "acronyms": [],
         "program_contains": ["Estimación Oportuna del PIB Trimestral"],
@@ -239,6 +318,7 @@
     }
   },
   "categories": {
+    "Gobierno": "#10312B",
     "Actividad económica": "#0d47a1",
     "Precios": "#b71c1c",
     "Consumo e inversión": "#1b5e20",
