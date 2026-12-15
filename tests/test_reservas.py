@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import re
 import socket
+from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 from urllib import error as urllib_error
 from urllib import request as urllib_request
@@ -83,7 +84,10 @@ def test_reservas_resumen_bullets():
     r = payload["indicators"]["RESERVAS"]
     resumen = r["metrics"]["resumen"]
     assert len(resumen) == 4
-    assert f"{r['observations'][-1]['values'][0]:,.0f} mdd" in resumen[0]
+    # El saldo publicado se redondea al entero más cercano con .5 hacia arriba.
+    saldo = Decimal(str(r["observations"][-1]["values"][0]))
+    esperado = saldo.quantize(Decimal("1"), rounding=ROUND_HALF_UP)
+    assert f"{esperado:,} mdd" in resumen[0]
     assert "variación semanal" in resumen[1].lower()
     assert "tasa anual" in resumen[2].lower() or "anual" in resumen[2].lower()
     assert "acumulado" in resumen[3].lower()
@@ -144,6 +148,11 @@ def test_reservas_boletin_button():
     assert "banxico.org.mx" in url
     assert "/publicaciones-y-prensa/estado-de-cuenta-semanal/" in url
     assert "reservas-internacionales" not in url
+
+
+def test_reservas_medio_millon_redondea_hacia_arriba():
+    assert F.fmt_val(256232.5, "mdd") == "256,233 mdd"
+    assert F.fmt_val(256232.49, "mdd") == "256,232 mdd"
 
 
 def test_reservas_format_lib():
