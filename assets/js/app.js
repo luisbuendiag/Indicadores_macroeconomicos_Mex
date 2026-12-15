@@ -1620,6 +1620,44 @@ function historyControls(wrap,table,key) {
 }
 
 // ---------------- Entorno financiero (complementarios) ----------------
+async function appendConfidence(grid) {
+  const d = await loadJSON("data/enco_se.json", true);
+  if (!grid.isConnected || d?.observaciones?.length !== 13) return;
+  const series = d.observaciones.map(row=>row.puntos);
+  const month = period => new Date(period+"-01T12:00:00Z").toLocaleDateString("es-MX",
+      {month:"short",year:"numeric",timeZone:"America/Mexico_City"});
+  const change = value => (value>0?"+":"")+value.toFixed(1);
+  function detail() {
+    const body = el("div",{},
+      el("p",{},month(d.periodo)+" · Serie desestacionalizada · "+d.nivel.toFixed(1)+" puntos"),
+      el("p",{},"Cambio mensual "+change(d.mensual)+" puntos · Cambio anual "+change(d.anual)+" puntos"),
+      sparkline({series}),
+      el("p",{},"Cambios calculados antes de redondear. INEGI y Banco de México, ENCO."),
+      el("a",{class:"acceso-link",href:d.fuente},"Fuente oficial"));
+    const links = el("p",{});
+    for (const [ext,label] of [["pdf","Nota PDF"],["xlsx","Excel"],["csv","CSV"]]) {
+      links.append(el("a",{class:"btn btn-primary",href:"downloads/enco/ICC."+ext+"?v="+d.sha256_xlsx,
+        download:"ICC_"+d.periodo+"."+ext},label)," ");
+    }
+    const table = el("table",{},el("thead",{},el("tr",{},el("th",{scope:"col"},"Mes"),el("th",{scope:"col"},"ICC (puntos)"))));
+    const rows = el("tbody",{});
+    for (const row of d.observaciones) rows.append(el("tr",{},
+      el("th",{scope:"row"},month(row.periodo)),el("td",{},row.puntos.toFixed(1))));
+    table.append(rows);
+    body.append(links,table);
+    openModal("Indicador de confianza del consumidor",body);
+  }
+  const delta = (v,label)=>el("div",{class:"mc-delta neutral"},
+    el("span",{class:"d-val"},change(v)),el("span",{class:"d-lbl"},label));
+  grid.append(el("button",{id:"enco-card",class:"matrix-card",type:"button",onclick:detail},
+    el("div",{class:"mc-top"},el("div",{class:"mc-title"},"ICC · ENCO")),
+    el("div",{class:"mc-name"},"Confianza del consumidor"),
+    el("div",{class:"mc-eyebrow"},month(d.periodo)),
+    el("div",{class:"mc-value"},d.nivel.toFixed(1)),
+    el("div",{class:"mc-metric"},"Puntos · Serie desestacionalizada"),
+    sparkline({series}),el("div",{class:"mc-deltas"},delta(d.mensual,"Puntos al mes"),delta(d.anual,"Puntos al año"))));
+}
+
 function renderSources() {
   SOURCE_GROUPS.forEach(group=>{
     const sec=$("#view-"+group.id);sec.replaceChildren();
@@ -1627,6 +1665,7 @@ function renderSources() {
     const grid=el("div",{class:"matrix"});
     group.indicators.map(getInd).filter(Boolean).forEach(ind=>grid.append(panoramaCard(ind)));
     sec.append(grid);
+    if (group.id === "inegi") appendConfidence(grid);
   });
 }
 function renderSearch() {

@@ -1528,6 +1528,12 @@ def run(
     L.save_data(payload)
     tmp.unlink(missing_ok=True)
     L.write_csvs(payload)
+    if not offline and selected is None:
+        try:
+            from enco_se import refresh
+            refresh(L.ROOT, build_calendar.mexico_calendar_date())
+        except Exception as exc:
+            log["warnings"].append(f"ENCO: no se actualizó la ficha ({type(exc).__name__})")
     L.write_manifest(payload)
     build_summary(payload)
     if previous and not offline:
