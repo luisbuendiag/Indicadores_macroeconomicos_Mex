@@ -165,3 +165,13 @@ test("ENOE labels a retained Word, unknown period, current Word and absent Word 
  const other=replay({...split,key:"IMOAM"}).note;
  assert.equal(other.label,"Nota Análisis Indicador");
 });
+
+test('La suscripción exige calendario disponible y MIME correcto', async t=>{
+  const {subscriptionAvailable} = await import('../assets/js/calendar.js');
+  for(const [ok,mime,expected] of [[true,'text/calendar; charset=utf-8',true],
+    [true,'text/html',false],[false,'text/calendar',false]]) {
+    t.mock.method(globalThis,'fetch',async()=>({ok,headers:{get:()=>mime}}));
+    assert.equal(await subscriptionAvailable('feed'),expected);
+    t.mock.restoreAll();
+  }
+});

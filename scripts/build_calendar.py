@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Construye los calendarios de publicaciones del dashboard.
 
-Genera dos archivos:
+Genera tres archivos:
+  - data/calendario.ics (suscripción)
   - data/calendario.json               (nuevo esquema enriquecido)
   - data/calendario_publicaciones.json (esquema legacy, usado por el frontend
     y build_excel.py)
@@ -25,6 +26,7 @@ from typing import Any
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
+from calendar_ics import calendar_bytes
 import lib_data as L
 from lib_freshness import period_to_ym
 from sources import calendar_banxico, calendar_inegi, calendar_se
@@ -920,6 +922,12 @@ def build(as_of: date | None = None, offline: bool | None = None, *, indicators:
     NEW_OUT.write_text(json.dumps(new_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     LEGACY_OUT.write_text(json.dumps(legacy_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
+    target = NEW_OUT.with_suffix(".ics")
+    content = calendar_bytes(new_payload)
+    if content:
+        target.write_bytes(content)
+    else:
+        target.unlink(missing_ok=True)
     return legacy_payload
 
 
