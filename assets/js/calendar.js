@@ -383,6 +383,15 @@ export function buildCalendarioPanel(ctx, ind) {
 }
 
 // ---------- Render del calendario completo ----------
+export async function subscriptionAvailable(url) {
+  try {
+    const response = await fetch(url, {method:"HEAD", cache:"no-cache"});
+    return response.ok && /^text[/]calendar(?:;|$)/i.test(response.headers.get("content-type") || "");
+  } catch {
+    return false;
+  }
+}
+
 export function renderCalendar(ctx) {
   const sec = ctx.$("#view-calendario");
   if (!sec) return;
@@ -641,13 +650,21 @@ function renderControls(ctx) {
       console.error("Calendar export", error);
     }
   } }, "↓ Descargar Word");
+  const actions = el("div",{class:"cal-download-block"},download,
+    el("small",{},"Word editable con el periodo y los filtros seleccionados"));
+  const feed = new URL("data/calendario.ics", document.baseURI);
+  subscriptionAvailable(feed).then(available => {
+    if (!available) return;
+    actions.append(el("a",{href:feed.href.replace(/^https?:/,"webcal:"), id:"cal-subscribe", class:"btn btn-primary"},
+      "Suscribirme al calendario"),
+      el("small",{},"Todas las publicaciones con fecha, sin filtros"));
+  });
   wrap.append(
     el("div", { class:"cal-toolbar-head" },
       el("div", {class:"cal-period-block"}, nav, el("div",{},
         el("h2", {id:"cal-period-title",class:"cal-period-title"}),
         el("div", {id:"cal-selection",class:"cal-result-count","aria-live":"polite"}))),
-      el("div",{class:"cal-download-block"},download,
-        el("small",{},"Word editable con el periodo y los filtros seleccionados"))),
+      actions),
     el("div", {class:"cal-toolbar-views"},
       el("div",{class:"cal-control-cluster"},el("span",{class:"cal-control-label"},"Vista"),viewToggle),
       el("div",{class:"cal-control-cluster"},el("span",{class:"cal-control-label"},"Periodo"),rangeToggle)),
