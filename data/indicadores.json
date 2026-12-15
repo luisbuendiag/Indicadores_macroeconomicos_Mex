@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-12T07:59:06+00:00",
+    "generated_at": "2026-12-15T00:20:30+00:00",
     "base_year": 2018,
     "default_window": "since_2018",
     "windows": [
@@ -10,7 +10,7 @@
       "max"
     ],
     "note": "Datos inicializados desde el dashboard legado; el pipeline los actualiza.",
-    "last_update_ct": "2026-12-12T01:59:06-06:00",
+    "last_update_ct": "2026-12-14T18:20:30-06:00",
     "periodo_referencia_reciente": {
       "period": "Nov 26",
       "period_long": "Nov 26"
@@ -558,8 +558,8 @@
         }
       ],
       "last_observation": "3T-26 P",
-      "last_updated": "2026-12-12",
-      "last_checked": "2026-12-12",
+      "last_updated": "2026-12-15",
+      "last_checked": "2026-12-15",
       "source_origin": "api",
       "requiere_token": "INEGI",
       "serie_confirmada": true,
@@ -568,7 +568,7 @@
       "origen_dato": "api",
       "fecha_publicacion": "30 de octubre de 2026",
       "periodo_referencia": "3T-26 P",
-      "fecha_consulta": "2026-12-12",
+      "fecha_consulta": "2026-12-15",
       "periodo_referencia_oficial": "Tercer trimestre de 2026",
       "fecha_publicacion_oficial": "30 de octubre de 2026",
       "proxima_publicacion": {
@@ -11187,8 +11187,8 @@
         }
       ],
       "last_observation": "Sep 26",
-      "last_updated": "2026-12-12",
-      "last_checked": "2026-12-12",
+      "last_updated": "2026-12-15",
+      "last_checked": "2026-12-15",
       "source_origin": "api",
       "requiere_token": "INEGI",
       "serie_confirmada": true,
@@ -11197,7 +11197,7 @@
       "origen_dato": "api",
       "fecha_publicacion": "23 de noviembre de 2026",
       "periodo_referencia": "Sep 26",
-      "fecha_consulta": "2026-12-12",
+      "fecha_consulta": "2026-12-15",
       "metrics": {
         "kpi": {
           "assessment": "adverso",
@@ -21937,8 +21937,8 @@
         }
       ],
       "last_observation": "Oct 26",
-      "last_updated": "2026-12-12",
-      "last_checked": "2026-12-12",
+      "last_updated": "2026-12-15",
+      "last_checked": "2026-12-15",
       "source_origin": "api",
       "data_quality": [],
       "requiere_token": "INEGI",
@@ -21948,7 +21948,7 @@
       "origen_dato": "api",
       "fecha_publicacion": "11 de diciembre de 2026",
       "periodo_referencia": "Oct 26",
-      "fecha_consulta": "2026-12-12",
+      "fecha_consulta": "2026-12-15",
       "metrics": {
         "kpi": {
           "assessment": "favorable",
@@ -26333,8 +26333,8 @@
         }
       ],
       "last_observation": "Sep 26",
-      "last_updated": "2026-12-12",
-      "last_checked": "2026-12-12",
+      "last_updated": "2026-12-15",
+      "last_checked": "2026-12-15",
       "source_origin": "api",
       "data_quality": [],
       "requiere_token": "INEGI",
@@ -26344,7 +26344,7 @@
       "origen_dato": "api",
       "fecha_publicacion": "4 de diciembre de 2026",
       "periodo_referencia": "Sep 26",
-      "fecha_consulta": "2026-12-12",
+      "fecha_consulta": "2026-12-15",
       "metrics": {
         "kpi": {
           "assessment": "favorable",
@@ -27747,8 +27747,8 @@
         }
       ],
       "last_observation": "3T-26",
-      "last_updated": "2026-12-12",
-      "last_checked": "2026-12-12",
+      "last_updated": "2026-12-15",
+      "last_checked": "2026-12-15",
       "source_origin": "api",
       "requiere_token": null,
       "serie_confirmada": false,
@@ -27757,7 +27757,7 @@
       "origen_dato": "respaldo",
       "fecha_publicacion": "24 de noviembre de 2026",
       "periodo_referencia": "3T-26",
-      "fecha_consulta": "2026-12-12",
+      "fecha_consulta": "2026-12-15",
       "metrics": {
         "acumulado": {
           "periodo": "Ene-Sep 26",
@@ -29771,8 +29771,8 @@
         }
       ],
       "last_observation": "Oct 26",
-      "last_updated": "2026-12-12",
-      "last_checked": "2026-12-12",
+      "last_updated": "2026-12-15",
+      "last_checked": "2026-12-15",
       "source_origin": "api",
       "requiere_token": "INEGI",
       "serie_confirmada": true,
@@ -29781,7 +29781,7 @@
       "origen_dato": "api",
       "fecha_publicacion": "26 de noviembre de 2026",
       "periodo_referencia": "Oct 26",
-      "fecha_consulta": "2026-12-12",
+      "fecha_consulta": "2026-12-15",
       "metrics": {
         "kpi": {
           "ultimoP": "Oct 26",
@@ -32767,8 +32767,8 @@
         }
       ],
       "last_observation": "Nov 26",
-      "last_updated": "2026-12-12",
-      "last_checked": "2026-12-12",
+      "last_updated": "2026-12-15",
+      "last_checked": "2026-12-15",
       "source_origin": "api",
       "requiere_token": "INEGI",
       "serie_confirmada": true,
@@ -32777,7 +32777,7 @@
       "origen_dato": "api",
       "fecha_publicacion": "9 de diciembre de 2026",
       "periodo_referencia": "Nov 26",
-      "fecha_consulta": "2026-12-12",
+      "fecha_consulta": "2026-12-15",
       "metrics": {
         "kpi": {
           "assessment": "neutral",
@@ -51538,8 +51538,8 @@
         }
       ],
       "last_observation": "Sep 26",
-      "last_updated": "2026-12-12",
-      "last_checked": "2026-12-12",
+      "last_updated": "2026-12-15",
+      "last_checked": "2026-12-15",
       "requiere_token": null,
       "serie_confirmada": true,
       "clasificacion": "principal",
@@ -51547,7 +51547,7 @@
       "origen_dato": "api",
       "fecha_publicacion": "4 de diciembre de 2026",
       "periodo_referencia": "Sep 26",
-      "fecha_consulta": "2026-12-12",
+      "fecha_consulta": "2026-12-15",
       "source_origin": "api",
       "metrics": {
         "kpi": {
@@ -53906,8 +53906,8 @@
         }
       ],
       "last_observation": "Oct 26",
-      "last_updated": "2026-12-12",
-      "last_checked": "2026-12-12",
+      "last_updated": "2026-12-15",
+      "last_checked": "2026-12-15",
       "requiere_token": null,
       "serie_confirmada": true,
       "clasificacion": "principal",
@@ -53915,7 +53915,7 @@
       "origen_dato": "api",
       "fecha_publicacion": "19 de noviembre de 2026",
       "periodo_referencia": "Oct 26",
-      "fecha_consulta": "2026-12-12",
+      "fecha_consulta": "2026-12-15",
       "source_origin": "api",
       "metrics": {
         "kpi": {
@@ -59845,8 +59845,8 @@
         }
       ],
       "last_observation": "Sep 26",
-      "last_updated": "2026-12-12",
-      "last_checked": "2026-12-12",
+      "last_updated": "2026-12-15",
+      "last_checked": "2026-12-15",
       "requiere_token": "INEGI",
       "serie_confirmada": true,
       "clasificacion": "principal",
@@ -59854,7 +59854,7 @@
       "origen_dato": "api",
       "fecha_publicacion": "17 de noviembre de 2026",
       "periodo_referencia": "Sep 26",
-      "fecha_consulta": "2026-12-12",
+      "fecha_consulta": "2026-12-15",
       "source_origin": "api",
       "metrics": {
         "kpi": {
@@ -60768,7 +60768,7 @@
     },
     "TIPOCAMBIO": {
       "key": "TIPOCAMBIO",
-      "nombre": "Tipo de cambio FIX (pesos por dólar)",
+      "nombre": "Tipo de cambio FIX",
       "descripcion": "Tipo de cambio de referencia (peso por dólar) determinado por el Banco de México, utilizado para solventar obligaciones denominadas en dólares.",
       "frecuencia": "Diaria",
       "unidad": "Pesos por dólar",
@@ -113697,36 +113697,42 @@
           "values": [
             19.9222
           ]
+        },
+        {
+          "period": "2026-12-14",
+          "values": [
+            19.8735
+          ]
         }
       ],
-      "last_observation": "2026-12-11",
-      "last_updated": "2026-12-12",
-      "last_checked": "2026-12-12",
+      "last_observation": "2026-12-14",
+      "last_updated": "2026-12-15",
+      "last_checked": "2026-12-15",
       "requiere_token": "BANXICO",
       "serie_confirmada": true,
       "clasificacion": "complementario",
       "estado": "ACTUALIZADO",
       "origen_dato": "api",
       "fecha_publicacion": null,
-      "periodo_referencia": "2026-12-11",
-      "fecha_consulta": "2026-12-12",
+      "periodo_referencia": "2026-12-14",
+      "fecha_consulta": "2026-12-15",
       "source_origin": "api",
       "metrics": {
         "kpi": {
-          "ultimoP": "11 Dic 26",
-          "ultimoRaw": 19.9222,
-          "ultimoFmt": "$19.92",
-          "varText": "+0.26%",
-          "varMag": 0.002612,
+          "ultimoP": "14 Dic 26",
+          "ultimoRaw": 19.8735,
+          "ultimoFmt": "$19.87",
+          "varText": "-0.24%",
+          "varMag": -0.002445,
           "varLabel": "Cambio diario",
-          "pos": true,
-          "varColor": "#1e5b4f",
-          "monthlyText": "+0.99%",
+          "pos": false,
+          "varColor": "#9b2247",
+          "monthlyText": "+0.74%",
           "monthlyLabel": "Cambio mensual",
-          "yoyText": "+10.35%",
+          "yoyText": "+10.08%",
           "yoyLabel": "Cambio anual",
-          "yoyRaw": 0.10346,
-          "yoyMag": 0.10346,
+          "yoyRaw": 0.100763,
+          "yoyMag": 0.100763,
           "yoyPos": true,
           "yoyColor": "#1e5b4f",
           "range12mText": "$16.87 — $19.92",
@@ -113737,7 +113743,7 @@
           "minP": "4 Mar 92",
           "maxFmt": "$25.12",
           "minFmt": "$3.06",
-          "lastI": 8817,
+          "lastI": 8818,
           "series": [
             3.0735,
             3.0712,
@@ -122556,7 +122562,8 @@
             19.9158,
             19.759,
             19.8703,
-            19.9222
+            19.9222,
+            19.8735
           ],
           "periods": [
             "1991-11-12",
@@ -131376,29 +131383,30 @@
             "2026-12-08",
             "2026-12-09",
             "2026-12-10",
-            "2026-12-11"
+            "2026-12-11",
+            "2026-12-14"
           ],
           "assessment": "neutral",
-          "dir": "up",
+          "dir": "down",
           "semaforo": "estable"
         },
         "yoy": {
-          "mag": 0.10346,
+          "mag": 0.100763,
           "pos": true,
-          "text": "+10.35%",
+          "text": "+10.08%",
           "label": "Cambio anual"
         },
         "resumen": [
-          "En 11 de diciembre de 2026, el tipo de cambio FIX se ubicó en $19.92 (pesos por dólar).",
-          "El cambio diario fue de +0.26% respecto al día hábil previo.",
-          "Respecto al último día hábil del mes previo, el FIX registró un cambio mensual de +0.99%.",
-          "A tasa anual, el FIX varió +10.35%; en los últimos 12 meses osciló entre $16.87 — $19.92."
+          "En 14 de diciembre de 2026, el tipo de cambio FIX se ubicó en $19.87 (pesos por dólar).",
+          "El cambio diario fue de -0.24% respecto al día hábil previo.",
+          "Respecto al último día hábil del mes previo, el FIX registró un cambio mensual de +0.74%.",
+          "A tasa anual, el FIX varió +10.08%; en los últimos 12 meses osciló entre $16.87 — $19.92."
         ]
       },
       "periodo_referencia_oficial": "Dic 26",
       "fecha_publicacion_oficial": null,
       "proxima_publicacion": null,
-      "motivo_frescura": "El periodo cargado (2026-12-11) coincide con el último periodo esperado (Dic 26).",
+      "motivo_frescura": "El periodo cargado (2026-12-14) coincide con el último periodo esperado (Dic 26).",
       "url_boletin_oficial": "https://www.banxico.org.mx/tipcamb/tipCamMIAction.do",
       "xlsx_disponible": true,
       "url_excel_individual": "downloads/indicadores/TIPOCAMBIO/TIPOCAMBIO_datos.xlsx",
@@ -131407,7 +131415,7 @@
       "nota_causa": null,
       "url_nota_individual": "downloads/indicadores/TIPOCAMBIO/nota/TIPOCAMBIO_nota.docx",
       "frecuencia_original": "Diaria",
-      "fecha_ultima_observacion": "2026-12-11",
+      "fecha_ultima_observacion": "2026-12-14",
       "url_fuente_oficial": "https://www.banxico.org.mx/tipcamb/tipCamMIAction.do",
       "fecha_ultima_publicacion": null,
       "regla_publicacion": null,
@@ -133973,7 +133981,7 @@
         {
           "period": "Dic 26",
           "values": [
-            19.9222
+            19.8735
           ]
         }
       ],
@@ -133982,7 +133990,7 @@
         "format": "docx",
         "automatic": false,
         "generated_from": "snapshot_oficial",
-        "periodo": "2026-12-11",
+        "periodo": "2026-12-14",
         "path": "downloads/indicadores/TIPOCAMBIO/nota/TIPOCAMBIO_nota.docx",
         "status": "vigente"
       }
@@ -174840,19 +174848,37 @@
           "values": [
             6.25
           ]
+        },
+        {
+          "period": "2026-12-13",
+          "values": [
+            6.25
+          ]
+        },
+        {
+          "period": "2026-12-14",
+          "values": [
+            6.25
+          ]
+        },
+        {
+          "period": "2026-12-15",
+          "values": [
+            6.25
+          ]
         }
       ],
-      "last_observation": "2026-12-12",
-      "last_updated": "2026-12-12",
-      "last_checked": "2026-12-12",
+      "last_observation": "2026-12-15",
+      "last_updated": "2026-12-15",
+      "last_checked": "2026-12-15",
       "requiere_token": "BANXICO",
       "serie_confirmada": true,
       "clasificacion": "complementario",
       "estado": "ACTUALIZADO",
       "origen_dato": "api",
       "fecha_publicacion": null,
-      "periodo_referencia": "2026-12-12",
-      "fecha_consulta": "2026-12-12",
+      "periodo_referencia": "2026-12-15",
+      "fecha_consulta": "2026-12-15",
       "source_origin": "api",
       "metrics": {
         "kpi": {
@@ -174932,7 +174958,7 @@
       "periodo_referencia_oficial": "Dic 26",
       "fecha_publicacion_oficial": null,
       "proxima_publicacion": null,
-      "motivo_frescura": "El periodo cargado (2026-12-12) coincide con el último periodo esperado (Dic 26).",
+      "motivo_frescura": "El periodo cargado (2026-12-15) coincide con el último periodo esperado (Dic 26).",
       "url_boletin_oficial": "https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/{43236252-D06E-5231-27E8-058810A86A52}.pdf",
       "xlsx_disponible": true,
       "url_excel_individual": "downloads/indicadores/TASA/TASA_datos.xlsx",
@@ -174941,7 +174967,7 @@
       "nota_causa": null,
       "url_nota_individual": "downloads/indicadores/TASA/nota/TASA_nota.docx",
       "frecuencia_original": "Diaria",
-      "fecha_ultima_observacion": "2026-12-12",
+      "fecha_ultima_observacion": "2026-12-15",
       "url_fuente_oficial": "https://www.banxico.org.mx/mercados/tasas-de-referencia.html",
       "fecha_ultima_publicacion": null,
       "regla_publicacion": null,
@@ -177669,7 +177695,7 @@
         "format": "docx",
         "automatic": false,
         "generated_from": "snapshot_oficial",
-        "periodo": "2026-12-12",
+        "periodo": "2026-12-15",
         "path": "downloads/indicadores/TASA/nota/TASA_nota.docx",
         "status": "vigente"
       }
@@ -192250,8 +192276,8 @@
         }
       ],
       "last_observation": "2026-12-04",
-      "last_updated": "2026-12-12",
-      "last_checked": "2026-12-12",
+      "last_updated": "2026-12-15",
+      "last_checked": "2026-12-15",
       "requiere_token": "BANXICO",
       "serie_confirmada": true,
       "clasificacion": "complementario",
@@ -192259,7 +192285,7 @@
       "origen_dato": "api",
       "fecha_publicacion": null,
       "periodo_referencia": "Semana al 4 Dic 26",
-      "fecha_consulta": "2026-12-12",
+      "fecha_consulta": "2026-12-15",
       "source_origin": "api",
       "metrics": {
         "kpi": {
@@ -199166,8 +199192,8 @@
         }
       ],
       "last_observation": "Nov 26",
-      "last_updated": "2026-12-12",
-      "last_checked": "2026-12-12",
+      "last_updated": "2026-12-15",
+      "last_checked": "2026-12-15",
       "requiere_token": "INEGI",
       "serie_confirmada": true,
       "clasificacion": "principal",
@@ -199175,7 +199201,7 @@
       "origen_dato": "api",
       "fecha_publicacion": "1 de diciembre de 2026",
       "periodo_referencia": "Nov 26",
-      "fecha_consulta": "2026-12-12",
+      "fecha_consulta": "2026-12-15",
       "metrics": {
         "kpi": {
           "assessment": "neutral",
@@ -218747,8 +218773,8 @@
         }
       ],
       "last_observation": "Oct 26",
-      "last_updated": "2026-12-12",
-      "last_checked": "2026-12-12",
+      "last_updated": "2026-12-15",
+      "last_checked": "2026-12-15",
       "requiere_token": "INEGI",
       "serie_confirmada": true,
       "clasificacion": "principal",
@@ -218756,7 +218782,7 @@
       "origen_dato": "api",
       "fecha_publicacion": "27 de noviembre de 2026",
       "periodo_referencia": "Oct 26",
-      "fecha_consulta": "2026-12-12",
+      "fecha_consulta": "2026-12-15",
       "metrics": {
         "kpi": {
           "ultimoRaw": 298.238,
@@ -222256,8 +222282,8 @@
         }
       ],
       "last_observation": "Nov 26",
-      "last_updated": "2026-12-12",
-      "last_checked": "2026-12-12",
+      "last_updated": "2026-12-15",
+      "last_checked": "2026-12-15",
       "requiere_token": "INEGI",
       "serie_confirmada": true,
       "clasificacion": "principal",
@@ -222292,7 +222318,7 @@
       "origen_dato": "api",
       "fecha_publicacion": "9 de diciembre de 2026",
       "periodo_referencia": "Nov 26",
-      "fecha_consulta": "2026-12-12",
+      "fecha_consulta": "2026-12-15",
       "source_origin": "api",
       "metrics": {
         "kpi": {
@@ -222713,7 +222739,7 @@
             100.456682,
             null,
             null,
-            101.947431,
+            101.947031,
             99.4943,
             100.015515
           ]
@@ -222736,7 +222762,7 @@
             100.497065,
             null,
             null,
-            101.684383,
+            101.684041,
             99.511289,
             99.905315
           ]
@@ -222759,7 +222785,7 @@
             100.519774,
             null,
             null,
-            101.420255,
+            101.41997,
             99.52505,
             99.814705
           ]
@@ -222782,7 +222808,7 @@
             100.565325,
             null,
             null,
-            101.150672,
+            101.150446,
             99.529045,
             99.822929
           ]
@@ -222805,7 +222831,7 @@
             100.710126,
             null,
             null,
-            100.86998,
+            100.869815,
             99.519823,
             99.971519
           ]
@@ -222828,7 +222854,7 @@
             100.954433,
             null,
             null,
-            100.574608,
+            100.574508,
             99.499926,
             100.239918
           ]
@@ -222851,7 +222877,7 @@
             101.229031,
             null,
             null,
-            100.267998,
+            100.267964,
             99.48006,
             100.572244
           ]
@@ -222874,7 +222900,7 @@
             101.476518,
             null,
             null,
-            99.963367,
+            99.963399,
             99.472844,
             100.912337
           ]
@@ -222897,7 +222923,7 @@
             101.61247,
             null,
             null,
-            99.666823,
+            99.66692,
             99.486222,
             101.217573
           ]
@@ -222920,7 +222946,7 @@
             101.583621,
             null,
             null,
-            99.37399,
+            99.374152,
             99.520195,
             101.457263
           ]
@@ -222943,7 +222969,7 @@
             101.444755,
             null,
             null,
-            99.078156,
+            99.078382,
             99.569259,
             101.607493
           ]
@@ -222966,7 +222992,7 @@
             101.287539,
             null,
             null,
-            98.776479,
+            98.776771,
             99.626767,
             101.655478
           ]
@@ -222989,7 +223015,7 @@
             101.199303,
             null,
             106.983162,
-            98.475734,
+            98.476092,
             99.678253,
             101.622246
           ]
@@ -223012,7 +223038,7 @@
             101.199996,
             null,
             106.531533,
-            98.187816,
+            98.188239,
             99.712451,
             101.535849
           ]
@@ -223035,7 +223061,7 @@
             101.304619,
             null,
             106.078775,
-            97.919336,
+            97.919819,
             99.727419,
             101.422657
           ]
@@ -223058,7 +223084,7 @@
             101.487426,
             null,
             105.619528,
-            97.672412,
+            97.672951,
             99.726779,
             101.271406
           ]
@@ -223081,7 +223107,7 @@
             101.606414,
             null,
             105.145507,
-            97.445435,
+            97.446027,
             99.718613,
             101.070546
           ]
@@ -223104,7 +223130,7 @@
             101.633865,
             null,
             104.662122,
-            97.231885,
+            97.232525,
             99.711055,
             100.821025
           ]
@@ -223127,7 +223153,7 @@
             101.521318,
             null,
             104.175802,
-            97.02766,
+            97.028344,
             99.708397,
             100.523127
           ]
@@ -223150,7 +223176,7 @@
             101.297026,
             null,
             103.688443,
-            96.83994,
+            96.84066,
             99.70886,
             100.191167
           ]
@@ -223173,7 +223199,7 @@
             101.04624,
             null,
             103.197497,
-            96.695346,
+            96.696084,
             99.706402,
             99.843418
           ]
@@ -223196,7 +223222,7 @@
             100.804863,
             null,
             102.698057,
-            96.636685,
+            96.637412,
             99.696353,
             99.522329
           ]
@@ -223219,7 +223245,7 @@
             100.567666,
             null,
             102.179387,
-            96.727209,
+            96.727876,
             99.679026,
             99.220506
           ]
@@ -223242,7 +223268,7 @@
             100.301009,
             null,
             101.587642,
-            97.034772,
+            97.035317,
             99.66137,
             98.908985
           ]
@@ -223265,7 +223291,7 @@
             99.928143,
             null,
             100.880465,
-            97.609737,
+            97.610091,
             99.65631,
             98.576869
           ]
@@ -223288,7 +223314,7 @@
             99.480215,
             null,
             100.081581,
-            98.440651,
+            98.440761,
             99.675895,
             98.252971
           ]
@@ -223311,7 +223337,7 @@
             98.969053,
             null,
             99.201152,
-            99.366362,
+            99.366237,
             99.729438,
             97.967942
           ]
@@ -223334,7 +223360,7 @@
             98.373185,
             null,
             98.281958,
-            100.195066,
+            100.194803,
             99.826549,
             97.745664
           ]
@@ -223357,7 +223383,7 @@
             97.75433,
             null,
             97.438747,
-            100.832404,
+            100.832074,
             99.967588,
             97.583272
           ]
@@ -223380,7 +223406,7 @@
             97.087789,
             null,
             96.772796,
-            101.313064,
+            101.312703,
             100.136647,
             97.506984
           ]
@@ -223403,7 +223429,7 @@
             96.464582,
             null,
             96.287135,
-            101.712697,
+            101.712312,
             100.303837,
             97.575844
           ]
@@ -223426,7 +223452,7 @@
             95.942013,
             null,
             95.982249,
-            102.083843,
+            102.083421,
             100.439247,
             97.820115
           ]
@@ -223449,7 +223475,7 @@
             95.556325,
             null,
             95.81477,
-            102.385997,
+            102.385528,
             100.52738,
             98.224923
           ]
@@ -223472,7 +223498,7 @@
             95.384108,
             null,
             95.693603,
-            102.574561,
+            102.574057,
             100.577322,
             98.706549
           ]
@@ -223495,7 +223521,7 @@
             95.467879,
             null,
             95.588139,
-            102.696283,
+            102.695749,
             100.62071,
             99.184561
           ]
@@ -223518,7 +223544,7 @@
             95.729375,
             null,
             95.485394,
-            102.810257,
+            102.809691,
             100.684569,
             99.618399
           ]
@@ -223541,7 +223567,7 @@
             96.119908,
             null,
             95.447363,
-            102.910179,
+            102.909585,
             100.776424,
             100.00416
           ]
@@ -223564,7 +223590,7 @@
             96.542292,
             null,
             95.502212,
-            102.94627,
+            102.945661,
             100.877445,
             100.343497
           ]
@@ -223587,7 +223613,7 @@
             96.928799,
             null,
             95.678493,
-            102.902347,
+            102.901743,
             100.962479,
             100.641195
           ]
@@ -223610,7 +223636,7 @@
             97.234143,
             null,
             96.016703,
-            102.791697,
+            102.791113,
             101.015242,
             100.888855
           ]
@@ -223633,7 +223659,7 @@
             97.48155,
             null,
             96.509635,
-            102.639824,
+            102.639272,
             101.028819,
             101.068062
           ]
@@ -223656,7 +223682,7 @@
             97.756249,
             null,
             97.091525,
-            102.46306,
+            102.462545,
             101.002176,
             101.160691
           ]
@@ -223679,7 +223705,7 @@
             98.090945,
             null,
             97.6733,
-            102.26888,
+            102.268406,
             100.938673,
             101.166078
           ]
@@ -223702,7 +223728,7 @@
             98.435577,
             null,
             98.218886,
-            102.060502,
+            102.060073,
             100.844575,
             101.098544
           ]
@@ -223725,7 +223751,7 @@
             98.81368,
             null,
             98.733736,
-            101.829642,
+            101.829262,
             100.727756,
             100.980683
           ]
@@ -223748,7 +223774,7 @@
             99.221763,
             null,
             99.193351,
-            101.560847,
+            101.560525,
             100.594668,
             100.810914
           ]
@@ -223771,7 +223797,7 @@
             99.623105,
             null,
             99.617229,
-            101.24676,
+            101.246506,
             100.449372,
             100.59073
           ]
@@ -223794,7 +223820,7 @@
             99.996365,
             null,
             100.009613,
-            100.899929,
+            100.89975,
             100.292578,
             100.32984
           ]
@@ -223817,7 +223843,7 @@
             100.355521,
             null,
             100.299867,
-            100.537503,
+            100.537401,
             100.123858,
             100.037436
           ]
@@ -223840,7 +223866,7 @@
             100.706396,
             null,
             100.385822,
-            100.184823,
+            100.184797,
             99.944441,
             99.725531
           ]
@@ -223863,7 +223889,7 @@
             101.108345,
             null,
             100.243646,
-            99.862015,
+            99.862059,
             99.760191,
             99.431995
           ]
@@ -223886,7 +223912,7 @@
             101.581491,
             null,
             99.982166,
-            99.57879,
+            99.578895,
             99.583352,
             99.176332
           ]
@@ -223909,7 +223935,7 @@
             102.072361,
             null,
             99.722863,
-            99.334945,
+            99.335102,
             99.425407,
             98.971601
           ]
@@ -223932,7 +223958,7 @@
             102.466447,
             null,
             99.505776,
-            99.120322,
+            99.120525,
             99.289297,
             98.833343
           ]
@@ -223955,7 +223981,7 @@
             102.727354,
             null,
             99.351105,
-            98.920452,
+            98.920698,
             99.168006,
             98.777105
           ]
@@ -223978,7 +224004,7 @@
             102.877888,
             null,
             99.227558,
-            98.716481,
+            98.716771,
             99.051379,
             98.795675
           ]
@@ -224001,7 +224027,7 @@
             102.894286,
             null,
             99.057458,
-            98.487398,
+            98.487737,
             98.932402,
             98.839072
           ]
@@ -224024,7 +224050,7 @@
             102.827375,
             null,
             98.786845,
-            98.218488,
+            98.218884,
             98.812668,
             98.886841
           ]
@@ -224047,7 +224073,7 @@
             102.760295,
             null,
             98.433438,
-            97.909834,
+            97.910296,
             98.703743,
             98.944312
           ]
@@ -224070,7 +224096,7 @@
             102.785549,
             null,
             98.028397,
-            97.578938,
+            97.579472,
             98.62138,
             99.020493
           ]
@@ -224093,7 +224119,7 @@
             102.876874,
             null,
             97.639128,
-            97.263474,
+            97.264076,
             98.580709,
             99.121723
           ]
@@ -224116,7 +224142,7 @@
             102.969597,
             null,
             97.341408,
-            97.019761,
+            97.020415,
             98.591646,
             99.224378
           ]
@@ -224139,7 +224165,7 @@
             102.959395,
             null,
             97.15161,
-            96.891309,
+            96.891991,
             98.654721,
             99.29883
           ]
@@ -224162,7 +224188,7 @@
             102.856303,
             null,
             97.079645,
-            96.908393,
+            96.90907,
             98.757698,
             99.343401
           ]
@@ -224185,7 +224211,7 @@
             102.643978,
             null,
             97.132314,
-            97.084804,
+            97.085443,
             98.883786,
             99.35974
           ]
@@ -224208,7 +224234,7 @@
             102.341267,
             null,
             97.337307,
-            97.417139,
+            97.417705,
             99.020628,
             99.345044
           ]
@@ -224231,7 +224257,7 @@
             101.936052,
             null,
             97.68733,
-            97.879344,
+            97.879809,
             99.161476,
             99.302967
           ]
@@ -224254,7 +224280,7 @@
             101.45363,
             null,
             98.13797,
-            98.403016,
+            98.403367,
             99.300471,
             99.254667
           ]
@@ -224277,7 +224303,7 @@
             100.977661,
             null,
             98.624001,
-            98.886036,
+            98.886282,
             99.434078,
             99.249593
           ]
@@ -224300,7 +224326,7 @@
             100.493538,
             null,
             99.079679,
-            99.295416,
+            99.295573,
             99.56221,
             99.335464
           ]
@@ -224323,7 +224349,7 @@
             100.004756,
             null,
             99.408582,
-            99.634464,
+            99.634547,
             99.688488,
             99.524532
           ]
@@ -224346,7 +224372,7 @@
             99.480509,
             null,
             99.563578,
-            99.926714,
+            99.926733,
             99.816909,
             99.787494
           ]
@@ -224369,7 +224395,7 @@
             98.957041,
             null,
             99.547586,
-            100.200936,
+            100.200895,
             99.94737,
             100.087194
           ]
@@ -224392,7 +224418,7 @@
             98.474572,
             null,
             99.36824,
-            100.481782,
+            100.48168,
             100.078187,
             100.396787
           ]
@@ -224415,7 +224441,7 @@
             98.032288,
             null,
             99.104905,
-            100.769254,
+            100.769089,
             100.211887,
             100.671397
           ]
@@ -224438,7 +224464,7 @@
             97.598766,
             null,
             98.877596,
-            101.05518,
+            101.054953,
             100.354102,
             100.866815
           ]
@@ -224461,7 +224487,7 @@
             97.186541,
             null,
             98.793137,
-            101.344424,
+            101.344133,
             100.51083,
             100.965817
           ]
@@ -224484,7 +224510,7 @@
             96.899266,
             null,
             98.896458,
-            101.646394,
+            101.646038,
             100.686246,
             100.976954
           ]
@@ -224507,7 +224533,7 @@
             96.829958,
             null,
             99.204739,
-            101.962878,
+            101.962452,
             100.87878,
             100.918378
           ]
@@ -224530,7 +224556,7 @@
             97.006087,
             null,
             99.691423,
-            102.276921,
+            102.276427,
             101.078042,
             100.834236
           ]
@@ -224553,7 +224579,7 @@
             97.356578,
             null,
             100.324652,
-            102.563667,
+            102.563111,
             101.272578,
             100.766928
           ]
@@ -224576,7 +224602,7 @@
             97.794428,
             null,
             101.051316,
-            102.794217,
+            102.79361,
             101.449986,
             100.772119
           ]
@@ -224599,7 +224625,7 @@
             98.268692,
             null,
             101.836521,
-            102.952294,
+            102.951653,
             101.598457,
             100.885065
           ]
@@ -224622,7 +224648,7 @@
             98.762622,
             null,
             102.675674,
-            103.040787,
+            103.040127,
             101.711184,
             101.105784
           ]
@@ -224645,7 +224671,7 @@
             99.21778,
             null,
             103.576614,
-            103.074397,
+            103.073729,
             101.788093,
             101.412374
           ]
@@ -224668,7 +224694,7 @@
             99.614751,
             null,
             104.506595,
-            103.066401,
+            103.065735,
             101.833639,
             101.748973
           ]
@@ -224691,7 +224717,7 @@
             99.989568,
             null,
             105.401051,
-            103.020638,
+            103.019982,
             101.855049,
             102.055265
           ]
@@ -224714,7 +224740,7 @@
             100.385991,
             null,
             106.19308,
-            102.935018,
+            102.93438,
             101.862087,
             102.292192
           ]
@@ -224737,7 +224763,7 @@
             100.839486,
             null,
             106.81088,
-            102.815291,
+            102.814679,
             101.867813,
             102.450061
           ]
@@ -224760,7 +224786,7 @@
             101.24369,
             null,
             107.175085,
-            102.663515,
+            102.662935,
             101.888589,
             102.510806
           ]
@@ -224783,7 +224809,7 @@
             101.464459,
             null,
             107.183782,
-            102.479561,
+            102.479021,
             101.942246,
             102.42618
           ]
@@ -224806,7 +224832,7 @@
             101.457191,
             null,
             106.697021,
-            102.27201,
+            102.271515,
             102.045329,
             102.145142
           ]
@@ -224829,7 +224855,7 @@
             101.242837,
             null,
             105.660267,
-            102.049146,
+            102.0487,
             102.209021,
             101.638808
           ]
@@ -224852,7 +224878,7 @@
             100.869693,
             null,
             104.207689,
-            101.809453,
+            101.809059,
             102.432196,
             100.971349
           ]
@@ -224875,7 +224901,7 @@
             100.353381,
             null,
             102.621953,
-            101.551158,
+            101.550819,
             102.688814,
             100.294121
           ]
@@ -224898,7 +224924,7 @@
             99.789262,
             null,
             101.249223,
-            101.259789,
+            101.259513,
             102.913104,
             99.756031
           ]
@@ -224921,7 +224947,7 @@
             99.271841,
             null,
             100.252496,
-            100.90904,
+            100.908841,
             102.994742,
             99.409419
           ]
@@ -224944,7 +224970,7 @@
             98.860825,
             null,
             99.581592,
-            100.520137,
+            100.520022,
             102.815835,
             99.223133
           ]
@@ -224967,7 +224993,7 @@
             98.622659,
             null,
             99.101778,
-            100.141086,
+            100.141053,
             102.314322,
             99.137209
           ]
@@ -224990,7 +225016,7 @@
             98.560267,
             null,
             98.778333,
-            99.807391,
+            99.807431,
             101.543427,
             99.097498
           ]
@@ -225013,7 +225039,7 @@
             98.627159,
             null,
             98.593893,
-            99.53875,
+            99.538848,
             100.654564,
             99.082149
           ]
@@ -225036,7 +225062,7 @@
             98.841532,
             null,
             98.474126,
-            99.339223,
+            99.339364,
             99.812568,
             99.084071
           ]
@@ -225059,7 +225085,7 @@
             99.193365,
             null,
             98.382632,
-            99.203816,
+            99.203987,
             99.150978,
             99.078585
           ]
@@ -225082,7 +225108,7 @@
             99.651095,
             null,
             98.299624,
-            99.120072,
+            99.120261,
             98.73701,
             99.069996
           ]
@@ -225105,7 +225131,7 @@
             100.156621,
             null,
             98.209258,
-            99.0691,
+            99.0693,
             98.571606,
             99.07761
           ]
@@ -225128,7 +225154,7 @@
             100.687412,
             null,
             98.109671,
-            99.032598,
+            99.032805,
             98.618124,
             99.108147
           ]
@@ -225151,7 +225177,7 @@
             101.223761,
             null,
             98.005578,
-            99.00358,
+            99.003794,
             98.821341,
             99.162875
           ]
@@ -225174,7 +225200,7 @@
             101.655021,
             null,
             97.896769,
-            98.990425,
+            98.990642,
             99.112698,
             99.261738
           ]
@@ -225197,7 +225223,7 @@
             101.954792,
             null,
             97.844065,
-            99.011325,
+            99.011538,
             99.41869,
             99.408119
           ]
@@ -225220,7 +225246,7 @@
             102.130717,
             null,
             97.907744,
-            99.079179,
+            99.079376,
             99.682054,
             99.593688
           ]
@@ -225243,7 +225269,7 @@
             102.154517,
             null,
             98.120724,
-            99.191806,
+            99.191979,
             99.879783,
             99.811492
           ]
@@ -225266,7 +225292,7 @@
             102.024629,
             null,
             98.45769,
-            99.337523,
+            99.337665,
             100.006675,
             100.064293
           ]
@@ -225289,7 +225315,7 @@
             101.79147,
             null,
             98.857802,
-            99.502799,
+            99.502905,
             100.057643,
             100.336628
           ]
@@ -225312,7 +225338,7 @@
             101.503207,
             null,
             99.243198,
-            99.674589,
+            99.674657,
             100.023388,
             100.600809
           ]
@@ -225335,7 +225361,7 @@
             101.189798,
             null,
             99.547481,
-            99.840572,
+            99.840605,
             99.913201,
             100.827404
           ]
@@ -225358,7 +225384,7 @@
             100.844145,
             null,
             99.742884,
-            99.987146,
+            99.987148,
             99.787627,
             100.9892
           ]
@@ -225381,7 +225407,7 @@
             100.556421,
             null,
             99.808005,
-            100.100547,
+            100.100523,
             99.728975,
             101.06221
           ]
@@ -225404,7 +225430,7 @@
             100.409601,
             null,
             99.759684,
-            100.16804,
+            100.168003,
             99.78274,
             101.049599
           ]
@@ -225427,7 +225453,7 @@
             100.407943,
             null,
             99.665876,
-            100.184559,
+            100.184518,
             99.93953,
             100.970942
           ]
@@ -225450,7 +225476,7 @@
             100.509228,
             null,
             99.592125,
-            100.156728,
+            100.156693,
             100.162867,
             100.855824
           ]
@@ -225473,7 +225499,7 @@
             100.649742,
             null,
             99.565867,
-            100.108853,
+            100.108829,
             100.407806,
             100.721196
           ]
@@ -225496,7 +225522,7 @@
             100.781657,
             null,
             99.596134,
-            100.069028,
+            100.069012,
             100.619288,
             100.596399
           ]
@@ -225519,7 +225545,7 @@
             100.891351,
             null,
             99.668847,
-            100.050342,
+            100.050331,
             100.741757,
             100.500543
           ]
@@ -225542,7 +225568,7 @@
             100.952351,
             null,
             99.752417,
-            100.053144,
+            100.053133,
             100.737591,
             100.415813
           ]
@@ -225565,7 +225591,7 @@
             100.976353,
             null,
             99.78846,
-            100.072398,
+            100.072382,
             100.6062,
             100.310952
           ]
@@ -225588,7 +225614,7 @@
             100.95573,
             null,
             99.702681,
-            100.102068,
+            100.102047,
             100.393075,
             100.139224
           ]
@@ -225611,7 +225637,7 @@
             100.948463,
             null,
             99.494361,
-            100.13537,
+            100.135341,
             100.167556,
             99.873667
           ]
@@ -225634,7 +225660,7 @@
             101.001995,
             null,
             99.188233,
-            100.16202,
+            100.161986,
             99.971134,
             99.54065
           ]
@@ -225657,7 +225683,7 @@
             101.066999,
             null,
             98.875208,
-            100.166463,
+            100.166428,
             99.817748,
             99.230734
           ]
@@ -225680,7 +225706,7 @@
             101.06993,
             null,
             98.633531,
-            100.133217,
+            100.133189,
             99.694401,
             99.030797
           ]
@@ -225703,7 +225729,7 @@
             100.935751,
             null,
             98.4737,
-            100.056606,
+            100.056595,
             99.578243,
             98.991735
           ]
@@ -225726,7 +225752,7 @@
             100.719975,
             null,
             98.420609,
-            99.950151,
+            99.950164,
             99.458461,
             99.109058
           ]
@@ -225749,7 +225775,7 @@
             100.47973,
             null,
             98.512016,
-            99.839027,
+            99.839065,
             99.327359,
             99.344681
           ]
@@ -225772,7 +225798,7 @@
             100.282808,
             null,
             98.775372,
-            99.743762,
+            99.743821,
             99.192355,
             99.652978
           ]
@@ -225795,7 +225821,7 @@
             100.143269,
             null,
             99.190838,
-            99.676355,
+            99.676428,
             99.064137,
             99.946713
           ]
@@ -225818,7 +225844,7 @@
             100.081128,
             null,
             99.681643,
-            99.63969,
+            99.639772,
             98.952706,
             100.174398
           ]
@@ -225841,7 +225867,7 @@
             100.088663,
             null,
             100.171347,
-            99.627894,
+            99.627978,
             98.861875,
             100.319166
           ]
@@ -225864,7 +225890,7 @@
             100.126869,
             null,
             100.593322,
-            99.629546,
+            99.629631,
             98.793446,
             100.394782
           ]
@@ -225887,7 +225913,7 @@
             100.157588,
             null,
             100.944435,
-            99.630916,
+            99.631001,
             98.75205,
             100.423512
           ]
@@ -225910,7 +225936,7 @@
             100.162637,
             null,
             101.219128,
-            99.616638,
+            99.616727,
             98.73419,
             100.424171
           ]
@@ -225933,7 +225959,7 @@
             100.114868,
             null,
             101.43352,
-            99.571209,
+            99.571307,
             98.72334,
             100.407826
           ]
@@ -225956,7 +225982,7 @@
             99.996442,
             null,
             101.618186,
-            99.485071,
+            99.485189,
             98.6892,
             100.394138
           ]
@@ -225979,7 +226005,7 @@
             99.907498,
             null,
             101.788295,
-            99.361147,
+            99.361292,
             98.615769,
             100.399488
           ]
@@ -226002,7 +226028,7 @@
             99.895602,
             null,
             101.960628,
-            99.217867,
+            99.218044,
             98.501893,
             100.4297
           ]
@@ -226025,7 +226051,7 @@
             99.943612,
             null,
             102.123553,
-            99.080132,
+            99.080339,
             98.357916,
             100.4697
           ]
@@ -226048,7 +226074,7 @@
             100.004617,
             null,
             102.220689,
-            98.967616,
+            98.967848,
             98.208348,
             100.480505
           ]
@@ -226071,7 +226097,7 @@
             100.036752,
             null,
             102.187927,
-            98.889258,
+            98.889507,
             98.088129,
             100.457146
           ]
@@ -226094,7 +226120,7 @@
             100.027181,
             null,
             102.004439,
-            98.843355,
+            98.843615,
             98.042496,
             100.411809
           ]
@@ -226117,7 +226143,7 @@
             99.931316,
             null,
             101.685271,
-            98.821373,
+            98.821639,
             98.104699,
             100.355191
           ]
@@ -226140,7 +226166,7 @@
             99.726918,
             null,
             101.270545,
-            98.806585,
+            98.806855,
             98.283399,
             100.29215
           ]
@@ -226163,7 +226189,7 @@
             99.4437,
             null,
             100.852335,
-            98.784022,
+            98.784297,
             98.557744,
             100.235923
           ]
@@ -226186,7 +226212,7 @@
             99.100986,
             null,
             100.502623,
-            98.747504,
+            98.747787,
             98.878965,
             100.188944
           ]
@@ -226209,7 +226235,7 @@
             98.756206,
             null,
             100.28245,
-            98.697961,
+            98.698256,
             99.200285,
             100.15536
           ]
@@ -226232,7 +226258,7 @@
             98.465885,
             null,
             100.195193,
-            98.634792,
+            98.635101,
             99.486932,
             100.143284
           ]
@@ -226255,7 +226281,7 @@
             98.268931,
             null,
             100.161941,
-            98.552477,
+            98.552805,
             99.707991,
             100.160414
           ]
@@ -226278,7 +226304,7 @@
             98.150723,
             null,
             100.116884,
-            98.454374,
+            98.454724,
             99.849537,
             100.192342
           ]
@@ -226301,7 +226327,7 @@
             98.092803,
             null,
             100.037347,
-            98.352251,
+            98.352623,
             99.899955,
             100.217725
           ]
@@ -226324,7 +226350,7 @@
             98.069551,
             null,
             99.946935,
-            98.256923,
+            98.257316,
             99.85873,
             100.22733
           ]
@@ -226347,7 +226373,7 @@
             98.091455,
             null,
             99.875355,
-            98.17354,
+            98.173952,
             99.735207,
             100.212762
           ]
@@ -226370,7 +226396,7 @@
             98.149999,
             null,
             99.8193,
-            98.099729,
+            98.100158,
             99.552048,
             100.17187
           ]
@@ -226393,7 +226419,7 @@
             98.260746,
             null,
             99.812291,
-            98.032113,
+            98.032557,
             99.33093,
             100.119966
           ]
@@ -226416,7 +226442,7 @@
             98.442939,
             null,
             99.887491,
-            97.962824,
+            97.963284,
             99.085691,
             100.068077
           ]
@@ -226439,7 +226465,7 @@
             98.623807,
             null,
             100.053381,
-            97.889463,
+            97.88994,
             98.831297,
             100.022542
           ]
@@ -226462,7 +226488,7 @@
             98.781425,
             null,
             100.299799,
-            97.813294,
+            97.813788,
             98.580774,
             99.985859
           ]
@@ -226485,7 +226511,7 @@
             98.928576,
             null,
             100.6105,
-            97.739226,
+            97.739736,
             98.336027,
             99.948946
           ]
@@ -226508,7 +226534,7 @@
             99.082165,
             null,
             100.978596,
-            97.673103,
+            97.673628,
             98.096239,
             99.89946
           ]
@@ -226531,7 +226557,7 @@
             99.236038,
             null,
             101.358215,
-            97.619014,
+            97.619552,
             97.858873,
             99.825995
           ]
@@ -226554,7 +226580,7 @@
             99.378271,
             null,
             101.6827,
-            97.58251,
+            97.583057,
             97.622176,
             99.721929
           ]
@@ -226577,7 +226603,7 @@
             99.555063,
             null,
             101.881695,
-            97.583806,
+            97.584354,
             97.426677,
             99.578571
           ]
@@ -226600,7 +226626,7 @@
             99.762649,
             null,
             101.937611,
-            97.631379,
+            97.63192,
             97.324637,
             99.389075
           ]
@@ -226623,7 +226649,7 @@
             99.945995,
             null,
             101.900521,
-            97.712963,
+            97.713488,
             97.353974,
             99.163373
           ]
@@ -226646,7 +226672,7 @@
             100.03733,
             null,
             101.840048,
-            97.788904,
+            97.789416,
             97.507308,
             98.928286
           ]
@@ -226669,7 +226695,7 @@
             100.024944,
             null,
             101.805787,
-            97.844753,
+            97.845255,
             97.715285,
             98.716461
           ]
@@ -226692,7 +226718,7 @@
             99.937186,
             null,
             101.800882,
-            97.902132,
+            97.902622,
             97.911446,
             98.53603
           ]
@@ -226715,7 +226741,7 @@
             99.842116,
             null,
             101.823242,
-            97.992759,
+            97.993226,
             98.085915,
             98.382851
           ]
@@ -226738,7 +226764,7 @@
             99.766123,
             null,
             101.812052,
-            98.165776,
+            98.166196,
             98.273256,
             98.250777
           ]
@@ -226761,7 +226787,7 @@
             99.680418,
             null,
             101.688386,
-            98.489315,
+            98.489646,
             98.552409,
             98.123544
           ]
@@ -226784,7 +226810,7 @@
             99.530707,
             null,
             101.402958,
-            99.027923,
+            99.028106,
             99.017423,
             98.000453
           ]
@@ -226807,7 +226833,7 @@
             99.232169,
             null,
             100.949349,
-            99.816423,
+            99.81639,
             99.746016,
             97.899321
           ]
@@ -226830,7 +226856,7 @@
             98.780315,
             null,
             100.342125,
-            100.818267,
+            100.817962,
             100.746699,
             97.846347
           ]
@@ -226853,7 +226879,7 @@
             98.202183,
             null,
             99.65473,
-            101.869709,
+            101.86912,
             101.913884,
             97.864878
           ]
@@ -226876,7 +226902,7 @@
             97.601754,
             null,
             99.011883,
-            102.747285,
+            102.746471,
             103.030982,
             97.953868
           ]
@@ -226899,7 +226925,7 @@
             97.126734,
             null,
             98.551609,
-            103.284711,
+            103.283773,
             103.840505,
             98.095444
           ]
@@ -226922,7 +226948,7 @@
             96.927321,
             null,
             98.287876,
-            103.456404,
+            103.455473,
             104.177634,
             98.270496
           ]
@@ -226945,7 +226971,7 @@
             97.050779,
             null,
             98.203597,
-            103.367716,
+            103.366863,
             104.069149,
             98.458151
           ]
@@ -226968,7 +226994,7 @@
             97.461082,
             null,
             98.265305,
-            103.178284,
+            103.177527,
             103.688361,
             98.639057
           ]
@@ -226991,7 +227017,7 @@
             98.038739,
             null,
             98.403812,
-            102.996045,
+            102.995372,
             103.224294,
             98.798899
           ]
@@ -227014,7 +227040,7 @@
             98.688819,
             null,
             98.55915,
-            102.903387,
+            102.902763,
             102.827973,
             98.930614
           ]
@@ -227037,7 +227063,7 @@
             99.350894,
             null,
             98.702937,
-            102.928957,
+            102.928346,
             102.588457,
             99.041543
           ]
@@ -227060,7 +227086,7 @@
             99.990283,
             null,
             98.850655,
-            103.044716,
+            103.044088,
             102.506804,
             99.132763
           ]
@@ -227083,7 +227109,7 @@
             100.596567,
             null,
             99.014204,
-            103.161043,
+            103.160392,
             102.489387,
             99.211095
           ]
@@ -227106,7 +227132,7 @@
             101.120557,
             null,
             99.160921,
-            103.165075,
+            103.164423,
             102.426523,
             99.275022
           ]
@@ -227129,7 +227155,7 @@
             101.514344,
             null,
             99.27353,
-            103.037962,
+            103.037335,
             102.270944,
             99.315607
           ]
@@ -227152,7 +227178,7 @@
             101.761856,
             null,
             99.341315,
-            102.815174,
+            102.814592,
             102.039349,
             99.328337
           ]
@@ -227175,7 +227201,7 @@
             101.913484,
             null,
             99.381826,
-            102.535846,
+            102.535322,
             101.74937,
             99.2949
           ]
@@ -227198,7 +227224,7 @@
             101.978538,
             null,
             99.38798,
-            102.234718,
+            102.234257,
             101.411772,
             99.222505
           ]
@@ -227221,7 +227247,7 @@
             101.953943,
             null,
             99.358582,
-            101.952101,
+            101.951699,
             101.078864,
             99.127196
           ]
@@ -227244,7 +227270,7 @@
             101.832286,
             null,
             99.30399,
-            101.71046,
+            101.71011,
             100.805623,
             99.023818
           ]
@@ -227267,7 +227293,7 @@
             101.660668,
             null,
             99.243086,
-            101.509258,
+            101.508951,
             100.598836,
             98.938827
           ]
@@ -227290,7 +227316,7 @@
             101.463015,
             null,
             99.200902,
-            101.340993,
+            101.340721,
             100.435022,
             98.913086
           ]
@@ -227313,7 +227339,7 @@
             101.239176,
             null,
             99.171723,
-            101.203491,
+            101.203249,
             100.318974,
             98.95527
           ]
@@ -227336,7 +227362,7 @@
             101.031619,
             null,
             99.167351,
-            101.081682,
+            101.081466,
             100.244181,
             99.056489
           ]
@@ -227359,7 +227385,7 @@
             100.895758,
             null,
             99.200833,
-            100.94788,
+            100.947692,
             100.166449,
             99.189823
           ]
@@ -227382,7 +227408,7 @@
             100.875048,
             null,
             99.277798,
-            100.781328,
+            100.781176,
             100.037741,
             99.325903
           ]
@@ -227405,7 +227431,7 @@
             100.948958,
             null,
             99.400447,
-            100.597912,
+            100.597799,
             99.860872,
             99.455202
           ]
@@ -227428,7 +227454,7 @@
             101.078047,
             null,
             99.557803,
-            100.420206,
+            100.420131,
             99.670362,
             99.572875
           ]
@@ -227451,7 +227477,7 @@
             101.186298,
             null,
             99.748686,
-            100.259469,
+            100.259428,
             99.490469,
             99.684258
           ]
@@ -227474,7 +227500,7 @@
             101.258327,
             null,
             99.990779,
-            100.108417,
+            100.108408,
             99.325351,
             99.821915
           ]
@@ -227497,7 +227523,7 @@
             101.295826,
             null,
             100.288617,
-            99.967543,
+            99.967564,
             99.167982,
             100.014406
           ]
@@ -227520,7 +227546,7 @@
             101.310055,
             null,
             100.613146,
-            99.837445,
+            99.837494,
             99.015079,
             100.224875
           ]
@@ -227543,7 +227569,7 @@
             101.320831,
             null,
             100.906479,
-            99.72024,
+            99.720314,
             98.881369,
             100.408434
           ]
@@ -227566,7 +227592,7 @@
             101.368448,
             null,
             101.117766,
-            99.628037,
+            99.62813,
             98.788224,
             100.532367
           ]
@@ -227589,7 +227615,7 @@
             101.448332,
             null,
             101.24783,
-            99.575721,
+            99.575824,
             98.738492,
             100.602271
           ]
@@ -227612,7 +227638,7 @@
             101.523693,
             null,
             101.284289,
-            99.566757,
+            99.566862,
             98.729023,
             100.641021
           ]
@@ -227635,7 +227661,7 @@
             101.565616,
             null,
             101.259668,
-            99.587641,
+            99.587741,
             98.749483,
             100.679085
           ]
@@ -227658,7 +227684,7 @@
             101.556462,
             null,
             101.173224,
-            99.609307,
+            99.609402,
             98.775798,
             100.752297
           ]
@@ -227681,7 +227707,7 @@
             101.491771,
             null,
             101.024654,
-            99.643015,
+            99.643102,
             98.819459,
             100.87204
           ]
@@ -227704,7 +227730,7 @@
             101.391435,
             null,
             100.841066,
-            99.702979,
+            99.703052,
             98.897571,
             101.030665
           ]
@@ -227727,7 +227753,7 @@
             101.227518,
             null,
             100.604975,
-            99.790624,
+            99.790677,
             99.018777,
             101.180244
           ]
@@ -227750,7 +227776,7 @@
             100.997614,
             null,
             100.284223,
-            99.918451,
+            99.918476,
             99.197077,
             101.268398
           ]
@@ -227773,7 +227799,7 @@
             100.768369,
             null,
             99.869408,
-            100.105929,
+            100.105913,
             99.469364,
             101.264856
           ]
@@ -227796,7 +227822,7 @@
             100.566775,
             null,
             99.401936,
-            100.355853,
+            100.355783,
             99.865223,
             101.174535
           ]
@@ -227819,7 +227845,7 @@
             100.376094,
             null,
             98.937254,
-            100.645538,
+            100.645405,
             100.378867,
             101.021895
           ]
@@ -227842,7 +227868,7 @@
             100.171298,
             null,
             98.543116,
-            100.944321,
+            100.944122,
             100.97558,
             100.845228
           ]
@@ -227865,7 +227891,7 @@
             99.96677,
             null,
             98.324171,
-            101.187848,
+            101.187595,
             101.567054,
             100.738215
           ]
@@ -227888,7 +227914,7 @@
             99.766452,
             null,
             98.258251,
-            101.296517,
+            101.296241,
             102.038953,
             100.777855
           ]
@@ -227911,7 +227937,7 @@
             99.569695,
             null,
             98.299327,
-            101.258167,
+            101.257898,
             102.322797,
             100.969629
           ]
@@ -227934,7 +227960,7 @@
             99.406993,
             null,
             98.446619,
-            101.103291,
+            101.103056,
             102.40932,
             101.245413
           ]
@@ -227957,7 +227983,7 @@
             99.311425,
             null,
             98.691268,
-            100.872405,
+            100.872219,
             102.301668,
             101.542025
           ]
@@ -227980,7 +228006,7 @@
             99.308302,
             null,
             99.019977,
-            100.593677,
+            100.593552,
             102.036026,
             101.810454
           ]
@@ -228003,7 +228029,7 @@
             99.400523,
             null,
             99.384513,
-            100.300723,
+            100.300661,
             101.685156,
             102.033054
           ]
@@ -228026,7 +228052,7 @@
             99.582098,
             null,
             99.711163,
-            100.031649,
+            100.031645,
             101.340996,
             102.193398
           ]
@@ -228049,7 +228075,7 @@
             99.785493,
             null,
             99.948556,
-            99.818227,
+            99.818268,
             101.073302,
             102.279282
           ]
@@ -228072,7 +228098,7 @@
             99.961419,
             null,
             100.090075,
-            99.667704,
+            99.667778,
             100.890192,
             102.303432
           ]
@@ -228095,7 +228121,7 @@
             100.130187,
             null,
             100.160211,
-            99.564786,
+            99.564882,
             100.763296,
             102.287507
           ]
@@ -228118,7 +228144,7 @@
             100.274743,
             null,
             100.23463,
-            99.501471,
+            99.50158,
             100.666084,
             102.24584
           ]
@@ -228141,7 +228167,7 @@
             100.421719,
             null,
             100.376627,
-            99.462577,
+            99.462695,
             100.563475,
             102.222779
           ]
@@ -228164,7 +228190,7 @@
             100.589624,
             null,
             100.610903,
-            99.435225,
+            99.435349,
             100.443593,
             102.249813
           ]
@@ -228187,7 +228213,7 @@
             100.746094,
             null,
             100.904413,
-            99.402533,
+            99.402663,
             100.312693,
             102.33418
           ]
@@ -228210,7 +228236,7 @@
             100.88277,
             null,
             101.187101,
-            99.369205,
+            99.369342,
             100.184321,
             102.437544
           ]
@@ -228233,7 +228259,7 @@
             100.993698,
             null,
             101.389693,
-            99.343468,
+            99.343611,
             100.063122,
             102.532287
           ]
@@ -228256,7 +228282,7 @@
             101.03909,
             null,
             101.498515,
-            99.33124,
+            99.331386,
             99.955788,
             102.616092
           ]
@@ -228279,7 +228305,7 @@
             101.060124,
             null,
             101.490901,
-            99.338224,
+            99.338368,
             99.882819,
             102.698778
           ]
@@ -228302,7 +228328,7 @@
             101.05722,
             null,
             101.382684,
-            99.366907,
+            99.367044,
             99.884955,
             102.766504
           ]
@@ -228325,7 +228351,7 @@
             101.024677,
             null,
             101.232984,
-            99.404227,
+            99.404356,
             99.979738,
             102.810092
           ]
@@ -228348,7 +228374,7 @@
             100.990467,
             null,
             101.08501,
-            99.42734,
+            99.427463,
             100.141961,
             102.830429
           ]
@@ -228371,7 +228397,7 @@
             100.902702,
             null,
             100.916273,
-            99.417492,
+            99.417618,
             100.335388,
             102.803178
           ]
@@ -228394,7 +228420,7 @@
             100.775422,
             null,
             100.727743,
-            99.396351,
+            99.396481,
             100.54536,
             102.705364
           ]
@@ -228417,7 +228443,7 @@
             100.596138,
             null,
             100.518496,
-            99.388264,
+            99.388396,
             100.769963,
             102.523182
           ]
@@ -228440,7 +228466,7 @@
             100.326464,
             null,
             100.307778,
-            99.396195,
+            99.396326,
             100.996384,
             102.266153
           ]
@@ -228463,7 +228489,7 @@
             100.000226,
             null,
             100.117895,
-            99.408982,
+            99.40911,
             101.196332,
             101.967549
           ]
@@ -228486,7 +228512,7 @@
             99.614101,
             null,
             99.989678,
-            99.4208,
+            99.420924,
             101.33207,
             101.647932
           ]
@@ -228509,7 +228535,7 @@
             99.224732,
             null,
             99.924166,
-            99.423957,
+            99.424081,
             101.378085,
             101.325498
           ]
@@ -228532,7 +228558,7 @@
             98.889721,
             null,
             99.884733,
-            99.38846,
+            99.388592,
             101.313992,
             101.006629
           ]
@@ -228555,7 +228581,7 @@
             98.624798,
             null,
             99.872261,
-            99.304961,
+            99.305111,
             101.134268,
             100.712974
           ]
@@ -228578,7 +228604,7 @@
             98.433593,
             null,
             99.886926,
-            99.187454,
+            99.18763,
             100.85004,
             100.482475
           ]
@@ -228601,7 +228627,7 @@
             98.34697,
             null,
             99.896238,
-            99.067089,
+            99.067291,
             100.491064,
             100.29535
           ]
@@ -228624,7 +228650,7 @@
             98.32666,
             null,
             99.853261,
-            98.968529,
+            98.968751,
             100.112295,
             100.095183
           ]
@@ -228647,7 +228673,7 @@
             98.364541,
             null,
             99.744726,
-            98.897502,
+            98.89774,
             99.767924,
             99.869057
           ]
@@ -228670,7 +228696,7 @@
             98.419192,
             null,
             99.596451,
-            98.843029,
+            98.843279,
             99.470134,
             99.638341
           ]
@@ -228693,7 +228719,7 @@
             98.465314,
             null,
             99.464559,
-            98.791324,
+            98.791585,
             99.202746,
             99.448716
           ]
@@ -228716,7 +228742,7 @@
             98.552932,
             null,
             99.426713,
-            98.721309,
+            98.721585,
             98.951815,
             99.366909
           ]
@@ -228739,7 +228765,7 @@
             98.692527,
             null,
             99.500582,
-            98.636065,
+            98.63636,
             98.725789,
             99.376096
           ]
@@ -228762,7 +228788,7 @@
             98.902865,
             null,
             99.654413,
-            98.558157,
+            98.558469,
             98.558268,
             99.41393
           ]
@@ -228785,7 +228811,7 @@
             99.155931,
             null,
             99.824637,
-            98.512417,
+            98.512738,
             98.471808,
             99.422071
           ]
@@ -228808,7 +228834,7 @@
             99.414415,
             null,
             99.948383,
-            98.519456,
+            98.519776,
             98.451744,
             99.359078
           ]
@@ -228831,7 +228857,7 @@
             99.613273,
             null,
             99.987805,
-            98.591541,
+            98.591846,
             98.461229,
             99.197982
           ]
@@ -228854,7 +228880,7 @@
             99.692939,
             null,
             99.902691,
-            98.73117,
+            98.731445,
             98.498029,
             98.897897
           ]
@@ -228877,7 +228903,7 @@
             99.65842,
             null,
             99.688907,
-            98.923451,
+            98.923683,
             98.577041,
             98.464856
           ]
@@ -228900,7 +228926,7 @@
             99.513142,
             null,
             99.386123,
-            99.133398,
+            99.133585,
             98.694304,
             97.938837
           ]
@@ -228923,7 +228949,7 @@
             99.327931,
             null,
             99.054521,
-            99.334503,
+            99.334647,
             98.831695,
             97.397221
           ]
@@ -228946,7 +228972,7 @@
             99.159232,
             null,
             98.743937,
-            99.518985,
+            99.519089,
             98.989253,
             96.932514
           ]
@@ -228969,7 +228995,7 @@
             99.034724,
             null,
             98.473565,
-            99.688529,
+            99.688596,
             99.177864,
             96.578258
           ]
@@ -228992,7 +229018,7 @@
             98.951067,
             null,
             98.264329,
-            99.843571,
+            99.843605,
             99.377482,
             96.35414
           ]
@@ -229015,7 +229041,7 @@
             98.903604,
             null,
             98.105931,
-            99.991253,
+            99.991255,
             99.567666,
             96.243095
           ]
@@ -229038,7 +229064,7 @@
             98.856263,
             null,
             97.986035,
-            100.137473,
+            100.137442,
             99.733132,
             96.193786
           ]
@@ -229061,7 +229087,7 @@
             98.799028,
             null,
             97.90837,
-            100.278632,
+            100.278571,
             99.839704,
             96.192593
           ]
@@ -229084,7 +229110,7 @@
             98.755013,
             null,
             97.890451,
-            100.382557,
+            100.382473,
             99.824461,
             96.256638
           ]
@@ -229107,7 +229133,7 @@
             98.730176,
             null,
             97.94543,
-            100.420281,
+            100.42019,
             99.633794,
             96.431322
           ]
@@ -229130,7 +229156,7 @@
             98.774516,
             null,
             98.072977,
-            100.401165,
+            100.401078,
             99.261847,
             96.719703
           ]
@@ -229153,7 +229179,7 @@
             98.865432,
             null,
             98.244096,
-            100.371453,
+            100.371372,
             98.771014,
             97.081406
           ]
@@ -229176,7 +229202,7 @@
             99.038466,
             null,
             98.435691,
-            100.376903,
+            100.376822,
             98.26356,
             97.462393
           ]
@@ -229199,7 +229225,7 @@
             99.243097,
             null,
             98.628266,
-            100.42386,
+            100.423769,
             97.832943,
             97.819596
           ]
@@ -229222,7 +229248,7 @@
             99.45743,
             null,
             98.812134,
-            100.505938,
+            100.505829,
             97.535347,
             98.147752
           ]
@@ -229245,7 +229271,7 @@
             99.697588,
             null,
             98.987582,
-            100.593459,
+            100.593331,
             97.38916,
             98.458385
           ]
@@ -229268,7 +229294,7 @@
             99.954743,
             null,
             99.159216,
-            100.659311,
+            100.659169,
             97.374333,
             98.753087
           ]
@@ -229291,7 +229317,7 @@
             100.186121,
             null,
             99.32825,
-            100.689109,
+            100.68896,
             97.452759,
             99.030605
           ]
@@ -229314,7 +229340,7 @@
             100.399775,
             null,
             99.486362,
-            100.696178,
+            100.696028,
             97.613973,
             99.283902
           ]
@@ -229337,7 +229363,7 @@
             100.593788,
             98.526564,
             99.622349,
-            100.699767,
+            100.699616,
             97.854311,
             99.490261
           ]
@@ -229360,7 +229386,7 @@
             100.783652,
             98.691303,
             99.714772,
-            100.732764,
+            100.732607,
             98.153827,
             99.621085
           ]
@@ -229383,7 +229409,7 @@
             100.963174,
             98.866011,
             99.747432,
-            100.804516,
+            100.804344,
             98.476808,
             99.672902
           ]
@@ -229406,7 +229432,7 @@
             101.094455,
             99.059346,
             99.721744,
-            100.905536,
+            100.905342,
             98.783601,
             99.666393
           ]
@@ -229429,7 +229455,7 @@
             101.135594,
             99.240652,
             99.67101,
-            101.003457,
+            101.003241,
             99.055351,
             99.624416
           ]
@@ -229452,7 +229478,7 @@
             101.084318,
             99.380416,
             99.622305,
-            101.063202,
+            101.062973,
             99.29693,
             99.579187
           ]
@@ -229475,7 +229501,7 @@
             100.97874,
             99.480041,
             99.596825,
-            101.074851,
+            101.07462,
             99.523894,
             99.546688
           ]
@@ -229498,7 +229524,7 @@
             100.847332,
             99.547499,
             99.616004,
-            101.036834,
+            101.036612,
             99.750913,
             99.555253
           ]
@@ -229521,7 +229547,7 @@
             100.712677,
             99.601759,
             99.683611,
-            100.959355,
+            100.95915,
             99.982209,
             99.622292
           ]
@@ -229544,7 +229570,7 @@
             100.574103,
             99.659664,
             99.779153,
-            100.851462,
+            100.85128,
             100.21811,
             99.736587
           ]
@@ -229567,7 +229593,7 @@
             100.484518,
             99.719895,
             99.873897,
-            100.727613,
+            100.727459,
             100.454484,
             99.877645
           ]
@@ -229590,7 +229616,7 @@
             100.431839,
             99.777961,
             99.939394,
-            100.60305,
+            100.602922,
             100.680715,
             100.006003
           ]
@@ -229613,7 +229639,7 @@
             100.38407,
             99.837661,
             99.950608,
-            100.493412,
+            100.493309,
             100.890344,
             100.095559
           ]
@@ -229636,7 +229662,7 @@
             100.251679,
             99.906584,
             99.90514,
-            100.397419,
+            100.397337,
             101.080971,
             100.147893
           ]
@@ -229659,7 +229685,7 @@
             100.071006,
             99.981796,
             99.819765,
-            100.310886,
+            100.310822,
             101.242014,
             100.16895
           ]
@@ -229682,7 +229708,7 @@
             99.876396,
             100.054542,
             99.749522,
-            100.224799,
+            100.224755,
             101.363669,
             100.178531
           ]
@@ -229705,7 +229731,7 @@
             99.729632,
             100.113447,
             99.736145,
-            100.132816,
+            100.132792,
             101.439143,
             100.20283
           ]
@@ -229728,7 +229754,7 @@
             99.671242,
             100.158748,
             99.785894,
-            100.039733,
+            100.039729,
             101.466078,
             100.246136
           ]
@@ -229751,7 +229777,7 @@
             99.719296,
             100.185226,
             99.889042,
-            99.95525,
+            99.955265,
             101.446344,
             100.29871
           ]
@@ -229774,7 +229800,7 @@
             99.86307,
             100.205199,
             100.027954,
-            99.88471,
+            99.88474,
             101.380546,
             100.35178
           ]
@@ -229797,7 +229823,7 @@
             100.026473,
             100.235817,
             100.193134,
-            99.819942,
+            99.819987,
             101.270244,
             100.408252
           ]
@@ -229820,7 +229846,7 @@
             100.205569,
             100.276097,
             100.356382,
-            99.745734,
+            99.745795,
             101.122275,
             100.478635
           ]
@@ -229843,7 +229869,7 @@
             100.35399,
             100.322518,
             100.51335,
-            99.665031,
+            99.66511,
             100.94402,
             100.576467
           ]
@@ -229866,7 +229892,7 @@
             100.46018,
             100.385476,
             100.648499,
-            99.608877,
+            99.608968,
             100.744763,
             100.683448
           ]
@@ -229889,7 +229915,7 @@
             100.550819,
             100.469104,
             100.745519,
-            99.608886,
+            99.608978,
             100.538971,
             100.777968
           ]
@@ -229912,7 +229938,7 @@
             100.674438,
             100.580608,
             100.7948,
-            99.680778,
+            99.680854,
             100.341311,
             100.845486
           ]
@@ -229935,7 +229961,7 @@
             100.83235,
             100.687082,
             100.806076,
-            99.820025,
+            99.820071,
             100.167806,
             100.883242
           ]
@@ -229958,7 +229984,7 @@
             101.005283,
             100.782174,
             100.788858,
-            99.987244,
+            99.987254,
             100.029417,
             100.89233
           ]
@@ -229981,7 +230007,7 @@
             101.17122,
             100.871832,
             100.757629,
-            100.127253,
+            100.127232,
             99.930584,
             100.88688
           ]
@@ -230004,7 +230030,7 @@
             101.251387,
             100.960792,
             100.760078,
-            100.197681,
+            100.197646,
             99.871157,
             100.89864
           ]
@@ -230027,7 +230053,7 @@
             101.204961,
             101.067075,
             100.818854,
-            100.174924,
+            100.174893,
             99.844222,
             100.966858
           ]
@@ -230050,7 +230076,7 @@
             101.070956,
             101.191207,
             100.935357,
-            100.081908,
+            100.081899,
             99.841937,
             101.107513
           ]
@@ -230073,7 +230099,7 @@
             100.89842,
             101.305369,
             101.101306,
-            99.952069,
+            99.952087,
             99.857434,
             101.313189
           ]
@@ -230096,7 +230122,7 @@
             100.728149,
             101.403987,
             101.303985,
-            99.815676,
+            99.815725,
             99.885544,
             101.55676
           ]
@@ -230119,7 +230145,7 @@
             100.576261,
             101.506461,
             101.52276,
-            99.701499,
+            99.701572,
             99.923385,
             101.806051
           ]
@@ -230142,7 +230168,7 @@
             100.469838,
             101.618128,
             101.73053,
-            99.628951,
+            99.62904,
             99.969557,
             102.039811
           ]
@@ -230165,7 +230191,7 @@
             100.437903,
             101.733433,
             101.910121,
-            99.604846,
+            99.60494,
             100.022136,
             102.247819
           ]
@@ -230188,7 +230214,7 @@
             100.486962,
             101.832011,
             102.059576,
-            99.619678,
+            99.619769,
             100.07887,
             102.43372
           ]
@@ -230211,7 +230237,7 @@
             100.557978,
             101.902455,
             102.1911,
-            99.653491,
+            99.653575,
             100.138583,
             102.605544
           ]
@@ -230234,7 +230260,7 @@
             100.625748,
             101.943702,
             102.293202,
-            99.682608,
+            99.682686,
             100.201245,
             102.776879
           ]
@@ -230257,7 +230283,7 @@
             100.665683,
             101.964256,
             102.353919,
-            99.698714,
+            99.698789,
             100.265203,
             102.928404
           ]
@@ -230280,7 +230306,7 @@
             100.727512,
             101.992966,
             102.351555,
-            99.700204,
+            99.700278,
             100.324812,
             103.035471
           ]
@@ -230303,7 +230329,7 @@
             100.831646,
             102.039037,
             102.28906,
-            99.685623,
+            99.685701,
             100.379642,
             103.089727
           ]
@@ -230326,7 +230352,7 @@
             100.939282,
             102.093183,
             102.18287,
-            99.653907,
+            99.653991,
             100.431952,
             103.094411
           ]
@@ -230349,7 +230375,7 @@
             101.026378,
             102.138422,
             102.050378,
-            99.595281,
+            99.595377,
             100.484587,
             103.06548
           ]
@@ -230372,7 +230398,7 @@
             101.02409,
             102.146551,
             101.903907,
-            99.511241,
+            99.511356,
             100.539656,
             102.988044
           ]
@@ -230395,7 +230421,7 @@
             100.963358,
             102.074396,
             101.749402,
-            99.412942,
+            99.413078,
             100.596249,
             102.848353
           ]
@@ -230418,7 +230444,7 @@
             100.865186,
             101.885786,
             101.609556,
-            99.302702,
+            99.302862,
             100.650137,
             102.668611
           ]
@@ -230441,7 +230467,7 @@
             100.708775,
             101.600838,
             101.496168,
-            99.181352,
+            99.181538,
             100.702124,
             102.467752
           ]
@@ -230464,7 +230490,7 @@
             100.478793,
             101.254909,
             101.408622,
-            99.047824,
+            99.048038,
             100.756466,
             102.286586
           ]
@@ -230487,7 +230513,7 @@
             100.203758,
             100.892242,
             101.320937,
-            98.914442,
+            98.914686,
             100.819533,
             102.133654
           ]
@@ -230510,7 +230536,7 @@
             99.885541,
             100.536356,
             101.18405,
-            98.80069,
+            98.800957,
             100.898395,
             101.982433
           ]
@@ -230533,7 +230559,7 @@
             99.541478,
             100.18891,
             100.959525,
-            98.738542,
+            98.738823,
             100.998882,
             101.755668
           ]
@@ -230556,7 +230582,7 @@
             99.153222,
             99.796546,
             100.612691,
-            98.761608,
+            98.761883,
             101.123119,
             101.377643
           ]
@@ -230579,7 +230605,7 @@
             98.723852,
             99.29861,
             100.154375,
-            98.911184,
+            98.911426,
             101.264598,
             100.815685
           ]
@@ -230602,7 +230628,7 @@
             98.231849,
             98.662438,
             99.614316,
-            99.226592,
+            99.226766,
             101.405669,
             100.063917
           ]
@@ -230625,7 +230651,7 @@
             97.706528,
             97.887965,
             99.031366,
-            99.722713,
+            99.722778,
             101.524135,
             99.120782
           ]
@@ -230648,7 +230674,7 @@
             97.208775,
             97.053096,
             98.461187,
-            100.338069,
+            100.338,
             101.599521,
             98.063503
           ]
@@ -230671,7 +230697,7 @@
             96.804492,
             96.274328,
             97.981317,
-            100.942992,
+            100.942791,
             101.612403,
             97.065765
           ]
@@ -230694,7 +230720,7 @@
             96.504939,
             95.654493,
             97.619205,
-            101.466268,
+            101.465953,
             101.543198,
             96.247486
           ]
@@ -230717,7 +230743,7 @@
             96.273229,
             95.273657,
             97.379426,
-            101.868535,
+            101.868131,
             101.376912,
             95.655187
           ]
@@ -230740,7 +230766,7 @@
             96.14534,
             95.137126,
             97.308792,
-            102.11107,
+            102.110612,
             101.112024,
             95.315535
           ]
@@ -230763,7 +230789,7 @@
             96.150876,
             95.227046,
             97.436734,
-            102.168959,
+            102.168488,
             100.760561,
             95.264966
           ]
@@ -230786,7 +230812,7 @@
             96.34975,
             95.455676,
             97.723651,
-            102.0707,
+            102.070249,
             100.347729,
             95.50261
           ]
@@ -230809,7 +230835,7 @@
             96.740272,
             95.744643,
             98.099333,
-            101.906955,
+            101.906539,
             99.925408,
             95.932877
           ]
@@ -230832,7 +230858,7 @@
             97.295049,
             96.05599,
             98.496138,
-            101.732979,
+            101.732599,
             99.551819,
             96.461738
           ]
@@ -230855,7 +230881,7 @@
             97.949953,
             96.362787,
             98.87704,
-            101.562783,
+            101.562439,
             99.267741,
             97.027563
           ]
@@ -230878,7 +230904,7 @@
             98.649514,
             96.664229,
             99.203847,
-            101.399895,
+            101.399585,
             99.08945,
             97.588637
           ]
@@ -230901,7 +230927,7 @@
             99.327921,
             96.974811,
             99.461287,
-            101.245582,
+            101.245304,
             99.006249,
             98.092295
           ]
@@ -230924,7 +230950,7 @@
             99.963625,
             97.282765,
             99.650386,
-            101.07818,
+            101.077937,
             98.994716,
             98.50952
           ]
@@ -230947,7 +230973,7 @@
             100.460607,
             97.591258,
             99.784956,
-            100.893517,
+            100.893312,
             99.030215,
             98.831418
           ]
@@ -230970,7 +230996,7 @@
             100.820445,
             97.935637,
             99.862551,
-            100.702306,
+            100.70214,
             99.091651,
             99.059626
           ]
@@ -230993,7 +231019,7 @@
             101.102181,
             98.34096,
             99.890796,
-            100.526268,
+            100.526139,
             99.16447,
             99.200345
           ]
@@ -231016,7 +231042,7 @@
             101.311378,
             98.829163,
             99.896537,
-            100.379724,
+            100.379624,
             99.24018,
             99.266176
           ]
@@ -231039,7 +231065,7 @@
             101.471381,
             99.359216,
             99.885434,
-            100.269457,
+            100.26938,
             99.313419,
             99.275511
           ]
@@ -231062,7 +231088,7 @@
             101.566989,
             99.871702,
             99.857186,
-            100.212574,
+            100.212507,
             99.381237,
             99.214205
           ]
@@ -231085,7 +231111,7 @@
             101.588019,
             100.322954,
             99.826795,
-            100.209155,
+            100.209086,
             99.441737,
             99.088033
           ]
@@ -231108,7 +231134,7 @@
             101.540623,
             100.69048,
             99.816149,
-            100.217181,
+            100.217107,
             99.494706,
             98.962399
           ]
@@ -231131,7 +231157,7 @@
             101.449211,
             100.9742,
             99.846156,
-            100.2018,
+            100.201727,
             99.54112,
             98.905933
           ]
@@ -231154,7 +231180,7 @@
             101.334448,
             101.189009,
             99.920053,
-            100.137537,
+            100.137476,
             99.583166,
             98.958172
           ]
@@ -231177,7 +231203,7 @@
             101.212016,
             101.346741,
             100.037,
-            100.017009,
+            100.016972,
             99.623086,
             99.126406
           ]
@@ -231200,7 +231226,7 @@
             101.052364,
             101.462869,
             100.172183,
-            99.843955,
+            99.843952,
             99.662289,
             99.384609
           ]
@@ -231223,7 +231249,7 @@
             100.903308,
             101.544081,
             100.290394,
-            99.648554,
+            99.64859,
             99.702212,
             99.688313
           ]
@@ -231246,7 +231272,7 @@
             100.801472,
             101.590349,
             100.365494,
-            99.456657,
+            99.456731,
             99.742744,
             99.994413
           ]
@@ -231269,7 +231295,7 @@
             100.755043,
             101.606425,
             100.383775,
-            99.282838,
+            99.282947,
             99.783003,
             100.257365
           ]
@@ -231292,7 +231318,7 @@
             100.765202,
             101.600143,
             100.358292,
-            99.147324,
+            99.147459,
             99.823681,
             100.436848
           ]
@@ -231315,7 +231341,7 @@
             100.808875,
             101.574905,
             100.300324,
-            99.064157,
+            99.064307,
             99.865254,
             100.505912
           ]
@@ -231338,7 +231364,7 @@
             100.86579,
             101.531764,
             100.217491,
-            99.044793,
+            99.044943,
             99.906934,
             100.461895
           ]
@@ -231361,7 +231387,7 @@
             100.916341,
             101.467638,
             100.120767,
-            99.107436,
+            99.107569,
             99.947155,
             100.302925
           ]
@@ -231384,7 +231410,7 @@
             100.957942,
             101.370059,
             100.021436,
-            99.260323,
+            99.260419,
             99.984835,
             100.045388
           ]
@@ -231407,7 +231433,7 @@
             100.985135,
             101.235878,
             99.923243,
-            99.499852,
+            99.499892,
             100.019865,
             99.734075
           ]
@@ -231430,7 +231456,7 @@
             101.022223,
             101.068795,
             99.838294,
-            99.812173,
+            99.812141,
             100.053726,
             99.415343
           ]
@@ -231453,7 +231479,7 @@
             101.076999,
             100.90177,
             99.781281,
-            100.139456,
+            100.139349,
             100.087766,
             99.181631
           ]
@@ -231476,7 +231502,7 @@
             101.168902,
             100.751159,
             99.768643,
-            100.4063,
+            100.406131,
             100.12316,
             99.076123
           ]
@@ -231499,7 +231525,7 @@
             101.295232,
             100.628584,
             99.785032,
-            100.564526,
+            100.564319,
             100.159124,
             99.092695
           ]
@@ -231522,7 +231548,7 @@
             101.413747,
             100.537406,
             99.819803,
-            100.611515,
+            100.611293,
             100.194324,
             99.204038
           ]
@@ -231545,7 +231571,7 @@
             101.53252,
             100.475612,
             99.868137,
-            100.577827,
+            100.577607,
             100.228177,
             99.368646
           ]
@@ -231568,7 +231594,7 @@
             101.599473,
             100.411473,
             99.926066,
-            100.520389,
+            100.520177,
             100.261313,
             99.528726
           ]
@@ -231591,7 +231617,7 @@
             101.559795,
             100.326857,
             99.986535,
-            100.499868,
+            100.499656,
             100.295251,
             99.635358
           ]
@@ -231614,7 +231640,7 @@
             101.424067,
             100.232239,
             100.038191,
-            100.524492,
+            100.524269,
             100.332042,
             99.667932
           ]
@@ -231637,7 +231663,7 @@
             101.270182,
             100.150778,
             100.082883,
-            100.554397,
+            100.554163,
             100.373814,
             99.644978
           ]
@@ -231660,7 +231686,7 @@
             101.12108,
             100.10705,
             100.131342,
-            100.532283,
+            100.532049,
             100.420334,
             99.611397
           ]
@@ -231683,7 +231709,7 @@
             100.95903,
             100.116917,
             100.178185,
-            100.426213,
+            100.425997,
             100.470376,
             99.59853
           ]
@@ -231706,7 +231732,7 @@
             100.796139,
             100.180464,
             100.226634,
-            100.258664,
+            100.258479,
             100.520978,
             99.604562
           ]
@@ -231729,7 +231755,7 @@
             100.666367,
             100.282393,
             100.287548,
-            100.05407,
+            100.053925,
             100.568059,
             99.613588
           ]
@@ -231752,7 +231778,7 @@
             100.592254,
             100.411094,
             100.355893,
-            99.833848,
+            99.833746,
             100.606076,
             99.617748
           ]
@@ -231775,7 +231801,7 @@
             100.537209,
             100.552044,
             100.422167,
-            99.61243,
+            99.61237,
             100.627851,
             99.635514
           ]
@@ -231798,7 +231824,7 @@
             100.474817,
             100.69952,
             100.47348,
-            99.394695,
+            99.394678,
             100.625807,
             99.698344
           ]
@@ -231821,7 +231847,7 @@
             100.314959,
             100.851666,
             100.486845,
-            99.195708,
+            99.19573,
             100.594266,
             99.80963
           ]
@@ -231844,7 +231870,7 @@
             100.059532,
             100.985568,
             100.44679,
-            99.028811,
+            99.028864,
             100.531722,
             99.950498
           ]
@@ -231867,7 +231893,7 @@
             99.78076,
             101.078753,
             100.360295,
-            98.903318,
+            98.903394,
             100.445129,
             100.102299
           ]
@@ -231890,7 +231916,7 @@
             99.524604,
             101.124854,
             100.242245,
-            98.837228,
+            98.837313,
             100.35467,
             100.248261
           ]
@@ -231913,7 +231939,7 @@
             99.29039,
             101.116539,
             100.11637,
-            98.845461,
+            98.845539,
             100.272543,
             100.378086
           ]
@@ -231936,7 +231962,7 @@
             99.07633,
             101.046131,
             100.000033,
-            98.907322,
+            98.907383,
             100.19755,
             100.480555
           ]
@@ -231959,7 +231985,7 @@
             98.92308,
             100.922604,
             99.905713,
-            98.971626,
+            98.971669,
             100.121681,
             100.567488
           ]
@@ -231982,7 +232008,7 @@
             98.831123,
             100.755338,
             99.836433,
-            99.015741,
+            99.015771,
             100.03513,
             100.643796
           ]
@@ -232005,7 +232031,7 @@
             98.799774,
             100.566631,
             99.794959,
-            99.025121,
+            99.025144,
             99.934971,
             100.721796
           ]
@@ -232028,7 +232054,7 @@
             98.808405,
             100.388061,
             99.768718,
-            98.992687,
+            98.992713,
             99.831676,
             100.806839
           ]
@@ -232051,7 +232077,7 @@
             98.829803,
             100.252786,
             99.739628,
-            98.931567,
+            98.931603,
             99.73743,
             100.892119
           ]
@@ -232074,7 +232100,7 @@
             98.799448,
             100.171013,
             99.694299,
-            98.858821,
+            98.85887,
             99.662625,
             100.962054
           ]
@@ -232097,7 +232123,7 @@
             98.725745,
             100.126392,
             99.639555,
-            98.786955,
+            98.787017,
             99.603868,
             101.012595
           ]
@@ -232120,7 +232146,7 @@
             98.684571,
             100.124516,
             99.605167,
-            98.713765,
+            98.713841,
             99.550016,
             101.049951
           ]
@@ -232143,7 +232169,7 @@
             98.730402,
             100.149277,
             99.61898,
-            98.634111,
+            98.634202,
             99.485836,
             101.085285
           ]
@@ -232166,7 +232192,7 @@
             98.800668,
             100.194443,
             99.679507,
-            98.55026,
+            98.550368,
             99.397266,
             101.119455
           ]
@@ -232189,7 +232215,7 @@
             98.856744,
             100.260268,
             99.776065,
-            98.471123,
+            98.471247,
             99.277244,
             101.156057
           ]
@@ -232212,7 +232238,7 @@
             98.887263,
             100.347801,
             99.888604,
-            98.406769,
+            98.406906,
             99.133112,
             101.189784
           ]
@@ -232235,7 +232261,7 @@
             98.906409,
             100.440223,
             99.990943,
-            98.366517,
+            98.366663,
             98.993995,
             101.207821
           ]
@@ -232258,7 +232284,7 @@
             98.931755,
             100.505821,
             100.059292,
-            98.362094,
+            98.362242,
             98.8798,
             101.207741
           ]
@@ -232281,7 +232307,7 @@
             98.945366,
             100.518885,
             100.076857,
-            98.401108,
+            98.401249,
             98.795192,
             101.200015
           ]
@@ -232304,7 +232330,7 @@
             98.935358,
             100.464738,
             100.048828,
-            98.491819,
+            98.491941,
             98.737045,
             101.192791
           ]
@@ -232327,7 +232353,7 @@
             98.926904,
             100.338119,
             99.991236,
-            98.635454,
+            98.635548,
             98.698357,
             101.199121
           ]
@@ -232350,7 +232376,7 @@
             98.979154,
             100.157901,
             99.930674,
-            98.829159,
+            98.829214,
             98.671292,
             101.199844
           ]
@@ -232373,7 +232399,7 @@
             99.113129,
             99.956892,
             99.89424,
-            99.043735,
+            99.043748,
             98.648613,
             101.187697
           ]
@@ -232396,7 +232422,7 @@
             99.277521,
             99.762046,
             99.898666,
-            99.261942,
+            99.261913,
             98.625313,
             101.162858
           ]
@@ -232419,7 +232445,7 @@
             99.397472,
             99.593837,
             99.925677,
-            99.472972,
+            99.472903,
             98.5985,
             101.112012
           ]
@@ -232442,7 +232468,7 @@
             99.514914,
             99.455523,
             99.96192,
-            99.672864,
+            99.672759,
             98.567138,
             101.027346
           ]
@@ -232465,7 +232491,7 @@
             99.642233,
             99.349813,
             99.98957,
-            99.867677,
+            99.867537,
             98.531841,
             100.900198
           ]
@@ -232488,7 +232514,7 @@
             99.79437,
             99.271211,
             99.996015,
-            100.060481,
+            100.060309,
             98.494794,
             100.725359
           ]
@@ -232511,7 +232537,7 @@
             99.968617,
             99.215945,
             99.976532,
-            100.245795,
+            100.245594,
             98.459766,
             100.509463
           ]
@@ -232534,7 +232560,7 @@
             100.131194,
             99.188533,
             99.937686,
-            100.407224,
+            100.406999,
             98.432059,
             100.268768
           ]
@@ -232557,7 +232583,7 @@
             100.261873,
             99.190878,
             99.894958,
-            100.528677,
+            100.528438,
             98.418118,
             100.033475
           ]
@@ -232580,7 +232606,7 @@
             100.36057,
             99.218081,
             99.862551,
-            100.615854,
+            100.615611,
             98.426866,
             99.83013
           ]
@@ -232603,7 +232629,7 @@
             100.416707,
             99.246855,
             99.841615,
-            100.6999,
+            100.699654,
             98.468645,
             99.642065
           ]
@@ -232626,7 +232652,7 @@
             100.437545,
             99.265937,
             99.844142,
-            100.802618,
+            100.802366,
             98.548761,
             99.455786
           ]
@@ -232649,7 +232675,7 @@
             100.431051,
             99.27776,
             99.878645,
-            100.918251,
+            100.917994,
             98.662102,
             99.292991
           ]
@@ -232672,7 +232698,7 @@
             100.38966,
             99.291944,
             99.943188,
-            101.017066,
+            101.016808,
             98.795522,
             99.202568
           ]
@@ -232695,7 +232721,7 @@
             100.32357,
             99.324196,
             100.029915,
-            101.093648,
+            101.093395,
             98.931869,
             99.19569
           ]
@@ -232718,7 +232744,7 @@
             100.275471,
             99.376834,
             100.120098,
-            101.182316,
+            101.182067,
             99.057192,
             99.236375
           ]
@@ -232741,7 +232767,7 @@
             100.246015,
             99.437784,
             100.204164,
-            101.301751,
+            101.301501,
             99.178589,
             99.293168
           ]
@@ -232764,7 +232790,7 @@
             100.247215,
             99.490301,
             100.276903,
-            101.436248,
+            101.435996,
             99.310954,
             99.353776
           ]
@@ -232787,7 +232813,7 @@
             100.255521,
             99.519483,
             100.331181,
-            101.567509,
+            101.567259,
             99.465883,
             99.407673
           ]
@@ -232810,7 +232836,7 @@
             100.269434,
             99.525997,
             100.359314,
-            101.700695,
+            101.700446,
             99.639687,
             99.442043
           ]
@@ -232833,7 +232859,7 @@
             100.298408,
             99.506726,
             100.357117,
-            101.840271,
+            101.840025,
             99.840299,
             99.460027
           ]
@@ -232856,7 +232882,7 @@
             100.336227,
             99.454775,
             100.331773,
-            101.967475,
+            101.967237,
             100.072839,
             99.48292
           ]
@@ -232879,7 +232905,7 @@
             100.40385,
             99.380369,
             100.296785,
-            102.062083,
+            102.061862,
             100.322338,
             99.531244
           ]
@@ -232902,7 +232928,7 @@
             100.486186,
             99.294108,
             100.280636,
-            102.071482,
+            102.071299,
             100.573573,
             99.607783
           ]
@@ -232925,7 +232951,7 @@
             100.63361,
             99.222805,
             100.295632,
-            101.947837,
+            101.947723,
             100.806097,
             99.695741
           ]
@@ -232948,7 +232974,7 @@
             100.854237,
             99.210613,
             100.342058,
-            101.670849,
+            101.67084,
             101.00732,
             99.781631
           ]
@@ -232971,7 +232997,7 @@
             101.084294,
             99.290799,
             100.415454,
-            101.287198,
+            101.287319,
             101.170532,
             99.852967
           ]
@@ -232994,7 +233020,7 @@
             101.241286,
             99.45118,
             100.500261,
-            100.86825,
+            100.868511,
             101.295534,
             99.907284
           ]
@@ -233017,7 +233043,7 @@
             101.307943,
             99.666014,
             100.582022,
-            100.470764,
+            100.471163,
             101.383935,
             99.954128
           ]
@@ -233040,7 +233066,7 @@
             101.227578,
             99.900958,
             100.650382,
-            100.125834,
+            100.126362,
             101.439822,
             99.999418
           ]
@@ -233063,7 +233089,7 @@
             101.007198,
             100.121196,
             100.690579,
-            99.867903,
+            99.868544,
             101.465256,
             100.048624
           ]
@@ -233086,7 +233112,7 @@
             100.703019,
             100.297758,
             100.690786,
-            99.716812,
+            99.717545,
             101.464774,
             100.110894
           ]
@@ -233109,7 +233135,7 @@
             100.393548,
             100.422729,
             100.651506,
-            99.666024,
+            99.666831,
             101.447977,
             100.195141
           ]
@@ -233132,7 +233158,7 @@
             100.137523,
             100.497243,
             100.587063,
-            99.685194,
+            99.686062,
             101.425818,
             100.297842
           ]
@@ -233155,7 +233181,7 @@
             99.964017,
             100.551941,
             100.519707,
-            99.722683,
+            99.72361,
             101.407628,
             100.403145
           ]
@@ -233178,7 +233204,7 @@
             99.899337,
             100.615149,
             100.464353,
-            99.751999,
+            99.75299,
             101.398618,
             100.492233
           ]
@@ -233201,7 +233227,7 @@
             99.890372,
             100.691401,
             100.4129,
-            99.769962,
+            99.771022,
             101.39722,
             100.541327
           ]
@@ -233224,7 +233250,7 @@
             99.921083,
             100.771577,
             100.362493,
-            99.789617,
+            99.790749,
             101.398861,
             100.533508
           ]
@@ -233247,7 +233273,7 @@
             99.995641,
             100.832702,
             100.330519,
-            99.8329,
+            99.834102,
             101.399201,
             100.492456
           ]
@@ -233270,7 +233296,7 @@
             100.088555,
             100.854897,
             100.325359,
-            99.904587,
+            99.905854,
             101.397677,
             100.443658
           ]
@@ -233293,7 +233319,7 @@
             100.189187,
             100.854729,
             100.33422,
-            99.989224,
+            99.990557,
             101.396575,
             100.407842
           ]
@@ -233316,7 +233342,7 @@
             100.28385,
             100.863048,
             100.353105,
-            100.031217,
+            100.032628,
             101.398307,
             100.377538
           ]
@@ -233339,7 +233365,7 @@
             100.371035,
             100.902797,
             100.346739,
-            100.003435,
+            100.004942,
             101.402814,
             100.328826
           ]
@@ -233362,7 +233388,7 @@
             100.452288,
             100.956921,
             100.282478,
-            99.947472,
+            99.949082,
             101.408434,
             100.234165
           ]
@@ -233385,7 +233411,7 @@
             100.525465,
             101.009324,
             100.152787,
-            99.897525,
+            99.899241,
             101.417151,
             100.071343
           ]
@@ -233408,7 +233434,7 @@
             100.534439,
             101.067637,
             99.977523,
-            99.857785,
+            99.859606,
             101.431909,
             99.844221
           ]
@@ -233431,7 +233457,7 @@
             100.422184,
             101.141326,
             99.812941,
-            99.815895,
+            99.817825,
             101.453354,
             99.600846
           ]
@@ -233454,7 +233480,7 @@
             100.221153,
             101.238978,
             99.69989,
-            99.740999,
+            99.743047,
             101.47677,
             99.40032
           ]
@@ -233477,7 +233503,7 @@
             99.971324,
             101.361306,
             99.645778,
-            99.641652,
+            99.643825,
             101.494537,
             99.298995
           ]
@@ -233500,7 +233526,7 @@
             99.6834,
             101.475597,
             99.630136,
-            99.554002,
+            99.5563,
             101.499911,
             99.297289
           ]
@@ -233523,7 +233549,7 @@
             99.425643,
             101.558995,
             99.639897,
-            99.492398,
+            99.494818,
             101.492128,
             99.353613
           ]
@@ -233546,7 +233572,7 @@
             99.217972,
             101.591732,
             99.658605,
-            99.458363,
+            99.460899,
             101.472653,
             99.430514
           ]
@@ -233569,7 +233595,7 @@
             99.05355,
             101.555569,
             99.671682,
-            99.448816,
+            99.451465,
             101.44202,
             99.499396
           ]
@@ -233592,7 +233618,7 @@
             98.997976,
             101.448381,
             99.683175,
-            99.450456,
+            99.453217,
             101.398567,
             99.560981
           ]
@@ -233615,7 +233641,7 @@
             99.045147,
             101.298579,
             99.695866,
-            99.44954,
+            99.452415,
             101.339479,
             99.614437
           ]
@@ -233638,7 +233664,7 @@
             99.135978,
             101.131361,
             99.717462,
-            99.44294,
+            99.44593,
             101.262396,
             99.656303
           ]
@@ -233661,7 +233687,7 @@
             99.166867,
             100.948035,
             99.730415,
-            99.421781,
+            99.424891,
             101.166813,
             99.703562
           ]
@@ -233684,7 +233710,7 @@
             99.170047,
             100.732693,
             99.715204,
-            99.403048,
+            99.406277,
             101.053049,
             99.74824
           ]
@@ -233707,7 +233733,7 @@
             99.172735,
             100.459601,
             99.654914,
-            99.430783,
+            99.434121,
             100.919638,
             99.773671
           ]
@@ -233730,7 +233756,7 @@
             99.131902,
             100.092915,
             99.539468,
-            99.558621,
+            99.562046,
             100.760408,
             99.740705
           ]
@@ -233753,7 +233779,7 @@
             99.042376,
             99.604128,
             99.361097,
-            99.833241,
+            99.836721,
             100.566361,
             99.61849
           ]
@@ -233776,7 +233802,7 @@
             98.939017,
             98.992083,
             99.130452,
-            100.27084,
+            100.274339,
             100.327249,
             99.400494
           ]
@@ -233799,7 +233825,7 @@
             98.800835,
             98.30595,
             98.895534,
-            100.813862,
+            100.817355,
             100.035497,
             99.13546
           ]
@@ -233822,7 +233848,7 @@
             98.669251,
             97.655918,
             98.722702,
-            101.295864,
+            101.299362,
             99.694796,
             98.933576
           ]
@@ -233845,7 +233871,7 @@
             98.591028,
             97.186488,
             98.619277,
-            101.583651,
+            101.587195,
             99.323965,
             98.884343
           ]
@@ -233868,7 +233894,7 @@
             98.587394,
             96.946524,
             98.581957,
-            101.662179,
+            101.665811,
             98.947479,
             98.983146
           ]
@@ -233891,7 +233917,7 @@
             98.684865,
             96.901058,
             98.598489,
-            101.578357,
+            101.582109,
             98.586513,
             99.180869
           ]
@@ -233914,7 +233940,7 @@
             98.882393,
             96.992319,
             98.671986,
-            101.366182,
+            101.370078,
             98.260802,
             99.428774
           ]
@@ -233937,7 +233963,7 @@
             99.16422,
             97.164459,
             98.807492,
-            101.065935,
+            101.06999,
             97.982466,
             99.687527
           ]
@@ -233960,7 +233986,7 @@
             99.472857,
             97.364342,
             99.003199,
-            100.726863,
+            100.731079,
             97.757759,
             99.955716
           ]
@@ -233983,7 +234009,7 @@
             99.770624,
             97.566389,
             99.249556,
-            100.39769,
+            100.40206,
             97.585084,
             100.234209
           ]
@@ -234006,7 +234032,7 @@
             100.040152,
             97.759712,
             99.506198,
-            100.130193,
+            100.134699,
             97.453297,
             100.513187
           ]
@@ -234029,7 +234055,7 @@
             100.261404,
             97.951694,
             99.750262,
-            99.955874,
+            99.960487,
             97.349948,
             100.780109
           ]
@@ -234052,7 +234078,7 @@
             100.440437,
             98.166285,
             99.985465,
-            99.873323,
+            99.878016,
             97.268268,
             101.030635
           ]
@@ -234075,7 +234101,7 @@
             100.612824,
             98.419583,
             100.207466,
-            99.852091,
+            99.856842,
             97.211104,
             101.266345
           ]
@@ -234098,7 +234124,7 @@
             100.763555,
             98.696744,
             100.404073,
-            99.859873,
+            99.864666,
             97.185007,
             101.490743
           ]
@@ -234121,7 +234147,7 @@
             100.860348,
             98.972236,
             100.56664,
-            99.895628,
+            99.900447,
             97.195003,
             101.689968
           ]
@@ -234144,7 +234170,7 @@
             100.877701,
             99.221563,
             100.683447,
-            99.955036,
+            99.959865,
             97.244427,
             101.86456
           ]
@@ -234167,7 +234193,7 @@
             100.816639,
             99.422687,
             100.758786,
-            100.032949,
+            100.037772,
             97.332975,
             102.012307
           ]
@@ -234190,7 +234216,7 @@
             100.696984,
             99.575677,
             100.795926,
-            100.129104,
+            100.133904,
             97.453662,
             102.123248
           ]
@@ -234213,7 +234239,7 @@
             100.547127,
             99.7062,
             100.795193,
-            100.239951,
+            100.244711,
             97.602174,
             102.188906
           ]
@@ -234236,7 +234262,7 @@
             100.387103,
             99.831251,
             100.775869,
-            100.359152,
+            100.363855,
             97.777037,
             102.205614
           ]
@@ -234259,7 +234285,7 @@
             100.256974,
             99.950684,
             100.753646,
-            100.465641,
+            100.470275,
             97.974848,
             102.15872
           ]
@@ -234282,7 +234308,7 @@
             100.172107,
             100.066538,
             100.737111,
-            100.544288,
+            100.548841,
             98.193916,
             102.015663
           ]
@@ -234305,7 +234331,7 @@
             100.13021,
             100.176453,
             100.706416,
-            100.591058,
+            100.595518,
             98.429125,
             101.765401
           ]
@@ -234328,7 +234354,7 @@
             100.120725,
             100.280493,
             100.65012,
-            100.62086,
+            100.625212,
             98.676772,
             101.421173
           ]
@@ -234351,7 +234377,7 @@
             100.118782,
             100.352946,
             100.544545,
-            100.641293,
+            100.645519,
             98.934792,
             101.007619
           ]
@@ -234374,7 +234400,7 @@
             100.135346,
             100.40867,
             100.374835,
-            100.655004,
+            100.659083,
             99.202389,
             100.545911
           ]
@@ -234397,7 +234423,7 @@
             100.189083,
             100.444862,
             100.168099,
-            100.672263,
+            100.676172,
             99.47851,
             100.06426
           ]
@@ -234420,7 +234446,7 @@
             100.264396,
             100.451399,
             99.951867,
-            100.681511,
+            100.685226,
             99.764018,
             99.62198
           ]
@@ -234443,7 +234469,7 @@
             100.335666,
             100.428476,
             99.771593,
-            100.665633,
+            100.669135,
             100.05502,
             99.251896
           ]
@@ -234466,7 +234492,7 @@
             100.384634,
             100.392171,
             99.655954,
-            100.602816,
+            100.606088,
             100.34194,
             98.947423
           ]
@@ -234489,7 +234515,7 @@
             100.431819,
             100.347876,
             99.632843,
-            100.493894,
+            100.496916,
             100.617565,
             98.683214
           ]
@@ -234512,7 +234538,7 @@
             100.484196,
             100.313728,
             99.696708,
-            100.339967,
+            100.342721,
             100.87555,
             98.488791
           ]
@@ -234535,7 +234561,7 @@
             100.526682,
             100.300561,
             99.803352,
-            100.145019,
+            100.147482,
             101.105449,
             98.38147
           ]
@@ -234558,7 +234584,7 @@
             100.577698,
             100.318024,
             99.922498,
-            99.925216,
+            99.92736,
             101.300187,
             98.338186
           ]
@@ -234581,7 +234607,7 @@
             100.645782,
             100.374846,
             100.045591,
-            99.688229,
+            99.690025,
             101.454525,
             98.343711
           ]
@@ -234604,7 +234630,7 @@
             100.716372,
             100.460719,
             100.140479,
-            99.449639,
+            99.45105,
             101.568783,
             98.382931
           ]
@@ -234627,7 +234653,7 @@
             100.767926,
             100.550954,
             100.202464,
-            99.222549,
+            99.223536,
             101.644274,
             98.443064
           ]
@@ -234650,7 +234676,7 @@
             100.781344,
             100.637003,
             100.226197,
-            99.013554,
+            99.014075,
             101.684018,
             98.53066
           ]
@@ -234673,7 +234699,7 @@
             100.745419,
             100.72114,
             100.211078,
-            98.828391,
+            98.828399,
             101.693204,
             98.629934
           ]
@@ -234696,7 +234722,7 @@
             100.671057,
             100.811947,
             100.171359,
-            98.676629,
+            98.676076,
             101.680416,
             98.724268
           ]
@@ -234719,7 +234745,7 @@
             100.572534,
             100.899321,
             100.114298,
-            98.573179,
+            98.572012,
             101.654883,
             98.785031
           ]
@@ -234742,7 +234768,7 @@
             100.470707,
             100.978495,
             100.050079,
-            98.523854,
+            98.522015,
             101.623689,
             98.801481
           ]
@@ -234765,7 +234791,7 @@
             100.378248,
             101.052282,
             100.005733,
-            98.509343,
+            98.506779,
             101.591442,
             98.802832
           ]
@@ -234788,7 +234814,7 @@
             100.317818,
             101.123373,
             100.008409,
-            98.492323,
+            98.488988,
             101.560479,
             98.835462
           ]
@@ -234811,7 +234837,7 @@
             100.311001,
             101.198746,
             100.063485,
-            98.438422,
+            98.434273,
             101.531303,
             98.941526
           ]
@@ -234834,7 +234860,7 @@
             100.345758,
             101.278882,
             100.132326,
-            98.368035,
+            98.363026,
             101.503082,
             99.11396
           ]
@@ -234857,7 +234883,7 @@
             100.395424,
             101.353804,
             100.17644,
-            98.315936,
+            98.31001,
             101.474526,
             99.321799
           ]
@@ -234880,7 +234906,7 @@
             100.432782,
             101.413461,
             100.180221,
-            98.315077,
+            98.30817,
             101.444157,
             99.536119
           ]
@@ -234903,7 +234929,7 @@
             100.455725,
             101.444753,
             100.142207,
-            98.388611,
+            98.380652,
             101.411121,
             99.729382
           ]
@@ -234926,7 +234952,7 @@
             100.454695,
             101.430049,
             100.054931,
-            98.561767,
+            98.552678,
             101.376286,
             99.89127
           ]
@@ -234949,7 +234975,7 @@
             100.426426,
             101.366689,
             99.923985,
-            98.846508,
+            98.836206,
             101.341614,
             100.034849
           ]
@@ -234972,7 +234998,7 @@
             100.371888,
             101.260755,
             99.766361,
-            99.229239,
+            99.217644,
             101.305208,
             100.162573
           ]
@@ -234995,7 +235021,7 @@
             100.298084,
             101.133753,
             99.605134,
-            99.659796,
+            99.646837,
             101.262866,
             100.268434
           ]
@@ -235018,7 +235044,7 @@
             100.22357,
             100.995446,
             99.450496,
-            100.108382,
+            100.093993,
             101.210266,
             100.351217
           ]
@@ -235041,7 +235067,7 @@
             100.154106,
             100.84061,
             99.311459,
-            100.526689,
+            100.510813,
             101.146103,
             100.417926
           ]
@@ -235064,7 +235090,7 @@
             100.077094,
             100.682473,
             99.194588,
-            100.880702,
+            100.863292,
             101.069664,
             100.455597
           ]
@@ -235087,7 +235113,7 @@
             99.980731,
             100.518889,
             99.117732,
-            101.159939,
+            101.140952,
             100.980757,
             100.44074
           ]
@@ -235110,7 +235136,7 @@
             99.853192,
             100.345628,
             99.095458,
-            101.351636,
+            101.331034,
             100.877642,
             100.354977
           ]
@@ -235133,7 +235159,7 @@
             99.713844,
             100.167353,
             99.132012,
-            101.45593,
+            101.433684,
             100.758882,
             100.197926
           ]
@@ -235156,7 +235182,7 @@
             99.567321,
             99.987182,
             99.216442,
-            101.466573,
+            101.442663,
             100.622442,
             99.995227
           ]
@@ -235179,7 +235205,7 @@
             99.419549,
             99.832568,
             99.335295,
-            101.389051,
+            101.363464,
             100.470947,
             99.792894
           ]
@@ -235202,7 +235228,7 @@
             99.300847,
             99.724846,
             99.47537,
-            101.239261,
+            101.21199,
             100.306324,
             99.669929
           ]
@@ -235225,7 +235251,7 @@
             99.220215,
             99.683915,
             99.613792,
-            101.039052,
+            101.010082,
             100.135808,
             99.680687
           ]
@@ -235248,7 +235274,7 @@
             99.173434,
             99.67932,
             99.74213,
-            100.823546,
+            100.792842,
             99.965359,
             99.795102
           ]
@@ -235271,7 +235297,7 @@
             99.147898,
             99.685335,
             99.86843,
-            100.618,
+            100.585479,
             99.802909,
             99.964813
           ]
@@ -235294,7 +235320,7 @@
             99.136248,
             99.677941,
             100.001407,
-            100.434292,
+            100.399786,
             99.657806,
             100.139926
           ]
@@ -235317,7 +235343,7 @@
             99.131341,
             99.651302,
             100.137953,
-            100.263912,
+            100.227124,
             99.5311,
             100.288004
           ]
@@ -235340,7 +235366,7 @@
             99.152196,
             99.603699,
             100.263875,
-            100.098509,
+            100.058959,
             99.418953,
             100.387169
           ]
@@ -235363,7 +235389,7 @@
             99.201183,
             99.54278,
             100.378461,
-            99.933576,
+            99.890557,
             99.319627,
             100.430323
           ]
@@ -235386,7 +235412,7 @@
             99.291627,
             99.480382,
             100.480684,
-            99.772714,
+            99.725293,
             99.232359,
             100.428715
           ]
@@ -235409,7 +235435,7 @@
             99.421516,
             99.422314,
             100.562873,
-            99.633855,
+            99.580963,
             99.155601,
             100.397548
           ]
@@ -235432,7 +235458,7 @@
             99.575835,
             99.371306,
             100.606249,
-            99.539294,
+            99.479967,
             99.087394,
             100.360476
           ]
@@ -235455,7 +235481,7 @@
             99.743662,
             99.33045,
             100.598164,
-            99.503026,
+            99.436879,
             99.023244,
             100.350766
           ]
@@ -235478,7 +235504,7 @@
             99.894066,
             99.30388,
             100.554104,
-            99.508466,
+            99.436458,
             98.962077,
             100.396764
           ]
@@ -235501,7 +235527,7 @@
             100.029735,
             99.293329,
             100.490581,
-            99.547205,
+            99.472711,
             98.909734,
             100.47524
           ]
@@ -235524,7 +235550,7 @@
             100.144852,
             99.307725,
             100.419659,
-            99.615006,
+            99.545135,
             98.872669,
             100.540308
           ]
@@ -235547,7 +235573,7 @@
             100.247799,
             99.338292,
             100.358721,
-            99.711732,
+            99.658632,
             98.852414,
             100.568918
           ]
@@ -235570,7 +235596,7 @@
             100.328186,
             99.385546,
             100.322513,
-            99.842008,
+            99.823664,
             98.844023,
             100.549081
           ]
@@ -235593,7 +235619,7 @@
             100.387283,
             99.440228,
             100.325472,
-            100.018076,
+            100.057704,
             98.841011,
             100.469869
           ]
@@ -235616,15 +235642,15 @@
             100.418032,
             99.497298,
             100.369341,
-            100.229716,
+            100.352487,
             98.837652,
             100.340896
           ]
         }
       ],
       "last_observation": "Sep 26",
-      "last_updated": "2026-12-12",
-      "last_checked": "2026-12-12",
+      "last_updated": "2026-12-15",
+      "last_checked": "2026-12-15",
       "requiere_token": "INEGI",
       "serie_confirmada": true,
       "clasificacion": "principal",
@@ -235659,7 +235685,7 @@
       "origen_dato": "api",
       "fecha_publicacion": "2026-12-03",
       "periodo_referencia": "Sep 26",
-      "fecha_consulta": "2026-12-12",
+      "fecha_consulta": "2026-12-15",
       "source_origin": "api",
       "metrics": {
         "kpi": {
@@ -237447,8 +237473,8 @@
         }
       ],
       "last_observation": "Oct 26",
-      "last_updated": "2026-12-12",
-      "last_checked": "2026-12-12",
+      "last_updated": "2026-12-15",
+      "last_checked": "2026-12-15",
       "requiere_token": null,
       "serie_confirmada": true,
       "clasificacion": "principal",
@@ -237457,7 +237483,7 @@
       "origen_dato": "api",
       "fecha_publicacion": "26 de noviembre de 2026",
       "periodo_referencia": "Oct 26",
-      "fecha_consulta": "2026-12-12",
+      "fecha_consulta": "2026-12-15",
       "source_origin": "api",
       "url_boletin_oficial": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imoam/imoam2026_11.pdf",
       "periodo_boletin": "Oct 26",
@@ -241087,8 +241113,8 @@
         }
       ],
       "last_observation": "Oct 26",
-      "last_updated": "2026-12-12",
-      "last_checked": "2026-12-12",
+      "last_updated": "2026-12-15",
+      "last_checked": "2026-12-15",
       "requiere_token": "BANXICO",
       "serie_confirmada": true,
       "clasificacion": "complementario",
@@ -241096,7 +241122,7 @@
       "origen_dato": "api",
       "fecha_publicacion": "1 de diciembre de 2026",
       "periodo_referencia": "Oct 26",
-      "fecha_consulta": "2026-12-12",
+      "fecha_consulta": "2026-12-15",
       "observations_mensual": [],
       "fecha_ultima_observacion": "Oct 26",
       "source_origin": "api",
