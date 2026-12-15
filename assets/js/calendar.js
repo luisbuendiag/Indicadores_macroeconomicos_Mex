@@ -809,6 +809,7 @@ export function referenceLabel(e) {
 }
 
 export function publicationSituation(e) {
+  if (e.solo_agenda) return "Fecha informativa del INEGI · sin actualización automática de ficha nacional";
   const confirmed = e.publication_confirmed === true;
   const d = e.fecha_iso || e.publication_date || "";
   const today = new Date().toLocaleDateString("en-CA", {timeZone:"America/Mexico_City"});
@@ -1043,7 +1044,7 @@ function openCalEvent(ctx, ev) {
   if (ev.url_boletin && /^https?:\/\//i.test(ev.url_boletin)) wrap.append(el("a", {
     class:"btn btn-ghost", href:ev.url_boletin, target:"_blank", rel:"noopener noreferrer"
   }, "Consultar fuente oficial"));
-  const ind = ctx.getInd(ev.clave);
+  const ind = ev.raw?.solo_agenda ? null : ctx.getInd(ev.clave);
   // Only link a current institutional note when its edition matches this event.
   const sameEdition = ind && ev.fecha_publicacion === (ind.fecha_publicacion_oficial || ind.fecha_publicacion)
     && ev.periodo_referencia === ind.periodo_referencia_oficial;
