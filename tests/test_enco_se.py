@@ -46,3 +46,20 @@ def test_preserve_valid_edition(monkeypatch,tmp_path):
     with pytest.raises(TimeoutError):
         icc.refresh(tmp_path,date(2027,1,2))
     assert json.loads(target.read_text()) == {'periodo':'2026-11'}
+
+
+def test_isolated_font_cache(monkeypatch, tmp_path):
+    (tmp_path/'data').mkdir()
+    shared = str(tmp_path/'shared')
+    monkeypatch.setenv('MPLCONFIGDIR', shared)
+    monkeypatch.setattr(icc, 'read_edition', lambda day: {'periodo': '2026-11'})
+    def render(data, folder, font):
+        cache = Path(icc.os.environ['MPLCONFIGDIR'])
+        assert str(cache) != shared
+        (cache/'fontlist.json').write_text('[]')
+        raise RuntimeError('render')
+    monkeypatch.setattr(icc, 'products', render)
+    with pytest.raises(RuntimeError, match='render'):
+        icc.refresh(tmp_path, date(2026, 12, 15))
+    assert icc.os.environ['MPLCONFIGDIR'] == shared
+    assert not (tmp_path/'data/enco_se.json').exists()
