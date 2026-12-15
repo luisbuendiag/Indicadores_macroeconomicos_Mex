@@ -1530,6 +1530,12 @@ def run(
     L.write_csvs(payload)
     L.write_manifest(payload)
     build_summary(payload)
+    if not offline and selected is None:
+        try:
+            from enco_se import refresh
+            refresh(L.ROOT, build_calendar.mexico_calendar_date())
+        except Exception as exc:
+            log["warnings"].append(f"ENCO: no se actualizó la ficha ({type(exc).__name__})")
     log["result"] = "OK"
     _write_log(log)
     print(f"OK: datos publicados. {len(log['changes'])} cambios, {len(warnings)} advertencias.")
