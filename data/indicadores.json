@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-15T18:03:44+00:00",
+    "generated_at": "2026-12-15T18:24:30+00:00",
     "base_year": 2018,
     "default_window": "since_2018",
     "windows": [
@@ -10,7 +10,7 @@
       "max"
     ],
     "note": "Datos inicializados desde el dashboard legado; el pipeline los actualiza.",
-    "last_update_ct": "2026-12-15T12:03:44-06:00",
+    "last_update_ct": "2026-12-15T12:24:30-06:00",
     "periodo_referencia_reciente": {
       "period": "Nov 26",
       "period_long": "Nov 26"
@@ -60768,7 +60768,7 @@
     },
     "TIPOCAMBIO": {
       "key": "TIPOCAMBIO",
-      "nombre": "Tipo de cambio FIX",
+      "nombre": "Tipo de cambio FIX (pesos por dólar)",
       "descripcion": "Tipo de cambio de referencia (peso por dólar) determinado por el Banco de México, utilizado para solventar obligaciones denominadas en dólares.",
       "frecuencia": "Diaria",
       "unidad": "Pesos por dólar",
@@ -113703,9 +113703,15 @@
           "values": [
             19.8735
           ]
+        },
+        {
+          "period": "2026-12-15",
+          "values": [
+            19.8737
+          ]
         }
       ],
-      "last_observation": "2026-12-14",
+      "last_observation": "2026-12-15",
       "last_updated": "2026-12-15",
       "last_checked": "2026-12-15",
       "requiere_token": "BANXICO",
@@ -113714,25 +113720,25 @@
       "estado": "ACTUALIZADO",
       "origen_dato": "api",
       "fecha_publicacion": null,
-      "periodo_referencia": "2026-12-14",
+      "periodo_referencia": "2026-12-15",
       "fecha_consulta": "2026-12-15",
       "source_origin": "api",
       "metrics": {
         "kpi": {
-          "ultimoP": "14 Dic 26",
-          "ultimoRaw": 19.8735,
+          "ultimoP": "15 Dic 26",
+          "ultimoRaw": 19.8737,
           "ultimoFmt": "$19.87",
-          "varText": "-0.24%",
-          "varMag": -0.002445,
+          "varText": "+0.00%",
+          "varMag": 1e-05,
           "varLabel": "Cambio diario",
-          "pos": false,
-          "varColor": "#9b2247",
+          "pos": true,
+          "varColor": "#1e5b4f",
           "monthlyText": "+0.74%",
           "monthlyLabel": "Cambio mensual",
-          "yoyText": "+10.08%",
+          "yoyText": "+10.46%",
           "yoyLabel": "Cambio anual",
-          "yoyRaw": 0.100763,
-          "yoyMag": 0.100763,
+          "yoyRaw": 0.104555,
+          "yoyMag": 0.104555,
           "yoyPos": true,
           "yoyColor": "#1e5b4f",
           "range12mText": "$16.87 — $19.92",
@@ -113743,7 +113749,7 @@
           "minP": "4 Mar 92",
           "maxFmt": "$25.12",
           "minFmt": "$3.06",
-          "lastI": 8818,
+          "lastI": 8819,
           "series": [
             3.0735,
             3.0712,
@@ -122563,7 +122569,8 @@
             19.759,
             19.8703,
             19.9222,
-            19.8735
+            19.8735,
+            19.8737
           ],
           "periods": [
             "1991-11-12",
@@ -131384,29 +131391,30 @@
             "2026-12-09",
             "2026-12-10",
             "2026-12-11",
-            "2026-12-14"
+            "2026-12-14",
+            "2026-12-15"
           ],
           "assessment": "neutral",
-          "dir": "down",
+          "dir": "flat",
           "semaforo": "estable"
         },
         "yoy": {
-          "mag": 0.100763,
+          "mag": 0.104555,
           "pos": true,
-          "text": "+10.08%",
+          "text": "+10.46%",
           "label": "Cambio anual"
         },
         "resumen": [
-          "En 14 de diciembre de 2026, el tipo de cambio FIX se ubicó en $19.87 (pesos por dólar).",
-          "El cambio diario fue de -0.24% respecto al día hábil previo.",
+          "En 15 de diciembre de 2026, el tipo de cambio FIX se ubicó en $19.87 (pesos por dólar).",
+          "El cambio diario fue de +0.00% respecto al día hábil previo.",
           "Respecto al último día hábil del mes previo, el FIX registró un cambio mensual de +0.74%.",
-          "A tasa anual, el FIX varió +10.08%; en los últimos 12 meses osciló entre $16.87 — $19.92."
+          "A tasa anual, el FIX varió +10.46%; en los últimos 12 meses osciló entre $16.87 — $19.92."
         ]
       },
       "periodo_referencia_oficial": "Dic 26",
       "fecha_publicacion_oficial": null,
       "proxima_publicacion": null,
-      "motivo_frescura": "El periodo cargado (2026-12-14) coincide con el último periodo esperado (14 de diciembre de 2026).",
+      "motivo_frescura": "El dashboard tiene 2026-12-15, que está adelantado al periodo esperado (14 de diciembre de 2026); se recomienda revisar el calendario.",
       "url_boletin_oficial": "https://www.banxico.org.mx/tipcamb/tipCamMIAction.do",
       "xlsx_disponible": true,
       "url_excel_individual": "downloads/indicadores/TIPOCAMBIO/TIPOCAMBIO_datos.xlsx",
@@ -131415,7 +131423,7 @@
       "nota_causa": null,
       "url_nota_individual": "downloads/indicadores/TIPOCAMBIO/nota/TIPOCAMBIO_nota.docx",
       "frecuencia_original": "Diaria",
-      "fecha_ultima_observacion": "2026-12-14",
+      "fecha_ultima_observacion": "2026-12-15",
       "url_fuente_oficial": "https://www.banxico.org.mx/tipcamb/tipCamMIAction.do",
       "fecha_ultima_publicacion": null,
       "regla_publicacion": null,
@@ -133981,7 +133989,7 @@
         {
           "period": "Dic 26",
           "values": [
-            19.8735
+            19.8737
           ]
         }
       ],
@@ -133990,7 +133998,7 @@
         "format": "docx",
         "automatic": false,
         "generated_from": "snapshot_oficial",
-        "periodo": "2026-12-14",
+        "periodo": "2026-12-15",
         "path": "downloads/indicadores/TIPOCAMBIO/nota/TIPOCAMBIO_nota.docx",
         "status": "vigente"
       }
