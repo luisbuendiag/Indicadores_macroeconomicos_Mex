@@ -1524,12 +1524,15 @@ def run(
         return 1
 
     # Publicación: respaldar lo anterior y escribir lo nuevo
-    L.backup_current()
+    previous = L.backup_current()
     L.save_data(payload)
     tmp.unlink(missing_ok=True)
     L.write_csvs(payload)
     L.write_manifest(payload)
     build_summary(payload)
+    if previous and not offline:
+        from build_revisions import main as record_revisions
+        record_revisions(["--previous", str(previous), "--root", str(L.DATA_DIR.parent)])
     log["result"] = "OK"
     _write_log(log)
     print(f"OK: datos publicados. {len(log['changes'])} cambios, {len(warnings)} advertencias.")
