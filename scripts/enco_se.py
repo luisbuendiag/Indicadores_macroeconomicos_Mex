@@ -1,4 +1,5 @@
 """Extrae la ventana de la gráfica del ICC de una sola edición oficial del SIEC."""
+import os
 import csv
 from datetime import timedelta
 from tempfile import TemporaryDirectory
@@ -148,7 +149,18 @@ def refresh(root, day):
     output.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output.parent) as temp:
         stage = Path(temp)
-        products(data,stage,root/'assets/fonts/NotoSans.ttf')
+        # ENCO corre antes de instalar Noto Sans para las notas de Word.
+        # Evitar que esos procesos hereden un catálogo de fuentes incompleto.
+        with TemporaryDirectory(prefix='enco-mpl-') as cache:
+            prior = os.environ.get('MPLCONFIGDIR')
+            os.environ['MPLCONFIGDIR'] = cache
+            try:
+                products(data,stage,root/'assets/fonts/NotoSans.ttf')
+            finally:
+                if prior is None:
+                    os.environ.pop('MPLCONFIGDIR', None)
+                else:
+                    os.environ['MPLCONFIGDIR'] = prior
         for item in stage.iterdir():
             item.replace(output/item.name)
     target.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
