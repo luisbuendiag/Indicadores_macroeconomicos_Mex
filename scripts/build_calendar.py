@@ -320,7 +320,9 @@ def _map_inegi_events(raw_events: list[dict], cfg: dict, warnings: list[str]) ->
         if not key:
             continue
         meta = ind_cfg.get(key, {})
-        if _program_excluded(ev["program"], cfg.get("inegi", {}).get("exclude_substrings", [])):
+        excluded = [term for term in cfg["inegi"].get("exclude_substrings", [])
+                    if term not in meta.get("allow_excluded_substrings", [])]
+        if _program_excluded(ev["program"], excluded):
             continue
         d = ev["date"]
         group_key = (key, d, ev.get("period") or "")
@@ -333,10 +335,17 @@ def _map_inegi_events(raw_events: list[dict], cfg: dict, warnings: list[str]) ->
         meta = ind_cfg.get(key, {})
         preferred = meta.get("preferred_program_contains", [])
         best = max(items, key=lambda x: _score_program(x["program"], preferred))
+        product = meta.get("product", best["program"])
+        if key in {"CNGE", "CNGF"}:
+            # El año del censo identifica la edición. INEGI puede repetir el periodo de referencia.
+            edition = re.search(r"\((?:CNGE|CNGF)\)\s+(20\d{2})\b", best["program"])
+            if edition:
+                product += f" · Edición {edition[1]}"
         events.append({
             **best,
+            **({"solo_agenda": True} if meta.get("solo_agenda") else {}),
             "indicator": key,
-            "product": meta.get("product", best["program"]),
+            "product": product,
             "frequency": meta.get("frequency", "Mensual"),
             "category": meta.get("category", "Actividad económica"),
             "institution": meta.get("institution", "INEGI"),
@@ -756,6 +765,7 @@ def _to_new_event(ev: dict, as_of: date) -> dict:
         "anio": d.year if d else None,
         "mes": d.month if d else None,
         "fecha_iso": d.isoformat() if d else None,
+        **({"solo_agenda": True, "usar_para_frescura": False} if ev.get("solo_agenda") else {}),
         **ev.get("verification", {}),
     }
 
@@ -798,6 +808,7 @@ def _to_legacy_item(ev: dict, as_of: date) -> dict:
         "mes": mes,
         "periodo_referencia": ev.get("period") or ("Por determinar" if ev.get("es_regla") else ("Próximo periodo" if ev.get("no_anunciada") else "")),
         "estatus": status,
+        **({"solo_agenda": True, "usar_para_frescura": False} if ev.get("solo_agenda") else {}),
         **ev.get("verification", {}),
         "url_boletin": ev.get("url") or _sala_prensa_url(ev.get("indicator")),
     }
