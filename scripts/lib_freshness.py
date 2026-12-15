@@ -21,6 +21,7 @@ from math import isfinite
 from pathlib import Path
 from typing import Any
 
+from lib_format import per_long
 from sources import inegi
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -311,7 +312,7 @@ def expected_period_from_frequency(
         # FIX y series diarias hábiles bancarias: publicación ~12:00 CDMX.
         # Antes de la hora de publicación (+ tolerancia) se espera el día hábil anterior.
         if key == "TIPOCAMBIO" or "bancario" in f or "fix" in f:
-            expected = latest_expected_business_date(now)
+            expected = latest_expected_business_date(now, banking=True)
             ym = f"{expected.year}-{expected.month:02d}"
             return ym, _ym_to_period(ym, frecuencia)
 
@@ -400,15 +401,29 @@ def _mexico_city_now() -> datetime:
         return datetime.now()
 
 
-def _is_business_day(d: date) -> bool:
-    """Día hábil bancario de lunes a viernes (fail-soft; sin calendario de festivos)."""
-    return d.weekday() < 5
+# CNBV, artículo 1 de las disposiciones sobre cierres bancarios.
+# 2026: https://sidof.segob.gob.mx/notas/docFuente/5775684
+# 2027: https://sidof.segob.gob.mx/notas/docFuente/5805364
+# Solo fechas oficiales de años verificados; no extrapolar feriados a otros años.
+_BANK_CLOSURES = {
+    2026: frozenset(((1, 1), (2, 2), (3, 16), (4, 2), (4, 3), (5, 1),
+                     (9, 16), (11, 2), (11, 16), (12, 12), (12, 25))),
+    2027: frozenset(((1, 1), (2, 1), (3, 15), (3, 25), (3, 26), (5, 1),
+                     (9, 16), (11, 2), (11, 15), (12, 12), (12, 25))),
+}
 
 
-def _previous_business_day(d: date) -> date:
+def _is_business_day(d: date, *, banking: bool = False) -> bool:
+    """Lunes a viernes; para FIX excluye también cierres bancarios verificados."""
+    return d.weekday() < 5 and not (
+        banking and (d.month, d.day) in _BANK_CLOSURES.get(d.year, ())
+    )
+
+
+def _previous_business_day(d: date, *, banking: bool = False) -> date:
     """Último día hábil estrictamente anterior a `d`."""
     d -= timedelta(days=1)
-    while not _is_business_day(d):
+    while not _is_business_day(d, banking=banking):
         d -= timedelta(days=1)
     return d
 
@@ -424,29 +439,19 @@ def latest_expected_business_date(
     now: datetime,
     publish_time: time = time(12, 0),
     tolerance: timedelta = timedelta(hours=2),
+    *,
+    banking: bool = False,
 ) -> date:
-    """Última fecha de publicación oficial razonablemente esperable.
+    """Última fecha oficial esperable, tras la hora de publicación y la tolerancia.
 
-    Regla para series diarias publicadas a `publish_time` (por defecto 12:00 CDMX):
-    - Antes de `publish_time`: se espera el dato del día hábil anterior.
-    - Entre `publish_time` y `publish_time + tolerance`: se sigue aceptando el
-      día hábil anterior (ventana de ingestión; no se marca REZAGADO).
-    - Después de la tolerancia: se espera el dato del día hábil actual.
-    - Si el día actual no es hábil (sábado/domingo), la última esperable es el
-      viernes hábil anterior.
+    Para FIX, usar días hábiles bancarios; las series genéricas conservan el
+    calendario lunes a viernes. En un día inhábil se espera el último hábil.
     """
     today = now.date()
-    tz = now.tzinfo
-    publish = datetime.combine(today, publish_time)
-    if tz is not None:
-        publish = publish.replace(tzinfo=tz)
-    if now < publish:
-        return _previous_business_day(today)
-    if now < publish + tolerance:
-        return _previous_business_day(today)
-    if _is_business_day(today):
+    publish = datetime.combine(today, publish_time, tzinfo=now.tzinfo)
+    if now >= publish + tolerance and _is_business_day(today, banking=banking):
         return today
-    return _previous_business_day(today)
+    return _previous_business_day(today, banking=banking)
 
 
 def source_had_error(key: str, update_log: dict | None = None, manifest_row: dict | None = None) -> bool:
@@ -686,6 +691,20 @@ def compute_state(
     compara = None
     if dashboard_ym and expected_ym:
         compara = (dashboard_ym > expected_ym) - (dashboard_ym < expected_ym)
+
+    # El FIX trae fecha diaria ISO. Con periodos históricos mensuales se
+    # conserva la comparación por mes, sin imputar un día a la observación.
+    if key == "TIPOCAMBIO" and used_fallback:
+        try:
+            observed_day = date.fromisoformat(dashboard_period_clean)
+        except ValueError:
+            observed_day = None
+        if observed_day is not None:
+            expected_day = latest_expected_business_date(now, banking=True)
+            # La fecha precisa sirve para comparar y explicar, no cambia
+            # la etiqueta mensual que consumen build_data y las fichas.
+            expected_period = per_long(expected_day.isoformat())
+            compara = (observed_day > expected_day) - (observed_day < expected_day)
 
     if had_error:
         estado = ESTADOS["ERROR_FUENTE"]
