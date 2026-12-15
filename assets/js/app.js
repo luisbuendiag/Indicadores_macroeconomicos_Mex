@@ -1,3 +1,4 @@
+import { mountDaily } from "./publicaciones-dia.mjs";
 // Orquestador del tablero macroeconómico V3 (navegación por indicador).
 import { SOURCE_GROUPS, sourceView, ORDER, PRINCIPAL, COMPLEMENTARIOS, LABELS, SIGLA, CAPTIONS, WINDOWS, IED_WINDOWS, IED_WINDOWS_FLUJO, COLORS, KPICFG, VIEWS, ESTADOS } from "./config.js?v=sources-20261110";
 import { computeKPI, analysis, annualVar } from "./metrics.js";
@@ -504,6 +505,7 @@ function renderPanorama() {
   }
   next.append(nlist,el("a",{class:"acceso-link",href:"#calendario"},"Ver calendario completo →"));
   sec.append(renderResumen(el, state.data.indicators, next));
+  mountDaily(el, sec, state, LABELS);
 }
 
 // ---------------- Indicator view ----------------
