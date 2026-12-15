@@ -1,0 +1,64 @@
+{
+  "serie": "ICC desestacionalizado",
+  "unidad": "Puntos",
+  "sha256_xlsx": "08120c6dd7b4f2a18b868d507c9f679aa984b6330e41b94e703975f2d2d1e66e",
+  "observaciones": [
+    {
+      "periodo": "2025-11",
+      "puntos": 44.3158442654108
+    },
+    {
+      "periodo": "2025-12",
+      "puntos": 44.7282027962069
+    },
+    {
+      "periodo": "2026-01",
+      "puntos": 44.2040869872697
+    },
+    {
+      "periodo": "2026-02",
+      "puntos": 44.5235723439482
+    },
+    {
+      "periodo": "2026-03",
+      "puntos": 44.2586934793129
+    },
+    {
+      "periodo": "2026-04",
+      "puntos": 44.450990801749
+    },
+    {
+      "periodo": "2026-05",
+      "puntos": 43.5940445002809
+    },
+    {
+      "periodo": "2026-06",
+      "puntos": 43.9193415320439
+    },
+    {
+      "periodo": "2026-07",
+      "puntos": 44.9385658021534
+    },
+    {
+      "periodo": "2026-08",
+      "puntos": 46.2277396802376
+    },
+    {
+      "periodo": "2026-09",
+      "puntos": 44.9252819535163
+    },
+    {
+      "periodo": "2026-10",
+      "puntos": 44.6307910808765
+    },
+    {
+      "periodo": "2026-11",
+      "puntos": 43.5428834026744
+    }
+  ],
+  "periodo": "2026-11",
+  "fuente": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/enco/icc2026_12.xlsx",
+  "nivel": 43.5,
+  "mensual": -1.1,
+  "anual": -0.8
+}
