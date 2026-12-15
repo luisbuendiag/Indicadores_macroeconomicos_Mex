@@ -1,3 +1,4 @@
+import { renderMonthlyComparison } from "./comparador-mensual.mjs";
 import { LABELS, PRINCIPAL } from "./config.js";
 import { fmtVal, isTrim, perLong, perShort, periodToDate } from "./format.js";
 import { computeKPI } from "./metrics.js";
@@ -372,6 +373,7 @@ export function renderResumen(el, indicators, upcoming) {
     el("a", { class: "acceso-link", href: "#metodologia" }, "Criterios de interpretación →"));
   root.append(el("div", { class: "rg-columns" }, balance, upcoming));
 
+  root.append(renderMonthlyComparison(el, indicators));
   const tip = el("div", { class: "rg-tip", id: "rg-tooltip", role: "tooltip", hidden: "" });
   root.append(tip);
   attachTooltips(root, tip);
