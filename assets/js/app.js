@@ -60,7 +60,7 @@ function sourceInstitution(source) {
 function estadoBadge(ind) {
   const est = ind.estado || "no disponible";
   const cfg = ESTADOS[est] || { cls: "na", short: est };
-  return el("span", { class: `state-badge ${cfg.cls}`, title: est }, cfg.short);
+  return el("span", { class: `state-badge ${cfg.cls}`, title: ind.motivo_frescura || est }, cfg.short);
 }
 
 // ---------------- Productos por indicador ----------------
@@ -558,8 +558,8 @@ function revisionReciente(ind) {
   const cuando = r.fecha ? new Date(r.fecha).toLocaleDateString("es-MX", { day: "numeric", month: "long", timeZone: "America/Mexico_City" }) : "";
   const fuente = sourceInstitution(ind.fuente?.nombre || "la fuente");
   const resumen = r.recalculo
-    ? `${fuente} recalculó la serie${cuando ? ` (${cuando})` : ""}`
-    : `${fuente} revisó ${r.n} ${r.n === 1 ? "cifra" : "cifras"}${cuando ? ` el ${cuando}` : ""}`;
+    ? `Cambios en la serie de ${fuente}${cuando ? ` (${cuando})` : ""}`
+    : `Serie de ${fuente} · Cambios en ${r.n} ${r.n === 1 ? "cifra" : "cifras"}${cuando ? ` el ${cuando}` : ""}`;
   const box = el("details", { class: "fh-revision" }, el("summary", {}, el("span", { class: "fh-date-label" }, "Revisión"), el("span", {}, resumen)));
   if (r.cambios?.length) {
     const lista = el("ul", {});
@@ -570,7 +570,7 @@ function revisionReciente(ind) {
     if (r.n > r.cambios.length) lista.append(el("li", {}, `y ${r.n - r.cambios.length} más`));
     box.append(lista);
   } else if (r.recalculo) {
-    box.append(el("p", {}, `Cambiaron ${r.n} cifras ya publicadas: suele ser un cambio de año base o de método. Las gráficas y descargas ya usan la serie nueva.`));
+    box.append(el("p", {}, `Cambiaron ${r.n} cifras ya publicadas respecto de la edición anterior.`));
   }
   return box;
 }
@@ -609,7 +609,16 @@ function fichaHeader(ind) {
   rows.forEach(([key,value])=>metadata.append(el("div",{},el("dt",{},key),el("dd",{},value))));
   details.append(metadata);
   if(ind.fuente?.link) details.append(el("a",{href:ind.fuente.link,target:"_blank",rel:"noopener noreferrer"},"Consultar fuente oficial ↗"));
-  head.append(top,dates,details);
+  head.append(top,dates);
+  if (ind.estado === "REZAGADO" || ind.estado === "PUBLICACIÓN PENDIENTE" || ind.estado === "ERROR DE FUENTE") {
+    const msg = ind.estado === "ERROR DE FUENTE"
+      ? "Falló la consulta de la fuente. Verifique el periodo de la cifra disponible."
+      : ind.estado === "PUBLICACIÓN PENDIENTE"
+        ? "Publicación pendiente de confirmación en la fuente oficial."
+        : ind.motivo_frescura || "El periodo esperado aún no se ha incorporado.";
+    head.append(el("p", {class:"fh-desc fh-vigencia"}, msg));
+  }
+  head.append(details);
   return head;
 }
 
