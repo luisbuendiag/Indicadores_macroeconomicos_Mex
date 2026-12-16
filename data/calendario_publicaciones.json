@@ -8385,8 +8385,10 @@
       "mes": 12,
       "periodo_referencia": "Octubre de 2026",
       "estatus": "publicado",
-      "publication_confirmed": false,
-      "url_boletin": "https://www.inegi.org.mx/programas/emim/2018/",
+      "publication_confirmed": true,
+      "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/emim/emim2026_12.pdf",
+      "publication_evidence_date": "2026-12-16",
+      "url_boletin": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/emim/emim2026_12.pdf",
       "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador."
     },
     {

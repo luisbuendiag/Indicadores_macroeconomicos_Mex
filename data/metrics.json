@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-16T07:36:52+00:00",
-  "last_update_ct": "2026-12-16T00:48:44-06:00",
+  "generated_at": "2026-12-16T14:36:07+00:00",
+  "last_update_ct": "2026-12-16T01:36:52-06:00",
   "indicators": {
     "PIB": {
       "kpi": {
@@ -4366,15 +4366,15 @@
     },
     "EMIM": {
       "kpi": {
-        "assessment": "adverso",
-        "dir": "down",
-        "ultimoFmt": "107.5",
-        "ultimoRaw": 107.5,
-        "ultimoP": "Sep 26",
-        "varText": "-4.8%",
-        "varMag": -4.8,
-        "pos": false,
-        "varColor": "#9b2247",
+        "assessment": "favorable",
+        "dir": "up",
+        "ultimoFmt": "112.7",
+        "ultimoRaw": 112.7,
+        "ultimoP": "Oct 26",
+        "varText": "+2.3%",
+        "varMag": 2.3,
+        "pos": true,
+        "varColor": "#1e5b4f",
         "varLabel": "Var. mensual desest.",
         "maxFmt": "115.5",
         "maxRaw": 115.5,
@@ -4382,7 +4382,7 @@
         "minFmt": "64.0",
         "minRaw": 64.0,
         "minP": "Abr 20",
-        "lastI": 236,
+        "lastI": 237,
         "series": [
           90.3,
           85.6,
@@ -4620,7 +4620,8 @@
           110.8,
           112.2,
           113.7,
-          107.5
+          107.5,
+          112.7
         ],
         "periods": [
           "Ene 07",
@@ -4859,71 +4860,72 @@
           "Jun 26",
           "Jul 26",
           "Ago 26",
-          "Sep 26"
+          "Sep 26",
+          "Oct 26"
         ],
-        "semaforo": "malo",
-        "yoyText": "-1.4%",
+        "semaforo": "bueno",
+        "yoyText": "-0.2%",
         "yoyLabel": "Var. anual original",
         "cards": [
           {
             "name": "Producción",
             "idxCol": 0,
-            "idxRaw": 107.5,
-            "idxText": "107.5",
+            "idxRaw": 112.7,
+            "idxText": "112.7",
             "origMomCol": 1,
-            "origMomRaw": -0.054529,
-            "origMomText": "-5.5%",
+            "origMomRaw": 0.048372,
+            "origMomText": "+4.8%",
             "origYoyCol": 2,
-            "origYoyRaw": -0.013761,
-            "origYoyText": "-1.4%",
+            "origYoyRaw": -0.001771,
+            "origYoyText": "-0.2%",
             "desestMomCol": 3,
-            "desestMomRaw": -0.048,
-            "desestMomText": "-4.8%",
+            "desestMomRaw": 0.023,
+            "desestMomText": "+2.3%",
             "desestYoyCol": 4,
-            "desestYoyRaw": -0.016,
-            "desestYoyText": "-1.6%"
+            "desestYoyRaw": 0.008,
+            "desestYoyText": "+0.8%"
           },
           {
             "name": "Personal ocupado",
             "idxCol": 5,
-            "idxRaw": 98.2,
-            "idxText": "98.2",
+            "idxRaw": 98.4,
+            "idxText": "98.4",
             "origMomCol": 6,
-            "origMomRaw": 0.0,
-            "origMomText": "0.0%",
+            "origMomRaw": 0.002037,
+            "origMomText": "+0.2%",
             "origYoyCol": 7,
-            "origYoyRaw": -0.009082,
-            "origYoyText": "-0.9%",
+            "origYoyRaw": -0.006061,
+            "origYoyText": "-0.6%",
             "desestMomCol": 8,
-            "desestMomRaw": -0.001,
-            "desestMomText": "-0.1%",
+            "desestMomRaw": 0.001,
+            "desestMomText": "+0.1%",
             "desestYoyCol": 9,
-            "desestYoyRaw": -0.009,
-            "desestYoyText": "-0.9%"
+            "desestYoyRaw": -0.006,
+            "desestYoyText": "-0.6%"
           },
           {
             "name": "Horas trabajadas",
             "idxCol": 10,
-            "idxRaw": 96.6,
-            "idxText": "96.6",
+            "idxRaw": 100.9,
+            "idxText": "100.9",
             "origMomCol": 11,
-            "origMomRaw": -0.009231,
-            "origMomText": "-0.9%",
+            "origMomRaw": 0.044513,
+            "origMomText": "+4.5%",
             "origYoyCol": 12,
-            "origYoyRaw": -0.002066,
-            "origYoyText": "-0.2%",
+            "origYoyRaw": -0.013685,
+            "origYoyText": "-1.4%",
             "desestMomCol": 13,
-            "desestMomRaw": -0.002,
-            "desestMomText": "-0.2%",
+            "desestMomRaw": 0.002,
+            "desestMomText": "+0.2%",
             "desestYoyCol": 14,
-            "desestYoyRaw": -0.004,
-            "desestYoyText": "-0.4%"
+            "desestYoyRaw": -0.007,
+            "desestYoyText": "-0.7%"
           },
           {
             "name": "Remuneraciones medias reales",
             "idxCol": 15,
-            "idxRaw": 117.2,
-            "idxText": "117.2",
+            "idxRaw": 123.0,
+            "idxText": "123.0",
             "origMomCol": null,
             "origMomRaw": null,
             "origMomText": "—",
@@ -4931,35 +4933,35 @@
             "origYoyRaw": null,
             "origYoyText": "—",
             "desestMomCol": 16,
-            "desestMomRaw": -0.001,
-            "desestMomText": "-0.1%",
+            "desestMomRaw": 0.01,
+            "desestMomText": "+1.0%",
             "desestYoyCol": 17,
-            "desestYoyRaw": 0.037,
-            "desestYoyText": "+3.7%"
+            "desestYoyRaw": 0.035,
+            "desestYoyText": "+3.5%"
           }
         ]
       },
       "yoy": {
-        "mag": -1.3761,
+        "mag": -0.1771,
         "pos": false,
-        "text": "-1.4%",
+        "text": "-0.2%",
         "label": "Var. anual original"
       },
       "annualVar": {
-        "mag": -1.3761,
+        "mag": -0.1771,
         "pos": false,
-        "text": "-1.4%",
+        "text": "-0.2%",
         "label": "Var. anual original"
       },
       "resumen": [
-        "En septiembre de 2026, el índice de producción se ubicó en 107.5 puntos. La variación mensual desestacionalizada fue -4.8% y la anual original -1.4% (anual desest.: -1.6%).",
-        "En el lado laboral, el personal ocupado 98.2 puntos (-0.9% anual original, -0.9% desest.) y las horas trabajadas 96.6 puntos (-0.2% anual original, -0.4% desest.).",
-        "Las remuneraciones medias reales se ubicaron en 117.2 puntos, con variación anual desestacionalizada de +3.7%.",
-        "A nivel subsectorial, los mayores dinamismos anuales fueron Fabricación de equipo de computación (+7.0%), Industria de la madera (+5.5%), Fabricación de maquinaria (+5.0%); los mayores retrocesos: Fabricación de prendas de vestir (-5.5%), Fabricación de equipo de transporte (-4.9%), Fabricación de muebles (-4.7%)."
+        "En octubre de 2026, el índice de producción se ubicó en 112.7 puntos. La variación mensual desestacionalizada fue +2.3% y la anual original -0.2% (anual desest.: +0.8%).",
+        "En el lado laboral, el personal ocupado 98.4 puntos (-0.6% anual original, -0.6% desest.) y las horas trabajadas 100.9 puntos (-1.4% anual original, -0.7% desest.).",
+        "Las remuneraciones medias reales se ubicaron en 123.0 puntos, con variación anual desestacionalizada de +3.5%.",
+        "A nivel subsectorial, los mayores dinamismos anuales fueron Fabricación de productos derivados del petróleo (+17.6%), Industria química (+4.5%), Fabricación de maquinaria (+4.1%); los mayores retrocesos: Fabricación de equipo de transporte (-8.8%), Fabricación de muebles (-3.6%), Industria alimentaria (-2.2%)."
       ],
       "analysis": [
-        "En septiembre de 2026, la Encuesta Mensual de la Industria Manufacturera se ubicó en 107.5 puntos (índice base 2018=100), con una variación mensual desestacionalizada de -4.80% frente al mes previo. La variación mensual publicada por el INEGI muestra que el indicador disminuyó respecto del mes previo. El nivel mostrado es la serie original; la variación mensual se calcula sobre cifras desestacionalizadas.",
-        "A lo largo de la serie mostrada, el indicador osciló entre un máximo de 115.5 puntos (marzo de 2023) y un mínimo de 64.0 puntos (abril de 2020). El resultado más reciente se ubicó por encima del promedio del periodo mostrado. El último dato fue inferior al del inicio del periodo mostrado. Esta comparación se realiza sobre la serie original, que incorpora efectos estacionales."
+        "En octubre de 2026, la Encuesta Mensual de la Industria Manufacturera se ubicó en 112.7 puntos (índice base 2018=100), con una variación mensual desestacionalizada de +2.30% frente al mes previo. La variación mensual publicada por el INEGI muestra que el indicador aumentó respecto del mes previo. El nivel mostrado es la serie original; la variación mensual se calcula sobre cifras desestacionalizadas.",
+        "A lo largo de la serie mostrada, el indicador osciló entre un máximo de 115.5 puntos (marzo de 2023) y un mínimo de 64.0 puntos (abril de 2020). El resultado más reciente se ubicó por encima del promedio del periodo mostrado. El último dato se mantuvo cercano al del inicio del periodo mostrado."
       ]
     },
     "TIPOCAMBIO": {

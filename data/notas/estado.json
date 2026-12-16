@@ -50,17 +50,17 @@
   "EMIM": {
     "status": "vigente",
     "message": "Nota generada y validada por reglas Python",
-    "target_period": "Sep 26",
+    "target_period": "Oct 26",
     "published": {
-      "periodo": "Sep 26",
-      "generated_at": "2026-11-17T15:36:36+00:00",
-      "source_sha256": "139d2c819be4c71b573885f05438f753ff4365cf39dd1761a4a7ac1409adafd8",
-      "fingerprint": "496f9e6d9bcd263479caaa29ecedfe8dc9ee96761a7230557962c9c4c99aa3ff",
-      "docx_sha256": "e53dad974341a9cb58cb792f9bc2ffe25edb60c56bb21a66bfaa5cb95b68ec21",
-      "source_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/emim/emim2026_11.pdf",
+      "periodo": "Oct 26",
+      "generated_at": "2026-12-16T14:39:28+00:00",
+      "source_sha256": "997f42abcce966bea69b9f692f3d80063c21c1e734f0f65cc19f8c065be0d941",
+      "fingerprint": "60ab773ac451ed7cae47ba84a7dcf22dd3dbe4f592fff778f41eeeeeea059715",
+      "docx_sha256": "0a8646efcf02982d588b5b533fa0079694e91faea7641978e5f5cd13306b8a62",
+      "source_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/emim/emim2026_12.pdf",
       "review_model": "encuestas-python-1",
       "review_kind": "reglas_python",
-      "archive": "data/notas/EMIM/496f9e6d9bcd263479caaa29ecedfe8dc9ee96761a7230557962c9c4c99aa3ff-e53dad974341"
+      "archive": "data/notas/EMIM/60ab773ac451ed7cae47ba84a7dcf22dd3dbe4f592fff778f41eeeeeea059715-0a8646efcf02"
     }
   },
   "EMOE": {
