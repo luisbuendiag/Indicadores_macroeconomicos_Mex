@@ -134,6 +134,16 @@ export function acuerdosDe(cat, iso) {
  * Totales por año calendario desde el primer año con datos. El año en curso se marca como parcial
  * (enero al último mes publicado). Si falta un mes, ese flujo del año queda en null (no se suma como cero).
  */
+export function criterioComercio(mensual, meses = Object.keys(mensual)) {
+  const conVentas = meses.filter(m => mensual[m]?.X != null);
+  const antes = conVentas.some(m => m < "2002-01");
+  const despues = conVentas.some(m => m >= "2002-01");
+  const criterio = antes && despues ? "país comprador hasta 2001 y país de destino desde 2002"
+    : antes ? "país comprador (hasta 2001)" : "país de destino (desde 2002)";
+  const ventas = conVentas.length ? "Exportaciones por " + criterio + " (CE86)." : "Sin exportaciones observadas (CE86).";
+  return "Banxico · " + ventas + " Importaciones por país de origen (CE85).";
+}
+
 export function anuales(mensual, fin) {
   const claves = Object.keys(mensual || {}).sort();
   if (!claves.length) return [];
@@ -484,7 +494,7 @@ export function renderMundial(root, data, geo, acuerdos, opts = {}) {
         filaTip("Saldo", ok ? `${mdd(d.X - d.M)} mdd` : "—", ok ? (d.X - d.M < 0 ? "neg" : "pos") : "")], e.clientX, e.clientY);
     });
     capa.addEventListener("mouseleave", ocultar);
-    return { svg, nota: `Por mes. Pase el cursor sobre la gráfica para ver cada mes.` };
+    return { svg, meses: ver, nota: `Por mes. Pase el cursor sobre la gráfica para ver cada mes.` };
   }
 
   // Tira de lugar entre los socios: cada punto es una economía (escala logarítmica, porque Estados Unidos
@@ -647,10 +657,9 @@ export function renderMundial(root, data, geo, acuerdos, opts = {}) {
     const chartBox = h("div", { class: "pm-chart-box" }), notaG = h("p", { class: "pm-nota-g" });
     const ley = h("div", { class: "pm-legend" }, h("span", {}, h("i", { class: "pm-sw", style: `background:${PAL.x}` }), "Exportaciones de México"), h("span", {}, h("i", { class: "pm-sw", style: `background:${PAL.m}` }), "Importaciones de México"));
     const pintar = () => { tip.hidden = true; const g = modo === "anual" ? graficaAnual(iso, chartBox.clientWidth) : graficaMensual(iso, modo === "todo" ? "todo" : "36", chartBox.clientWidth); chartBox.replaceChildren(g.svg); notaG.replaceChildren(g.nota);
-      if (modo !== "36" && Object.entries(pais.mensual).some(([mes, fila]) => mes < "2002-01" && fila.X != null)) {
-        notaG.append(" Banxico registra las exportaciones por país comprador hasta 2001 y por país de destino desde 2002. ",
+      notaG.append(" " + criterioComercio(pais.mensual, g.meses) + " ",
           h("a", {href: "https://www.banxico.org.mx/SieInternet/consultarDirectorioInternetAction.do?accion=consultarCuadroAnalitico&idCuadro=CA7", target: "_blank", rel: "noopener"}, "Nota de Banxico"));
-      } };
+    };
     const modos = h("div", { class: "pm-chips", role: "radiogroup", "aria-label": "Vista de la gráfica" },
       ...[["anual", "Anual"], ["36", "Mensual · 3 años"], ["todo", `Mensual · desde ${Object.keys(pais.mensual).sort()[0]?.slice(0, 4) || ""}`]].map(([k, t]) => h("button", { type: "button", role: "radio", class: "pm-chip", "aria-checked": String(k === modo), onclick: (e) => { modo = k; modos.querySelectorAll("button").forEach((b) => b.setAttribute("aria-checked", String(b === e.currentTarget))); pintar(); } }, t)));
     pintar();

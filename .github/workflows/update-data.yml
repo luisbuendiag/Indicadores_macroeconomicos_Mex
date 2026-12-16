@@ -278,6 +278,9 @@ jobs:
       - name: Actualizar Panorama Mundial con cotejo de Banxico
         run: python scripts/refresh_world_products.py || echo "::warning::Panorama Mundial sin actualizar; se conserva la última edición verificada"
 
+      - name: Cotejar la edición pública y sus descargas
+        run: python scripts/release_receipt.py
+
       - name: Commit de artefactos actualizados
         run: |
           git config user.name "github-actions[bot]"
