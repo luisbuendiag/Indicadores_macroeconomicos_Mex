@@ -38,7 +38,7 @@ def spreadsheet_rows(entity, indicators):
     return summary, history, prices
 
 
-def spreadsheet(path, name, rows, logo):
+def spreadsheet(path, name, rows, logo, panel, entity, national):
     summary, series_rows, price_row = rows
     book = Workbook()
     sheet = book.active
@@ -62,9 +62,17 @@ def spreadsheet(path, name, rows, logo):
         ws.append(["Periodo", "Índice", "Variación mensual (%)", "Variación anual (%)", "Base", "Serie INEGI", "Fuente"])
         ws.append(price_row)
         layouts.append((ws, 1, [18, 16, 25, 23, 28, 19, 85]))
+    if panel:
+        from estados_inegi_panel import hojas_excel
+        compare = book.create_sheet("Comparativo")
+        compare.append(["Indicador", "Periodo", "Entidad", "México", "Unidad", "Lugar estatal"])
+        for (key, mx), row in zip(national.items(), summary, strict=True):
+            compare.append([row[0], row[1], row[2], mx, row[3], entity["ind"][key].get("lugar")])
+        layouts.append((compare, 1, [40, 18, 22, 22, 22, 20]))
+        hojas_excel(book, panel, entity, lambda ws, widths: layouts.append((ws, 1, widths)))
     for ws, header, widths in layouts:
-        ws.freeze_panes = f"C{header + 1}"
-        ws.auto_filter.ref = f"A{header}:{get_column_letter(len(widths))}{ws.max_row}"
+        ws.freeze_panes = ws.freeze_panes or f"C{header + 1}"
+        ws.auto_filter.ref = f"A{header}:{get_column_letter(ws.max_column)}{ws.max_row}"
         for col, width in enumerate(widths, 1):
             ws.column_dimensions[get_column_letter(col)].width = width
         for row in ws.iter_rows():
@@ -86,7 +94,7 @@ def visual_rows(entity, indicators, flyer):
         yield name, ind["periodo"], amount
 
 
-def visual(path, entity, rows, logo, flyer):
+def visual(path, entity, rows, logo, flyer, extra):
     fig = Figure(figsize=(8, 10))
     header = fig.add_axes([.055, .835, .89, .155])
     header.imshow(logo)
@@ -105,6 +113,50 @@ def visual(path, entity, rows, logo, flyer):
     label(.075, .073, "Fuentes: INEGI, Secretaría de Economía e IMSS." if flyer else
           "Fuentes: INEGI, Secretaría de Economía, IMSS y Banco de México.", 9)
     label(.075, .048, "mdd: millones de dólares. Cada indicador presenta su propio periodo.", 9)
+    if extra:
+        from matplotlib.backends.backend_pdf import PdfPages
+        from estados_inegi_panel import PROCEDIMIENTOS, porcentaje
+
+        meta, mx, level = extra
+        obs = entity["ind"]["MEITEF"]
+        with PdfPages(path, metadata={"CreationDate": None}) as pdf:
+            pdf.savefig(fig)
+            fig = Figure(figsize=(8, 10))
+            head = fig.add_axes([.055, .85, .89, .145])
+            head.imshow(logo)
+            head.axis("off")
+            label(.075, .827, entity["nombre"], 19, weight="bold")
+            label(.075, .787, f"Economía informal · {meta['periodo']}", 13, weight="bold")
+            label(.075, .757, f"El VAB informal varió {obs['valor']:+.1f}% real anual frente a {mx:+.1f}% nacional. "
+                  f"Lugar {obs['lugar']} de 32 por crecimiento.", 9)
+            label(.075, .736, f"VAB de {level:,.1f} millones de pesos anualizados de 2018 y {obs['puestos']:,} puestos remunerados.", 9)
+            def row(y, cells, bold=False):
+                for j, (x, value) in enumerate(zip((.075, .755, .925), cells)):
+                    label(x, y, value, 8.5, ha="right" if j else "left",
+                          weight="bold" if bold else "normal", color="#10312B" if bold else "#30383A")
+            row(.699, ["Sector SCIAN", "VAB (mdp de 2018)", "Puestos"], True)
+            for j, (code, name, value, jobs) in enumerate(obs["sectores"]):
+                row(.677-j*.019, [f"{code}  {name}", "—" if value is None else f"{value:,.1f}",
+                                   "—" if jobs is None else f"{jobs:,}"])
+            label(.075, .312, f"Contrataciones del gobierno estatal · {meta['ejercicio_contratos']}", 13, weight="bold")
+            row(.281, ["Procedimiento", "Contratos (%)", "Monto en mdp (%)"], True)
+            def share(values, idx, scale):
+                v = values[idx]
+                if v is None:
+                    return "—"
+                pct = porcentaje(v, values[0])
+                number = f"{v:,}" if scale == 1 else f"{v/scale:,.1f}"
+                return number + (f" ({pct:.1f}%)" if pct is not None else "")
+            for j, name in enumerate(PROCEDIMIENTOS):
+                row(.255-j*.023, [name, share(obs["contratos"]["contratos"], j, 1),
+                                  share(obs["contratos"]["pesos"], j, 1e6)], j == 0)
+            label(.075, .119, "Cada porcentaje usa su propio total. Los montos del CNGE se expresan en pesos corrientes.", 8)
+            label(.075, .098, "Los puestos remunerados no equivalen al número de personas. El guion indica un dato no disponible.", 8)
+            label(.075, .06, "Fuente INEGI · MEITEF" + (" (preliminar)" if meta["preliminar"] else "") +
+                  f" y CNGE {meta['ejercicio_contratos']+1}.", 9)
+            label(.925, .06, "2 / 2", 9, ha="right")
+            pdf.savefig(fig)
+        return
     fig.savefig(path, dpi=135, metadata={"CreationDate": None} if not flyer else None)
 
 
@@ -118,6 +170,19 @@ def build(root=ROOT):
     font = root / "assets/fonts/NotoSans.ttf"
     font_manager.fontManager.addfont(font)
     dependencies = hashlib.sha256(Path(__file__).read_bytes() + logo + font.read_bytes()).hexdigest()
+    meta = next((m for m in data["indicadores"] if m["clave"] == "MEITEF"), None)
+    panel = None
+    national = {}
+    if meta:
+        from estados_inegi_panel import edicion
+        panel = json.loads((root / "data/source/n039/panel.json").read_text())
+        source = edicion(panel)
+        if (source["indicadores"][0] != meta or source["nacional"]["MEITEF"] != data["nacional"]["MEITEF"]
+                or {e["clave"]: e["ind"]["MEITEF"] for e in source["entidades"]} !=
+                   {e["clave"]: e["ind"]["MEITEF"] for e in data["entidades"]}):
+            raise ValueError("La ficha estatal no coincide con el panel de INEGI")
+        national = {m["clave"]: data["nacional"][m["clave"]]["valor"] for m in data["indicadores"]}
+        dependencies += hashlib.sha256(Path(__file__).with_name("estados_inegi_panel.py").read_bytes()).hexdigest()
     products = {}
     dest = root / "downloads/estados"
     dest.mkdir(parents=True, exist_ok=True)
@@ -135,6 +200,14 @@ def build(root=ROOT):
                 else:
                     rows = list(visual_rows(e, data["indicadores"], ext == "png"))
                     inputs = [e["nombre"], rows]
+                extra = None
+                if panel and ext != "png":
+                    level = panel["trimestral"]["entidades"][key]["totales"]["vab_real_ei"][-1]
+                    extra = (meta, national["MEITEF"], level)
+                    inputs.extend([extra, e["ind"]["MEITEF"]])
+                    if ext == "xlsx":
+                        inputs.extend([national, [e["ind"][k].get("lugar") for k in national],
+                                       panel["fuentes"], panel["fecha_consulta"]])
                 signatures[ext] = hashlib.sha256(json.dumps(
                     [dependencies, ext, inputs], sort_keys=True).encode()).hexdigest()
                 path = root / name
@@ -145,10 +218,10 @@ def build(root=ROOT):
                         continue
                 output = stage / path.name
                 if ext == "xlsx":
-                    spreadsheet(output, e["nombre"], rows, logo)
+                    spreadsheet(output, e["nombre"], rows, logo, panel, e, national)
                 else:
                     with Image.open(io.BytesIO(logo)) as header:
-                        visual(output, e, rows, header, ext == "png")
+                        visual(output, e, rows, header, ext == "png", extra)
                 hashes[ext] = hashlib.sha256(output.read_bytes()).hexdigest()
             products[key] = {**names, "firmas": signatures, "sha256": hashes}
         for file in stage.iterdir():

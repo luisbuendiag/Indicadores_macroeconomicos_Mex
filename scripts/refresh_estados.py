@@ -105,6 +105,31 @@ def inpc_edition(catalog, data, now):
     return optional_edition("INPC", build, data)
 
 
+def panel_estatal(data, catalog, now):
+    from zoneinfo import ZoneInfo
+    from estados_inegi_actualizar import consultar
+    from estados_inegi_fuentes import escribir
+    from estados_inegi_panel import edicion
+
+    folder = data / "source/n039"
+    cache, log = folder / "panel.json", folder / "consulta.json"
+    old = load_json(cache) if cache.exists() else None
+    control = load_json(log) if old and log.exists() else {}
+    today = now.astimezone(ZoneInfo("America/Mexico_City")).date()
+    try:
+        panel, checked = consultar(data, catalog, today, old, control)
+        edition = edicion(panel)
+        assemble_estados(catalog, [edition])
+        if panel is not old:
+            escribir(cache, panel)
+        if checked != control:
+            escribir(log, checked)
+        return edition
+    except Exception as err:
+        print(f"::warning::MEITEF y CNGE sin actualizar ({type(err).__name__}).")
+        return edicion(old) if old else previous_edition(data / "estados.json", "MEITEF")
+
+
 def main():
     from build_estados_ied import SERIES, build_ied
     from build_estados_coyuntura import build_edition
@@ -127,7 +152,8 @@ def main():
     outlook = [optional_edition(key, lambda: build_edition(
         key, catalog, now, previous_edition(data / "estados.json", key)), data)
         for key in ("ETEF", "IMSS", "ENOE")]
-    editions = [edition for edition in (itaee, pibe, outlook[0], ied, *outlook[1:], remittances, inpc_edition(catalog, data, now))
+    editions = [edition for edition in (itaee, pibe, outlook[0], ied, *outlook[1:], remittances, inpc_edition(catalog, data, now),
+                                       panel_estatal(data, catalog, now))
                 if edition]
     snapshot_path = data / "estados.json"
     snapshot = assemble_estados(catalog, editions)

@@ -323,6 +323,33 @@ export function renderEstatal(root, data, geo, opts = {}) {
     }
     blocks.push(main, h("p", { class: "pe-src" },
       "Lugar entre 32 entidades, de mayor a menor. En desocupación, el primer lugar corresponde a la tasa más alta."));
+    const informal = e.ind.MEITEF;
+    if (informal) {
+      const meta = indOf("MEITEF"), mx = data.nacional.MEITEF;
+      const cuota = (v, indice = 3) => v[indice] == null ? "—" : v[0] ? nf(1).format(100 * v[indice] / v[0]) + " %" : "sin base";
+      const { contratos, pesos } = informal.contratos;
+      const tabla = (titulos, filas) => h("div", { class:"pe-tablewrap", tabindex:"0", role:"region", "aria-label":titulos.join(", ") }, h("table", { class:"pe-table" },
+        h("thead", {}, h("tr", {}, ...titulos.map(t => h("th", { scope:"col" }, t)))),
+        h("tbody", {}, ...filas.map(celdas => h("tr", {}, ...celdas.map(c => h("td", {}, c)))))));
+      const comparacion = new Map(mx.serie);
+      blocks.push(h("h4", {class:"pe-f-h4"}, "Economía informal"),
+        h("p", {}, `${meta.periodo} · La variación real anual del VAB informal fue de ${fmt.pctPlain(informal.valor)} en ${e.nombre} y de ${fmt.pctPlain(mx.valor)} en México. La entidad tuvo ${nf(0).format(informal.puestos)} puestos remunerados informales. La TIL1 de la ENOE mide la proporción de personas ocupadas en la informalidad.`),
+        h("details", {}, h("summary", {}, "Comparar los últimos 20 trimestres"),
+          tabla(["Periodo", e.nombre + " · variación anual", "México · variación anual"],
+            informal.serie.map(([p,v]) => [p,fmt.pctPlain(v),fmt.pctPlain(comparacion.get(p))]))),
+        h("details", {}, h("summary", {}, "Ver los 18 sectores SCIAN"),
+          tabla(["Sector SCIAN", "VAB informal · mdp anualizados de 2018", "Puestos remunerados informales"],
+            informal.sectores.map(([k,n,v,pt]) => [k+" · "+n, v == null ? "—" : nf(1).format(v),fmt.num(pt)]))),
+        h("p", {class:"pe-src"}, h("a", {href:meta.url_fuente}, "INEGI · MEITEF"), meta.preliminar ? " · Cifras preliminares." : ""),
+        h("h4", {class:"pe-f-h4"}, "Contrataciones del gobierno estatal"),
+        h("p", {}, `Ejercicio ${meta.ejercicio_contratos} · ${fmt.num(contratos[0])} contratos por ${pesos[0] == null ? "monto no disponible" : nf(1).format(pesos[0]/1e6) + " millones de pesos"}.`),
+        h("details", {}, h("summary", {}, "Ver contratos por procedimiento"),
+          tabla(["Procedimiento", "Contratos", "% de contratos", "Monto · millones de pesos", "% del monto"],
+            ["Total", "Adjudicación directa", "Invitación", "Licitación pública", "Otro"].map((nombre,j) =>
+              [nombre,fmt.num(contratos[j]),cuota(contratos,j),pesos[j] == null ? "—" : nf(1).format(pesos[j]/1e6),cuota(pesos,j)]))),
+        h("p", {class:"pe-src"}, h("a", {href:meta.url_contratos}, "INEGI · Censo Nacional de Gobiernos Estatales"), " · Pesos corrientes. Cada porcentaje se calcula con el total de su columna. El guion indica que el dato no está disponible."));
+    }
+
     const rates = e.ind.ENOE?.tasas;
     if (rates) blocks.push(h("h4", { class: "pe-f-h4" }, `Mercado laboral · ${indOf("ENOE").periodo}`),
       h("table", { class: "pe-ftable" },

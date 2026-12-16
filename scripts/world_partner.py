@@ -142,6 +142,7 @@ def write_investment(book, name, inv):
 
 
 def country_book(path, code, data, ranks, agreements, source, inv, logo):
+    from build_world_workbook import export_basis
     country = data["paises"][code]
     name, pairs = country["nombre"], country["mensual"]
     national = data["total_mexico"]
@@ -218,7 +219,8 @@ def country_book(path, code, data, ranks, agreements, source, inv, logo):
     notes = new_sheet(book, "Notas y fuentes", "Metodología y fuentes", units, [29, 90], ["Concepto", "Detalle"])
     for label, detail in [
         ("Comercio", "Banco de México, SIE. CE86 para exportaciones y CE85 para importaciones. Cifras preliminares."),
-        ("País de referencia", "Exportaciones por país comprador hasta 2001 y por destino desde 2002. Importaciones por país de origen."),
+        ("Exportaciones · CE86", export_basis(pairs)),
+        ("Importaciones · CE85", "País de origen."),
         ("Cambio de unidad", "Cada monto de Banxico en miles de dólares se divide entre mil para expresarlo en millones de dólares (mdd)."),
         ("Totales", "El comercio suma ambos flujos. El saldo resta las importaciones a las exportaciones de México."),
         ("Cobertura", "Las celdas vacías identifican datos ausentes o cálculos sin base comparable. El cero publicado se conserva."),

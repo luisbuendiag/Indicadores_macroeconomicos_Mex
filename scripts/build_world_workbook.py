@@ -12,6 +12,17 @@ from openpyxl.drawing.image import Image as SheetImage
 from openpyxl.utils import get_column_letter
 
 
+def export_basis(pairs):
+    months = [month for month, row in pairs.items() if row.get("X") is not None]
+    if not months:
+        return "Sin datos de exportación en el periodo."
+    if max(months) < "2002-01":
+        return "País comprador (hasta 2001)."
+    if min(months) >= "2002-01":
+        return "País de destino (desde 2002)."
+    return "País comprador hasta 2001 y país de destino desde 2002."
+
+
 def generate(snapshot, catalog, output):
     edition = json.loads(snapshot.read_text())
     data = edition["comercio"]
@@ -35,8 +46,8 @@ def generate(snapshot, catalog, output):
     info = sheet("Metodología", ["Concepto", "Detalle"], [34, 112])
     for row in [("Proyecto", "Panorama Mundial · Secretaría de Economía · base de revisión"),
                 ("Edición del insumo", edition["edicion"]), ("Unidad", "Miles de dólares estadounidenses"),
-                ("Exportaciones", "Banco de México, SIE, cuadro CE86"),
-                ("Importaciones", "Banco de México, SIE, cuadro CE85"),
+                ("Exportaciones", "Banxico, SIE CE86. " + export_basis(data["total_mexico"])),
+                ("Importaciones", "Banxico, SIE CE85. País de origen."),
                 ("Cobertura", f"{months[0]} a {months[-1]}"),
                 ("Lectura", "Celda vacía: sin observación. El cero se conserva cuando aparece en origen."),
                 ("Reconciliación", "Total México menos países, territorios y residuales equivale a la diferencia de redondeo de origen.")]:
