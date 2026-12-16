@@ -1,5 +1,5 @@
 {
-  "started_at": "2026-12-16T16:21:00+00:00",
+  "started_at": "2026-12-16T17:56:02+00:00",
   "mode": "online",
   "network_calls": true,
   "warnings": [
@@ -542,7 +542,7 @@
     "frescura: IMOAM -> ACTUALIZADO",
     "frescura: REMESAS -> ACTUALIZADO",
     "métricas: data/metrics.json regenerado",
-    "meta: last_update_ct=2026-12-16T10:35:52-06:00",
+    "meta: last_update_ct=2026-12-16T12:12:44-06:00",
     "notas: 15 vigentes (0 provisionadas desde machote)"
   ],
   "consultas": [
@@ -4196,11 +4196,11 @@
           }
         }
       },
-      "TASA": {
+      "RESERVAS": {
         "decision": "directo",
         "motivo": "fuente oficial configurada"
       },
-      "RESERVAS": {
+      "TASA": {
         "decision": "directo",
         "motivo": "fuente oficial configurada"
       }
@@ -4214,5 +4214,5 @@
     "pendientes": []
   },
   "result": "OK",
-  "finished_at": "2026-12-16T16:36:04+00:00"
+  "finished_at": "2026-12-16T18:12:55+00:00"
 }
