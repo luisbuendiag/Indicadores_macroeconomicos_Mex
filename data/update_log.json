@@ -1,21 +1,8 @@
 {
-  "started_at": "2026-12-16T17:56:02+00:00",
+  "started_at": "2026-12-16T20:07:41+00:00",
   "mode": "online",
   "network_calls": true,
   "warnings": [
-    "INEGI PIB: 135 observaciones (serie 735879, base BIE-BISE); última 3T-26 = 26412827.196; actualización BIE 23/11/2026 12:00:00 a. m..",
-    "INEGI PIBSEC: 135 observaciones (serie 735879, base BIE-BISE); última 3T-26 = 26412827.196; actualización BIE 23/11/2026 12:00:00 a. m..",
-    "INEGI PIBSEC: 135 observaciones (serie 735882, base BIE-BISE); última 3T-26 = 813426.416; actualización BIE 23/11/2026 12:00:00 a. m..",
-    "INEGI PIBSEC: 135 observaciones (serie 735883, base BIE-BISE); última 3T-26 = 8006220.768; actualización BIE 23/11/2026 12:00:00 a. m..",
-    "INEGI PIBSEC: 135 observaciones (serie 735888, base BIE-BISE); última 3T-26 = 16138784.299; actualización BIE 23/11/2026 12:00:00 a. m..",
-    "INEGI PIBSEC: 135 observaciones (serie 736181, base BIE-BISE); última 3T-26 = 0.008799; actualización BIE 23/11/2026 12:00:00 a. m..",
-    "INEGI PIBSEC: 135 observaciones (serie 736181, base BIE-BISE); última 3T-26 = 0.032725; actualización BIE 23/11/2026 12:00:00 a. m..",
-    "INEGI PIBSEC: 135 observaciones (serie 736195, base BIE-BISE); última 3T-26 = 0.003417; actualización BIE 23/11/2026 12:00:00 a. m..",
-    "INEGI PIBSEC: 135 observaciones (serie 736195, base BIE-BISE); última 3T-26 = 0.015421; actualización BIE 23/11/2026 12:00:00 a. m..",
-    "INEGI PIBSEC: 135 observaciones (serie 736202, base BIE-BISE); última 3T-26 = 0.004058; actualización BIE 23/11/2026 12:00:00 a. m..",
-    "INEGI PIBSEC: 135 observaciones (serie 736202, base BIE-BISE); última 3T-26 = 0.02735; actualización BIE 23/11/2026 12:00:00 a. m..",
-    "INEGI PIBSEC: 135 observaciones (serie 736237, base BIE-BISE); última 3T-26 = 0.012421; actualización BIE 23/11/2026 12:00:00 a. m..",
-    "INEGI PIBSEC: 135 observaciones (serie 736237, base BIE-BISE); última 3T-26 = 0.036465; actualización BIE 23/11/2026 12:00:00 a. m..",
     "INEGI SIC: 561 observaciones (serie 214293, base BIE-BISE); última Sep 26 = 100.013461; actualización BIE 03/12/2026 12:00:00 a. m..",
     "INEGI SIC: 562 observaciones (serie 214307, base BIE-BISE); última Oct 26 = 100.62058; actualización BIE 03/12/2026 12:00:00 a. m..",
     "INEGI SIC: 560 observaciones (serie 214293, base BIE-BISE); última Sep 26 = -0.001409; actualización BIE 03/12/2026 12:00:00 a. m..",
@@ -119,6 +106,7 @@
     "INEGI INPP: 107 observaciones (serie 1801009, base BIE-BISE); última Nov 26 = 6.731597; actualización BIE 09/12/2026 12:00:00 a. m.."
   ],
   "changes": [
+    "PIBSEC: se reutilizó el histórico público validado de MacroMéxico",
     "IGAE: fuente normalizada a serie total 737121",
     "TIPOCAMBIO: actualizado fuente",
     "TASA: actualizado descripcion",
@@ -321,23 +309,10 @@
     "imoam: actualizado IMOAM (última obs Oct 26, sin cambio de periodo)",
     "imoam: actualizado IMOAM (última obs Oct 26, sin cambio de periodo)",
     "imoam: actualizado IMOAM (última obs Oct 26, sin cambio de periodo)",
-    "banxico: actualizado TIPOCAMBIO (última obs 2026-12-15, sin cambio de periodo)",
+    "banxico: actualizado TIPOCAMBIO (última obs 2026-12-16, dato nuevo)",
     "banxico: actualizado REMESAS (última obs Oct 26, sin cambio de periodo)",
     "banxico: actualizado TASA (última obs 2026-12-16, sin cambio de periodo)",
     "banxico: actualizado RESERVAS (última obs 2026-12-11, sin cambio de periodo)",
-    "inegi: actualizado PIB (última obs 3T-26, dato nuevo)",
-    "inegi: actualizado PIBSEC (última obs 3T-26, sin cambio de periodo)",
-    "inegi: actualizado PIBSEC (última obs 3T-26, sin cambio de periodo)",
-    "inegi: actualizado PIBSEC (última obs 3T-26, sin cambio de periodo)",
-    "inegi: actualizado PIBSEC (última obs 3T-26, sin cambio de periodo)",
-    "inegi: actualizado PIBSEC (última obs 3T-26, sin cambio de periodo)",
-    "inegi: actualizado PIBSEC (última obs 3T-26, sin cambio de periodo)",
-    "inegi: actualizado PIBSEC (última obs 3T-26, sin cambio de periodo)",
-    "inegi: actualizado PIBSEC (última obs 3T-26, sin cambio de periodo)",
-    "inegi: actualizado PIBSEC (última obs 3T-26, sin cambio de periodo)",
-    "inegi: actualizado PIBSEC (última obs 3T-26, sin cambio de periodo)",
-    "inegi: actualizado PIBSEC (última obs 3T-26, sin cambio de periodo)",
-    "inegi: actualizado PIBSEC (última obs 3T-26, sin cambio de periodo)",
     "inegi: actualizado SIC (última obs Oct 26, dato nuevo)",
     "inegi: actualizado SIC (última obs Oct 26, dato nuevo)",
     "inegi: actualizado SIC (última obs Oct 26, dato nuevo)",
@@ -502,7 +477,6 @@
     "columna label IOAE col9: IC95 superior terciarias (%) -> IC95 superior terciarias (%)",
     "columna label IOAE col12: IGAE observado anual (%) -> IGAE observado anual (%)",
     "columna label TASA col0: Tasa objetivo (%) -> Tasa objetivo (%)",
-    "PIBSEC: se conservan las tasas del último boletín PIBT",
     "IGAE: variaciones anuales calculadas para 1572 celdas",
     "IMAI: esquema de 14 columnas aplicado; acumulado calculado para 0 periodos",
     "EMIM: 21 subsectores normalizados",
@@ -542,7 +516,7 @@
     "frescura: IMOAM -> ACTUALIZADO",
     "frescura: REMESAS -> ACTUALIZADO",
     "métricas: data/metrics.json regenerado",
-    "meta: last_update_ct=2026-12-16T12:12:44-06:00",
+    "meta: last_update_ct=2026-12-16T14:23:05-06:00",
     "notas: 15 vigentes (0 provisionadas desde machote)"
   ],
   "consultas": [
@@ -2410,15 +2384,15 @@
       "fuente": "banxico",
       "indicador": "TIPOCAMBIO",
       "serie": "SF43718",
-      "observaciones": 8820,
-      "ultima_observacion": "2026-12-15",
-      "ultimo_valor": 19.8737,
+      "observaciones": 8821,
+      "ultima_observacion": "2026-12-16",
+      "ultimo_valor": 19.966,
       "observacion_previa": "2026-12-15",
       "actualizacion_fuente": null,
-      "dato_nuevo": false,
+      "dato_nuevo": true,
       "resultado": "consulta válida",
       "procedencia": "captura compartida",
-      "release_id": "e15c48a8c16734aa4f38186db9170e819f3237237ab754bb601b36513a19a31c"
+      "release_id": "5ee609953ddead705fa7d43bd526412a5f751d3f7302b88e23950f90349a8751"
     },
     {
       "fuente": "banxico",
@@ -2432,7 +2406,7 @@
       "dato_nuevo": false,
       "resultado": "consulta válida",
       "procedencia": "captura compartida",
-      "release_id": "e15c48a8c16734aa4f38186db9170e819f3237237ab754bb601b36513a19a31c"
+      "release_id": "5ee609953ddead705fa7d43bd526412a5f751d3f7302b88e23950f90349a8751"
     },
     {
       "fuente": "banxico",
@@ -2455,162 +2429,6 @@
       "ultimo_valor": 256644.2,
       "observacion_previa": "2026-12-11",
       "actualizacion_fuente": null,
-      "dato_nuevo": false,
-      "resultado": "consulta válida"
-    },
-    {
-      "fuente": "inegi",
-      "indicador": "PIB",
-      "serie": "735879",
-      "observaciones": 135,
-      "ultima_observacion": "3T-26",
-      "ultimo_valor": 26412827.196,
-      "observacion_previa": "3T-26 P",
-      "actualizacion_fuente": "23/11/2026 12:00:00 a. m.",
-      "dato_nuevo": true,
-      "resultado": "consulta válida (pibt)"
-    },
-    {
-      "fuente": "inegi",
-      "indicador": "PIBSEC",
-      "serie": "735879",
-      "observaciones": 135,
-      "ultima_observacion": "3T-26",
-      "ultimo_valor": 26412827.196,
-      "observacion_previa": "3T-26",
-      "actualizacion_fuente": "23/11/2026 12:00:00 a. m.",
-      "dato_nuevo": false,
-      "resultado": "consulta válida"
-    },
-    {
-      "fuente": "inegi",
-      "indicador": "PIBSEC",
-      "serie": "735882",
-      "observaciones": 135,
-      "ultima_observacion": "3T-26",
-      "ultimo_valor": 813426.416,
-      "observacion_previa": "3T-26",
-      "actualizacion_fuente": "23/11/2026 12:00:00 a. m.",
-      "dato_nuevo": false,
-      "resultado": "consulta válida"
-    },
-    {
-      "fuente": "inegi",
-      "indicador": "PIBSEC",
-      "serie": "735883",
-      "observaciones": 135,
-      "ultima_observacion": "3T-26",
-      "ultimo_valor": 8006220.768,
-      "observacion_previa": "3T-26",
-      "actualizacion_fuente": "23/11/2026 12:00:00 a. m.",
-      "dato_nuevo": false,
-      "resultado": "consulta válida"
-    },
-    {
-      "fuente": "inegi",
-      "indicador": "PIBSEC",
-      "serie": "735888",
-      "observaciones": 135,
-      "ultima_observacion": "3T-26",
-      "ultimo_valor": 16138784.299,
-      "observacion_previa": "3T-26",
-      "actualizacion_fuente": "23/11/2026 12:00:00 a. m.",
-      "dato_nuevo": false,
-      "resultado": "consulta válida"
-    },
-    {
-      "fuente": "inegi",
-      "indicador": "PIBSEC",
-      "serie": "736181",
-      "observaciones": 135,
-      "ultima_observacion": "3T-26",
-      "ultimo_valor": 0.008799,
-      "observacion_previa": "3T-26",
-      "actualizacion_fuente": "23/11/2026 12:00:00 a. m.",
-      "dato_nuevo": false,
-      "resultado": "consulta válida"
-    },
-    {
-      "fuente": "inegi",
-      "indicador": "PIBSEC",
-      "serie": "736181",
-      "observaciones": 135,
-      "ultima_observacion": "3T-26",
-      "ultimo_valor": 0.032725,
-      "observacion_previa": "3T-26",
-      "actualizacion_fuente": "23/11/2026 12:00:00 a. m.",
-      "dato_nuevo": false,
-      "resultado": "consulta válida"
-    },
-    {
-      "fuente": "inegi",
-      "indicador": "PIBSEC",
-      "serie": "736195",
-      "observaciones": 135,
-      "ultima_observacion": "3T-26",
-      "ultimo_valor": 0.003417,
-      "observacion_previa": "3T-26",
-      "actualizacion_fuente": "23/11/2026 12:00:00 a. m.",
-      "dato_nuevo": false,
-      "resultado": "consulta válida"
-    },
-    {
-      "fuente": "inegi",
-      "indicador": "PIBSEC",
-      "serie": "736195",
-      "observaciones": 135,
-      "ultima_observacion": "3T-26",
-      "ultimo_valor": 0.015421,
-      "observacion_previa": "3T-26",
-      "actualizacion_fuente": "23/11/2026 12:00:00 a. m.",
-      "dato_nuevo": false,
-      "resultado": "consulta válida"
-    },
-    {
-      "fuente": "inegi",
-      "indicador": "PIBSEC",
-      "serie": "736202",
-      "observaciones": 135,
-      "ultima_observacion": "3T-26",
-      "ultimo_valor": 0.004058,
-      "observacion_previa": "3T-26",
-      "actualizacion_fuente": "23/11/2026 12:00:00 a. m.",
-      "dato_nuevo": false,
-      "resultado": "consulta válida"
-    },
-    {
-      "fuente": "inegi",
-      "indicador": "PIBSEC",
-      "serie": "736202",
-      "observaciones": 135,
-      "ultima_observacion": "3T-26",
-      "ultimo_valor": 0.02735,
-      "observacion_previa": "3T-26",
-      "actualizacion_fuente": "23/11/2026 12:00:00 a. m.",
-      "dato_nuevo": false,
-      "resultado": "consulta válida"
-    },
-    {
-      "fuente": "inegi",
-      "indicador": "PIBSEC",
-      "serie": "736237",
-      "observaciones": 135,
-      "ultima_observacion": "3T-26",
-      "ultimo_valor": 0.012421,
-      "observacion_previa": "3T-26",
-      "actualizacion_fuente": "23/11/2026 12:00:00 a. m.",
-      "dato_nuevo": false,
-      "resultado": "consulta válida"
-    },
-    {
-      "fuente": "inegi",
-      "indicador": "PIBSEC",
-      "serie": "736237",
-      "observaciones": 135,
-      "ultima_observacion": "3T-26",
-      "ultimo_valor": 0.036465,
-      "observacion_previa": "3T-26",
-      "actualizacion_fuente": "23/11/2026 12:00:00 a. m.",
       "dato_nuevo": false,
       "resultado": "consulta válida"
     },
@@ -4065,124 +3883,28 @@
       "actualizacion_fuente": null,
       "dato_nuevo": false,
       "resultado": "consulta válida"
-    },
-    {
-      "fuente": "inegi",
-      "indicador": "PIBSEC",
-      "serie": "PIBSEC_pdf",
-      "observaciones": 8,
-      "ultima_observacion": "3T-26",
-      "ultimo_valor": 0.012,
-      "observacion_previa": "3T-26",
-      "actualizacion_fuente": null,
-      "dato_nuevo": false,
-      "resultado": "consulta válida"
-    },
-    {
-      "fuente": "inegi",
-      "indicador": "PIBSEC",
-      "serie": "PIBSEC_pdf",
-      "observaciones": 8,
-      "ultima_observacion": "3T-26",
-      "ultimo_valor": 0.036,
-      "observacion_previa": "3T-26",
-      "actualizacion_fuente": null,
-      "dato_nuevo": false,
-      "resultado": "consulta válida"
-    },
-    {
-      "fuente": "inegi",
-      "indicador": "PIBSEC",
-      "serie": "PIBSEC_pdf",
-      "observaciones": 6,
-      "ultima_observacion": "3T-26",
-      "ultimo_valor": 0.009,
-      "observacion_previa": "3T-26",
-      "actualizacion_fuente": null,
-      "dato_nuevo": false,
-      "resultado": "consulta válida"
-    },
-    {
-      "fuente": "inegi",
-      "indicador": "PIBSEC",
-      "serie": "PIBSEC_pdf",
-      "observaciones": 6,
-      "ultima_observacion": "3T-26",
-      "ultimo_valor": 0.033,
-      "observacion_previa": "3T-26",
-      "actualizacion_fuente": null,
-      "dato_nuevo": false,
-      "resultado": "consulta válida"
-    },
-    {
-      "fuente": "inegi",
-      "indicador": "PIBSEC",
-      "serie": "PIBSEC_pdf",
-      "observaciones": 8,
-      "ultima_observacion": "3T-26",
-      "ultimo_valor": 0.003,
-      "observacion_previa": "3T-26",
-      "actualizacion_fuente": null,
-      "dato_nuevo": false,
-      "resultado": "consulta válida"
-    },
-    {
-      "fuente": "inegi",
-      "indicador": "PIBSEC",
-      "serie": "PIBSEC_pdf",
-      "observaciones": 8,
-      "ultima_observacion": "3T-26",
-      "ultimo_valor": 0.015,
-      "observacion_previa": "3T-26",
-      "actualizacion_fuente": null,
-      "dato_nuevo": false,
-      "resultado": "consulta válida"
-    },
-    {
-      "fuente": "inegi",
-      "indicador": "PIBSEC",
-      "serie": "PIBSEC_pdf",
-      "observaciones": 8,
-      "ultima_observacion": "3T-26",
-      "ultimo_valor": 0.004,
-      "observacion_previa": "3T-26",
-      "actualizacion_fuente": null,
-      "dato_nuevo": false,
-      "resultado": "consulta válida"
-    },
-    {
-      "fuente": "inegi",
-      "indicador": "PIBSEC",
-      "serie": "PIBSEC_pdf",
-      "observaciones": 8,
-      "ultima_observacion": "3T-26",
-      "ultimo_valor": 0.027,
-      "observacion_previa": "3T-26",
-      "actualizacion_fuente": null,
-      "dato_nuevo": false,
-      "resultado": "consulta válida"
     }
   ],
   "critical": [],
   "shared_pibt": {
-    "used": false,
-    "provenance": "INEGI directo: el piloto de PIBT requiere una captura del mediodía"
+    "used": true,
+    "provenance": "5ee609953ddead705fa7d43bd526412a5f751d3f7302b88e23950f90349a8751"
   },
   "shared_banxico": {
-    "release_id": "e15c48a8c16734aa4f38186db9170e819f3237237ab754bb601b36513a19a31c",
-    "captura_consultada": "2026-12-16T12:26:36+00:00",
+    "release_id": "5ee609953ddead705fa7d43bd526412a5f751d3f7302b88e23950f90349a8751",
+    "captura_consultada": "2026-12-16T18:28:37+00:00",
     "decisiones": {
       "TIPOCAMBIO": {
-        "decision": "equivalente",
-        "corte": "2026-12-15",
+        "decision": "adoptar",
+        "corte": "2026-12-16",
         "series": {
           "observations": {
-            "nuevos": 0,
+            "nuevos": 1,
             "revisados": 0
           },
           "observations_mensual": {
             "nuevos": 0,
-            "revisados": 0
+            "revisados": 1
           }
         }
       },
@@ -4196,11 +3918,11 @@
           }
         }
       },
-      "RESERVAS": {
+      "TASA": {
         "decision": "directo",
         "motivo": "fuente oficial configurada"
       },
-      "TASA": {
+      "RESERVAS": {
         "decision": "directo",
         "motivo": "fuente oficial configurada"
       }
@@ -4214,5 +3936,5 @@
     "pendientes": []
   },
   "result": "OK",
-  "finished_at": "2026-12-16T18:12:55+00:00"
+  "finished_at": "2026-12-16T20:23:15+00:00"
 }

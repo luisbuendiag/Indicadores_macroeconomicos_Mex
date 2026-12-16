@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T18:13:13+00:00",
+  "generated_at": "2026-12-16T20:23:31+00:00",
   "as_of": "2026-12-16",
   "fuente": "Calendario oficial de difusión",
   "sources": {
@@ -262,6 +262,45 @@
       "anio": 2025,
       "mes": 1,
       "fecha_iso": "2025-01-09"
+    },
+    {
+      "indicator": "RAIAVL",
+      "program": "Registro Administrativo de la Industria Automotriz de Vehículos Ligeros (RAIAVL). Reporte del registro de la industria automotriz de vehículos ligeros",
+      "product": "Vehículos ligeros · Reporte mensual",
+      "publication_date": "2025-01-09",
+      "publication_date_display": "9 de enero de 2025",
+      "reference_period": "Diciembre de 2024",
+      "frequency": "Mensual",
+      "status": "publicado",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "RAIAVL",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/rm_raiavl/rm_raiavl2025_01.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/rm_raiavl/rm_raiavl2025_01.pdf",
+          "label": "Boletín PDF",
+          "size": "0.30 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/rm_raiavl/rm_raiavl2025_01.docx",
+          "label": "Boletín Word",
+          "size": "0.27 MB"
+        }
+      ],
+      "comentario": "Incluye boletín de indicador.",
+      "anio": 2025,
+      "mes": 1,
+      "fecha_iso": "2025-01-09",
+      "solo_agenda": true,
+      "usar_para_frescura": false,
+      "publication_verification": "fuera_de_alcance"
     },
     {
       "indicator": "SIC",
@@ -1170,6 +1209,45 @@
       "publication_verification": "fuera_de_alcance"
     },
     {
+      "indicator": "RAIAVL",
+      "program": "Registro Administrativo de la Industria Automotriz de Vehículos Ligeros (RAIAVL). Reporte del registro de la industria automotriz de vehículos ligeros",
+      "product": "Vehículos ligeros · Reporte mensual",
+      "publication_date": "2025-02-10",
+      "publication_date_display": "10 de febrero de 2025",
+      "reference_period": "Enero de 2025",
+      "frequency": "Mensual",
+      "status": "publicado",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "RAIAVL",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/rm_raiavl/rm_raiavl2025_02.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/rm_raiavl/rm_raiavl2025_02.pdf",
+          "label": "Boletín PDF",
+          "size": "0.25 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/rm_raiavl/rm_raiavl2025_02.docx",
+          "label": "Boletín Word",
+          "size": "0.24 MB"
+        }
+      ],
+      "comentario": "Incluye boletín de indicador.",
+      "anio": 2025,
+      "mes": 2,
+      "fecha_iso": "2025-02-10",
+      "solo_agenda": true,
+      "usar_para_frescura": false,
+      "publication_verification": "fuera_de_alcance"
+    },
+    {
       "indicator": "IMAI",
       "program": "Indicador Mensual de la Actividad Industrial (IMAI). Año base 2018. Cifras preliminares",
       "product": "Indicador Mensual de la Actividad Industrial",
@@ -1664,6 +1742,84 @@
       "publication_verification": "fuera_de_alcance"
     },
     {
+      "indicator": "MEITEF",
+      "program": "Mediciones de la Economía Informal Trimestral por Entidad Federativa (MEITEF). Año base 2018. Cifras preliminares",
+      "product": "Mediciones de la Economía Informal Trimestral por Entidad Federativa",
+      "publication_date": "2025-03-04",
+      "publication_date_display": "4 de marzo de 2025",
+      "reference_period": "Tercer trimestre de 2024",
+      "frequency": "Trimestral",
+      "status": "publicado",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "MEITEF",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/meitef/MEITEF2025_03.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/meitef/MEITEF2025_03.pdf",
+          "label": "Boletín PDF",
+          "size": "0.26 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/meitef/MEITEF2025_03.docx",
+          "label": "Boletín Word",
+          "size": "0.15 MB"
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye boletín de indicador.",
+      "anio": 2025,
+      "mes": 3,
+      "fecha_iso": "2025-03-04",
+      "solo_agenda": true,
+      "usar_para_frescura": false,
+      "publication_verification": "fuera_de_alcance"
+    },
+    {
+      "indicator": "MTPTREF",
+      "program": "Mediciones Trimestrales de los Puestos de Trabajo y sus Remuneraciones por Entidad Federativa (MTPTREF). Año base 2018. Cifras preliminares",
+      "product": "Mediciones Trimestrales de los Puestos de Trabajo y sus Remuneraciones por Entidad Federativa",
+      "publication_date": "2025-03-04",
+      "publication_date_display": "4 de marzo de 2025",
+      "reference_period": "Tercer trimestre de 2024",
+      "frequency": "Trimestral",
+      "status": "publicado",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Mercado laboral",
+      "sigla": "MTPTREF",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/mtptref/MTPTREF2025_03.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/mtptref/MTPTREF2025_03.pdf",
+          "label": "Boletín PDF",
+          "size": "0.26 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/mtptref/MTPTREF2025_03.docx",
+          "label": "Boletín Word",
+          "size": "0.17 MB"
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye boletín de indicador.",
+      "anio": 2025,
+      "mes": 3,
+      "fecha_iso": "2025-03-04",
+      "solo_agenda": true,
+      "usar_para_frescura": false,
+      "publication_verification": "fuera_de_alcance"
+    },
+    {
       "indicator": "RESERVAS",
       "program": "Estado de cuenta del Banco de México de la semana al 28 de febrero y del mes de febrero de 2025",
       "product": "Estado de cuenta del Banco de México",
@@ -1907,6 +2063,45 @@
       "anio": 2025,
       "mes": 3,
       "fecha_iso": "2025-03-07"
+    },
+    {
+      "indicator": "RAIAVL",
+      "program": "Registro Administrativo de la Industria Automotriz de Vehículos Ligeros (RAIAVL). Reporte del registro de la industria automotriz de vehículos ligeros",
+      "product": "Vehículos ligeros · Reporte mensual",
+      "publication_date": "2025-03-07",
+      "publication_date_display": "7 de marzo de 2025",
+      "reference_period": "Febrero de 2025",
+      "frequency": "Mensual",
+      "status": "publicado",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "RAIAVL",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/rm_raiavl/rm_raiavl2025_03.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/rm_raiavl/rm_raiavl2025_03.pdf",
+          "label": "Boletín PDF",
+          "size": "0.28 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/rm_raiavl/rm_raiavl2025_03.docx",
+          "label": "Boletín Word",
+          "size": "0.21 MB"
+        }
+      ],
+      "comentario": "Incluye boletín de indicador.",
+      "anio": 2025,
+      "mes": 3,
+      "fecha_iso": "2025-03-07",
+      "solo_agenda": true,
+      "usar_para_frescura": false,
+      "publication_verification": "fuera_de_alcance"
     },
     {
       "indicator": "BCMM",
@@ -2532,6 +2727,45 @@
       "anio": 2025,
       "mes": 4,
       "fecha_iso": "2025-04-03"
+    },
+    {
+      "indicator": "RAIAVL",
+      "program": "Registro Administrativo de la Industria Automotriz de Vehículos Ligeros (RAIAVL). Reporte del registro de la industria automotriz de vehículos ligeros",
+      "product": "Vehículos ligeros · Reporte mensual",
+      "publication_date": "2025-04-07",
+      "publication_date_display": "7 de abril de 2025",
+      "reference_period": "Marzo de 2025",
+      "frequency": "Mensual",
+      "status": "publicado",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "RAIAVL",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/rm_raiavl/rm_raiavl2025_04.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/rm_raiavl/rm_raiavl2025_04.pdf",
+          "label": "Boletín PDF",
+          "size": "0.29 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/rm_raiavl/rm_raiavl2025_04.docx",
+          "label": "Boletín Word",
+          "size": "0.17 MB"
+        }
+      ],
+      "comentario": "Incluye boletín de indicador.",
+      "anio": 2025,
+      "mes": 4,
+      "fecha_iso": "2025-04-07",
+      "solo_agenda": true,
+      "usar_para_frescura": false,
+      "publication_verification": "fuera_de_alcance"
     },
     {
       "indicator": "RESERVAS",
@@ -3398,6 +3632,45 @@
       "publication_verification": "fuera_de_alcance"
     },
     {
+      "indicator": "RAIAVL",
+      "program": "Registro Administrativo de la Industria Automotriz de Vehículos Ligeros (RAIAVL). Reporte del registro de la industria automotriz de vehículos ligeros",
+      "product": "Vehículos ligeros · Reporte mensual",
+      "publication_date": "2025-05-09",
+      "publication_date_display": "9 de mayo de 2025",
+      "reference_period": "Abril de 2025",
+      "frequency": "Mensual",
+      "status": "publicado",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "RAIAVL",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/rm_raiavl/rm_raiavl2025_05.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/rm_raiavl/rm_raiavl2025_05.pdf",
+          "label": "Boletín PDF",
+          "size": "0.29 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/rm_raiavl/rm_raiavl2025_05.docx",
+          "label": "Boletín Word",
+          "size": "0.17 MB"
+        }
+      ],
+      "comentario": "Incluye boletín de indicador.",
+      "anio": 2025,
+      "mes": 5,
+      "fecha_iso": "2025-05-09",
+      "solo_agenda": true,
+      "usar_para_frescura": false,
+      "publication_verification": "fuera_de_alcance"
+    },
+    {
       "indicator": "IMAI",
       "program": "Indicador Mensual de la Actividad Industrial (IMAI). Año base 2018. Cifras preliminares",
       "product": "Indicador Mensual de la Actividad Industrial",
@@ -3921,6 +4194,84 @@
       "publication_verification": "fuera_de_alcance"
     },
     {
+      "indicator": "MEITEF",
+      "program": "Mediciones de la Economía Informal Trimestral por Entidad Federativa (MEITEF). Año base 2018. Cifras preliminares",
+      "product": "Mediciones de la Economía Informal Trimestral por Entidad Federativa",
+      "publication_date": "2025-06-03",
+      "publication_date_display": "3 de junio de 2025",
+      "reference_period": "Cuarto trimestre de 2024",
+      "frequency": "Trimestral",
+      "status": "publicado",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "MEITEF",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/meitef/MEITEF2025_06.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/meitef/MEITEF2025_06.pdf",
+          "label": "Boletín PDF",
+          "size": "0.27 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/meitef/MEITEF2025_06.docx",
+          "label": "Boletín Word",
+          "size": "0.15 MB"
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye boletín de indicador.",
+      "anio": 2025,
+      "mes": 6,
+      "fecha_iso": "2025-06-03",
+      "solo_agenda": true,
+      "usar_para_frescura": false,
+      "publication_verification": "fuera_de_alcance"
+    },
+    {
+      "indicator": "MTPTREF",
+      "program": "Mediciones Trimestrales de los Puestos de Trabajo y sus Remuneraciones por Entidad Federativa (MTPTREF). Año base 2018. Cifras preliminares",
+      "product": "Mediciones Trimestrales de los Puestos de Trabajo y sus Remuneraciones por Entidad Federativa",
+      "publication_date": "2025-06-03",
+      "publication_date_display": "3 de junio de 2025",
+      "reference_period": "Cuarto trimestre de 2024",
+      "frequency": "Trimestral",
+      "status": "publicado",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Mercado laboral",
+      "sigla": "MTPTREF",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/mtptref/MTPTREF2025_06.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/mtptref/MTPTREF2025_06.pdf",
+          "label": "Boletín PDF",
+          "size": "0.28 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/mtptref/MTPTREF2025_06.docx",
+          "label": "Boletín Word",
+          "size": "0.16 MB"
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye boletín de indicador.",
+      "anio": 2025,
+      "mes": 6,
+      "fecha_iso": "2025-06-03",
+      "solo_agenda": true,
+      "usar_para_frescura": false,
+      "publication_verification": "fuera_de_alcance"
+    },
+    {
       "indicator": "RESERVAS",
       "program": "Estado de cuenta del Banco de México de la semana al 30 de mayo y del mes de mayo de 2025",
       "product": "Estado de cuenta del Banco de México",
@@ -4164,6 +4515,45 @@
       "anio": 2025,
       "mes": 6,
       "fecha_iso": "2025-06-09"
+    },
+    {
+      "indicator": "RAIAVL",
+      "program": "Registro Administrativo de la Industria Automotriz de Vehículos Ligeros (RAIAVL). Reporte del registro de la industria automotriz de vehículos ligeros",
+      "product": "Vehículos ligeros · Reporte mensual",
+      "publication_date": "2025-06-09",
+      "publication_date_display": "9 de junio de 2025",
+      "reference_period": "Mayo de 2025",
+      "frequency": "Mensual",
+      "status": "publicado",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "RAIAVL",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/rm_raiavl/rm_raiavl2025_06.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/rm_raiavl/rm_raiavl2025_06.pdf",
+          "label": "Boletín PDF",
+          "size": "0.37 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/rm_raiavl/rm_raiavl2025_06.docx",
+          "label": "Boletín Word",
+          "size": "0.16 MB"
+        }
+      ],
+      "comentario": "Incluye boletín de indicador.",
+      "anio": 2025,
+      "mes": 6,
+      "fecha_iso": "2025-06-09",
+      "solo_agenda": true,
+      "usar_para_frescura": false,
+      "publication_verification": "fuera_de_alcance"
     },
     {
       "indicator": "BCMM",
@@ -4789,6 +5179,45 @@
       "anio": 2025,
       "mes": 7,
       "fecha_iso": "2025-07-04"
+    },
+    {
+      "indicator": "RAIAVL",
+      "program": "Registro Administrativo de la Industria Automotriz de Vehículos Ligeros (RAIAVL). Reporte del registro de la industria automotriz de vehículos ligeros",
+      "product": "Vehículos ligeros · Reporte mensual",
+      "publication_date": "2025-07-07",
+      "publication_date_display": "7 de julio de 2025",
+      "reference_period": "Junio de 2025",
+      "frequency": "Mensual",
+      "status": "publicado",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "RAIAVL",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/rm_raiavl/rm_raiavl2025_07.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/rm_raiavl/rm_raiavl2025_07.pdf",
+          "label": "Boletín PDF",
+          "size": "0.37 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/rm_raiavl/rm_raiavl2025_07.docx",
+          "label": "Boletín Word",
+          "size": "0.16 MB"
+        }
+      ],
+      "comentario": "En caso de incumplimiento en el suministro de información por parte de las empresas, este Programa se dejaría de publicar en las fechas establecidas. Incluye boletín de indicador.",
+      "anio": 2025,
+      "mes": 7,
+      "fecha_iso": "2025-07-07",
+      "solo_agenda": true,
+      "usar_para_frescura": false,
+      "publication_verification": "fuera_de_alcance"
     },
     {
       "indicator": "RESERVAS",
@@ -5625,6 +6054,45 @@
       "fecha_iso": "2025-08-07"
     },
     {
+      "indicator": "RAIAVL",
+      "program": "Registro Administrativo de la Industria Automotriz de Vehículos Ligeros (RAIAVL). Reporte del registro de la industria automotriz de vehículos ligeros",
+      "product": "Vehículos ligeros · Reporte mensual",
+      "publication_date": "2025-08-07",
+      "publication_date_display": "7 de agosto de 2025",
+      "reference_period": "Julio de 2025",
+      "frequency": "Mensual",
+      "status": "publicado",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "RAIAVL",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/rm_raiavl/rm_raiavl2025_08.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/rm_raiavl/rm_raiavl2025_08.pdf",
+          "label": "Boletín PDF",
+          "size": "0.37 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/rm_raiavl/rm_raiavl2025_08.docx",
+          "label": "Boletín Word",
+          "size": "0.17 MB"
+        }
+      ],
+      "comentario": "En caso de incumplimiento en el suministro de información por parte de las empresas, este Programa se dejaría de publicar en las fechas establecidas. Incluye boletín de indicador.",
+      "anio": 2025,
+      "mes": 8,
+      "fecha_iso": "2025-08-07",
+      "solo_agenda": true,
+      "usar_para_frescura": false,
+      "publication_verification": "fuera_de_alcance"
+    },
+    {
       "indicator": "TASA",
       "program": "El objetivo para la Tasa de Interés Interbancaria a 1 día (tasa objetivo) disminuye en 25 puntos base",
       "product": "Anuncio de la Decisión de Política Monetaria",
@@ -6208,6 +6676,84 @@
       "publication_verification": "fuera_de_alcance"
     },
     {
+      "indicator": "MEITEF",
+      "program": "Mediciones de la Economía Informal Trimestral por Entidad Federativa (MEITEF). Año base 2018. Cifras preliminares",
+      "product": "Mediciones de la Economía Informal Trimestral por Entidad Federativa",
+      "publication_date": "2025-09-03",
+      "publication_date_display": "3 de septiembre de 2025",
+      "reference_period": "Primer trimestre de 2025",
+      "frequency": "Trimestral",
+      "status": "publicado",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "MEITEF",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/meitef/MEITEF2025_09.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/meitef/MEITEF2025_09.pdf",
+          "label": "Boletín PDF",
+          "size": "0.33 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/meitef/MEITEF2025_09.docx",
+          "label": "Boletín Word",
+          "size": "0.15 MB"
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye boletín de indicador.",
+      "anio": 2025,
+      "mes": 9,
+      "fecha_iso": "2025-09-03",
+      "solo_agenda": true,
+      "usar_para_frescura": false,
+      "publication_verification": "fuera_de_alcance"
+    },
+    {
+      "indicator": "MTPTREF",
+      "program": "Mediciones Trimestrales de los Puestos de Trabajo y sus Remuneraciones por Entidad Federativa (MTPTREF). Año base 2018. Cifras preliminares",
+      "product": "Mediciones Trimestrales de los Puestos de Trabajo y sus Remuneraciones por Entidad Federativa",
+      "publication_date": "2025-09-03",
+      "publication_date_display": "3 de septiembre de 2025",
+      "reference_period": "Primer trimestre de 2025",
+      "frequency": "Trimestral",
+      "status": "publicado",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Mercado laboral",
+      "sigla": "MTPTREF",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/mtptref/MTPTREF2025_09.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/mtptref/MTPTREF2025_09.pdf",
+          "label": "Boletín PDF",
+          "size": "0.36 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/mtptref/MTPTREF2025_09.docx",
+          "label": "Boletín Word",
+          "size": "0.17 MB"
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye boletín de indicador.",
+      "anio": 2025,
+      "mes": 9,
+      "fecha_iso": "2025-09-03",
+      "solo_agenda": true,
+      "usar_para_frescura": false,
+      "publication_verification": "fuera_de_alcance"
+    },
+    {
       "indicator": "CONSUMO",
       "program": "Indicador Mensual del Consumo Privado (IMCP). Año base 2018. Cifras preliminares",
       "product": "Indicador Mensual del Consumo Privado",
@@ -6451,6 +6997,45 @@
       "anio": 2025,
       "mes": 9,
       "fecha_iso": "2025-09-09"
+    },
+    {
+      "indicator": "RAIAVL",
+      "program": "Registro Administrativo de la Industria Automotriz de Vehículos Ligeros (RAIAVL). Reporte del registro de la industria automotriz de vehículos ligeros",
+      "product": "Vehículos ligeros · Reporte mensual",
+      "publication_date": "2025-09-09",
+      "publication_date_display": "9 de septiembre de 2025",
+      "reference_period": "Agosto de 2025",
+      "frequency": "Mensual",
+      "status": "publicado",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "RAIAVL",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/rm_raiavl/rm_raiavl2025_09.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/rm_raiavl/rm_raiavl2025_09.pdf",
+          "label": "Boletín PDF",
+          "size": "0.37 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/rm_raiavl/rm_raiavl2025_09.docx",
+          "label": "Boletín Word",
+          "size": "0.17 MB"
+        }
+      ],
+      "comentario": "En caso de incumplimiento en el suministro de información por parte de las empresas, este Programa se dejaría de publicar en las fechas establecidas. Incluye boletín de indicador.",
+      "anio": 2025,
+      "mes": 9,
+      "fecha_iso": "2025-09-09",
+      "solo_agenda": true,
+      "usar_para_frescura": false,
+      "publication_verification": "fuera_de_alcance"
     },
     {
       "indicator": "RESERVAS",
@@ -7046,6 +7631,45 @@
       "anio": 2025,
       "mes": 10,
       "fecha_iso": "2025-10-03"
+    },
+    {
+      "indicator": "RAIAVL",
+      "program": "Registro Administrativo de la Industria Automotriz de Vehículos Ligeros (RAIAVL). Reporte del registro de la industria automotriz de vehículos ligeros",
+      "product": "Vehículos ligeros · Reporte mensual",
+      "publication_date": "2025-10-07",
+      "publication_date_display": "7 de octubre de 2025",
+      "reference_period": "Septiembre de 2025",
+      "frequency": "Mensual",
+      "status": "publicado",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "RAIAVL",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/rm_raiavl/rm_raiavl2025_10.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/rm_raiavl/rm_raiavl2025_10.pdf",
+          "label": "Boletín PDF",
+          "size": "0.38 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/rm_raiavl/rm_raiavl2025_10.docx",
+          "label": "Boletín Word",
+          "size": "0.17 MB"
+        }
+      ],
+      "comentario": "En caso de incumplimiento en el suministro de información por parte de las empresas, este Programa se dejaría de publicar en las fechas establecidas. Incluye boletín de indicador.",
+      "anio": 2025,
+      "mes": 10,
+      "fecha_iso": "2025-10-07",
+      "solo_agenda": true,
+      "usar_para_frescura": false,
+      "publication_verification": "fuera_de_alcance"
     },
     {
       "indicator": "RESERVAS",
@@ -7911,6 +8535,45 @@
       "fecha_iso": "2025-11-07"
     },
     {
+      "indicator": "RAIAVL",
+      "program": "Registro Administrativo de la Industria Automotriz de Vehículos Ligeros (RAIAVL). Reporte del registro de la industria automotriz de vehículos ligeros",
+      "product": "Vehículos ligeros · Reporte mensual",
+      "publication_date": "2025-11-07",
+      "publication_date_display": "7 de noviembre de 2025",
+      "reference_period": "Octubre de 2025",
+      "frequency": "Mensual",
+      "status": "publicado",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "RAIAVL",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/rm_raiavl/rm_raiavl2025_11.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/rm_raiavl/rm_raiavl2025_11.pdf",
+          "label": "Boletín PDF",
+          "size": "0.38 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/rm_raiavl/rm_raiavl2025_11.docx",
+          "label": "Boletín Word",
+          "size": "0.17 MB"
+        }
+      ],
+      "comentario": "En caso de incumplimiento en el suministro de información por parte de las empresas, este Programa se dejaría de publicar en las fechas establecidas. Incluye boletín de indicador.",
+      "anio": 2025,
+      "mes": 11,
+      "fecha_iso": "2025-11-07",
+      "solo_agenda": true,
+      "usar_para_frescura": false,
+      "publication_verification": "fuera_de_alcance"
+    },
+    {
       "indicator": "BCMM",
       "program": "Balanza Comercial de Mercancías de México",
       "product": "BCMM · Difusión de datos sin boletín",
@@ -8551,6 +9214,137 @@
       "fecha_iso": "2025-12-03"
     },
     {
+      "indicator": "MEITEF",
+      "program": "Mediciones de la Economía Informal Trimestral por Entidad Federativa (MEITEF). Año base 2018. Cifras preliminares",
+      "product": "Mediciones de la Economía Informal Trimestral por Entidad Federativa",
+      "publication_date": "2025-12-03",
+      "publication_date_display": "3 de diciembre de 2025",
+      "reference_period": "Segundo trimestre de 2025",
+      "frequency": "Trimestral",
+      "status": "publicado",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "MEITEF",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/meitef/MEITEF2025_12.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/meitef/MEITEF2025_12.pdf",
+          "label": "Boletín PDF",
+          "size": "0.34 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/meitef/MEITEF2025_12.docx",
+          "label": "Boletín Word",
+          "size": "0.16 MB"
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye boletín de indicador.",
+      "anio": 2025,
+      "mes": 12,
+      "fecha_iso": "2025-12-03",
+      "solo_agenda": true,
+      "usar_para_frescura": false,
+      "publication_verification": "fuera_de_alcance"
+    },
+    {
+      "indicator": "CNGE",
+      "program": "Censo Nacional de Gobiernos Estatales (CNGE) 2025. Cifras definitivas",
+      "product": "Censo Nacional de Gobiernos Estatales · Edición 2025",
+      "publication_date": "2025-12-04",
+      "publication_date_display": "4 de diciembre de 2025",
+      "reference_period": "2025",
+      "frequency": "Anual",
+      "status": "publicado",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Gobierno",
+      "sigla": "CNGE",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/cnge/CNGE2025_CP.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/cnge/CNGE2025_CP.pdf",
+          "label": "Boletín PDF",
+          "size": "0.35 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/cnge/CNGE2025_CP.docx",
+          "label": "Boletín Word",
+          "size": "0.17 MB"
+        },
+        {
+          "type": "reporte",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/cnge/CNGE2025_RR.pdf",
+          "label": "Reporte PDF",
+          "size": "1.26 MB"
+        },
+        {
+          "type": "reporte",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/cnge/CNGE2025_RR.docx",
+          "label": "Reporte Word",
+          "size": "0.83 MB"
+        }
+      ],
+      "comentario": "Incluye comunicado de prensa y reporte de resultados. En la fecha indicada se publican los tabulados predefinidos, documento de diseño y presentación de resultados generales del programa. A partir de esta fecha, dentro de un periodo de 60 días hábiles, se publicarán los metadatos y datos abiertos.",
+      "anio": 2025,
+      "mes": 12,
+      "fecha_iso": "2025-12-04",
+      "solo_agenda": true,
+      "usar_para_frescura": false,
+      "publication_verification": "fuera_de_alcance"
+    },
+    {
+      "indicator": "MTPTREF",
+      "program": "Mediciones Trimestrales de los Puestos de Trabajo y sus Remuneraciones por Entidad Federativa (MTPTREF). Año base 2018. Cifras preliminares",
+      "product": "Mediciones Trimestrales de los Puestos de Trabajo y sus Remuneraciones por Entidad Federativa",
+      "publication_date": "2025-12-04",
+      "publication_date_display": "4 de diciembre de 2025",
+      "reference_period": "Segundo trimestre de 2025",
+      "frequency": "Trimestral",
+      "status": "publicado",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Mercado laboral",
+      "sigla": "MTPTREF",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/mtptref/MTPTREF2025_12.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/mtptref/MTPTREF2025_12.pdf",
+          "label": "Boletín PDF",
+          "size": "0.36 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/mtptref/MTPTREF2025_12.docx",
+          "label": "Boletín Word",
+          "size": "0.16 MB"
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye boletín de indicador.",
+      "anio": 2025,
+      "mes": 12,
+      "fecha_iso": "2025-12-04",
+      "solo_agenda": true,
+      "usar_para_frescura": false,
+      "publication_verification": "fuera_de_alcance"
+    },
+    {
       "indicator": "SIC",
       "program": "Sistema de Indicadores Cíclicos",
       "product": "Sistema de Indicadores Cíclicos",
@@ -8592,6 +9386,45 @@
       "anio": 2025,
       "mes": 12,
       "fecha_iso": "2025-12-04"
+    },
+    {
+      "indicator": "RAIAVL",
+      "program": "Registro Administrativo de la Industria Automotriz de Vehículos Ligeros (RAIAVL). Reporte del registro de la industria automotriz de vehículos ligeros",
+      "product": "Vehículos ligeros · Reporte mensual",
+      "publication_date": "2025-12-08",
+      "publication_date_display": "8 de diciembre de 2025",
+      "reference_period": "Noviembre de 2025",
+      "frequency": "Mensual",
+      "status": "publicado",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "RAIAVL",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/rm_raiavl/rm_raiavl2025_12.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/rm_raiavl/rm_raiavl2025_12.pdf",
+          "label": "Boletín PDF",
+          "size": "0.38 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/rm_raiavl/rm_raiavl2025_12.docx",
+          "label": "Boletín Word",
+          "size": "0.17 MB"
+        }
+      ],
+      "comentario": "En caso de incumplimiento en el suministro de información por parte de las empresas, este Programa se dejaría de publicar en las fechas establecidas. Incluye boletín de indicador.",
+      "anio": 2025,
+      "mes": 12,
+      "fecha_iso": "2025-12-08",
+      "solo_agenda": true,
+      "usar_para_frescura": false,
+      "publication_verification": "fuera_de_alcance"
     },
     {
       "indicator": "BCMM",
@@ -9406,6 +10239,45 @@
       "anio": 2026,
       "mes": 1,
       "fecha_iso": "2026-01-09"
+    },
+    {
+      "indicator": "RAIAVL",
+      "program": "Registro Administrativo de la Industria Automotriz de Vehículos Ligeros (RAIAVL). Reporte del registro de la industria automotriz de vehículos ligeros. Cifras revisadas",
+      "product": "Vehículos ligeros · Reporte mensual",
+      "publication_date": "2026-01-09",
+      "publication_date_display": "9 de enero de 2026",
+      "reference_period": "Diciembre de 2025",
+      "frequency": "Mensual",
+      "status": "publicado",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "RAIAVL",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/rm_raiavl/rm_raiavl2026_01.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/rm_raiavl/rm_raiavl2026_01.pdf",
+          "label": "Boletín PDF",
+          "size": "0.39 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/rm_raiavl/rm_raiavl2026_01.docx",
+          "label": "Boletín Word",
+          "size": "0.17 MB"
+        }
+      ],
+      "comentario": "Incluye boletín de indicador. En caso de incumplimiento en el suministro de información por parte de las empresas, este Programa se dejaría de publicar en las fechas establecidas. El Reporte del Registro de Vehículos Ligeros, para la variable de Venta Desglosada por modelo, tendrán el carácter de Cifras revisadas; en tanto que las variables de Producción y Exportación serán Cifras preliminares en el mes que se publican, cambiando de estatus en la siguiente publicación mensual. El estatus de Cifras revisadas se mantendrá durante tres años y el cambio a Cifras definitivas se realizará en febrero de cada año.",
+      "anio": 2026,
+      "mes": 1,
+      "fecha_iso": "2026-01-09",
+      "solo_agenda": true,
+      "usar_para_frescura": false,
+      "publication_verification": "fuera_de_alcance"
     },
     {
       "indicator": "RESERVAS",
@@ -10227,6 +11099,45 @@
       "fecha_iso": "2026-02-09"
     },
     {
+      "indicator": "RAIAVL",
+      "program": "Registro Administrativo de la Industria Automotriz de Vehículos Ligeros (RAIAVL). Reporte del registro de la industria automotriz de vehículos ligeros. Cifras revisadas",
+      "product": "Vehículos ligeros · Reporte mensual",
+      "publication_date": "2026-02-10",
+      "publication_date_display": "10 de febrero de 2026",
+      "reference_period": "Enero de 2026",
+      "frequency": "Mensual",
+      "status": "publicado",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "RAIAVL",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/rm_raiavl/rm_raiavl2026_02.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/rm_raiavl/rm_raiavl2026_02.pdf",
+          "label": "Boletín PDF",
+          "size": "0.37 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/rm_raiavl/rm_raiavl2026_02.docx",
+          "label": "Boletín Word",
+          "size": "0.17 MB"
+        }
+      ],
+      "comentario": "Incluye boletín de indicador. En caso de incumplimiento en el suministro de información por parte de las empresas, este Programa se dejaría de publicar en las fechas establecidas. El Reporte del Registro de Vehículos Ligeros, para la variable de Venta Desglosada por modelo, tendrán el carácter de Cifras revisadas; en tanto que las variables de Producción y Exportación serán Cifras preliminares en el mes que se publican, cambiando de estatus en la siguiente publicación mensual. El estatus de Cifras revisadas se mantendrá durante tres años y el cambio a Cifras definitivas se realizará en febrero de cada año.",
+      "anio": 2026,
+      "mes": 2,
+      "fecha_iso": "2026-02-10",
+      "solo_agenda": true,
+      "usar_para_frescura": false,
+      "publication_verification": "fuera_de_alcance"
+    },
+    {
       "indicator": "RESERVAS",
       "program": "Estado de cuenta del Banco de México de la semana al 6 de febrero de 2026",
       "product": "Estado de cuenta del Banco de México",
@@ -10810,6 +11721,84 @@
       "publication_verification": "fuera_de_alcance"
     },
     {
+      "indicator": "MEITEF",
+      "program": "Mediciones de la Economía Informal Trimestral por Entidad Federativa (MEITEF). Año base 2018. Cifras preliminares",
+      "product": "Mediciones de la Economía Informal Trimestral por Entidad Federativa",
+      "publication_date": "2026-03-04",
+      "publication_date_display": "4 de marzo de 2026",
+      "reference_period": "Tercer trimestre de 2025",
+      "frequency": "Trimestral",
+      "status": "publicado",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "MEITEF",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/meitef/MEITEF2026_03.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/meitef/MEITEF2026_03.pdf",
+          "label": "Boletín PDF",
+          "size": "0.34 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/meitef/MEITEF2026_03.docx",
+          "label": "Boletín Word",
+          "size": "0.15 MB"
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye boletín de indicador.",
+      "anio": 2026,
+      "mes": 3,
+      "fecha_iso": "2026-03-04",
+      "solo_agenda": true,
+      "usar_para_frescura": false,
+      "publication_verification": "fuera_de_alcance"
+    },
+    {
+      "indicator": "MTPTREF",
+      "program": "Mediciones Trimestrales de los Puestos de Trabajo y sus Remuneraciones por Entidad Federativa (MTPTREF). Año base 2018. Cifras preliminares",
+      "product": "Mediciones Trimestrales de los Puestos de Trabajo y sus Remuneraciones por Entidad Federativa",
+      "publication_date": "2026-03-04",
+      "publication_date_display": "4 de marzo de 2026",
+      "reference_period": "Tercer trimestre de 2025",
+      "frequency": "Trimestral",
+      "status": "publicado",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Mercado laboral",
+      "sigla": "MTPTREF",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/mtptref/MTPTREF2026_03.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/mtptref/MTPTREF2026_03.pdf",
+          "label": "Boletín PDF",
+          "size": "0.33 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/mtptref/MTPTREF2026_03.docx",
+          "label": "Boletín Word",
+          "size": "0.16 MB"
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye boletín de indicador.",
+      "anio": 2026,
+      "mes": 3,
+      "fecha_iso": "2026-03-04",
+      "solo_agenda": true,
+      "usar_para_frescura": false,
+      "publication_verification": "fuera_de_alcance"
+    },
+    {
       "indicator": "SIC",
       "program": "Sistema de Indicadores Cíclicos. Cifras preliminares",
       "product": "Sistema de Indicadores Cíclicos",
@@ -11053,6 +12042,45 @@
       "anio": 2026,
       "mes": 3,
       "fecha_iso": "2026-03-09"
+    },
+    {
+      "indicator": "RAIAVL",
+      "program": "Registro Administrativo de la Industria Automotriz de Vehículos Ligeros (RAIAVL). Reporte del registro de la industria automotriz de vehículos ligeros. Cifras revisadas",
+      "product": "Vehículos ligeros · Reporte mensual",
+      "publication_date": "2026-03-09",
+      "publication_date_display": "9 de marzo de 2026",
+      "reference_period": "Febrero de 2026",
+      "frequency": "Mensual",
+      "status": "publicado",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "RAIAVL",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/rm_raiavl/rm_raiavl2026_03.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/rm_raiavl/rm_raiavl2026_03.pdf",
+          "label": "Boletín PDF",
+          "size": "0.39 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/rm_raiavl/rm_raiavl2026_03.docx",
+          "label": "Boletín Word",
+          "size": "0.18 MB"
+        }
+      ],
+      "comentario": "Incluye boletín de indicador. En caso de incumplimiento en el suministro de información por parte de las empresas, este Programa se dejaría de publicar en las fechas establecidas. El Reporte del Registro de Vehículos Ligeros, para la variable de Venta Desglosada por modelo, tendrán el carácter de Cifras revisadas; en tanto que las variables de Producción y Exportación serán Cifras preliminares en el mes que se publican, cambiando de estatus en la siguiente publicación mensual. El estatus de Cifras revisadas se mantendrá durante tres años y el cambio a Cifras definitivas se realizará en febrero de cada año.",
+      "anio": 2026,
+      "mes": 3,
+      "fecha_iso": "2026-03-09",
+      "solo_agenda": true,
+      "usar_para_frescura": false,
+      "publication_verification": "fuera_de_alcance"
     },
     {
       "indicator": "RESERVAS",
@@ -11793,6 +12821,45 @@
       "anio": 2026,
       "mes": 4,
       "fecha_iso": "2026-04-09"
+    },
+    {
+      "indicator": "RAIAVL",
+      "program": "Registro Administrativo de la Industria Automotriz de Vehículos Ligeros (RAIAVL). Reporte del registro de la industria automotriz de vehículos ligeros. Cifras revisadas",
+      "product": "Vehículos ligeros · Reporte mensual",
+      "publication_date": "2026-04-09",
+      "publication_date_display": "9 de abril de 2026",
+      "reference_period": "Marzo de 2026",
+      "frequency": "Mensual",
+      "status": "publicado",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "RAIAVL",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/rm_raiavl/rm_raiavl2026_04.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/rm_raiavl/rm_raiavl2026_04.pdf",
+          "label": "Boletín PDF",
+          "size": "0.39 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/rm_raiavl/rm_raiavl2026_04.docx",
+          "label": "Boletín Word",
+          "size": "0.17 MB"
+        }
+      ],
+      "comentario": "Incluye boletín de indicador. En caso de incumplimiento en el suministro de información por parte de las empresas, este Programa se dejaría de publicar en las fechas establecidas. El Reporte del Registro de Vehículos Ligeros, para la variable de Venta Desglosada por modelo, tendrán el carácter de Cifras revisadas; en tanto que las variables de Producción y Exportación serán Cifras preliminares en el mes que se publican, cambiando de estatus en la siguiente publicación mensual. El estatus de Cifras revisadas se mantendrá durante tres años y el cambio a Cifras definitivas se realizará en febrero de cada año.",
+      "anio": 2026,
+      "mes": 4,
+      "fecha_iso": "2026-04-09",
+      "solo_agenda": true,
+      "usar_para_frescura": false,
+      "publication_verification": "fuera_de_alcance"
     },
     {
       "indicator": "BCMM",
@@ -12601,6 +13668,45 @@
       "publication_verification": "fuera_de_alcance"
     },
     {
+      "indicator": "RAIAVL",
+      "program": "Registro Administrativo de la Industria Automotriz de Vehículos Ligeros (RAIAVL). Reporte del registro de la industria automotriz de vehículos ligeros. Cifras revisadas",
+      "product": "Vehículos ligeros · Reporte mensual",
+      "publication_date": "2026-05-11",
+      "publication_date_display": "11 de mayo de 2026",
+      "reference_period": "Abril de 2026",
+      "frequency": "Mensual",
+      "status": "publicado",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "RAIAVL",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/rm_raiavl/rm_raiavl2026_05.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/rm_raiavl/rm_raiavl2026_05.pdf",
+          "label": "Boletín PDF",
+          "size": "0.39 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/rm_raiavl/rm_raiavl2026_05.docx",
+          "label": "Boletín Word",
+          "size": "0.18 MB"
+        }
+      ],
+      "comentario": "Incluye boletín de indicador. En caso de incumplimiento en el suministro de información por parte de las empresas, este Programa se dejaría de publicar en las fechas establecidas. El Reporte del Registro de Vehículos Ligeros, para la variable de Venta Desglosada por modelo, tendrán el carácter de Cifras revisadas; en tanto que las variables de Producción y Exportación serán Cifras preliminares en el mes que se publican, cambiando de estatus en la siguiente publicación mensual. El estatus de Cifras revisadas se mantendrá durante tres años y el cambio a Cifras definitivas se realizará en febrero de cada año.",
+      "anio": 2026,
+      "mes": 5,
+      "fecha_iso": "2026-05-11",
+      "solo_agenda": true,
+      "usar_para_frescura": false,
+      "publication_verification": "fuera_de_alcance"
+    },
+    {
       "indicator": "IMAI",
       "program": "Indicador Mensual de la Actividad Industrial (IMAI). Año base 2018. Cifras preliminares",
       "product": "Indicador Mensual de la Actividad Industrial",
@@ -13184,6 +14290,84 @@
       "publication_verification": "fuera_de_alcance"
     },
     {
+      "indicator": "MEITEF",
+      "program": "Mediciones de la Economía Informal Trimestral por Entidad Federativa (MEITEF). Año base 2018. Cifras preliminares",
+      "product": "Mediciones de la Economía Informal Trimestral por Entidad Federativa",
+      "publication_date": "2026-06-03",
+      "publication_date_display": "3 de junio de 2026",
+      "reference_period": "Cuarto trimestre de 2025",
+      "frequency": "Trimestral",
+      "status": "publicado",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "MEITEF",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/meitef/MEITEF2026_06.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/meitef/MEITEF2026_06.pdf",
+          "label": "Boletín PDF",
+          "size": "0.33 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/meitef/MEITEF2026_06.docx",
+          "label": "Boletín Word",
+          "size": "0.16 MB"
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye boletín de indicador.",
+      "anio": 2026,
+      "mes": 6,
+      "fecha_iso": "2026-06-03",
+      "solo_agenda": true,
+      "usar_para_frescura": false,
+      "publication_verification": "fuera_de_alcance"
+    },
+    {
+      "indicator": "MTPTREF",
+      "program": "Mediciones Trimestrales de los Puestos de Trabajo y sus Remuneraciones por Entidad Federativa (MTPTREF). Año base 2018. Cifras preliminares",
+      "product": "Mediciones Trimestrales de los Puestos de Trabajo y sus Remuneraciones por Entidad Federativa",
+      "publication_date": "2026-06-03",
+      "publication_date_display": "3 de junio de 2026",
+      "reference_period": "Cuarto trimestre de 2025",
+      "frequency": "Trimestral",
+      "status": "publicado",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Mercado laboral",
+      "sigla": "MTPTREF",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/mtptref/MTPTREF2026_06.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/mtptref/MTPTREF2026_06.pdf",
+          "label": "Boletín PDF",
+          "size": "0.33 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/mtptref/MTPTREF2026_06.docx",
+          "label": "Boletín Word",
+          "size": "0.16 MB"
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye boletín de indicador.",
+      "anio": 2026,
+      "mes": 6,
+      "fecha_iso": "2026-06-03",
+      "solo_agenda": true,
+      "usar_para_frescura": false,
+      "publication_verification": "fuera_de_alcance"
+    },
+    {
       "indicator": "SIC",
       "program": "Sistema de Indicadores Cíclicos. Cifras preliminares",
       "product": "Sistema de Indicadores Cíclicos",
@@ -13311,6 +14495,45 @@
       "anio": 2026,
       "mes": 6,
       "fecha_iso": "2026-06-04"
+    },
+    {
+      "indicator": "RAIAVL",
+      "program": "Registro Administrativo de la Industria Automotriz de Vehículos Ligeros (RAIAVL). Reporte del registro de la industria automotriz de vehículos ligeros. Cifras revisadas",
+      "product": "Vehículos ligeros · Reporte mensual",
+      "publication_date": "2026-06-08",
+      "publication_date_display": "8 de junio de 2026",
+      "reference_period": "Mayo de 2026",
+      "frequency": "Mensual",
+      "status": "publicado",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "RAIAVL",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/rm_raiavl/rm_raiavl2026_06.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/rm_raiavl/rm_raiavl2026_06.pdf",
+          "label": "Boletín PDF",
+          "size": "0.39 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/rm_raiavl/rm_raiavl2026_06.docx",
+          "label": "Boletín Word",
+          "size": "0.17 MB"
+        }
+      ],
+      "comentario": "Incluye boletín de indicador. En caso de incumplimiento en el suministro de información por parte de las empresas, este Programa se dejaría de publicar en las fechas establecidas. El Reporte del Registro de Vehículos Ligeros, para la variable de Venta Desglosada por modelo, tendrán el carácter de Cifras revisadas; en tanto que las variables de Producción y Exportación serán Cifras preliminares en el mes que se publican, cambiando de estatus en la siguiente publicación mensual. El estatus de Cifras revisadas se mantendrá durante tres años y el cambio a Cifras definitivas se realizará en febrero de cada año.",
+      "anio": 2026,
+      "mes": 6,
+      "fecha_iso": "2026-06-08",
+      "solo_agenda": true,
+      "usar_para_frescura": false,
+      "publication_verification": "fuera_de_alcance"
     },
     {
       "indicator": "INPC",
@@ -14051,6 +15274,45 @@
       "anio": 2026,
       "mes": 7,
       "fecha_iso": "2026-07-06"
+    },
+    {
+      "indicator": "RAIAVL",
+      "program": "Registro Administrativo de la Industria Automotriz de Vehículos Ligeros (RAIAVL). Reporte del registro de la industria automotriz de vehículos ligeros. Cifras revisadas",
+      "product": "Vehículos ligeros · Reporte mensual",
+      "publication_date": "2026-07-07",
+      "publication_date_display": "7 de julio de 2026",
+      "reference_period": "Junio de 2026",
+      "frequency": "Mensual",
+      "status": "publicado",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "RAIAVL",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/rm_raiavl/rm_raiavl2026_07.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/rm_raiavl/rm_raiavl2026_07.pdf",
+          "label": "Boletín PDF",
+          "size": "0.39 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/rm_raiavl/rm_raiavl2026_07.docx",
+          "label": "Boletín Word",
+          "size": "0.17 MB"
+        }
+      ],
+      "comentario": "Incluye boletín de indicador. En caso de incumplimiento en el suministro de información por parte de las empresas, este Programa se dejaría de publicar en las fechas establecidas. El Reporte del Registro de Vehículos Ligeros, para la variable de Venta Desglosada por modelo, tendrán el carácter de Cifras revisadas; en tanto que las variables de Producción y Exportación serán Cifras preliminares en el mes que se publican, cambiando de estatus en la siguiente publicación mensual. El estatus de Cifras revisadas se mantendrá durante tres años y el cambio a Cifras definitivas se realizará en febrero de cada año.",
+      "anio": 2026,
+      "mes": 7,
+      "fecha_iso": "2026-07-07",
+      "solo_agenda": true,
+      "usar_para_frescura": false,
+      "publication_verification": "fuera_de_alcance"
     },
     {
       "indicator": "RESERVAS",
@@ -14945,6 +16207,45 @@
       "fecha_iso": "2026-08-07"
     },
     {
+      "indicator": "RAIAVL",
+      "program": "Registro Administrativo de la Industria Automotriz de Vehículos Ligeros (RAIAVL). Reporte del registro de la industria automotriz de vehículos ligeros. Cifras revisadas",
+      "product": "Vehículos ligeros · Reporte mensual",
+      "publication_date": "2026-08-07",
+      "publication_date_display": "7 de agosto de 2026",
+      "reference_period": "Julio de 2026",
+      "frequency": "Mensual",
+      "status": "publicado",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "RAIAVL",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/rm_raiavl/rm_raiavl2026_08.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/rm_raiavl/rm_raiavl2026_08.pdf",
+          "label": "Boletín PDF",
+          "size": "0.38 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/rm_raiavl/rm_raiavl2026_08.docx",
+          "label": "Boletín Word",
+          "size": "0.18 MB"
+        }
+      ],
+      "comentario": "Incluye boletín de indicador. En caso de incumplimiento en el suministro de información por parte de las empresas, este Programa se dejaría de publicar en las fechas establecidas. El Reporte del Registro de Vehículos Ligeros, para la variable de Venta Desglosada por modelo, tendrán el carácter de Cifras revisadas; en tanto que las variables de Producción y Exportación serán Cifras preliminares en el mes que se publican, cambiando de estatus en la siguiente publicación mensual. El estatus de Cifras revisadas se mantendrá durante tres años y el cambio a Cifras definitivas se realizará en febrero de cada año.",
+      "anio": 2026,
+      "mes": 8,
+      "fecha_iso": "2026-08-07",
+      "solo_agenda": true,
+      "usar_para_frescura": false,
+      "publication_verification": "fuera_de_alcance"
+    },
+    {
       "indicator": "BCMM",
       "program": "Balanza Comercial de Mercancías de México",
       "product": "BCMM · Difusión de datos sin boletín",
@@ -15558,6 +16859,84 @@
       "publication_verification": "fuera_de_alcance"
     },
     {
+      "indicator": "MEITEF",
+      "program": "Mediciones de la Economía Informal Trimestral por Entidad Federativa (MEITEF). Año base 2018. Cifras preliminares",
+      "product": "Mediciones de la Economía Informal Trimestral por Entidad Federativa",
+      "publication_date": "2026-09-03",
+      "publication_date_display": "3 de septiembre de 2026",
+      "reference_period": "Primer trimestre de 2026",
+      "frequency": "Trimestral",
+      "status": "publicado",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "MEITEF",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/meitef/MEITEF2026_09.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/meitef/MEITEF2026_09.pdf",
+          "label": "Boletín PDF",
+          "size": "0.32 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/meitef/MEITEF2026_09.docx",
+          "label": "Boletín Word",
+          "size": "0.16 MB"
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye boletín de indicador.",
+      "anio": 2026,
+      "mes": 9,
+      "fecha_iso": "2026-09-03",
+      "solo_agenda": true,
+      "usar_para_frescura": false,
+      "publication_verification": "fuera_de_alcance"
+    },
+    {
+      "indicator": "MTPTREF",
+      "program": "Mediciones Trimestrales de los Puestos de Trabajo y sus Remuneraciones por Entidad Federativa (MTPTREF). Año base 2018. Cifras preliminares",
+      "product": "Mediciones Trimestrales de los Puestos de Trabajo y sus Remuneraciones por Entidad Federativa",
+      "publication_date": "2026-09-03",
+      "publication_date_display": "3 de septiembre de 2026",
+      "reference_period": "Primer trimestre de 2026",
+      "frequency": "Trimestral",
+      "status": "publicado",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Mercado laboral",
+      "sigla": "MTPTREF",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/mtptref/MTPTREF2026_09.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/mtptref/MTPTREF2026_09.pdf",
+          "label": "Boletín PDF",
+          "size": "0.30 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/mtptref/MTPTREF2026_09.docx",
+          "label": "Boletín Word",
+          "size": "0.16 MB"
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye boletín de indicador.",
+      "anio": 2026,
+      "mes": 9,
+      "fecha_iso": "2026-09-03",
+      "solo_agenda": true,
+      "usar_para_frescura": false,
+      "publication_verification": "fuera_de_alcance"
+    },
+    {
       "indicator": "CONSUMO",
       "program": "Indicador Mensual del Consumo Privado (IMCP). Año base 2018. Cifras preliminares",
       "product": "Indicador Mensual del Consumo Privado",
@@ -15685,6 +17064,45 @@
       "anio": 2026,
       "mes": 9,
       "fecha_iso": "2026-09-04"
+    },
+    {
+      "indicator": "RAIAVL",
+      "program": "Registro Administrativo de la Industria Automotriz de Vehículos Ligeros (RAIAVL). Reporte del registro de la industria automotriz de vehículos ligeros. Cifras revisadas",
+      "product": "Vehículos ligeros · Reporte mensual",
+      "publication_date": "2026-09-07",
+      "publication_date_display": "7 de septiembre de 2026",
+      "reference_period": "Agosto de 2026",
+      "frequency": "Mensual",
+      "status": "publicado",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "RAIAVL",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/rm_raiavl/rm_raiavl2026_09.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/rm_raiavl/rm_raiavl2026_09.pdf",
+          "label": "Boletín PDF",
+          "size": "0.38 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/rm_raiavl/rm_raiavl2026_09.docx",
+          "label": "Boletín Word",
+          "size": "0.18 MB"
+        }
+      ],
+      "comentario": "Incluye boletín de indicador. En caso de incumplimiento en el suministro de información por parte de las empresas, este Programa se dejaría de publicar en las fechas establecidas. El Reporte del Registro de Vehículos Ligeros, para la variable de Venta Desglosada por modelo, tendrán el carácter de Cifras revisadas; en tanto que las variables de Producción y Exportación serán Cifras preliminares en el mes que se publican, cambiando de estatus en la siguiente publicación mensual. El estatus de Cifras revisadas se mantendrá durante tres años y el cambio a Cifras definitivas se realizará en febrero de cada año.",
+      "anio": 2026,
+      "mes": 9,
+      "fecha_iso": "2026-09-07",
+      "solo_agenda": true,
+      "usar_para_frescura": false,
+      "publication_verification": "fuera_de_alcance"
     },
     {
       "indicator": "RESERVAS",
@@ -16454,6 +17872,45 @@
       "anio": 2026,
       "mes": 10,
       "fecha_iso": "2026-10-06",
+      "publication_verification": "fuera_de_alcance"
+    },
+    {
+      "indicator": "RAIAVL",
+      "program": "Registro Administrativo de la Industria Automotriz de Vehículos Ligeros (RAIAVL). Reporte del registro de la industria automotriz de vehículos ligeros. Cifras revisadas",
+      "product": "Vehículos ligeros · Reporte mensual",
+      "publication_date": "2026-10-07",
+      "publication_date_display": "7 de octubre de 2026",
+      "reference_period": "Septiembre de 2026",
+      "frequency": "Mensual",
+      "status": "publicado",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "RAIAVL",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/rm_raiavl/rm_raiavl2026_10.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/rm_raiavl/rm_raiavl2026_10.pdf",
+          "label": "Boletín PDF",
+          "size": "0.37 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/rm_raiavl/rm_raiavl2026_10.docx",
+          "label": "Boletín Word",
+          "size": "0.17 MB"
+        }
+      ],
+      "comentario": "Incluye boletín de indicador. En caso de incumplimiento en el suministro de información por parte de las empresas, este Programa se dejaría de publicar en las fechas establecidas. El Reporte del Registro de Vehículos Ligeros, para la variable de Venta Desglosada por modelo, tendrán el carácter de Cifras revisadas; en tanto que las variables de Producción y Exportación serán Cifras preliminares en el mes que se publican, cambiando de estatus en la siguiente publicación mensual. El estatus de Cifras revisadas se mantendrá durante tres años y el cambio a Cifras definitivas se realizará en febrero de cada año.",
+      "anio": 2026,
+      "mes": 10,
+      "fecha_iso": "2026-10-07",
+      "solo_agenda": true,
+      "usar_para_frescura": false,
       "publication_verification": "fuera_de_alcance"
     },
     {
@@ -17349,6 +18806,45 @@
       "fecha_iso": "2026-11-09"
     },
     {
+      "indicator": "RAIAVL",
+      "program": "Registro Administrativo de la Industria Automotriz de Vehículos Ligeros (RAIAVL). Reporte del registro de la industria automotriz de vehículos ligeros. Cifras revisadas",
+      "product": "Vehículos ligeros · Reporte mensual",
+      "publication_date": "2026-11-09",
+      "publication_date_display": "9 de noviembre de 2026",
+      "reference_period": "Octubre de 2026",
+      "frequency": "Mensual",
+      "status": "publicado",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "RAIAVL",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/rm_raiavl/rm_raiavl2026_11.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/rm_raiavl/rm_raiavl2026_11.pdf",
+          "label": "Boletín PDF",
+          "size": "0.37 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/rm_raiavl/rm_raiavl2026_11.docx",
+          "label": "Boletín Word",
+          "size": "0.17 MB"
+        }
+      ],
+      "comentario": "Incluye boletín de indicador. En caso de incumplimiento en el suministro de información por parte de las empresas, este Programa se dejaría de publicar en las fechas establecidas. El Reporte del Registro de Vehículos Ligeros, para la variable de Venta Desglosada por modelo, tendrán el carácter de Cifras revisadas; en tanto que las variables de Producción y Exportación serán Cifras preliminares en el mes que se publican, cambiando de estatus en la siguiente publicación mensual. El estatus de Cifras revisadas se mantendrá durante tres años y el cambio a Cifras definitivas se realizará en febrero de cada año.",
+      "anio": 2026,
+      "mes": 11,
+      "fecha_iso": "2026-11-09",
+      "solo_agenda": true,
+      "usar_para_frescura": false,
+      "publication_verification": "fuera_de_alcance"
+    },
+    {
       "indicator": "RESERVAS",
       "program": "Estado de cuenta del Banco de México de la semana al 6 de noviembre de 2026",
       "product": "Estado de cuenta del Banco de México",
@@ -17944,6 +19440,190 @@
       "publication_verification": "fuera_de_alcance"
     },
     {
+      "indicator": "CNGE",
+      "program": "Censo Nacional de Gobiernos Estatales (CNGE) 2026. Cifras definitivas",
+      "product": "Censo Nacional de Gobiernos Estatales · Edición 2026",
+      "publication_date": "2026-12-03",
+      "publication_date_display": "3 de diciembre de 2026",
+      "reference_period": "2025",
+      "frequency": "Anual",
+      "status": "publicado",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Gobierno",
+      "sigla": "CNGE",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/cnge/CNGE-F2025_CP.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/cnge/CNGE-F2025_CP.pdf",
+          "label": "Boletín PDF",
+          "size": "0.36 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/cnge/CNGE-F2025_CP.docx",
+          "label": "Boletín Word",
+          "size": "0.17 MB"
+        },
+        {
+          "type": "reporte",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/cnge/CNGE-F2025_RR.pdf",
+          "label": "Reporte PDF",
+          "size": "1.24 MB"
+        },
+        {
+          "type": "reporte",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/cnge/CNGE-F2025_RR.docx",
+          "label": "Reporte Word",
+          "size": "0.64 MB"
+        }
+      ],
+      "comentario": "Incluye comunicado de prensa y reporte de resultados. En la fecha indicada se publican los tabulados predefinidos, documento de diseño y presentación de resultados generales del programa. A partir de esta fecha, dentro de un periodo de 60 días hábiles, se publicarán los metadatos y datos abiertos.",
+      "anio": 2026,
+      "mes": 12,
+      "fecha_iso": "2026-12-03",
+      "solo_agenda": true,
+      "usar_para_frescura": false,
+      "publication_verification": "fuera_de_alcance"
+    },
+    {
+      "indicator": "CNGF",
+      "program": "Censo Nacional de Gobierno Federal (CNGF) 2026",
+      "product": "Censo Nacional de Gobierno Federal · Edición 2026",
+      "publication_date": "2026-12-03",
+      "publication_date_display": "3 de diciembre de 2026",
+      "reference_period": "2025",
+      "frequency": "Anual",
+      "status": "publicado",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Gobierno",
+      "sigla": "CNGF",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/cngf/CNGE-F2025_CP.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/cngf/CNGE-F2025_CP.pdf",
+          "label": "Boletín PDF",
+          "size": "0.36 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/cngf/CNGE-F2025_CP.docx",
+          "label": "Boletín Word",
+          "size": "0.17 MB"
+        },
+        {
+          "type": "reporte",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/cngf/CNGE-F2025_RR.pdf",
+          "label": "Reporte PDF",
+          "size": "1.24 MB"
+        },
+        {
+          "type": "reporte",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/cngf/CNGE-F2025_RR.docx",
+          "label": "Reporte Word",
+          "size": "0.64 MB"
+        }
+      ],
+      "comentario": "Incluye comunicado de prensa y reporte de resultados. En la fecha indicada se publican los tabulados predefinidos, documento de diseño y presentación de resultados generales del programa. Los metadatos y datos abiertos se publicarán 60 días hábiles después.",
+      "anio": 2026,
+      "mes": 12,
+      "fecha_iso": "2026-12-03",
+      "solo_agenda": true,
+      "usar_para_frescura": false,
+      "publication_verification": "fuera_de_alcance"
+    },
+    {
+      "indicator": "MEITEF",
+      "program": "Mediciones de la Economía Informal Trimestral por Entidad Federativa (MEITEF). Año base 2018. Cifras preliminares",
+      "product": "Mediciones de la Economía Informal Trimestral por Entidad Federativa",
+      "publication_date": "2026-12-03",
+      "publication_date_display": "3 de diciembre de 2026",
+      "reference_period": "Segundo trimestre de 2026",
+      "frequency": "Trimestral",
+      "status": "publicado",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "MEITEF",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/meitef/MEITEF2026_12.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/meitef/MEITEF2026_12.pdf",
+          "label": "Boletín PDF",
+          "size": "0.31 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/meitef/MEITEF2026_12.docx",
+          "label": "Boletín Word",
+          "size": "0.16 MB"
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye boletín de indicador.",
+      "anio": 2026,
+      "mes": 12,
+      "fecha_iso": "2026-12-03",
+      "solo_agenda": true,
+      "usar_para_frescura": false,
+      "publication_verification": "fuera_de_alcance"
+    },
+    {
+      "indicator": "MTPTREF",
+      "program": "Mediciones Trimestrales de los Puestos de Trabajo y sus Remuneraciones por Entidad Federativa (MTPTREF). Año base 2018. Cifras preliminares",
+      "product": "Mediciones Trimestrales de los Puestos de Trabajo y sus Remuneraciones por Entidad Federativa",
+      "publication_date": "2026-12-03",
+      "publication_date_display": "3 de diciembre de 2026",
+      "reference_period": "Segundo trimestre de 2026",
+      "frequency": "Trimestral",
+      "status": "publicado",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Mercado laboral",
+      "sigla": "MTPTREF",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/mtptref/MTPTREF2026_12.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/mtptref/MTPTREF2026_12.pdf",
+          "label": "Boletín PDF",
+          "size": "0.31 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/mtptref/MTPTREF2026_12.docx",
+          "label": "Boletín Word",
+          "size": "0.16 MB"
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye boletín de indicador.",
+      "anio": 2026,
+      "mes": 12,
+      "fecha_iso": "2026-12-03",
+      "solo_agenda": true,
+      "usar_para_frescura": false,
+      "publication_verification": "fuera_de_alcance"
+    },
+    {
       "indicator": "SIC",
       "program": "Sistema de Indicadores Cíclicos. Cifras preliminares",
       "product": "Sistema de Indicadores Cíclicos",
@@ -18078,6 +19758,45 @@
       "publication_confirmed": true,
       "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ifb/imfbcf2026_12.pdf",
       "publication_evidence_date": "2026-12-04"
+    },
+    {
+      "indicator": "RAIAVL",
+      "program": "Registro Administrativo de la Industria Automotriz de Vehículos Ligeros (RAIAVL). Reporte del registro de la industria automotriz de vehículos ligeros. Cifras revisadas",
+      "product": "Vehículos ligeros · Reporte mensual",
+      "publication_date": "2026-12-07",
+      "publication_date_display": "7 de diciembre de 2026",
+      "reference_period": "Noviembre de 2026",
+      "frequency": "Mensual",
+      "status": "publicado",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "RAIAVL",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/rm_raiavl/rm_raiavl2026_12.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/rm_raiavl/rm_raiavl2026_12.pdf",
+          "label": "Boletín PDF",
+          "size": "0.37 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/rm_raiavl/rm_raiavl2026_12.docx",
+          "label": "Boletín Word",
+          "size": "0.17 MB"
+        }
+      ],
+      "comentario": "Incluye boletín de indicador. En caso de incumplimiento en el suministro de información por parte de las empresas, este Programa se dejaría de publicar en las fechas establecidas. El Reporte del Registro de Vehículos Ligeros, para la variable de Venta Desglosada por modelo, tendrán el carácter de Cifras revisadas; en tanto que las variables de Producción y Exportación serán Cifras preliminares en el mes que se publican, cambiando de estatus en la siguiente publicación mensual. El estatus de Cifras revisadas se mantendrá durante tres años y el cambio a Cifras definitivas se realizará en febrero de cada año.",
+      "anio": 2026,
+      "mes": 12,
+      "fecha_iso": "2026-12-07",
+      "solo_agenda": true,
+      "usar_para_frescura": false,
+      "publication_verification": "fuera_de_alcance"
     },
     {
       "indicator": "RESERVAS",
@@ -18787,6 +20506,37 @@
       "fecha_iso": "2027-01-11"
     },
     {
+      "indicator": "RAIAVL",
+      "program": "Registro Administrativo de la Industria Automotriz de Vehículos Ligeros (RAIAVL). Reporte del registro de la industria automotriz de vehículos ligeros. Cifras revisadas",
+      "product": "Vehículos ligeros · Reporte mensual",
+      "publication_date": "2027-01-11",
+      "publication_date_display": "11 de enero de 2027",
+      "reference_period": "Diciembre de 2026",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "RAIAVL",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "En caso de incumplimiento en el suministro de información por parte de las empresas, este Programa se dejaría de publicar en las fechas establecidas. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 1,
+      "fecha_iso": "2027-01-11",
+      "solo_agenda": true,
+      "usar_para_frescura": false
+    },
+    {
       "indicator": "RESERVAS",
       "program": "Estado de cuenta del Banco de México",
       "product": "Estado de cuenta del Banco de México",
@@ -19367,6 +21117,37 @@
       "fecha_iso": "2027-02-09"
     },
     {
+      "indicator": "RAIAVL",
+      "program": "Registro Administrativo de la Industria Automotriz de Vehículos Ligeros (RAIAVL). Reporte del registro de la industria automotriz de vehículos ligeros. Cifras revisadas",
+      "product": "Vehículos ligeros · Reporte mensual",
+      "publication_date": "2027-02-09",
+      "publication_date_display": "9 de febrero de 2027",
+      "reference_period": "Enero de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "RAIAVL",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "En caso de incumplimiento en el suministro de información por parte de las empresas, este Programa se dejaría de publicar en las fechas establecidas. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 2,
+      "fecha_iso": "2027-02-09",
+      "solo_agenda": true,
+      "usar_para_frescura": false
+    },
+    {
       "indicator": "RESERVAS",
       "program": "Estado de cuenta del Banco de México",
       "product": "Estado de cuenta del Banco de México",
@@ -19887,6 +21668,99 @@
       "anio": 2027,
       "mes": 3,
       "fecha_iso": "2027-03-05"
+    },
+    {
+      "indicator": "MEITEF",
+      "program": "Mediciones de la Economía Informal Trimestral por Entidad Federativa (MEITEF). Año base 2018. Cifras preliminares",
+      "product": "Mediciones de la Economía Informal Trimestral por Entidad Federativa",
+      "publication_date": "2027-03-08",
+      "publication_date_display": "8 de marzo de 2027",
+      "reference_period": "Tercer trimestre de 2026",
+      "frequency": "Trimestral",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "MEITEF",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 3,
+      "fecha_iso": "2027-03-08",
+      "solo_agenda": true,
+      "usar_para_frescura": false
+    },
+    {
+      "indicator": "MTPTREF",
+      "program": "Mediciones Trimestrales de los Puestos de Trabajo y sus Remuneraciones por Entidad Federativa (MTPTREF). Año base 2018. Cifras preliminares",
+      "product": "Mediciones Trimestrales de los Puestos de Trabajo y sus Remuneraciones por Entidad Federativa",
+      "publication_date": "2027-03-08",
+      "publication_date_display": "8 de marzo de 2027",
+      "reference_period": "Tercer trimestre de 2026",
+      "frequency": "Trimestral",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Mercado laboral",
+      "sigla": "MTPTREF",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 3,
+      "fecha_iso": "2027-03-08",
+      "solo_agenda": true,
+      "usar_para_frescura": false
+    },
+    {
+      "indicator": "RAIAVL",
+      "program": "Registro Administrativo de la Industria Automotriz de Vehículos Ligeros (RAIAVL). Reporte del registro de la industria automotriz de vehículos ligeros. Cifras revisadas",
+      "product": "Vehículos ligeros · Reporte mensual",
+      "publication_date": "2027-03-08",
+      "publication_date_display": "8 de marzo de 2027",
+      "reference_period": "Febrero de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "RAIAVL",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "En caso de incumplimiento en el suministro de información por parte de las empresas, este Programa se dejaría de publicar en las fechas establecidas. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 3,
+      "fecha_iso": "2027-03-08",
+      "solo_agenda": true,
+      "usar_para_frescura": false
     },
     {
       "indicator": "BCMM",
@@ -20467,6 +22341,37 @@
       "anio": 2027,
       "mes": 4,
       "fecha_iso": "2027-04-06"
+    },
+    {
+      "indicator": "RAIAVL",
+      "program": "Registro Administrativo de la Industria Automotriz de Vehículos Ligeros (RAIAVL). Reporte del registro de la industria automotriz de vehículos ligeros. Cifras revisadas",
+      "product": "Vehículos ligeros · Reporte mensual",
+      "publication_date": "2027-04-07",
+      "publication_date_display": "7 de abril de 2027",
+      "reference_period": "Marzo de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "RAIAVL",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "En caso de incumplimiento en el suministro de información por parte de las empresas, este Programa se dejaría de publicar en las fechas establecidas. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 4,
+      "fecha_iso": "2027-04-07",
+      "solo_agenda": true,
+      "usar_para_frescura": false
     },
     {
       "indicator": "INPC",
@@ -21136,6 +23041,37 @@
       "fecha_iso": "2027-05-10"
     },
     {
+      "indicator": "RAIAVL",
+      "program": "Registro Administrativo de la Industria Automotriz de Vehículos Ligeros (RAIAVL). Reporte del registro de la industria automotriz de vehículos ligeros. Cifras revisadas",
+      "product": "Vehículos ligeros · Reporte mensual",
+      "publication_date": "2027-05-10",
+      "publication_date_display": "10 de mayo de 2027",
+      "reference_period": "Abril de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "RAIAVL",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "En caso de incumplimiento en el suministro de información por parte de las empresas, este Programa se dejaría de publicar en las fechas establecidas. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 5,
+      "fecha_iso": "2027-05-10",
+      "solo_agenda": true,
+      "usar_para_frescura": false
+    },
+    {
       "indicator": "RESERVAS",
       "program": "Estado de cuenta del Banco de México",
       "product": "Estado de cuenta del Banco de México",
@@ -21627,6 +23563,99 @@
       "anio": 2027,
       "mes": 6,
       "fecha_iso": "2027-06-04"
+    },
+    {
+      "indicator": "MEITEF",
+      "program": "Mediciones de la Economía Informal Trimestral por Entidad Federativa (MEITEF). Año base 2018. Cifras preliminares",
+      "product": "Mediciones de la Economía Informal Trimestral por Entidad Federativa",
+      "publication_date": "2027-06-07",
+      "publication_date_display": "7 de junio de 2027",
+      "reference_period": "Cuarto trimestre de 2026",
+      "frequency": "Trimestral",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "MEITEF",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 6,
+      "fecha_iso": "2027-06-07",
+      "solo_agenda": true,
+      "usar_para_frescura": false
+    },
+    {
+      "indicator": "MTPTREF",
+      "program": "Mediciones Trimestrales de los Puestos de Trabajo y sus Remuneraciones por Entidad Federativa (MTPTREF). Año base 2018. Cifras preliminares",
+      "product": "Mediciones Trimestrales de los Puestos de Trabajo y sus Remuneraciones por Entidad Federativa",
+      "publication_date": "2027-06-07",
+      "publication_date_display": "7 de junio de 2027",
+      "reference_period": "Cuarto trimestre de 2026",
+      "frequency": "Trimestral",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Mercado laboral",
+      "sigla": "MTPTREF",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 6,
+      "fecha_iso": "2027-06-07",
+      "solo_agenda": true,
+      "usar_para_frescura": false
+    },
+    {
+      "indicator": "RAIAVL",
+      "program": "Registro Administrativo de la Industria Automotriz de Vehículos Ligeros (RAIAVL). Reporte del registro de la industria automotriz de vehículos ligeros. Cifras revisadas",
+      "product": "Vehículos ligeros · Reporte mensual",
+      "publication_date": "2027-06-07",
+      "publication_date_display": "7 de junio de 2027",
+      "reference_period": "Mayo de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "RAIAVL",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "En caso de incumplimiento en el suministro de información por parte de las empresas, este Programa se dejaría de publicar en las fechas establecidas. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 6,
+      "fecha_iso": "2027-06-07",
+      "solo_agenda": true,
+      "usar_para_frescura": false
     },
     {
       "indicator": "RESERVAS",
@@ -23544,6 +25573,37 @@
       "fecha_iso": "2027-01-11"
     },
     {
+      "indicator": "RAIAVL",
+      "program": "Registro Administrativo de la Industria Automotriz de Vehículos Ligeros (RAIAVL). Reporte del registro de la industria automotriz de vehículos ligeros. Cifras revisadas",
+      "product": "Vehículos ligeros · Reporte mensual",
+      "publication_date": "2027-01-11",
+      "publication_date_display": "11 de enero de 2027",
+      "reference_period": "Diciembre de 2026",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "RAIAVL",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "En caso de incumplimiento en el suministro de información por parte de las empresas, este Programa se dejaría de publicar en las fechas establecidas. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 1,
+      "fecha_iso": "2027-01-11",
+      "solo_agenda": true,
+      "usar_para_frescura": false
+    },
+    {
       "indicator": "RESERVAS",
       "program": "Estado de cuenta del Banco de México",
       "product": "Estado de cuenta del Banco de México",
@@ -23658,35 +25718,6 @@
       "anio": 2027,
       "mes": 1,
       "fecha_iso": "2027-01-18"
-    },
-    {
-      "indicator": "RESERVAS",
-      "program": "Estado de cuenta del Banco de México",
-      "product": "Estado de cuenta del Banco de México",
-      "publication_date": "2027-01-19",
-      "publication_date_display": "19 de enero de 2027",
-      "reference_period": "15 de enero de 2027",
-      "frequency": "Semanal",
-      "status": "próximo",
-      "source": "Banco de México calendario",
-      "institution": "Banco de México",
-      "category": "Financiero",
-      "sigla": "RESERVAS",
-      "type": "event",
-      "url": "https://www.banxico.org.mx/publicaciones-y-prensa/reservas-internacionales/",
-      "deliverables": [
-        {
-          "type": "comunicado",
-          "format": "html",
-          "url": "https://www.banxico.org.mx/publicaciones-y-prensa/reservas-internacionales/",
-          "label": "Boletín / página oficial",
-          "size": null
-        }
-      ],
-      "comentario": null,
-      "anio": 2027,
-      "mes": 1,
-      "fecha_iso": "2027-01-19"
     }
   ],
   "recent": [
@@ -23919,6 +25950,45 @@
       "publication_verification": "fuera_de_alcance"
     },
     {
+      "indicator": "RAIAVL",
+      "program": "Registro Administrativo de la Industria Automotriz de Vehículos Ligeros (RAIAVL). Reporte del registro de la industria automotriz de vehículos ligeros. Cifras revisadas",
+      "product": "Vehículos ligeros · Reporte mensual",
+      "publication_date": "2026-12-07",
+      "publication_date_display": "7 de diciembre de 2026",
+      "reference_period": "Noviembre de 2026",
+      "frequency": "Mensual",
+      "status": "publicado",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "RAIAVL",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/rm_raiavl/rm_raiavl2026_12.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/rm_raiavl/rm_raiavl2026_12.pdf",
+          "label": "Boletín PDF",
+          "size": "0.37 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/rm_raiavl/rm_raiavl2026_12.docx",
+          "label": "Boletín Word",
+          "size": "0.17 MB"
+        }
+      ],
+      "comentario": "Incluye boletín de indicador. En caso de incumplimiento en el suministro de información por parte de las empresas, este Programa se dejaría de publicar en las fechas establecidas. El Reporte del Registro de Vehículos Ligeros, para la variable de Venta Desglosada por modelo, tendrán el carácter de Cifras revisadas; en tanto que las variables de Producción y Exportación serán Cifras preliminares en el mes que se publican, cambiando de estatus en la siguiente publicación mensual. El estatus de Cifras revisadas se mantendrá durante tres años y el cambio a Cifras definitivas se realizará en febrero de cada año.",
+      "anio": 2026,
+      "mes": 12,
+      "fecha_iso": "2026-12-07",
+      "solo_agenda": true,
+      "usar_para_frescura": false,
+      "publication_verification": "fuera_de_alcance"
+    },
+    {
       "indicator": "IMFBCF",
       "program": "Indicador Mensual de la Formación Bruta de Capital Fijo (IMFBCF). Año base 2018. Cifras preliminares",
       "product": "Indicador Mensual de la Formación Bruta de Capital Fijo",
@@ -24009,6 +26079,190 @@
       "publication_confirmed": true,
       "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imcp/imcpmi2026_12.pdf",
       "publication_evidence_date": "2026-12-04"
+    },
+    {
+      "indicator": "MTPTREF",
+      "program": "Mediciones Trimestrales de los Puestos de Trabajo y sus Remuneraciones por Entidad Federativa (MTPTREF). Año base 2018. Cifras preliminares",
+      "product": "Mediciones Trimestrales de los Puestos de Trabajo y sus Remuneraciones por Entidad Federativa",
+      "publication_date": "2026-12-03",
+      "publication_date_display": "3 de diciembre de 2026",
+      "reference_period": "Segundo trimestre de 2026",
+      "frequency": "Trimestral",
+      "status": "publicado",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Mercado laboral",
+      "sigla": "MTPTREF",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/mtptref/MTPTREF2026_12.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/mtptref/MTPTREF2026_12.pdf",
+          "label": "Boletín PDF",
+          "size": "0.31 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/mtptref/MTPTREF2026_12.docx",
+          "label": "Boletín Word",
+          "size": "0.16 MB"
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye boletín de indicador.",
+      "anio": 2026,
+      "mes": 12,
+      "fecha_iso": "2026-12-03",
+      "solo_agenda": true,
+      "usar_para_frescura": false,
+      "publication_verification": "fuera_de_alcance"
+    },
+    {
+      "indicator": "MEITEF",
+      "program": "Mediciones de la Economía Informal Trimestral por Entidad Federativa (MEITEF). Año base 2018. Cifras preliminares",
+      "product": "Mediciones de la Economía Informal Trimestral por Entidad Federativa",
+      "publication_date": "2026-12-03",
+      "publication_date_display": "3 de diciembre de 2026",
+      "reference_period": "Segundo trimestre de 2026",
+      "frequency": "Trimestral",
+      "status": "publicado",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "MEITEF",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/meitef/MEITEF2026_12.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/meitef/MEITEF2026_12.pdf",
+          "label": "Boletín PDF",
+          "size": "0.31 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/meitef/MEITEF2026_12.docx",
+          "label": "Boletín Word",
+          "size": "0.16 MB"
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye boletín de indicador.",
+      "anio": 2026,
+      "mes": 12,
+      "fecha_iso": "2026-12-03",
+      "solo_agenda": true,
+      "usar_para_frescura": false,
+      "publication_verification": "fuera_de_alcance"
+    },
+    {
+      "indicator": "CNGF",
+      "program": "Censo Nacional de Gobierno Federal (CNGF) 2026",
+      "product": "Censo Nacional de Gobierno Federal · Edición 2026",
+      "publication_date": "2026-12-03",
+      "publication_date_display": "3 de diciembre de 2026",
+      "reference_period": "2025",
+      "frequency": "Anual",
+      "status": "publicado",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Gobierno",
+      "sigla": "CNGF",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/cngf/CNGE-F2025_CP.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/cngf/CNGE-F2025_CP.pdf",
+          "label": "Boletín PDF",
+          "size": "0.36 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/cngf/CNGE-F2025_CP.docx",
+          "label": "Boletín Word",
+          "size": "0.17 MB"
+        },
+        {
+          "type": "reporte",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/cngf/CNGE-F2025_RR.pdf",
+          "label": "Reporte PDF",
+          "size": "1.24 MB"
+        },
+        {
+          "type": "reporte",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/cngf/CNGE-F2025_RR.docx",
+          "label": "Reporte Word",
+          "size": "0.64 MB"
+        }
+      ],
+      "comentario": "Incluye comunicado de prensa y reporte de resultados. En la fecha indicada se publican los tabulados predefinidos, documento de diseño y presentación de resultados generales del programa. Los metadatos y datos abiertos se publicarán 60 días hábiles después.",
+      "anio": 2026,
+      "mes": 12,
+      "fecha_iso": "2026-12-03",
+      "solo_agenda": true,
+      "usar_para_frescura": false,
+      "publication_verification": "fuera_de_alcance"
+    },
+    {
+      "indicator": "CNGE",
+      "program": "Censo Nacional de Gobiernos Estatales (CNGE) 2026. Cifras definitivas",
+      "product": "Censo Nacional de Gobiernos Estatales · Edición 2026",
+      "publication_date": "2026-12-03",
+      "publication_date_display": "3 de diciembre de 2026",
+      "reference_period": "2025",
+      "frequency": "Anual",
+      "status": "publicado",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Gobierno",
+      "sigla": "CNGE",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/cnge/CNGE-F2025_CP.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/cnge/CNGE-F2025_CP.pdf",
+          "label": "Boletín PDF",
+          "size": "0.36 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/cnge/CNGE-F2025_CP.docx",
+          "label": "Boletín Word",
+          "size": "0.17 MB"
+        },
+        {
+          "type": "reporte",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/cnge/CNGE-F2025_RR.pdf",
+          "label": "Reporte PDF",
+          "size": "1.24 MB"
+        },
+        {
+          "type": "reporte",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/cnge/CNGE-F2025_RR.docx",
+          "label": "Reporte Word",
+          "size": "0.64 MB"
+        }
+      ],
+      "comentario": "Incluye comunicado de prensa y reporte de resultados. En la fecha indicada se publican los tabulados predefinidos, documento de diseño y presentación de resultados generales del programa. A partir de esta fecha, dentro de un periodo de 60 días hábiles, se publicarán los metadatos y datos abiertos.",
+      "anio": 2026,
+      "mes": 12,
+      "fecha_iso": "2026-12-03",
+      "solo_agenda": true,
+      "usar_para_frescura": false,
+      "publication_verification": "fuera_de_alcance"
     },
     {
       "indicator": "RESERVAS",
@@ -24276,191 +26530,10 @@
       "mes": 11,
       "fecha_iso": "2026-11-25",
       "publication_verification": "fuera_de_alcance"
-    },
-    {
-      "indicator": "RESERVAS",
-      "program": "Estado de cuenta del Banco de México de la semana al 20 de noviembre de 2026",
-      "product": "Estado de cuenta del Banco de México",
-      "publication_date": "2026-11-24",
-      "publication_date_display": "24 de noviembre de 2026",
-      "reference_period": "20 de noviembre de 2026",
-      "frequency": "Semanal",
-      "status": "publicado",
-      "source": "Banco de México calendario",
-      "institution": "Banco de México",
-      "category": "Financiero",
-      "sigla": "RESERVAS",
-      "type": "event",
-      "url": "https://www.banxico.org.mx/publicaciones-y-prensa/estado-de-cuenta-semanal/{C7430299-00B5-E232-4BFE-4CC9BA59A560}.pdf",
-      "deliverables": [
-        {
-          "type": "comunicado",
-          "format": "pdf",
-          "url": "https://www.banxico.org.mx/publicaciones-y-prensa/estado-de-cuenta-semanal/{C7430299-00B5-E232-4BFE-4CC9BA59A560}.pdf",
-          "label": "Estado de cuenta del Banco de México de la semana al 20 de noviembre de 2026",
-          "size": null
-        }
-      ],
-      "comentario": null,
-      "anio": 2026,
-      "mes": 11,
-      "fecha_iso": "2026-11-24",
-      "publication_verification": "fuera_de_alcance"
-    },
-    {
-      "indicator": "IED",
-      "program": "IED · Comunicado de acumulado nacional (enero–septiembre)",
-      "product": "IED · Comunicado de acumulado nacional (enero–septiembre)",
-      "publication_date": "2026-11-24",
-      "publication_date_display": "24 de noviembre de 2026",
-      "reference_period": "3° trimestre 2026",
-      "frequency": "Trimestral",
-      "status": "publicado",
-      "source": "Secretaría de Economía (manual)",
-      "institution": "Secretaría de Economía",
-      "category": "Inversión",
-      "sigla": "IED",
-      "type": "event",
-      "url": "https://www.gob.mx/se/prensa/mexico-alcanza-un-maximo-historico-de-inversion-extranjera-directa-ied-entre-enero-y-septiembre-de-2026-43-mil-090-millones-de-dolares?idiom=es",
-      "deliverables": [
-        {
-          "type": "comunicado",
-          "format": "html",
-          "url": "https://www.gob.mx/se/prensa/mexico-alcanza-un-maximo-historico-de-inversion-extranjera-directa-ied-entre-enero-y-septiembre-de-2026-43-mil-090-millones-de-dolares?idiom=es",
-          "label": "Comunicado",
-          "size": null
-        }
-      ],
-      "comentario": "El comunicado no actualiza el archivo estructurado de flujos trimestrales ni el ranking estatal.",
-      "anio": 2026,
-      "mes": 11,
-      "fecha_iso": "2026-11-24",
-      "publication_verification": "fuera_de_alcance"
-    },
-    {
-      "indicator": "PIBSEC",
-      "program": "Producto Interno Bruto Trimestral (PIBT). Año base 2018. Precios Constantes. Cifras preliminares",
-      "product": "PIB trimestral por actividad económica, precios constantes",
-      "publication_date": "2026-11-23",
-      "publication_date_display": "23 de noviembre de 2026",
-      "reference_period": "Tercer trimestre de 2026",
-      "frequency": "Trimestral",
-      "status": "publicado",
-      "source": "INEGI Sala de Prensa",
-      "institution": "INEGI",
-      "category": "Actividad económica",
-      "sigla": "PIBSEC",
-      "type": "event",
-      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/pibt/pib_Pconst2026_11.pdf",
-      "deliverables": [
-        {
-          "type": "comunicado",
-          "format": "pdf",
-          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/pibt/pib_Pconst2026_11.pdf",
-          "label": "Boletín PDF",
-          "size": "0.28 MB"
-        },
-        {
-          "type": "comunicado",
-          "format": "word",
-          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/pibt/pib_Pconst2026_11.docx",
-          "label": "Boletín Word",
-          "size": "0.23 MB"
-        },
-        {
-          "type": "comunicado",
-          "format": "excel",
-          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/pibt/pib_Pconst2026_11.xlsx",
-          "label": "Boletín Excel",
-          "size": "0.03 MB"
-        }
-      ],
-      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
-      "anio": 2026,
-      "mes": 11,
-      "fecha_iso": "2026-11-23"
-    },
-    {
-      "indicator": "IGAE",
-      "program": "Indicador Global de la Actividad Económica (IGAE). Año base 2018. Cifras preliminares",
-      "product": "Indicador Global de la Actividad Económica",
-      "publication_date": "2026-11-23",
-      "publication_date_display": "23 de noviembre de 2026",
-      "reference_period": "Septiembre de 2026",
-      "frequency": "Mensual",
-      "status": "publicado",
-      "source": "INEGI Sala de Prensa",
-      "institution": "INEGI",
-      "category": "Actividad económica",
-      "sigla": "IGAE",
-      "type": "event",
-      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/igae/igae2026_11.pdf",
-      "deliverables": [
-        {
-          "type": "comunicado",
-          "format": "pdf",
-          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/igae/igae2026_11.pdf",
-          "label": "Boletín PDF",
-          "size": "0.27 MB"
-        },
-        {
-          "type": "comunicado",
-          "format": "word",
-          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/igae/igae2026_11.docx",
-          "label": "Boletín Word",
-          "size": "0.17 MB"
-        },
-        {
-          "type": "comunicado",
-          "format": "excel",
-          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/igae/igae2026_11.xlsx",
-          "label": "Boletín Excel",
-          "size": "0.03 MB"
-        }
-      ],
-      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
-      "anio": 2026,
-      "mes": 11,
-      "fecha_iso": "2026-11-23"
-    },
-    {
-      "indicator": "IOAE",
-      "program": "Indicador Oportuno de la Actividad Económica. Cifras preliminares",
-      "product": "Indicador Oportuno de la Actividad Económica",
-      "publication_date": "2026-11-19",
-      "publication_date_display": "19 de noviembre de 2026",
-      "reference_period": "Octubre de 2026",
-      "frequency": "Mensual",
-      "status": "publicado",
-      "source": "INEGI Sala de Prensa",
-      "institution": "INEGI",
-      "category": "Actividad económica",
-      "sigla": "IOAE",
-      "type": "event",
-      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ioae/ioae2026_11.pdf",
-      "deliverables": [
-        {
-          "type": "comunicado",
-          "format": "pdf",
-          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ioae/ioae2026_11.pdf",
-          "label": "Boletín PDF",
-          "size": "0.25 MB"
-        },
-        {
-          "type": "comunicado",
-          "format": "word",
-          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ioae/ioae2026_11.docx",
-          "label": "Boletín Word",
-          "size": "0.24 MB"
-        }
-      ],
-      "comentario": "Incluye boletín de indicador. Estas fechas son preliminares, están sujetas al indicador de la actividad industrial de los Estados Unidos cuyo calendario de publicación para 2026 aún no está disponible.",
-      "anio": 2026,
-      "mes": 11,
-      "fecha_iso": "2026-11-19"
     }
   ],
   "categories": {
+    "Gobierno": "#10312B",
     "Actividad económica": "#0d47a1",
     "Precios": "#b71c1c",
     "Consumo e inversión": "#1b5e20",
