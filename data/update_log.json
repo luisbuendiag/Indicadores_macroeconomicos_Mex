@@ -1,5 +1,5 @@
 {
-  "started_at": "2026-12-15T19:09:13+00:00",
+  "started_at": "2026-12-16T02:55:29+00:00",
   "mode": "online",
   "network_calls": true,
   "warnings": [
@@ -108,7 +108,6 @@
   "changes": [
     "PIBSEC: se reutilizó el histórico público validado de MacroMéxico",
     "IGAE: fuente normalizada a serie total 737121",
-    "TIPOCAMBIO: actualizado nombre",
     "TIPOCAMBIO: actualizado fuente",
     "TASA: actualizado descripcion",
     "TASA: actualizado fuente",
@@ -312,7 +311,7 @@
     "imoam: actualizado IMOAM (última obs Oct 26, sin cambio de periodo)",
     "banxico: actualizado TIPOCAMBIO (última obs 2026-12-15, sin cambio de periodo)",
     "banxico: actualizado REMESAS (última obs Oct 26, sin cambio de periodo)",
-    "banxico: actualizado TASA (última obs 2026-12-15, sin cambio de periodo)",
+    "banxico: actualizado TASA (última obs 2026-12-16, dato nuevo)",
     "banxico: actualizado RESERVAS (última obs 2026-12-11, sin cambio de periodo)",
     "inegi: actualizado SIC (última obs Oct 26, dato nuevo)",
     "inegi: actualizado SIC (última obs Oct 26, dato nuevo)",
@@ -517,7 +516,7 @@
     "frescura: IMOAM -> ACTUALIZADO",
     "frescura: REMESAS -> ACTUALIZADO",
     "métricas: data/metrics.json regenerado",
-    "meta: last_update_ct=2026-12-15T13:23:09-06:00",
+    "meta: last_update_ct=2026-12-15T21:09:10-06:00",
     "notas: 15 vigentes (0 provisionadas desde machote)"
   ],
   "consultas": [
@@ -2413,12 +2412,12 @@
       "fuente": "banxico",
       "indicador": "TASA",
       "serie": "SF61745",
-      "observaciones": 6808,
-      "ultima_observacion": "2026-12-15",
+      "observaciones": 6809,
+      "ultima_observacion": "2026-12-16",
       "ultimo_valor": 6.25,
       "observacion_previa": "2026-12-15",
       "actualizacion_fuente": null,
-      "dato_nuevo": false,
+      "dato_nuevo": true,
       "resultado": "consulta válida"
     },
     {
@@ -3919,11 +3918,11 @@
           }
         }
       },
-      "TASA": {
+      "RESERVAS": {
         "decision": "directo",
         "motivo": "fuente oficial configurada"
       },
-      "RESERVAS": {
+      "TASA": {
         "decision": "directo",
         "motivo": "fuente oficial configurada"
       }
@@ -3937,5 +3936,5 @@
     "pendientes": []
   },
   "result": "OK",
-  "finished_at": "2026-12-15T19:23:19+00:00"
+  "finished_at": "2026-12-16T03:09:18+00:00"
 }
