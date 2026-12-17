@@ -77,5 +77,32 @@ try {
     console.log(width,"Navegación completa",Array.from(issues));
     await page.close();
   }
+  // Misma red, caché desactivada y DOM idéntico. La referencia fuerza la base completa.
+  for (const variant of ["ligera","completa","desfasada"]) {
+    const page=await browser.newPage({viewport:{width:390,height:844}});
+    const session=await page.context().newCDPSession(page);
+    await session.send("Network.enable");
+    await session.send("Network.setCacheDisabled",{cacheDisabled:true});
+    await session.send("Network.emulateNetworkConditions",{offline:false,latency:80,
+      downloadThroughput:1000000,uploadThroughput:250000,connectionType:"cellular4g"});
+    let requests=0;
+    await page.route("**/*", r=>{
+      const u=r.request().url();
+      if(!u.startsWith(url)) return r.abort();
+      if(u.endsWith("/indicadores.json")) requests++;
+      if(u.endsWith("/portada.json") && variant!=="ligera")
+        return r.fulfill({status:variant==="completa"?404:200,json:{manifest_date:"otra edición"}});
+      return r.continue();
+    });
+    await page.goto(url,{waitUntil:"domcontentloaded"});
+    await page.waitForSelector(".rg-hero");
+    const ms=await page.evaluate(()=>Math.round(performance.now()));
+    assert.equal(requests,variant==="ligera"?0:1);
+    const signature = await page.locator("#view-panorama").innerText();
+    if (variant==="ligera") globalThis.previewText=signature;
+    else assert.equal(signature===globalThis.previewText,true,"Contenido de la portada");
+    console.log("Medición",variant,ms,"ms");
+    await page.close();
+  }
   assert.deepEqual([...issues],[]);
 } finally {await browser.close();}
