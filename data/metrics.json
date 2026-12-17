@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-17T08:33:15+00:00",
-  "last_update_ct": "2026-12-16T16:53:19-06:00",
+  "generated_at": "2026-12-17T14:38:07+00:00",
+  "last_update_ct": "2026-12-17T02:33:15-06:00",
   "indicators": {
     "PIB": {
       "kpi": {
@@ -22666,11 +22666,11 @@
         "ultimoP": "VIGENTE DESDE 6 Nov 26",
         "ultimoRaw": 6.25,
         "ultimoFmt": "6.25%",
-        "decisionP": "2026-11-05",
-        "decisionText": "5 Nov 26",
+        "decisionP": "2026-12-17",
+        "decisionText": "17 Dic 26",
         "decisionLabel": "Última decisión",
-        "decisionRaw": "recorte",
-        "decisionDisplay": "RECORTE",
+        "decisionRaw": "sin cambio",
+        "decisionDisplay": "SIN CAMBIO",
         "varText": "-25 pb",
         "varMag": -25.0,
         "varLabel": "Último ajuste",
@@ -22685,11 +22685,11 @@
         "vigenteDesdeP": "2026-11-06",
         "vigenteDesdeText": "6 Nov 26",
         "vigenteDesdeLabel": "Vigente desde",
-        "nextDecisionP": "2026-12-17",
-        "nextDecisionText": "17 Dic 26",
+        "nextDecisionP": "2027-02-11",
+        "nextDecisionText": "11 Feb 27",
         "nextDecisionLabel": "Próxima decisión",
-        "comunicado_url": "https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/{43236252-D06E-5231-27E8-058810A86A52}.pdf",
-        "lastI": 14,
+        "comunicado_url": "https://www.banxico.org.mx/mercados/tasas-de-referencia.html",
+        "lastI": 15,
         "series": [
           9.5,
           9.0,
@@ -22705,6 +22705,7 @@
           6.5,
           6.5,
           6.5,
+          6.25,
           6.25
         ],
         "periods": [
@@ -22722,7 +22723,8 @@
           "2026-06-25",
           "2026-08-06",
           "2026-09-24",
-          "2026-11-06"
+          "2026-11-06",
+          "2026-12-17"
         ],
         "assessment": "neutral",
         "dir": "down",
@@ -22732,9 +22734,9 @@
       "annualVar": null,
       "resumen": [
         "La tasa objetivo de Banco de México se mantiene en 6.25%.",
-        "En su decisión del 5 de noviembre de 2026, la Junta de Gobierno redujo la tasa en -25 pb.",
+        "En su decisión del 17 de diciembre de 2026, la Junta de Gobierno mantuvo sin cambio el objetivo.",
         "El último ajuste ocurrió el 5 de noviembre de 2026, cuando redujo la tasa en 25 pb; el nuevo nivel entró en vigor el 6 de noviembre de 2026.",
-        "La próxima decisión programada es el 17 de diciembre de 2026."
+        "La próxima decisión programada es el 11 de febrero de 2027."
       ],
       "analysis": [],
       "policy_decisions": [
@@ -22902,6 +22904,17 @@
           "change_bp": -25.0,
           "comunicado_url": "https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/{43236252-D06E-5231-27E8-058810A86A52}.pdf",
           "reference_period": "5 de noviembre de 2026"
+        },
+        {
+          "announcement_date": "2026-12-17",
+          "effective_date": "2026-12-17",
+          "announcement_date_display": "17 de diciembre de 2026",
+          "previous_rate": 6.25,
+          "new_rate": 6.25,
+          "decision": "sin cambio",
+          "change_bp": 0.0,
+          "comunicado_url": "https://www.banxico.org.mx/mercados/tasas-de-referencia.html",
+          "reference_period": "17 de diciembre de 2026"
         }
       ]
     },
@@ -29087,12 +29100,12 @@
       "resumen": [
         "En septiembre de 2026, el Indicador Coincidente se ubicó en 100.0 puntos, por encima de su tendencia de largo plazo (100 puntos), y registró una baja de 0.00 puntos respecto a agosto de 2026.",
         "En octubre de 2026, el Indicador Adelantado se ubicó en 100.6 puntos, por encima de su tendencia de largo plazo, con una baja de 0.04 puntos respecto a septiembre de 2026; este indicador busca anticipar los puntos de giro del Coincidente.",
-        "Entre los componentes del Coincidente, las mayores alzas mensuales correspondieron a la tasa de desocupación urbana (+0.23 puntos), y el mayor descenso fue el de los ingresos por suministro al por menor (−0.00 puntos)."
+        "Entre los componentes del Coincidente, las mayores alzas mensuales correspondieron a la tasa de desocupación urbana (+0.23 puntos), y el mayor descenso fue el de los ingresos por suministro al por menor (−0.01 puntos)."
       ],
       "analysis": [
         "En septiembre de 2026, el Indicador Coincidente se ubicó en 100.0 puntos, por encima de su tendencia de largo plazo (100 puntos), y registró una baja de 0.00 puntos respecto a agosto de 2026.",
         "En octubre de 2026, el Indicador Adelantado se ubicó en 100.6 puntos, por encima de su tendencia de largo plazo, con una baja de 0.04 puntos respecto a septiembre de 2026; este indicador busca anticipar los puntos de giro del Coincidente.",
-        "Entre los componentes del Coincidente, las mayores alzas mensuales correspondieron a la tasa de desocupación urbana (+0.23 puntos), y el mayor descenso fue el de los ingresos por suministro al por menor (−0.00 puntos)."
+        "Entre los componentes del Coincidente, las mayores alzas mensuales correspondieron a la tasa de desocupación urbana (+0.23 puntos), y el mayor descenso fue el de los ingresos por suministro al por menor (−0.01 puntos)."
       ]
     },
     "IMOAM": {

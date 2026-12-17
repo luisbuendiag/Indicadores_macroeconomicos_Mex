@@ -1,6 +1,107 @@
 {
-  "actualizado": "2026-12-17T08:33:15+00:00",
+  "actualizado": "2026-12-17T14:38:08+00:00",
   "ventana_dias": 45,
-  "ultimas": {},
-  "historial": []
+  "ultimas": {
+    "SIC": {
+      "edicion": "2026-12-17T14:38:08+00:00",
+      "fecha": "2026-12-17T08:38:07-06:00",
+      "n": 489,
+      "recalculo": false,
+      "cambios": [
+        {
+          "periodo": "Sep 26",
+          "columna": "Comp. Coincidente: Ingresos por suministro de bienes y servicios al por menor (puntos)",
+          "formato": "idx",
+          "antes": 99.856005,
+          "despues": 99.860069
+        },
+        {
+          "periodo": "Ago 26",
+          "columna": "Comp. Coincidente: Ingresos por suministro de bienes y servicios al por menor (puntos)",
+          "formato": "idx",
+          "antes": 99.859588,
+          "despues": 99.865593
+        },
+        {
+          "periodo": "Jul 26",
+          "columna": "Comp. Coincidente: Ingresos por suministro de bienes y servicios al por menor (puntos)",
+          "formato": "idx",
+          "antes": 99.863173,
+          "despues": 99.870865
+        },
+        {
+          "periodo": "Jun 26",
+          "columna": "Comp. Coincidente: Ingresos por suministro de bienes y servicios al por menor (puntos)",
+          "formato": "idx",
+          "antes": 99.876143,
+          "despues": 99.885417
+        },
+        {
+          "periodo": "May 26",
+          "columna": "Comp. Coincidente: Ingresos por suministro de bienes y servicios al por menor (puntos)",
+          "formato": "idx",
+          "antes": 99.897807,
+          "despues": 99.908647
+        },
+        {
+          "periodo": "Abr 26",
+          "columna": "Comp. Coincidente: Ingresos por suministro de bienes y servicios al por menor (puntos)",
+          "formato": "idx",
+          "antes": 99.92166,
+          "despues": 99.9341
+        },
+        {
+          "periodo": "Mar 26",
+          "columna": "Comp. Coincidente: Ingresos por suministro de bienes y servicios al por menor (puntos)",
+          "formato": "idx",
+          "antes": 99.945291,
+          "despues": 99.959256
+        },
+        {
+          "periodo": "Feb 26",
+          "columna": "Comp. Coincidente: Ingresos por suministro de bienes y servicios al por menor (puntos)",
+          "formato": "idx",
+          "antes": 99.968528,
+          "despues": 99.98374
+        },
+        {
+          "periodo": "Ene 26",
+          "columna": "Comp. Coincidente: Ingresos por suministro de bienes y servicios al por menor (puntos)",
+          "formato": "idx",
+          "antes": 99.990654,
+          "despues": 100.006588
+        },
+        {
+          "periodo": "Dic 25",
+          "columna": "Comp. Coincidente: Ingresos por suministro de bienes y servicios al por menor (puntos)",
+          "formato": "idx",
+          "antes": 99.997565,
+          "despues": 100.013382
+        },
+        {
+          "periodo": "Nov 25",
+          "columna": "Comp. Coincidente: Ingresos por suministro de bienes y servicios al por menor (puntos)",
+          "formato": "idx",
+          "antes": 99.98901,
+          "despues": 100.003675
+        },
+        {
+          "periodo": "Oct 25",
+          "columna": "Comp. Coincidente: Ingresos por suministro de bienes y servicios al por menor (puntos)",
+          "formato": "idx",
+          "antes": 99.962485,
+          "despues": 99.974984
+        }
+      ]
+    }
+  },
+  "historial": [
+    {
+      "edicion": "2026-12-17T14:38:08+00:00",
+      "fecha": "2026-12-17T08:38:07-06:00",
+      "indicadores": {
+        "SIC": 489
+      }
+    }
+  ]
 }
