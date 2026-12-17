@@ -1667,7 +1667,12 @@ function renderSources() {
     const grid=el("div",{class:"matrix"});
     group.indicators.map(getInd).filter(Boolean).forEach(ind=>grid.append(panoramaCard(ind)));
     sec.append(grid);
-    if (group.id === "inegi") appendConfidence(grid);
+    if (group.id === "inegi") {
+      appendConfidence(grid);
+      Promise.all([import("./raiavl-se.mjs"),loadJSON("downloads/raiavl/edicion.json",true)])
+        .then(([mod,data])=>mod.mountVehicles(grid,data,el,sparkline,openModal))
+        .catch(()=>console.warn("Ficha RAIAVL no disponible"));
+    }
   });
 }
 function renderSearch() {
