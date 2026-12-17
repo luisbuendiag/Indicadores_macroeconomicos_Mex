@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-12-16T22:53:42+00:00",
-  "as_of": "2026-12-16",
+  "generated_at": "2026-12-17T08:33:35+00:00",
+  "as_of": "2026-12-17",
   "fuente": "Calendario oficial de difusión",
   "sources": {
     "INEGI Sala de Prensa": {
       "status": "ok",
       "count": 1479,
       "message": "1479 eventos consultados del INEGI",
-      "consulted_at": "2026-12-16",
+      "consulted_at": "2026-12-17",
       "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/"
     },
     "Banco de México calendario": {
       "status": "ok",
       "count": 216,
       "message": "216 eventos consultados de Banxico",
-      "consulted_at": "2026-12-16",
+      "consulted_at": "2026-12-17",
       "url": "https://www.banxico.org.mx/publicaciones-y-prensa/calendario-de-publicaciones-banco-de-mexico/"
     },
     "Secretaría de Economía (manual)": {
@@ -20078,7 +20078,7 @@
       "publication_date_display": "17 de diciembre de 2026",
       "reference_period": "17 de diciembre de 2026",
       "frequency": "Decisiones de política monetaria",
-      "status": "próximo",
+      "status": "publicado",
       "source": "Banco de México calendario",
       "institution": "Banco de México",
       "category": "Financiero",
@@ -25138,35 +25138,6 @@
   ],
   "upcoming": [
     {
-      "indicator": "TASA",
-      "program": "Anuncio de la Decisión de Política Monetaria",
-      "product": "Anuncio de la Decisión de Política Monetaria",
-      "publication_date": "2026-12-17",
-      "publication_date_display": "17 de diciembre de 2026",
-      "reference_period": "17 de diciembre de 2026",
-      "frequency": "Decisiones de política monetaria",
-      "status": "próximo",
-      "source": "Banco de México calendario",
-      "institution": "Banco de México",
-      "category": "Financiero",
-      "sigla": "TASA",
-      "type": "event",
-      "url": "https://www.banxico.org.mx/mercados/tasas-de-referencia.html",
-      "deliverables": [
-        {
-          "type": "comunicado",
-          "format": "html",
-          "url": "https://www.banxico.org.mx/mercados/tasas-de-referencia.html",
-          "label": "Boletín / página oficial",
-          "size": null
-        }
-      ],
-      "comentario": null,
-      "anio": 2026,
-      "mes": 12,
-      "fecha_iso": "2026-12-17"
-    },
-    {
       "indicator": "IOAE",
       "program": "Indicador Oportuno de la Actividad Económica. Cifras preliminares",
       "product": "Indicador Oportuno de la Actividad Económica",
@@ -25718,9 +25689,67 @@
       "anio": 2027,
       "mes": 1,
       "fecha_iso": "2027-01-18"
+    },
+    {
+      "indicator": "RESERVAS",
+      "program": "Estado de cuenta del Banco de México",
+      "product": "Estado de cuenta del Banco de México",
+      "publication_date": "2027-01-19",
+      "publication_date_display": "19 de enero de 2027",
+      "reference_period": "15 de enero de 2027",
+      "frequency": "Semanal",
+      "status": "próximo",
+      "source": "Banco de México calendario",
+      "institution": "Banco de México",
+      "category": "Financiero",
+      "sigla": "RESERVAS",
+      "type": "event",
+      "url": "https://www.banxico.org.mx/publicaciones-y-prensa/reservas-internacionales/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.banxico.org.mx/publicaciones-y-prensa/reservas-internacionales/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": null,
+      "anio": 2027,
+      "mes": 1,
+      "fecha_iso": "2027-01-19"
     }
   ],
   "recent": [
+    {
+      "indicator": "TASA",
+      "program": "Anuncio de la Decisión de Política Monetaria",
+      "product": "Anuncio de la Decisión de Política Monetaria",
+      "publication_date": "2026-12-17",
+      "publication_date_display": "17 de diciembre de 2026",
+      "reference_period": "17 de diciembre de 2026",
+      "frequency": "Decisiones de política monetaria",
+      "status": "publicado",
+      "source": "Banco de México calendario",
+      "institution": "Banco de México",
+      "category": "Financiero",
+      "sigla": "TASA",
+      "type": "event",
+      "url": "https://www.banxico.org.mx/mercados/tasas-de-referencia.html",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.banxico.org.mx/mercados/tasas-de-referencia.html",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": null,
+      "anio": 2026,
+      "mes": 12,
+      "fecha_iso": "2026-12-17"
+    },
     {
       "indicator": "EMIM",
       "program": "Encuesta Mensual de la Industria Manufacturera (EMIM). Serie 2018. Cifras preliminares",
@@ -26486,50 +26515,6 @@
       "publication_confirmed": true,
       "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/iooe/IOE2026_11.pdf",
       "publication_evidence_date": "2026-11-26"
-    },
-    {
-      "indicator": "DESOCUP",
-      "program": "Encuesta Nacional de Ocupación y Empleo (ENOE), población de 15 años y más de edad. Cifras definitivas",
-      "product": "ENOE · Resultados trimestrales",
-      "publication_date": "2026-11-25",
-      "publication_date_display": "25 de noviembre de 2026",
-      "reference_period": "Tercer trimestre de 2026",
-      "frequency": "Trimestral",
-      "status": "publicado",
-      "source": "INEGI Sala de Prensa",
-      "institution": "INEGI",
-      "category": "Mercado laboral",
-      "sigla": "ENOE",
-      "type": "event",
-      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/enoe/enoe2026_11.pdf",
-      "deliverables": [
-        {
-          "type": "comunicado",
-          "format": "pdf",
-          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/enoe/enoe2026_11.pdf",
-          "label": "Boletín PDF",
-          "size": "0.52 MB"
-        },
-        {
-          "type": "comunicado",
-          "format": "word",
-          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/enoe/enoe2026_11.docx",
-          "label": "Boletín Word",
-          "size": "0.37 MB"
-        },
-        {
-          "type": "comunicado",
-          "format": "excel",
-          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/enoe/enoe2026_11.xlsx",
-          "label": "Boletín Excel",
-          "size": "0.03 MB"
-        }
-      ],
-      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
-      "anio": 2026,
-      "mes": 11,
-      "fecha_iso": "2026-11-25",
-      "publication_verification": "fuera_de_alcance"
     }
   ],
   "categories": {
