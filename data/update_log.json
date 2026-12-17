@@ -1,5 +1,5 @@
 {
-  "started_at": "2026-12-17T14:18:18+00:00",
+  "started_at": "2026-12-17T16:35:38+00:00",
   "mode": "online",
   "network_calls": true,
   "warnings": [
@@ -116,13 +116,10 @@
     "INEGI INPP: 87 observaciones (serie 1801005, base BIE-BISE); última Nov 26 = 18.776539; actualización BIE 09/12/2026 12:00:00 a. m..",
     "INEGI INPP: 107 observaciones (serie 1801007, base BIE-BISE); última Nov 26 = 6.71313; actualización BIE 09/12/2026 12:00:00 a. m..",
     "INEGI INPP: 107 observaciones (serie 1801008, base BIE-BISE); última Nov 26 = 4.088288; actualización BIE 09/12/2026 12:00:00 a. m..",
-    "INEGI INPP: 107 observaciones (serie 1801009, base BIE-BISE); última Nov 26 = 6.731597; actualización BIE 09/12/2026 12:00:00 a. m..",
-    "World Bank PIB_ANUAL (NY.GDP.MKTP.KD) falló: The read operation timed out.",
-    "World Bank INFLACION_ANUAL (FP.CPI.TOTL.ZG) falló: The read operation timed out."
+    "INEGI INPP: 107 observaciones (serie 1801009, base BIE-BISE); última Nov 26 = 6.731597; actualización BIE 09/12/2026 12:00:00 a. m.."
   ],
   "changes": [
     "IGAE: fuente normalizada a serie total 737121",
-    "TIPOCAMBIO: actualizado nombre",
     "TIPOCAMBIO: actualizado fuente",
     "TASA: actualizado descripcion",
     "TASA: actualizado fuente",
@@ -545,7 +542,7 @@
     "frescura: IMOAM -> ACTUALIZADO",
     "frescura: REMESAS -> ACTUALIZADO",
     "métricas: data/metrics.json regenerado",
-    "meta: last_update_ct=2026-12-17T08:38:07-06:00",
+    "meta: last_update_ct=2026-12-17T10:49:24-06:00",
     "notas: 15 vigentes (0 provisionadas desde machote)"
   ],
   "consultas": [
@@ -4217,5 +4214,5 @@
     "pendientes": []
   },
   "result": "OK",
-  "finished_at": "2026-12-17T14:38:16+00:00"
+  "finished_at": "2026-12-17T16:49:32+00:00"
 }
