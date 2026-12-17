@@ -301,6 +301,9 @@ jobs:
       - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5
 
+      - name: Preparar vistas ligeras para Pages
+        run: python scripts/vistas_ligeras.py || echo "::warning::Se utilizarán las bases completas"
+
       - name: Empaquetar sitio para GitHub Pages
         uses: actions/upload-pages-artifact@v3
         with:

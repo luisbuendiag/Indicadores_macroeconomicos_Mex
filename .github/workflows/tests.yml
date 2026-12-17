@@ -18,6 +18,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
+      - name: Verificar vistas ligeras y comparadores en Chrome
+        if: github.event_name == 'pull_request'
+        timeout-minutes: 5
+        run: |
+          python scripts/vistas_ligeras.py
+          node tests/consulta-se.mjs
+          npm install --no-save --no-package-lock --ignore-scripts --no-audit --no-fund playwright-core@1.51.1 axe-core@4.10.3 echarts@5.5.1
+          python -m http.server 8117 --bind 127.0.0.1 > /dev/null 2>&1 &
+          trap 'kill $!' EXIT
+          node tests/navegacion-se.mjs
       - name: Calendario, notas Word y fichas mundiales
         run: node --test tests/calendar_ui.test.mjs tests/bulletin_upload.test.mjs tests/bulletin_products.test.mjs tests/update_health.test.mjs tests/bulletin_cycles.test.mjs tests/bulletin_final.test.mjs tests/fichas_mundiales.test.mjs
       - name: Validación de datos

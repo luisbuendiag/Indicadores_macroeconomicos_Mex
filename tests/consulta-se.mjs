@@ -1,0 +1,53 @@
+// Ejecutar tras python scripts/vistas_ligeras.py
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
+import { monthly, annualInvestment, identities, workbook } from "../assets/js/series-se.mjs";
+import { resumir } from "../assets/js/fichas-mundiales.mjs";
+import { filasComparador } from "../assets/js/estatal.mjs";
+import { buildResumen } from "../assets/js/resumen-general.mjs";
+import { buildMonthlyComparison } from "../assets/js/comparador-mensual.mjs";
+import { computeKPI } from "../assets/js/metrics.js";
+
+const read = path => JSON.parse(readFileSync(path));
+const lite = read("data/portada.json").indicators, full = read("data/indicadores.json").indicators;
+assert.deepEqual(Object.keys(lite),Object.keys(full));
+for (const k in full) {
+  const a=computeKPI(lite[k]), b=computeKPI(full[k]);
+  for (const key of ["ultimoRaw","ultimoFmt","ultimoP","varMag","varText","assessment"])
+    assert.deepEqual(a?.[key],b?.[key],k+" "+key);
+}
+const summary = data => JSON.stringify(buildResumen(data),(k,v)=>
+  /^(lastI|series|periods|(min|max)(Raw|Fmt|P))$/.test(k) ? undefined : v instanceof Map ? [...v] : v);
+assert.equal(summary(lite)===summary(full),true);
+assert.deepEqual(buildMonthlyComparison(lite),buildMonthlyComparison(full));
+const base=read("data/estados.json"), geo=read("assets/geo/mexico_estados.json");
+assert.equal(base.entidades.length,32);
+for (const e of base.entidades) {
+  assert.ok(geo.estados[e.svg]);
+  for (const f of filasComparador(base,[e.clave])) {
+    assert.equal(f.celdas[0].lugar,e.ind[f.clave]?.lugar??null);
+    assert.equal(f.celdas[0].valor,e.ind[f.clave]?.valor??null);
+  }
+}
+const id=identities();
+assert.deepEqual(id(["a","b","c"]),[0,1,2]);
+assert.deepEqual(id(["b","c","d"]),[1,2,0]);
+const trade=JSON.parse(gunzipSync(readFileSync("downloads/mundial/historial.json.gz")));
+const small=read("data/socios.json"), R=resumir({comercio:small});
+assert.deepEqual(R,resumir({comercio:trade}));
+for (const iso in trade.paises) for(const m of R.meses) {
+  for (const mode of ["saldo","monto","peso","anual"])
+    assert.equal(monthly(trade,iso,m,mode),monthly(small,iso,m,mode));
+  const d=trade.paises[iso].mensual[m];
+  if(Number.isFinite(d?.X)&&Number.isFinite(d?.M))
+    assert.equal(monthly(small,iso,m,"saldo"),(d.X-d.M)/1000);
+}
+const mock={paises:{A:{mensual:{"2025-01":{X:0,M:0},"2026-01":{X:3,M:1},"2026-02":{X:1}}}}};
+assert.equal(monthly(mock,"A","2026-01","anual"),null);
+assert.equal(monthly(mock,"A","2026-02","saldo"),null);
+const ied={paises:{A:{anual:{1:{estado:"publicado",mdd:0},2:{estado:"confidencial"}}}}};
+assert.deepEqual([1,2,3].map(y=>annualInvestment(ied,"A",y)),[0,"Confidencial",null]);
+const x=workbook({rows:[],notes:[]},small,null,["USA","CAN"],R.meses);
+assert.equal(x.rows.length,48);
+console.log(Object.keys(full).length,"indicadores, 32 entidades,",Object.keys(trade.paises).length,"socios.");

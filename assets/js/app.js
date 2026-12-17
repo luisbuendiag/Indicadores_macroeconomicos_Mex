@@ -328,7 +328,28 @@ function renderNav() {
   nav.append(row);
 }
 
+let fullRequest, target;
+function completeViews() {
+  if (!state.data.manifest_date) return Promise.resolve();
+  if (!fullRequest) fullRequest = loadJSON("data/indicadores.json").then(data => {
+    const changed = data.meta.generated_at !== state.data.meta.generated_at;
+    state.data = data;
+    if (changed) { renderHeader(); renderPanorama(); }
+    renderAll();
+  }).catch(err => { fullRequest = null; throw err; });
+  return fullRequest;
+}
 function setView(id) {
+  target = id;
+  if (state.data.manifest_date && !/^(panorama$|estatal|mundial)/.test(id)) {
+    const status = $("#status");
+    status.style.display = "";
+    status.textContent = "Consultando series completas…";
+    completeViews().then(() => { if (target === id) setView(id); })
+      .catch(() => { if (target === id) status.textContent = "No se pudieron cargar las series. Vuelve a elegir la sección."; });
+    return;
+  }
+  $("#status").style.display = "none";
   if(id === "entorno") id="banxico";
   state.active = id;
   const mundial = /^mundial(?:-([A-Z]{3}|SIE-SE[0-9]+|cmp(?:-(?:[A-Z]{3}|SIE-SE[0-9]+)){0,4}))?$/.exec(id);
@@ -336,7 +357,7 @@ function setView(id) {
     const host = document.getElementById("world-map-host");
     if (!host.firstChild) {
       host.append(el("panorama-mundial", {}, el("a", { href: "downloads/mundial/index.html" }, "Consultar socios y descargas")));
-      import("./panorama-mundial.mjs").catch(() => {});
+      import("./panorama-mundial.mjs?v=consulta17").catch(() => {});
     }
     host.firstChild.setAttribute("socio", mundial[1] || "");
   }
@@ -355,7 +376,9 @@ function setView(id) {
   if (`#${id}` !== window.location.hash) { try { history.replaceState(null, "", `#${id}`); } catch (e) { /* file:// */ } }
   requestAnimationFrame(() => {
     const ind = getInd(id);
-    if (ind) mountChart(ind);
+    if (ind && state.active === id) loadCharts().then(() => {
+      if (state.active === id) mountChart(ind);
+    });
     resizeVisibleCharts();
   });
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -373,11 +396,11 @@ async function ensureEstatal(clave) {
     const root = document.getElementById("view-estatal");
     if (!root) return;
     if (!document.querySelector('link[data-estatal]')) {
-      const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "assets/css/estatal.css?v=n040"; l.setAttribute("data-estatal", ""); document.head.append(l);
+      const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "assets/css/estatal.css?v=consulta17"; l.setAttribute("data-estatal", ""); document.head.append(l);
     }
     try {
       const [{ renderEstatal }, data, geo] = await Promise.all([
-        import("./estatal.mjs?v=n040"), loadJSON("data/estados.json"), loadJSON("assets/geo/mexico_estados.json"),
+        import("./estatal.mjs?v=consulta17"), loadJSON("data/estados.json"), loadJSON("assets/geo/mexico_estados.json"),
       ]);
       estatalApi = renderEstatal(root, data, geo, { clave: comparar ? null : clave, comparar, onRoute: (c) => { const h = c ? `estatal-${c}` : "estatal"; state.active = h; try { history.replaceState(null, "", `#${h}`); } catch (e) { /* file:// */ } } });
     } catch (e) {
@@ -1667,7 +1690,12 @@ function renderSources() {
     const grid=el("div",{class:"matrix"});
     group.indicators.map(getInd).filter(Boolean).forEach(ind=>grid.append(panoramaCard(ind)));
     sec.append(grid);
-    if (group.id === "inegi") appendConfidence(grid);
+    if (group.id === "inegi") {
+      appendConfidence(grid);
+      Promise.all([import("./raiavl-se.mjs"),loadJSON("downloads/raiavl/edicion.json",true)])
+        .then(([mod,data])=>mod.mountVehicles(grid,data,el,sparkline,openModal))
+        .catch(()=>console.warn("Ficha RAIAVL no disponible"));
+    }
   });
 }
 function renderSearch() {
@@ -2179,7 +2207,27 @@ function mountChart(ind) {
       : indicatorCaption(ind, last);
   }
 }
-function mountAllCharts() { ORDER.map(getInd).filter(Boolean).forEach((ind) => { if (KPICFG[ind.key] && hasData(ind)) mountChart(ind); }); }
+let chartRequest;
+function loadCharts() {
+  const script = src => new Promise((ok, fail) => {
+    const tag = document.createElement("script");
+    tag.src = src;
+    tag.onload = ok;
+    tag.onerror = fail;
+    document.head.append(tag);
+  });
+  return chartRequest ??= script("https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js")
+    .then(() => script("assets/js/chart-standard.js?v=port-20261126-enoe"))
+    .then(() => window.echarts)
+    .catch(() => {
+      chartRequest = null;
+      const view = document.querySelector(".view.active");
+      if (view && !view.querySelector(".chart-warning"))
+        view.prepend(el("p",{class:"chart-warning",role:"status"},"Gráficas no disponibles. Consulta las cifras en las tablas."));
+      return null;
+    });
+}
+window.loadInstitutionalCharts = loadCharts;
 function resizeVisibleCharts() { Object.entries(state.charts).forEach(([key, c]) => { const dom = document.getElementById(`chart-${key}`); if (dom && dom.offsetParent !== null) c.resize(); }); }
 
 // ---------------- Body ----------------
@@ -2194,14 +2242,12 @@ function buildViewShells() {
 }
 
 function renderAll() {
-  renderPanorama();
   VIEWS.filter((v) => v.type === "indicator").forEach((v) => renderIndicatorView(v.key));
   renderSources();
-  renderSearch();
   renderCalendar();
   renderMethodology();
   renderDownloads();
-  mountAllCharts();
+
   resizeVisibleCharts();
 }
 
@@ -2231,13 +2277,18 @@ function updatePrintFooter() {
 
 async function init() {
   try {
-    state.data = await loadJSON("data/indicadores.json");
-    [state.health, state.updatePolicy, state.revisiones] = await Promise.all([loadJSON("data/update_health.json", true), loadJSON("config/update_policy.json", true), loadJSON("data/revisiones.json", true)]);
-    state.worldEdition = await loadJSON("downloads/mundial/edicion.json", true);
-    state.iedStates = await loadJSON("data/ied_estatal.json", true);
-    state.manifest = await loadJSON("data/manifest.json", true);
-    state.noticias = await loadJSON("data/noticias.json", true);
-    state.calendario = await loadJSON("data/calendario.json", true) || await loadJSON("data/calendario_publicaciones.json", true);
+    const preview = !location.hash || location.hash === "#panorama";
+    const optional = path => loadJSON(path, true);
+    const primary = preview ? optional("data/portada.json") : loadJSON("data/indicadores.json");
+    [state.data, state.health, state.updatePolicy, state.revisiones, state.worldEdition,
+      state.iedStates, state.manifest, state.noticias, state.calendario] = await Promise.all([
+      primary, ...["data/update_health.json","config/update_policy.json","data/revisiones.json",
+        "downloads/mundial/edicion.json","data/ied_estatal.json","data/manifest.json",
+        "data/noticias.json","data/calendario.json"].map(optional)]);
+    if (preview && (!state.data?.manifest_date || state.data.manifest_date !== state.manifest?.generated_at ||
+        !state.manifest.indicadores.every(i => state.data.indicators?.[i.clave]?.observations?.length)))
+      state.data = await loadJSON("data/indicadores.json");
+    state.calendario ??= await optional("data/calendario_publicaciones.json");
   } catch (e) {
     $("#status").textContent = "No se pudieron cargar los datos (data/indicadores.json).";
     return;
@@ -2255,13 +2306,15 @@ async function init() {
   setInterval(renderHealth, 60000);
   renderNav();
   buildViewShells();
-  renderAll();
+  renderSearch();
+  renderPanorama();
+  if (!state.data.manifest_date) renderAll();
   const initial = (window.location.hash || "").replace(/^#/, "");
   setView(validView(initial) ? initial : state.active);
   window.addEventListener("hashchange", () => { const h = (window.location.hash || "").replace(/^#/, ""); if (validView(h) && h !== state.active) setView(h); });
   window.addEventListener("beforeprint", updatePrintFooter);
   window.addEventListener("resize", () => resizeVisibleCharts());
-  $("#btn-panorama").addEventListener("click", async ()=>{const btn=$("#btn-panorama");btn.disabled=true;try{await downloadPanorama(state.data,SOURCE_GROUPS.some(g=>g.id===state.active)?state.active:"panorama");}catch(e){openModal("No se pudo preparar la nota",el("p",{},e.message));}finally{btn.disabled=false;}});
+  $("#btn-panorama").addEventListener("click", async ()=>{const btn=$("#btn-panorama");btn.disabled=true;try{await completeViews();await downloadPanorama(state.data,SOURCE_GROUPS.some(g=>g.id===state.active)?state.active:"panorama");}catch(e){openModal("No se pudo preparar la nota",el("p",{},e.message));}finally{btn.disabled=false;}});
   $("#btn-excel").addEventListener("click", downloadExcel);
 }
 

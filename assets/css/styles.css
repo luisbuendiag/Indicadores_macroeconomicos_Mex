@@ -1282,3 +1282,14 @@ th.sortable:hover { background: var(--line); }
   .resumen-general .rg-heat .rg-name { min-width: 128px; width: 128px; box-shadow: 4px 0 6px -4px #0003; }
   .resumen-general .rg-bar-row { grid-template-columns: 100px 1fr auto; }
 }
+
+.se-series {margin:16px 0;padding:14px 0;border-block:1px solid #bdccc6;color:#173f36}
+.se-series select {font:inherit;color:#10312b;background:white;border:1px solid #536d63;padding:6px;max-width:100%}
+.se-series svg {display:block;width:100%;max-width:630px;margin:0 auto 12px}
+.se-series ul {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:14px;padding:0;list-style:none}
+.se-series p,.se-series li {font-size:14px;color:#25473f}
+.se-track {margin-top:5px;background:#edf2ef}
+.se-track div {height:8px}
+:is(.pe-root,.pm-root) :focus-visible {outline:3px solid #781c3c;outline-offset:2px}
+.pe-root .se-shape {float:right;width:clamp(66px,14vw,116px);height:84px;margin:0 6px 4px 10px}
+.pe-root .pe-f-head {display:flow-root;overflow-wrap:anywhere}

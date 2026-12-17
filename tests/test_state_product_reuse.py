@@ -5,7 +5,8 @@ import build_state_products as products
 
 
 def test_reutiliza_por_formato_y_repara_archivos(tmp_path, monkeypatch):
-    for name in ("data/estados.json", "assets/fonts/NotoSans.ttf",
+    for name in ("data/estados.json", "data/source/n039/panel.json",
+                 "assets/fonts/NotoSans.ttf",
                  "data/source/notas_machote/_PLANTILLA_MAESTRA.docx"):
         target = tmp_path / name
         target.parent.mkdir(parents=True, exist_ok=True)
