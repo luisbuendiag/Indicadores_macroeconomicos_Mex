@@ -1,3 +1,4 @@
+import { identities, monthly, plot, workbook, annualInvestment } from "./series-se.mjs";
 import { botonExcel, socios as excelSocios } from "./comparacion-excel.mjs";
 // Panorama Mundial de la Secretaría de Economía. Los importes del histórico se expresan en miles de USD.
 
@@ -229,6 +230,7 @@ export function filasCmpMundial(R, isos, { acuerdos = null, ied = null } = {}) {
 
 export function renderMundial(root, data, geo, acuerdos, opts = {}) {
   const R = resumir(data);
+  const identity = identities();
   const st = { capa: "T", abierta: null, todos: false, comparar: null };
   const periodo = `${mesLargo(R.inicio)}–${mesLargo(R.fin)}`;
   // "Banxico CE86" y "Banxico CE85" → "Banxico, cuadros CE86 y CE85"
@@ -729,7 +731,21 @@ export function renderMundial(root, data, geo, acuerdos, opts = {}) {
       body.replaceChildren(...blocks); return;
     }
     const filas = filasCmpMundial(R, sel, { acuerdos, ied: data.ied });
-    blocks.push(botonExcel(h, "pm-btn ghost", () => excelSocios(R, sel, filas, sel.map(k => modeloIed(data.ied, k)), periodo, fuenteTxt)));
+    blocks.push(botonExcel(h, "pm-btn ghost", () => workbook(excelSocios(R, sel, filas, sel.map(k => modeloIed(data.ied, k)), periodo, fuenteTxt), data.comercio, data.ied, sel, R.meses)));
+    const measures = [["monto","Comercio total"],["saldo","Saldo de México"],
+      ["peso","Participación en el comercio"],["anual","Cambio anual del comercio"]];
+    if (data.ied?.revisada?.anios?.length) measures.push(["ied","IED anual por origen"]);
+    blocks.push(plot(h,sel.map(k=>R.porIso[k].nombre),identity(sel),measures,key=>{
+      if (key === "ied") {
+        const periods = data.ied.revisada.anios.map(String);
+        return {periods,unit:"Millones de dólares",note:"SE, RNIE · años completos revisados al corte "+data.ied.revisada.corte,
+          rows:sel.map(k=>periods.map(y=>annualInvestment(data.ied,k,y))) };
+      }
+      return {periods:R.meses,unit:["peso","anual"].includes(key) ? "%" : "Millones de dólares",
+        note:key==="saldo" ? "Exportaciones menos importaciones" : key==="anual" ? "Frente al mismo mes del año anterior" :
+          key==="peso" ? "Proporción del comercio total de México" : "Exportaciones más importaciones",
+        rows:sel.map(k=>R.meses.map(m=>monthly(data.comercio,k,m,key)))};
+    }));
     const celda = (c, clave) => h("td", { class: c.lista ? "pm-cmp-lista" : "" },
       h("div", { class: `pm-cmp-v${clave === "B" && c.valor < 0 ? " neg" : ""}` }, c.texto),
       c.barra != null ? h("div", { class: "pm-cmp-bar", "aria-hidden": "true" }, h("i", { style: `width:${(c.barra * 100).toFixed(1)}%` })) : null,
@@ -748,7 +764,18 @@ export function renderMundial(root, data, geo, acuerdos, opts = {}) {
     iedObserver?.disconnect();
     ro = iedObserver = null;
     quitarFoto();
-    if (st.abierta && data.comercio.paises[st.abierta]) { st.comparar = null; const iso = st.abierta; drawFicha(iso); fotosListas.then(() => ponerFoto(iso)); }
+    if (st.abierta && data.comercio.paises[st.abierta]) { st.comparar = null; const iso = st.abierta; if (data.comercio.origen) {
+      body.replaceChildren(h("p",{role:"status"},"Consultando el histórico del socio…"));
+      opts.history().then(full=>{
+        data.comercio = full;
+        if (st.abierta === iso) draw();
+      }).catch(()=>{
+        if (st.abierta === iso) body.replaceChildren(h("p",{role:"alert"},"Histórico no disponible para esta edición."),
+          h("button",{type:"button",onclick:cerrar},"Volver al mapa"));
+      });
+      return;
+    }
+    drawFicha(iso); fotosListas.then(() => ponerFoto(iso)); }
     else if (st.comparar) drawCmp();
     else { st.abierta = null; drawMapa(); }
   }

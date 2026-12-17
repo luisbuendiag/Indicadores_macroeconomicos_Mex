@@ -1,4 +1,4 @@
-import { renderMundial } from "./fichas-mundiales.mjs";
+import { renderMundial } from "./fichas-mundiales.mjs?v=consulta17";
 
 const assets = new URL("../", import.meta.url);
 const editionBase = new URL("../../downloads/mundial/", import.meta.url);
@@ -66,10 +66,25 @@ class PanoramaMundial extends HTMLElement {
       const investment = edition.archivos["ied.json"]
         ? editionBytes(edition, "ied.json").then(bytes => new Response(bytes).json())
         : get(new URL("../../data/mundial_ied.json", import.meta.url)).then(r => r.json());
-      const [comercio, ied] = await Promise.all([loadHistory(edition), investment.catch(() => null)]);
+      let pending;
+      const history = () => pending ??= loadHistory(edition).catch(error => {
+        pending = null;
+        throw error;
+      });
+      const first = async () => {
+        if (/^#mundial-(?!cmp)/.test(location.hash)) return history();
+        const lite = await get(new URL("../../data/socios.json",import.meta.url))
+          .then(response => response.json()).catch(()=>null);
+        if (lite?.origen && lite.origen === edition.archivos[historyFile] &&
+            lite.periodo_ultimo === edition.periodo && lite.unidad === "miles de USD" &&
+            lite.paises && Object.keys(lite.total_mexico || {}).length === 25) return lite;
+        return history();
+      };
+      const [comercio, ied] = await Promise.all([first(), investment.catch(() => null)]);
       if (!this.isConnected) return;
       this.countries = comercio.paises;
       this.api = renderMundial(this, { comercio, ied, descargas: downloadLinks(edition, this.countries) }, geo, agreements, {
+        history,
         fotosUrl: new URL("mundial/fotos/creditos.json", assets),
         onRoute: iso => {
           this.country = iso;

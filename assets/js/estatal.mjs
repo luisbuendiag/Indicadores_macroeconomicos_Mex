@@ -1,3 +1,4 @@
+import { identities, plot } from "./series-se.mjs";
 import { botonExcel, estados as excelEstados } from "./comparacion-excel.mjs";
 // N-040 · Panorama Estatal: mapa de los 32 estados, tabla ordenable y ficha por estado.
 // Lee data/estados.json (contrato de N-039) y assets/geo/mexico_estados.json.
@@ -138,6 +139,7 @@ export function clavesComparar(route, entidades) {
 
 export function renderEstatal(root, data, geo, opts = {}) {
   const st = { ind: (data.indicadores.find((i) => i.estatus !== "pendiente") || data.indicadores[0]).clave, abierta: opts.clave || null, sortAsc: false, comparar: opts.comparar ? clavesComparar(opts.comparar, data.entidades) : null };
+  const identity = identities();
   const byClave = Object.fromEntries(data.entidades.map((e) => [e.clave, e]));
   const indOf = (k) => data.indicadores.find((i) => i.clave === k);
   const activos = data.indicadores.filter((i) => i.estatus !== "pendiente");
@@ -313,6 +315,16 @@ export function renderEstatal(root, data, geo, opts = {}) {
       h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "Indicador y periodo"), h("th", { scope: "col", class: "num" }, "Último dato"), h("th", { scope: "col" }, "Variación o participación"), h("th", { scope: "col", class: "num" }, "Lugar"))),
       h("tbody", {}, ...trs));
 
+    const shape = s("svg",{class:"se-shape","aria-hidden":"true"});
+    const path = s("path",{d:geo.estados[e.svg],fill:"#1e5b4f"});
+    shape.append(path);
+    title.prepend(shape);
+    const jobs = e.ind.IMSS, sales = e.ind.ETEF;
+    if (Number.isFinite(jobs?.valor)) title.append(h("p", {class:"pe-f-sub"},
+      `${displayPeriod(indOf("IMSS"))} · ${nf(0).format(jobs.valor)} puestos registrados en el IMSS` +
+      (Number.isFinite(jobs.var) ? ` (${conSigno(jobs.var)} % anual)` : "")));
+    if (Number.isFinite(sales?.part)) title.append(h("p",{class:"pe-f-sub"},
+      `${displayPeriod(indOf("ETEF"))} · ${nf(2).format(sales.part)} % de las exportaciones estatales del país`));
     const blocks = [top, title];
     const products = data.descargas?.[clave];
     if (products?.pdf || products?.xlsx || products?.png) {
@@ -361,6 +373,8 @@ export function renderEstatal(root, data, geo, opts = {}) {
     const serie = e.ind.ETEF?.serie;
     if (serie?.length) blocks.push(h("h4", { class: "pe-f-h4" }, "Exportaciones trimestrales · millones de dólares"), barChart(serie), h("p", { class: "pe-src" }, "Fuente: INEGI, Exportaciones Trimestrales por Entidad Federativa (ETEF)."));
     body.replaceChildren(...blocks);
+    const b = path.getBBox();
+    shape.setAttribute("viewBox", [b.x-2,b.y-2,b.width+4,b.height+4].join(" "));
   }
 
   // Barras de exportaciones con su tarjeta al pasar el cursor.
@@ -434,6 +448,20 @@ export function renderEstatal(root, data, geo, opts = {}) {
           ...f.celdas.map(celda),
           h("td", { class: "pe-cmp-mx" }, h("div", { class: "pe-cmp-v" }, String(f.nacional.texto).replace(/^-/, "−")), ...f.nacional.detalle.map((t) => h("div", { class: "pe-cmp-d" }, t))))))));
     blocks.push(botonExcel(h, "pe-btn ghost", () => excelEstados(data, sel, filas)));
+    const measures = filas.flatMap(f => {
+      const options = [];
+      if (ents.some(e=>Number.isFinite(e.ind[f.clave]?.part)))
+        options.push([f.clave+":part", f.nombre+" · participación"]);
+      if (f.celdas.some(c=>c.lugar)) options.push([f.clave+":lugar", f.nombre+" · lugar"]);
+      return options;
+    });
+    if (measures.length) blocks.push(plot(h,ents.map(e=>e.nombre),identity(sel),measures,key=>{
+      const [k,field] = key.split(":");
+      return {bar:true, periods:[displayPeriod(indOf(k))],
+        unit:field === "part" ? "% del total nacional" : "Lugar entre 32 entidades",
+        note:field === "part" ? indOf(k).nombre : k === "ENOE" ? "1.º = mayor desocupación" : "1.º = valor más alto",
+        rows:ents.map(e=>[e.ind[k]?.[field]])};
+    }));
     blocks.push(tabla,
       h("p", { class: "pe-src" }, "Lugar entre 32 entidades, de mayor a menor (en desocupación, el 1.º es la tasa más alta). Las barras comparan solo los montos de los estados elegidos. Variaciones anuales del último periodo de cada fuente. IED: cifras originalmente publicadas, acumuladas desde enero."),
       h("p", { class: "pe-src" }, `Fuentes: ${fuentesDe(activos)}.`));

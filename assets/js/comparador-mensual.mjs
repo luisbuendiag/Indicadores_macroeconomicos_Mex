@@ -104,11 +104,12 @@ export function renderMonthlyComparison(el, indicators, charts = globalThis.echa
     el("thead", {}, el("tr", {}, el("th", { scope: "col" }, "Mes"), ...series.map((s) => el("th", { scope: "col" }, s.key)))),
     el("tbody", {}, ...rows.map((row) => el("tr", {}, el("th", { scope: "row" }, row.month), ...row.values.map((v) => el("td", {}, pct(v)))))));
   root.append(description);
-  if (charts) root.append(graph);
+  const lazy = !charts && globalThis.loadInstitutionalCharts;
+  if (charts || lazy) root.append(graph);
   root.append(el("ul", { class: "rg-caption" }, ...series.map((s) => el("li", {}, `${s.key}: ${s.name}. `, el("a", { href: s.url }, s.source)))),
     el("details", { id: "comparador-indicadores-valores", open: charts ? null : "" }, el("summary", {}, "Ver valores por mes"),
       el("div", { class: "rg-heat-wrap", style:"max-height:340px;overflow:auto", tabindex: 0, role: "region", "aria-label": "Tabla comparativa desplazable" }, table)));
-  if (charts) {
+  if (charts || lazy) {
     let chart;
     let resize;
     let retirado = false;
@@ -125,6 +126,14 @@ export function renderMonthlyComparison(el, indicators, charts = globalThis.echa
     const dibujar = () => {
       if (retirado || !root.open || (graph.isConnected === true && !graph.clientWidth)) return;
       if (chart) { chart.resize(); return; }
+      if (!charts) {
+        lazy().then(api => {
+          if (!api) { graph.hidden = true; return; }
+          charts = api;
+          dibujar();
+        });
+        return;
+      }
       chart = charts.init(graph, null, { renderer: "canvas" });
       chart.setOption(comparisonChartOptions(model));
     };
