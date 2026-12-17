@@ -1,0 +1,1337 @@
+{
+  "unidad": "vehículos",
+  "fuentes": {
+    "venta": {
+      "url": "https://www.inegi.org.mx/contenidos/investigacion/datosprimarios/raiavl/datosabiertos/conjunto_de_datos_raiavl_mensual_venta_csv.zip",
+      "etag": null,
+      "modified": null
+    },
+    "produccion": {
+      "url": "https://www.inegi.org.mx/contenidos/investigacion/datosprimarios/raiavl/datosabiertos/conjunto_de_datos_raiavl_mensual_produccion_csv.zip",
+      "etag": null,
+      "modified": null
+    },
+    "exportacion": {
+      "url": "https://www.inegi.org.mx/contenidos/investigacion/datosprimarios/raiavl/datosabiertos/conjunto_de_datos_raiavl_mensual_exportacion_csv.zip",
+      "etag": null,
+      "modified": null
+    }
+  },
+  "meses": {
+    "2005-01": {
+      "venta": 93299,
+      "produccion": 91928,
+      "exportacion": 61692
+    },
+    "2005-02": {
+      "venta": 89444,
+      "produccion": 126635,
+      "exportacion": 89341
+    },
+    "2005-03": {
+      "venta": 89483,
+      "produccion": 115651,
+      "exportacion": 81043
+    },
+    "2005-04": {
+      "venta": 86426,
+      "produccion": 135057,
+      "exportacion": 100964
+    },
+    "2005-05": {
+      "venta": 83962,
+      "produccion": 131296,
+      "exportacion": 98754
+    },
+    "2005-06": {
+      "venta": 84897,
+      "produccion": 127980,
+      "exportacion": 94587
+    },
+    "2005-07": {
+      "venta": 85000,
+      "produccion": 97760,
+      "exportacion": 64760
+    },
+    "2005-08": {
+      "venta": 90626,
+      "produccion": 150189,
+      "exportacion": 98512
+    },
+    "2005-09": {
+      "venta": 91078,
+      "produccion": 147209,
+      "exportacion": 114075
+    },
+    "2005-10": {
+      "venta": 89999,
+      "produccion": 170366,
+      "exportacion": 133799
+    },
+    "2005-11": {
+      "venta": 100755,
+      "produccion": 176367,
+      "exportacion": 129109
+    },
+    "2005-12": {
+      "venta": 146799,
+      "produccion": 136022,
+      "exportacion": 119710
+    },
+    "2006-01": {
+      "venta": 96227,
+      "produccion": 155291,
+      "exportacion": 112165
+    },
+    "2006-02": {
+      "venta": 89079,
+      "produccion": 166830,
+      "exportacion": 121001
+    },
+    "2006-03": {
+      "venta": 96871,
+      "produccion": 192643,
+      "exportacion": 153877
+    },
+    "2006-04": {
+      "venta": 77879,
+      "produccion": 132212,
+      "exportacion": 115798
+    },
+    "2006-05": {
+      "venta": 86462,
+      "produccion": 171557,
+      "exportacion": 131578
+    },
+    "2006-06": {
+      "venta": 87084,
+      "produccion": 194327,
+      "exportacion": 156008
+    },
+    "2006-07": {
+      "venta": 83069,
+      "produccion": 118602,
+      "exportacion": 85752
+    },
+    "2006-08": {
+      "venta": 90937,
+      "produccion": 179527,
+      "exportacion": 136114
+    },
+    "2006-09": {
+      "venta": 92083,
+      "produccion": 164577,
+      "exportacion": 125918
+    },
+    "2006-10": {
+      "venta": 97469,
+      "produccion": 179897,
+      "exportacion": 132470
+    },
+    "2006-11": {
+      "venta": 102201,
+      "produccion": 193765,
+      "exportacion": 152396
+    },
+    "2006-12": {
+      "venta": 140375,
+      "produccion": 129543,
+      "exportacion": 113718
+    },
+    "2007-01": {
+      "venta": 97675,
+      "produccion": 131935,
+      "exportacion": 88915
+    },
+    "2007-02": {
+      "venta": 86060,
+      "produccion": 150523,
+      "exportacion": 111084
+    },
+    "2007-03": {
+      "venta": 96487,
+      "produccion": 168402,
+      "exportacion": 138877
+    },
+    "2007-04": {
+      "venta": 75020,
+      "produccion": 146522,
+      "exportacion": 110462
+    },
+    "2007-05": {
+      "venta": 84756,
+      "produccion": 177100,
+      "exportacion": 140387
+    },
+    "2007-06": {
+      "venta": 80462,
+      "produccion": 191921,
+      "exportacion": 153243
+    },
+    "2007-07": {
+      "venta": 83105,
+      "produccion": 148937,
+      "exportacion": 129581
+    },
+    "2007-08": {
+      "venta": 88573,
+      "produccion": 215004,
+      "exportacion": 168210
+    },
+    "2007-09": {
+      "venta": 86547,
+      "produccion": 180133,
+      "exportacion": 156237
+    },
+    "2007-10": {
+      "venta": 97182,
+      "produccion": 198456,
+      "exportacion": 144970
+    },
+    "2007-11": {
+      "venta": 97694,
+      "produccion": 186162,
+      "exportacion": 149964
+    },
+    "2007-12": {
+      "venta": 126329,
+      "produccion": 127146,
+      "exportacion": 121383
+    },
+    "2008-01": {
+      "venta": 96846,
+      "produccion": 166149,
+      "exportacion": 118416
+    },
+    "2008-02": {
+      "venta": 86997,
+      "produccion": 173887,
+      "exportacion": 140501
+    },
+    "2008-03": {
+      "venta": 80119,
+      "produccion": 151855,
+      "exportacion": 129405
+    },
+    "2008-04": {
+      "venta": 83106,
+      "produccion": 188090,
+      "exportacion": 144234
+    },
+    "2008-05": {
+      "venta": 85827,
+      "produccion": 178417,
+      "exportacion": 150514
+    },
+    "2008-06": {
+      "venta": 81424,
+      "produccion": 196398,
+      "exportacion": 153345
+    },
+    "2008-07": {
+      "venta": 85324,
+      "produccion": 144714,
+      "exportacion": 122144
+    },
+    "2008-08": {
+      "venta": 86119,
+      "produccion": 204854,
+      "exportacion": 143464
+    },
+    "2008-09": {
+      "venta": 76620,
+      "produccion": 189345,
+      "exportacion": 144454
+    },
+    "2008-10": {
+      "venta": 83307,
+      "produccion": 214589,
+      "exportacion": 167497
+    },
+    "2008-11": {
+      "venta": 78555,
+      "produccion": 171750,
+      "exportacion": 138439
+    },
+    "2008-12": {
+      "venta": 101300,
+      "produccion": 122753,
+      "exportacion": 109206
+    },
+    "2009-01": {
+      "venta": 69664,
+      "produccion": 81533,
+      "exportacion": 51061
+    },
+    "2009-02": {
+      "venta": 61579,
+      "produccion": 107547,
+      "exportacion": 77833
+    },
+    "2009-03": {
+      "venta": 64242,
+      "produccion": 102720,
+      "exportacion": 101830
+    },
+    "2009-04": {
+      "venta": 51395,
+      "produccion": 100421,
+      "exportacion": 85121
+    },
+    "2009-05": {
+      "venta": 53440,
+      "produccion": 108162,
+      "exportacion": 83910
+    },
+    "2009-06": {
+      "venta": 55974,
+      "produccion": 102077,
+      "exportacion": 84934
+    },
+    "2009-07": {
+      "venta": 56443,
+      "produccion": 108897,
+      "exportacion": 90872
+    },
+    "2009-08": {
+      "venta": 58926,
+      "produccion": 134501,
+      "exportacion": 111273
+    },
+    "2009-09": {
+      "venta": 58505,
+      "produccion": 146295,
+      "exportacion": 117433
+    },
+    "2009-10": {
+      "venta": 67882,
+      "produccion": 184769,
+      "exportacion": 145761
+    },
+    "2009-11": {
+      "venta": 64914,
+      "produccion": 176655,
+      "exportacion": 134873
+    },
+    "2009-12": {
+      "venta": 91961,
+      "produccion": 153950,
+      "exportacion": 138432
+    },
+    "2010-01": {
+      "venta": 64064,
+      "produccion": 165058,
+      "exportacion": 114193
+    },
+    "2010-02": {
+      "venta": 59518,
+      "produccion": 167292,
+      "exportacion": 153148
+    },
+    "2010-03": {
+      "venta": 65414,
+      "produccion": 190091,
+      "exportacion": 163641
+    },
+    "2010-04": {
+      "venta": 60432,
+      "produccion": 170277,
+      "exportacion": 133406
+    },
+    "2010-05": {
+      "venta": 61632,
+      "produccion": 178738,
+      "exportacion": 145909
+    },
+    "2010-06": {
+      "venta": 59910,
+      "produccion": 206195,
+      "exportacion": 177575
+    },
+    "2010-07": {
+      "venta": 61960,
+      "produccion": 180083,
+      "exportacion": 143521
+    },
+    "2010-08": {
+      "venta": 66931,
+      "produccion": 205740,
+      "exportacion": 175904
+    },
+    "2010-09": {
+      "venta": 65934,
+      "produccion": 197418,
+      "exportacion": 169507
+    },
+    "2010-10": {
+      "venta": 74095,
+      "produccion": 220707,
+      "exportacion": 166931
+    },
+    "2010-11": {
+      "venta": 75582,
+      "produccion": 207560,
+      "exportacion": 168226
+    },
+    "2010-12": {
+      "venta": 104941,
+      "produccion": 171615,
+      "exportacion": 147551
+    },
+    "2011-01": {
+      "venta": 68767,
+      "produccion": 200217,
+      "exportacion": 165045
+    },
+    "2011-02": {
+      "venta": 66990,
+      "produccion": 195195,
+      "exportacion": 155808
+    },
+    "2011-03": {
+      "venta": 75125,
+      "produccion": 245560,
+      "exportacion": 192783
+    },
+    "2011-04": {
+      "venta": 65246,
+      "produccion": 157935,
+      "exportacion": 141334
+    },
+    "2011-05": {
+      "venta": 68634,
+      "produccion": 221788,
+      "exportacion": 176951
+    },
+    "2011-06": {
+      "venta": 68366,
+      "produccion": 235667,
+      "exportacion": 188223
+    },
+    "2011-07": {
+      "venta": 68533,
+      "produccion": 202373,
+      "exportacion": 196835
+    },
+    "2011-08": {
+      "venta": 75681,
+      "produccion": 221637,
+      "exportacion": 170086
+    },
+    "2011-09": {
+      "venta": 73998,
+      "produccion": 225287,
+      "exportacion": 193590
+    },
+    "2011-10": {
+      "venta": 75748,
+      "produccion": 240648,
+      "exportacion": 192244
+    },
+    "2011-11": {
+      "venta": 83107,
+      "produccion": 231080,
+      "exportacion": 199665
+    },
+    "2011-12": {
+      "venta": 115698,
+      "produccion": 180163,
+      "exportacion": 171319
+    },
+    "2012-01": {
+      "venta": 75297,
+      "produccion": 202701,
+      "exportacion": 156417
+    },
+    "2012-02": {
+      "venta": 74704,
+      "produccion": 242317,
+      "exportacion": 197600
+    },
+    "2012-03": {
+      "venta": 83574,
+      "produccion": 268620,
+      "exportacion": 226555
+    },
+    "2012-04": {
+      "venta": 69890,
+      "produccion": 206489,
+      "exportacion": 180545
+    },
+    "2012-05": {
+      "venta": 80268,
+      "produccion": 228048,
+      "exportacion": 184302
+    },
+    "2012-06": {
+      "venta": 78508,
+      "produccion": 268388,
+      "exportacion": 229089
+    },
+    "2012-07": {
+      "venta": 76378,
+      "produccion": 238146,
+      "exportacion": 208151
+    },
+    "2012-08": {
+      "venta": 83326,
+      "produccion": 248835,
+      "exportacion": 188392
+    },
+    "2012-09": {
+      "venta": 79961,
+      "produccion": 253444,
+      "exportacion": 193350
+    },
+    "2012-10": {
+      "venta": 83172,
+      "produccion": 282283,
+      "exportacion": 216576
+    },
+    "2012-11": {
+      "venta": 91966,
+      "produccion": 265001,
+      "exportacion": 219864
+    },
+    "2012-12": {
+      "venta": 110998,
+      "produccion": 180597,
+      "exportacion": 154724
+    },
+    "2013-01": {
+      "venta": 84403,
+      "produccion": 242855,
+      "exportacion": 178562
+    },
+    "2013-02": {
+      "venta": 80285,
+      "produccion": 246197,
+      "exportacion": 175338
+    },
+    "2013-03": {
+      "venta": 82860,
+      "produccion": 238519,
+      "exportacion": 204475
+    },
+    "2013-04": {
+      "venta": 83647,
+      "produccion": 238766,
+      "exportacion": 185548
+    },
+    "2013-05": {
+      "venta": 87638,
+      "produccion": 255474,
+      "exportacion": 191205
+    },
+    "2013-06": {
+      "venta": 83858,
+      "produccion": 266351,
+      "exportacion": 225753
+    },
+    "2013-07": {
+      "venta": 86760,
+      "produccion": 239311,
+      "exportacion": 192940
+    },
+    "2013-08": {
+      "venta": 88586,
+      "produccion": 259106,
+      "exportacion": 226893
+    },
+    "2013-09": {
+      "venta": 78555,
+      "produccion": 241740,
+      "exportacion": 215962
+    },
+    "2013-10": {
+      "venta": 88416,
+      "produccion": 285230,
+      "exportacion": 240316
+    },
+    "2013-11": {
+      "venta": 100571,
+      "produccion": 255695,
+      "exportacion": 224873
+    },
+    "2013-12": {
+      "venta": 119519,
+      "produccion": 164221,
+      "exportacion": 161208
+    },
+    "2014-01": {
+      "venta": 85614,
+      "produccion": 249400,
+      "exportacion": 177928
+    },
+    "2014-02": {
+      "venta": 80037,
+      "produccion": 248017,
+      "exportacion": 197504
+    },
+    "2014-03": {
+      "venta": 85767,
+      "produccion": 277314,
+      "exportacion": 230772
+    },
+    "2014-04": {
+      "venta": 76941,
+      "produccion": 248031,
+      "exportacion": 202328
+    },
+    "2014-05": {
+      "venta": 88388,
+      "produccion": 287488,
+      "exportacion": 234629
+    },
+    "2014-06": {
+      "venta": 84207,
+      "produccion": 287344,
+      "exportacion": 230410
+    },
+    "2014-07": {
+      "venta": 96366,
+      "produccion": 259634,
+      "exportacion": 231934
+    },
+    "2014-08": {
+      "venta": 103994,
+      "produccion": 271406,
+      "exportacion": 226757
+    },
+    "2014-09": {
+      "venta": 89313,
+      "produccion": 267674,
+      "exportacion": 220239
+    },
+    "2014-10": {
+      "venta": 101090,
+      "produccion": 330164,
+      "exportacion": 257382
+    },
+    "2014-11": {
+      "venta": 111837,
+      "produccion": 284816,
+      "exportacion": 237923
+    },
+    "2014-12": {
+      "venta": 133411,
+      "produccion": 208498,
+      "exportacion": 195091
+    },
+    "2015-01": {
+      "venta": 103805,
+      "produccion": 266424,
+      "exportacion": 204907
+    },
+    "2015-02": {
+      "venta": 97659,
+      "produccion": 282856,
+      "exportacion": 222351
+    },
+    "2015-03": {
+      "venta": 105034,
+      "produccion": 299809,
+      "exportacion": 261256
+    },
+    "2015-04": {
+      "venta": 94953,
+      "produccion": 283392,
+      "exportacion": 233515
+    },
+    "2015-05": {
+      "venta": 102156,
+      "produccion": 288382,
+      "exportacion": 240709
+    },
+    "2015-06": {
+      "venta": 107097,
+      "produccion": 306694,
+      "exportacion": 242720
+    },
+    "2015-07": {
+      "venta": 111863,
+      "produccion": 254312,
+      "exportacion": 226511
+    },
+    "2015-08": {
+      "venta": 112307,
+      "produccion": 292271,
+      "exportacion": 234668
+    },
+    "2015-09": {
+      "venta": 111705,
+      "produccion": 278781,
+      "exportacion": 216587
+    },
+    "2015-10": {
+      "venta": 120214,
+      "produccion": 326876,
+      "exportacion": 245224
+    },
+    "2015-11": {
+      "venta": 126750,
+      "produccion": 296338,
+      "exportacion": 223797
+    },
+    "2015-12": {
+      "venta": 160901,
+      "produccion": 222941,
+      "exportacion": 206651
+    },
+    "2016-01": {
+      "venta": 119833,
+      "produccion": 267498,
+      "exportacion": 213244
+    },
+    "2016-02": {
+      "venta": 111126,
+      "produccion": 271278,
+      "exportacion": 219670
+    },
+    "2016-03": {
+      "venta": 117252,
+      "produccion": 266960,
+      "exportacion": 224184
+    },
+    "2016-04": {
+      "venta": 118754,
+      "produccion": 269604,
+      "exportacion": 197020
+    },
+    "2016-05": {
+      "venta": 121879,
+      "produccion": 279508,
+      "exportacion": 226240
+    },
+    "2016-06": {
+      "venta": 134913,
+      "produccion": 319122,
+      "exportacion": 247005
+    },
+    "2016-07": {
+      "venta": 132109,
+      "produccion": 284398,
+      "exportacion": 225530
+    },
+    "2016-08": {
+      "venta": 134388,
+      "produccion": 332769,
+      "exportacion": 262673
+    },
+    "2016-09": {
+      "venta": 131888,
+      "produccion": 285344,
+      "exportacion": 235612
+    },
+    "2016-10": {
+      "venta": 137503,
+      "produccion": 328490,
+      "exportacion": 255115
+    },
+    "2016-11": {
+      "venta": 154779,
+      "produccion": 318149,
+      "exportacion": 245330
+    },
+    "2016-12": {
+      "venta": 192741,
+      "produccion": 242495,
+      "exportacion": 216645
+    },
+    "2017-01": {
+      "venta": 123447,
+      "produccion": 286301,
+      "exportacion": 219061
+    },
+    "2017-02": {
+      "venta": 118193,
+      "produccion": 309234,
+      "exportacion": 248288
+    },
+    "2017-03": {
+      "venta": 137245,
+      "produccion": 371447,
+      "exportacion": 305403
+    },
+    "2017-04": {
+      "venta": 114938,
+      "produccion": 290127,
+      "exportacion": 240141
+    },
+    "2017-05": {
+      "venta": 123429,
+      "produccion": 339807,
+      "exportacion": 269067
+    },
+    "2017-06": {
+      "venta": 127752,
+      "produccion": 346581,
+      "exportacion": 287979
+    },
+    "2017-07": {
+      "venta": 122678,
+      "produccion": 302773,
+      "exportacion": 258557
+    },
+    "2017-08": {
+      "venta": 125985,
+      "produccion": 368251,
+      "exportacion": 276108
+    },
+    "2017-09": {
+      "venta": 116716,
+      "produccion": 323577,
+      "exportacion": 286400
+    },
+    "2017-10": {
+      "venta": 123602,
+      "produccion": 382110,
+      "exportacion": 303514
+    },
+    "2017-11": {
+      "venta": 141724,
+      "produccion": 349540,
+      "exportacion": 290569
+    },
+    "2017-12": {
+      "venta": 159234,
+      "produccion": 263406,
+      "exportacion": 268772
+    },
+    "2018-01": {
+      "venta": 109445,
+      "produccion": 303857,
+      "exportacion": 231088
+    },
+    "2018-02": {
+      "venta": 109846,
+      "produccion": 328548,
+      "exportacion": 271228
+    },
+    "2018-03": {
+      "venta": 119127,
+      "produccion": 331292,
+      "exportacion": 317398
+    },
+    "2018-04": {
+      "venta": 109748,
+      "produccion": 294023,
+      "exportacion": 271048
+    },
+    "2018-05": {
+      "venta": 115155,
+      "produccion": 355054,
+      "exportacion": 288659
+    },
+    "2018-06": {
+      "venta": 120298,
+      "produccion": 353182,
+      "exportacion": 315130
+    },
+    "2018-07": {
+      "venta": 115047,
+      "produccion": 295955,
+      "exportacion": 247367
+    },
+    "2018-08": {
+      "venta": 119487,
+      "produccion": 373520,
+      "exportacion": 322779
+    },
+    "2018-09": {
+      "venta": 114888,
+      "produccion": 320288,
+      "exportacion": 306009
+    },
+    "2018-10": {
+      "venta": 117602,
+      "produccion": 373933,
+      "exportacion": 313471
+    },
+    "2018-11": {
+      "venta": 134143,
+      "produccion": 348275,
+      "exportacion": 291018
+    },
+    "2018-12": {
+      "venta": 142300,
+      "produccion": 240676,
+      "exportacion": 275962
+    },
+    "2019-01": {
+      "venta": 111514,
+      "produccion": 334263,
+      "exportacion": 243652
+    },
+    "2019-02": {
+      "venta": 104009,
+      "produccion": 314787,
+      "exportacion": 273173
+    },
+    "2019-03": {
+      "venta": 117529,
+      "produccion": 350622,
+      "exportacion": 325703
+    },
+    "2019-04": {
+      "venta": 98366,
+      "produccion": 303954,
+      "exportacion": 288756
+    },
+    "2019-05": {
+      "venta": 102422,
+      "produccion": 354792,
+      "exportacion": 309017
+    },
+    "2019-06": {
+      "venta": 106782,
+      "produccion": 342854,
+      "exportacion": 327454
+    },
+    "2019-07": {
+      "venta": 106104,
+      "produccion": 297921,
+      "exportacion": 276818
+    },
+    "2019-08": {
+      "venta": 108074,
+      "produccion": 344695,
+      "exportacion": 286075
+    },
+    "2019-09": {
+      "venta": 100757,
+      "produccion": 324964,
+      "exportacion": 286806
+    },
+    "2019-10": {
+      "venta": 107110,
+      "produccion": 319737,
+      "exportacion": 259158
+    },
+    "2019-11": {
+      "venta": 124804,
+      "produccion": 307756,
+      "exportacion": 274845
+    },
+    "2019-12": {
+      "venta": 130460,
+      "produccion": 214723,
+      "exportacion": 236848
+    },
+    "2020-01": {
+      "venta": 104852,
+      "produccion": 328085,
+      "exportacion": 238749
+    },
+    "2020-02": {
+      "venta": 104338,
+      "produccion": 335708,
+      "exportacion": 273634
+    },
+    "2020-03": {
+      "venta": 87541,
+      "produccion": 269774,
+      "exportacion": 295199
+    },
+    "2020-04": {
+      "venta": 34927,
+      "produccion": 3722,
+      "exportacion": 31183
+    },
+    "2020-05": {
+      "venta": 42034,
+      "produccion": 22862,
+      "exportacion": 15139
+    },
+    "2020-06": {
+      "venta": 62861,
+      "produccion": 250158,
+      "exportacion": 198084
+    },
+    "2020-07": {
+      "venta": 72921,
+      "produccion": 301815,
+      "exportacion": 264520
+    },
+    "2020-08": {
+      "venta": 77120,
+      "produccion": 301739,
+      "exportacion": 264478
+    },
+    "2020-09": {
+      "venta": 77808,
+      "produccion": 311974,
+      "exportacion": 257562
+    },
+    "2020-10": {
+      "venta": 84351,
+      "produccion": 347906,
+      "exportacion": 280474
+    },
+    "2020-11": {
+      "venta": 95707,
+      "produccion": 312184,
+      "exportacion": 287703
+    },
+    "2020-12": {
+      "venta": 105603,
+      "produccion": 254251,
+      "exportacion": 275081
+    },
+    "2021-01": {
+      "venta": 81657,
+      "produccion": 278705,
+      "exportacion": 223533
+    },
+    "2021-02": {
+      "venta": 82863,
+      "produccion": 238904,
+      "exportacion": 213987
+    },
+    "2021-03": {
+      "venta": 96319,
+      "produccion": 303515,
+      "exportacion": 256119
+    },
+    "2021-04": {
+      "venta": 84287,
+      "produccion": 269265,
+      "exportacion": 234584
+    },
+    "2021-05": {
+      "venta": 86710,
+      "produccion": 239047,
+      "exportacion": 242020
+    },
+    "2021-06": {
+      "venta": 88688,
+      "produccion": 269156,
+      "exportacion": 234394
+    },
+    "2021-07": {
+      "venta": 82157,
+      "produccion": 235380,
+      "exportacion": 202021
+    },
+    "2021-08": {
+      "venta": 78235,
+      "produccion": 241178,
+      "exportacion": 212687
+    },
+    "2021-09": {
+      "venta": 76930,
+      "produccion": 208092,
+      "exportacion": 195294
+    },
+    "2021-10": {
+      "venta": 76640,
+      "produccion": 257824,
+      "exportacion": 224535
+    },
+    "2021-11": {
+      "venta": 82829,
+      "produccion": 258078,
+      "exportacion": 240341
+    },
+    "2021-12": {
+      "venta": 97420,
+      "produccion": 229337,
+      "exportacion": 227465
+    },
+    "2022-01": {
+      "venta": 78585,
+      "produccion": 273810,
+      "exportacion": 216630
+    },
+    "2022-02": {
+      "venta": 79598,
+      "produccion": 269258,
+      "exportacion": 201868
+    },
+    "2022-03": {
+      "venta": 95199,
+      "produccion": 305976,
+      "exportacion": 262494
+    },
+    "2022-04": {
+      "venta": 83459,
+      "produccion": 251547,
+      "exportacion": 241286
+    },
+    "2022-05": {
+      "venta": 91215,
+      "produccion": 275436,
+      "exportacion": 244643
+    },
+    "2022-06": {
+      "venta": 90368,
+      "produccion": 285317,
+      "exportacion": 237674
+    },
+    "2022-07": {
+      "venta": 83598,
+      "produccion": 259992,
+      "exportacion": 210170
+    },
+    "2022-08": {
+      "venta": 91988,
+      "produccion": 316815,
+      "exportacion": 248704
+    },
+    "2022-09": {
+      "venta": 87051,
+      "produccion": 273329,
+      "exportacion": 259792
+    },
+    "2022-10": {
+      "venta": 92596,
+      "produccion": 278506,
+      "exportacion": 267910
+    },
+    "2022-11": {
+      "venta": 97789,
+      "produccion": 278824,
+      "exportacion": 231126
+    },
+    "2022-12": {
+      "venta": 123282,
+      "produccion": 239536,
+      "exportacion": 243344
+    },
+    "2023-01": {
+      "venta": 94414,
+      "produccion": 280266,
+      "exportacion": 238135
+    },
+    "2023-02": {
+      "venta": 101911,
+      "produccion": 295787,
+      "exportacion": 230484
+    },
+    "2023-03": {
+      "venta": 118801,
+      "produccion": 346124,
+      "exportacion": 272687
+    },
+    "2023-04": {
+      "venta": 97610,
+      "produccion": 294550,
+      "exportacion": 253335
+    },
+    "2023-05": {
+      "venta": 106798,
+      "produccion": 348399,
+      "exportacion": 274958
+    },
+    "2023-06": {
+      "venta": 113668,
+      "produccion": 331707,
+      "exportacion": 286291
+    },
+    "2023-07": {
+      "venta": 110991,
+      "produccion": 294350,
+      "exportacion": 275765
+    },
+    "2023-08": {
+      "venta": 114097,
+      "produccion": 325683,
+      "exportacion": 287845
+    },
+    "2023-09": {
+      "venta": 118252,
+      "produccion": 338899,
+      "exportacion": 301341
+    },
+    "2023-10": {
+      "venta": 114031,
+      "produccion": 378129,
+      "exportacion": 316421
+    },
+    "2023-11": {
+      "venta": 129479,
+      "produccion": 329345,
+      "exportacion": 281298
+    },
+    "2023-12": {
+      "venta": 143662,
+      "produccion": 215912,
+      "exportacion": 282316
+    },
+    "2024-01": {
+      "venta": 113500,
+      "produccion": 307237,
+      "exportacion": 254367
+    },
+    "2024-02": {
+      "venta": 114977,
+      "produccion": 319951,
+      "exportacion": 285330
+    },
+    "2024-03": {
+      "venta": 126280,
+      "produccion": 302187,
+      "exportacion": 286010
+    },
+    "2024-04": {
+      "venta": 114206,
+      "produccion": 358719,
+      "exportacion": 288330
+    },
+    "2024-05": {
+      "venta": 121186,
+      "produccion": 365657,
+      "exportacion": 310051
+    },
+    "2024-06": {
+      "venta": 124189,
+      "produccion": 344261,
+      "exportacion": 290706
+    },
+    "2024-07": {
+      "venta": 126198,
+      "produccion": 302529,
+      "exportacion": 268297
+    },
+    "2024-08": {
+      "venta": 128976,
+      "produccion": 352755,
+      "exportacion": 292670
+    },
+    "2024-09": {
+      "venta": 117716,
+      "produccion": 378727,
+      "exportacion": 315706
+    },
+    "2024-10": {
+      "venta": 123616,
+      "produccion": 382200,
+      "exportacion": 332356
+    },
+    "2024-11": {
+      "venta": 149398,
+      "produccion": 351704,
+      "exportacion": 289309
+    },
+    "2024-12": {
+      "venta": 147963,
+      "produccion": 225024,
+      "exportacion": 265954
+    },
+    "2025-01": {
+      "venta": 121765,
+      "produccion": 312303,
+      "exportacion": 219422
+    },
+    "2025-02": {
+      "venta": 119125,
+      "produccion": 317287,
+      "exportacion": 259480
+    },
+    "2025-03": {
+      "venta": 129004,
+      "produccion": 335083,
+      "exportacion": 297700
+    },
+    "2025-04": {
+      "venta": 109827,
+      "produccion": 323044,
+      "exportacion": 256953
+    },
+    "2025-05": {
+      "venta": 121826,
+      "produccion": 356188,
+      "exportacion": 301112
+    },
+    "2025-06": {
+      "venta": 118515,
+      "produccion": 361056,
+      "exportacion": 331517
+    },
+    "2025-07": {
+      "venta": 127062,
+      "produccion": 309505,
+      "exportacion": 289598
+    },
+    "2025-08": {
+      "venta": 127111,
+      "produccion": 349951,
+      "exportacion": 296734
+    },
+    "2025-09": {
+      "venta": 120613,
+      "produccion": 355589,
+      "exportacion": 314656
+    },
+    "2025-10": {
+      "venta": 133260,
+      "produccion": 367928,
+      "exportacion": 314227
+    },
+    "2025-11": {
+      "venta": 149024,
+      "produccion": 322371,
+      "exportacion": 277124
+    },
+    "2025-12": {
+      "venta": 155316,
+      "produccion": 244044,
+      "exportacion": 227262
+    },
+    "2026-01": {
+      "venta": 132217,
+      "produccion": 314478,
+      "exportacion": 237481
+    },
+    "2026-02": {
+      "venta": 118791,
+      "produccion": 311590,
+      "exportacion": 247945
+    },
+    "2026-03": {
+      "venta": 132146,
+      "produccion": 343766,
+      "exportacion": 310205
+    },
+    "2026-04": {
+      "venta": 119800,
+      "produccion": 330023,
+      "exportacion": 286317
+    },
+    "2026-05": {
+      "venta": 127964,
+      "produccion": 342961,
+      "exportacion": 306288
+    },
+    "2026-06": {
+      "venta": 127578,
+      "produccion": 354398,
+      "exportacion": 301009
+    },
+    "2026-07": {
+      "venta": 131626,
+      "produccion": 302984,
+      "exportacion": 261534
+    },
+    "2026-08": {
+      "venta": 130032,
+      "produccion": 344940,
+      "exportacion": 300475
+    },
+    "2026-09": {
+      "venta": 129676,
+      "produccion": 306119,
+      "exportacion": 277369
+    },
+    "2026-10": {
+      "venta": 137395,
+      "produccion": 302803,
+      "exportacion": 258137
+    },
+    "2026-11": {
+      "venta": 145563,
+      "produccion": 297621,
+      "exportacion": 256260
+    }
+  }
+}
