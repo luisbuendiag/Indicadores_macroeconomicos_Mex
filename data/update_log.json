@@ -1,5 +1,5 @@
 {
-  "started_at": "2026-12-17T16:35:38+00:00",
+  "started_at": "2026-12-17T18:27:25+00:00",
   "mode": "online",
   "network_calls": true,
   "warnings": [
@@ -321,10 +321,10 @@
     "imoam: actualizado IMOAM (última obs Oct 26, sin cambio de periodo)",
     "imoam: actualizado IMOAM (última obs Oct 26, sin cambio de periodo)",
     "imoam: actualizado IMOAM (última obs Oct 26, sin cambio de periodo)",
-    "banxico: actualizado TIPOCAMBIO (última obs 2026-12-16, sin cambio de periodo)",
-    "banxico: actualizado REMESAS (última obs Oct 26, sin cambio de periodo)",
+    "banxico: actualizado TIPOCAMBIO (última obs 2026-12-17, dato nuevo)",
     "banxico: actualizado TASA (última obs 2026-12-17, sin cambio de periodo)",
     "banxico: actualizado RESERVAS (última obs 2026-12-11, sin cambio de periodo)",
+    "banxico: actualizado REMESAS (última obs Oct 26, sin cambio de periodo)",
     "inegi: actualizado PIB (última obs 3T-26, dato nuevo)",
     "inegi: actualizado PIBSEC (última obs 3T-26, sin cambio de periodo)",
     "inegi: actualizado PIBSEC (última obs 3T-26, sin cambio de periodo)",
@@ -460,6 +460,7 @@
     "inegi_inpp: actualizado INPP (última obs Nov 26, sin cambio de periodo)",
     "ied: actualizado IED (última obs 3T-26, sin cambio de periodo)",
     "columnas override REMESAS: 4 columnas",
+    "columnas padding REMESAS: 3 columnas nuevas",
     "columnas override PIB: 5 columnas",
     "columnas override PIBSEC: 16 columnas",
     "columnas override SIC: 18 columnas",
@@ -501,6 +502,7 @@
     "columna label IOAE col8: IC95 inferior terciarias (%) -> IC95 inferior terciarias (%)",
     "columna label IOAE col9: IC95 superior terciarias (%) -> IC95 superior terciarias (%)",
     "columna label IOAE col12: IGAE observado anual (%) -> IGAE observado anual (%)",
+    "columna label TIPOCAMBIO col0: Tipo de cambio FIX -> Tipo de cambio FIX",
     "columna label TASA col0: Tasa objetivo (%) -> Tasa objetivo (%)",
     "PIBSEC: se conservan las tasas del último boletín PIBT",
     "IGAE: variaciones anuales calculadas para 1572 celdas",
@@ -542,7 +544,7 @@
     "frescura: IMOAM -> ACTUALIZADO",
     "frescura: REMESAS -> ACTUALIZADO",
     "métricas: data/metrics.json regenerado",
-    "meta: last_update_ct=2026-12-17T10:49:24-06:00",
+    "meta: last_update_ct=2026-12-17T12:42:20-06:00",
     "notas: 15 vigentes (0 provisionadas desde machote)"
   ],
   "consultas": [
@@ -2410,29 +2412,13 @@
       "fuente": "banxico",
       "indicador": "TIPOCAMBIO",
       "serie": "SF43718",
-      "observaciones": 8821,
-      "ultima_observacion": "2026-12-16",
-      "ultimo_valor": 19.966,
+      "observaciones": 8822,
+      "ultima_observacion": "2026-12-17",
+      "ultimo_valor": 19.9257,
       "observacion_previa": "2026-12-16",
       "actualizacion_fuente": null,
-      "dato_nuevo": false,
-      "resultado": "consulta válida",
-      "procedencia": "captura compartida",
-      "release_id": "f74271b612fe6bb65bd5b6f6b49500a5d6e4ee75936b32db512c2e1ccb418743"
-    },
-    {
-      "fuente": "banxico",
-      "indicador": "REMESAS",
-      "serie": "SE27803",
-      "observaciones": 382,
-      "ultima_observacion": "Oct 26",
-      "ultimo_valor": 6068.6605,
-      "observacion_previa": "Oct 26",
-      "actualizacion_fuente": null,
-      "dato_nuevo": false,
-      "resultado": "consulta válida",
-      "procedencia": "captura compartida",
-      "release_id": "f74271b612fe6bb65bd5b6f6b49500a5d6e4ee75936b32db512c2e1ccb418743"
+      "dato_nuevo": true,
+      "resultado": "consulta válida"
     },
     {
       "fuente": "banxico",
@@ -2454,6 +2440,18 @@
       "ultima_observacion": "2026-12-11",
       "ultimo_valor": 256644.2,
       "observacion_previa": "2026-12-11",
+      "actualizacion_fuente": null,
+      "dato_nuevo": false,
+      "resultado": "consulta válida"
+    },
+    {
+      "fuente": "banxico",
+      "indicador": "REMESAS",
+      "serie": "SE27803",
+      "observaciones": 382,
+      "ultima_observacion": "Oct 26",
+      "ultimo_valor": 6068.6605,
+      "observacion_previa": "Oct 26",
       "actualizacion_fuente": null,
       "dato_nuevo": false,
       "resultado": "consulta válida"
@@ -4166,53 +4164,35 @@
   "critical": [],
   "shared_pibt": {
     "used": false,
-    "provenance": "INEGI directo: el piloto de PIBT requiere una captura del mediodía"
+    "provenance": "INEGI directo: la edición compartida no acredita equivalencia y vigencia"
   },
   "shared_banxico": {
-    "release_id": "f74271b612fe6bb65bd5b6f6b49500a5d6e4ee75936b32db512c2e1ccb418743",
-    "captura_consultada": "2026-12-17T12:27:08+00:00",
     "decisiones": {
       "TIPOCAMBIO": {
-        "decision": "equivalente",
-        "corte": "2026-12-16",
-        "series": {
-          "observations": {
-            "nuevos": 0,
-            "revisados": 0
-          },
-          "observations_mensual": {
-            "nuevos": 0,
-            "revisados": 0
-          }
-        }
+        "decision": "conservar",
+        "motivo": "captura no acreditada"
       },
       "REMESAS": {
-        "decision": "equivalente",
-        "corte": "Oct 26",
-        "series": {
-          "observations": {
-            "nuevos": 0,
-            "revisados": 0
-          }
-        }
+        "decision": "conservar",
+        "motivo": "captura no acreditada"
       },
-      "RESERVAS": {
+      "TASA": {
         "decision": "directo",
         "motivo": "fuente oficial configurada"
       },
-      "TASA": {
+      "RESERVAS": {
         "decision": "directo",
         "motivo": "fuente oficial configurada"
       }
     },
     "rutas": {
-      "TIPOCAMBIO": "captura compartida",
-      "REMESAS": "captura compartida",
+      "TIPOCAMBIO": "Banxico directo",
       "TASA": "Banxico directo",
-      "RESERVAS": "Banxico directo"
+      "RESERVAS": "Banxico directo",
+      "REMESAS": "Banxico directo"
     },
     "pendientes": []
   },
   "result": "OK",
-  "finished_at": "2026-12-17T16:49:32+00:00"
+  "finished_at": "2026-12-17T18:42:28+00:00"
 }
