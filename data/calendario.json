@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-12-17T19:59:41+00:00",
-  "as_of": "2026-12-17",
+  "generated_at": "2026-12-18T08:40:29+00:00",
+  "as_of": "2026-12-18",
   "fuente": "Calendario oficial de difusión",
   "sources": {
     "INEGI Sala de Prensa": {
       "status": "ok",
       "count": 1479,
       "message": "1479 eventos consultados del INEGI",
-      "consulted_at": "2026-12-17",
+      "consulted_at": "2026-12-18",
       "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/"
     },
     "Banco de México calendario": {
       "status": "ok",
       "count": 216,
       "message": "216 eventos consultados de Banxico",
-      "consulted_at": "2026-12-17",
+      "consulted_at": "2026-12-18",
       "url": "https://www.banxico.org.mx/publicaciones-y-prensa/calendario-de-publicaciones-banco-de-mexico/"
     },
     "Secretaría de Economía (manual)": {
@@ -20107,7 +20107,7 @@
       "publication_date_display": "18 de diciembre de 2026",
       "reference_period": "Noviembre de 2026",
       "frequency": "Mensual",
-      "status": "próximo",
+      "status": "publicado",
       "source": "INEGI Sala de Prensa",
       "institution": "INEGI",
       "category": "Actividad económica",
@@ -20126,7 +20126,8 @@
       "comentario": "Incluye boletín de indicador. Estas fechas son preliminares, están sujetas al indicador de la actividad industrial de los Estados Unidos cuyo calendario de publicación para 2026 aún no está disponible.",
       "anio": 2026,
       "mes": 12,
-      "fecha_iso": "2026-12-18"
+      "fecha_iso": "2026-12-18",
+      "publication_confirmed": false
     },
     {
       "indicator": "RESERVAS",
@@ -25138,35 +25139,6 @@
   ],
   "upcoming": [
     {
-      "indicator": "IOAE",
-      "program": "Indicador Oportuno de la Actividad Económica. Cifras preliminares",
-      "product": "Indicador Oportuno de la Actividad Económica",
-      "publication_date": "2026-12-18",
-      "publication_date_display": "18 de diciembre de 2026",
-      "reference_period": "Noviembre de 2026",
-      "frequency": "Mensual",
-      "status": "próximo",
-      "source": "INEGI Sala de Prensa",
-      "institution": "INEGI",
-      "category": "Actividad económica",
-      "sigla": "IOAE",
-      "type": "event",
-      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
-      "deliverables": [
-        {
-          "type": "comunicado",
-          "format": "html",
-          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
-          "label": "Boletín / página oficial",
-          "size": null
-        }
-      ],
-      "comentario": "Incluye boletín de indicador. Estas fechas son preliminares, están sujetas al indicador de la actividad industrial de los Estados Unidos cuyo calendario de publicación para 2026 aún no está disponible.",
-      "anio": 2026,
-      "mes": 12,
-      "fecha_iso": "2026-12-18"
-    },
-    {
       "indicator": "RESERVAS",
       "program": "Estado de cuenta del Banco de México",
       "product": "Estado de cuenta del Banco de México",
@@ -25718,6 +25690,35 @@
       "anio": 2027,
       "mes": 1,
       "fecha_iso": "2027-01-19"
+    },
+    {
+      "indicator": "IOAE",
+      "program": "Indicador Oportuno de la Actividad Económica. Cifras preliminares",
+      "product": "Indicador Oportuno de la Actividad Económica",
+      "publication_date": "2027-01-20",
+      "publication_date_display": "20 de enero de 2027",
+      "reference_period": "Diciembre de 2026",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "IOAE",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Estas fechas son preliminares, están sujetas al indicador de la actividad industrial de los Estados Unidos cuyo calendario de publicación para 2027 aún no está disponible. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 1,
+      "fecha_iso": "2027-01-20"
     }
   ],
   "recent": [
