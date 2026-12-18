@@ -1,5 +1,5 @@
 {
-  "started_at": "2026-12-18T18:50:25+00:00",
+  "started_at": "2026-12-18T19:09:17+00:00",
   "mode": "online",
   "network_calls": true,
   "warnings": [
@@ -108,7 +108,6 @@
   "changes": [
     "PIBSEC: se reutilizó el histórico público validado de MacroMéxico",
     "IGAE: fuente normalizada a serie total 737121",
-    "TIPOCAMBIO: actualizado nombre",
     "TIPOCAMBIO: actualizado fuente",
     "TASA: actualizado descripcion",
     "TASA: actualizado fuente",
@@ -517,7 +516,7 @@
     "frescura: IMOAM -> ACTUALIZADO",
     "frescura: REMESAS -> ACTUALIZADO",
     "métricas: data/metrics.json regenerado",
-    "meta: last_update_ct=2026-12-18T13:03:37-06:00",
+    "meta: last_update_ct=2026-12-18T13:24:27-06:00",
     "notas: 15 vigentes (0 provisionadas desde machote)"
   ],
   "consultas": [
@@ -3937,5 +3936,5 @@
     "pendientes": []
   },
   "result": "OK",
-  "finished_at": "2026-12-18T19:03:43+00:00"
+  "finished_at": "2026-12-18T19:24:37+00:00"
 }
