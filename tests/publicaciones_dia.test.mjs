@@ -33,3 +33,20 @@ test("Cero válido, nota anterior oculta y actualización parcial",()=>{
   ind.periodo_referencia_oficial="Septiembre de 2026";
   assert.equal(dailyRows(s,now).published.length,0);
 });
+
+test("El respaldo mensual admite el mismo mes sin de y exige fecha y confirmación",()=>{
+  const s=fixture();
+  const ind=s.data.indicators.IMAI;
+  ind.periodo_referencia_oficial="Octubre 2026";
+  assert.equal(dailyRows(s,now).published.length,1);
+  for (const period of ["Octubre 2025","Octubre a diciembre 2026","Noviembre 2026"]) {
+    ind.periodo_referencia_oficial=period;
+    assert.equal(dailyRows(s,now).published.length,0);
+  }
+  ind.periodo_referencia_oficial="Octubre 2026";
+  ind.fecha_publicacion_oficial=null;
+  assert.equal(dailyRows(s,now).published.length,0);
+  ind.fecha_publicacion_oficial="11 de diciembre de 2026";
+  s.calendario.events.forEach(e=>e.publication_confirmed=false);
+  assert.equal(dailyRows(s,now).published.length,0);
+});
