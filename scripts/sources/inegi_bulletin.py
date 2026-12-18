@@ -2026,8 +2026,15 @@ def _fetch_kind(kind: str, start_year: int, max_bulletins: int = 30, *,
                 "caracter": 11,
                 "igae_observado": 12,
             }
+            # Cada boletín incluye también una revisión del mes anterior.
+            # Si falta otra edición, no mezclar sus estimaciones e intervalos
+            # con revisiones posteriores. La fusión conserva la fila previa.
+            first_month = date(pub_date[0], pub_date[1], 1)
+            original_ym = date.fromordinal(first_month.toordinal() - 1).isoformat()[:7]
             for sub, col in ioae_col_map.items():
                 for o in parsed.get(sub, []):
+                    if o["ym"] != original_ym:
+                        continue
                     if (kind, col, o["ym"]) not in seen:
                         results.append((kind, sub, col, o, url))
                         seen.add((kind, col, o["ym"]))
