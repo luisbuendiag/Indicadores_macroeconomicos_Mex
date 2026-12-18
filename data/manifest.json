@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T14:04:14+00:00",
+  "generated_at": "2026-12-18T16:42:08+00:00",
   "indicadores": [
     {
       "indicador": "Estimación Oportuna del Producto Interno Bruto Trimestral",
@@ -112,7 +112,7 @@
       "fecha_consulta": "2026-12-18",
       "fecha_actualizacion_archivo": "2026-12-18",
       "metodo_actualizacion": "INEGI BIE API",
-      "estado": "ACTUALIZADO",
+      "estado": "REZAGADO",
       "origen_dato": "api",
       "requiere_token": "INEGI",
       "serie_confirmada": true,
@@ -232,7 +232,7 @@
       "fecha_consulta": "2026-12-18",
       "fecha_actualizacion_archivo": "2026-12-18",
       "metodo_actualizacion": "INEGI BIE API",
-      "estado": "ACTUALIZADO",
+      "estado": "REZAGADO",
       "origen_dato": "api",
       "requiere_token": "INEGI",
       "serie_confirmada": true,
@@ -352,7 +352,7 @@
       "fecha_consulta": "2026-12-18",
       "fecha_actualizacion_archivo": "2026-12-18",
       "metodo_actualizacion": "INEGI BIE API",
-      "estado": "ACTUALIZADO",
+      "estado": "REZAGADO",
       "origen_dato": "api",
       "requiere_token": "INEGI",
       "serie_confirmada": true,

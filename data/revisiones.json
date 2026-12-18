@@ -1,7 +1,71 @@
 {
-  "actualizado": "2026-12-18T14:04:04+00:00",
+  "actualizado": "2026-12-18T16:42:00+00:00",
   "ventana_dias": 45,
   "ultimas": {
+    "IOAE": {
+      "edicion": "2026-12-18T16:42:00+00:00",
+      "fecha": "2026-12-18T10:42:00-06:00",
+      "n": 8,
+      "recalculo": false,
+      "cambios": [
+        {
+          "periodo": "Oct 21",
+          "columna": "IGAE var. anual nowcast desest. (%)",
+          "formato": "pct-frac",
+          "antes": 0.019,
+          "despues": 0.012
+        },
+        {
+          "periodo": "Oct 21",
+          "columna": "IC95 inferior IGAE desest. (%)",
+          "formato": "pct-frac",
+          "antes": 0.007,
+          "despues": 0.001
+        },
+        {
+          "periodo": "Oct 21",
+          "columna": "IC95 superior IGAE desest. (%)",
+          "formato": "pct-frac",
+          "antes": 0.031,
+          "despues": 0.023
+        },
+        {
+          "periodo": "Oct 21",
+          "columna": "IGAE var. mensual nowcast desest. (%)",
+          "formato": "pct-frac",
+          "antes": 0.006,
+          "despues": 0.009
+        },
+        {
+          "periodo": "Oct 21",
+          "columna": "Actividades secundarias var. anual nowcast desest. (%)",
+          "formato": "pct-frac",
+          "antes": 0.013,
+          "despues": 0.016
+        },
+        {
+          "periodo": "Oct 21",
+          "columna": "Actividades terciarias var. anual nowcast desest. (%)",
+          "formato": "pct-frac",
+          "antes": 0.02,
+          "despues": 0.014
+        },
+        {
+          "periodo": "Oct 21",
+          "columna": "IC95 inferior terciarias desest. (%)",
+          "formato": "pct-frac",
+          "antes": 0.008,
+          "despues": 0.001
+        },
+        {
+          "periodo": "Oct 21",
+          "columna": "IC95 superior terciarias desest. (%)",
+          "formato": "pct-frac",
+          "antes": 0.033,
+          "despues": 0.026
+        }
+      ]
+    },
     "SIC": {
       "edicion": "2026-12-17T14:38:08+00:00",
       "fecha": "2026-12-17T08:38:07-06:00",
@@ -96,6 +160,13 @@
     }
   },
   "historial": [
+    {
+      "edicion": "2026-12-18T16:42:00+00:00",
+      "fecha": "2026-12-18T10:42:00-06:00",
+      "indicadores": {
+        "IOAE": 8
+      }
+    },
     {
       "edicion": "2026-12-17T14:38:08+00:00",
       "fecha": "2026-12-17T08:38:07-06:00",

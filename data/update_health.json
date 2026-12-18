@@ -1,8 +1,12 @@
 {
-  "checked_at": "2026-12-18T14:08:54+00:00",
-  "data_checked_at": "2026-12-18T14:04:14+00:00",
+  "checked_at": "2026-12-18T16:45:27+00:00",
+  "data_checked_at": "2026-12-18T16:42:08+00:00",
   "data_error": false,
-  "pending_data": [],
+  "pending_data": [
+    "BCMM",
+    "DESOCUP",
+    "IGAE"
+  ],
   "queried_indicators": [
     "BCMM",
     "CONSUMO",
@@ -25,8 +29,8 @@
     "TASA",
     "TIPOCAMBIO"
   ],
-  "query_coverage": "valid",
+  "query_coverage": "partial",
   "pending_notes": [],
   "isolated_failures": {},
-  "run_url": "https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/actions/runs/50308387879"
+  "run_url": "https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/actions/runs/50336314062"
 }
