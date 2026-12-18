@@ -692,30 +692,6 @@ URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:890297f74c41e6eb6e7608736c62d0c1a6ce5abfb3d534f47e9a40c31b20eacc@luisbu
- endiag.github.io
-DTSTAMP:20261218T060000Z
-DTSTART;VALUE=DATE:20261203
-DTEND;VALUE=DATE:20261204
-SUMMARY:CNGE · 2025
-DESCRIPTION:Censo Nacional de Gobiernos Estatales · Edición 2026
-URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
- rio
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:5ad39d0e467b2dbaa2c460f44a814aba811fa193c49b1b6b8464ed1643284574@luisbu
- endiag.github.io
-DTSTAMP:20261218T060000Z
-DTSTART;VALUE=DATE:20261203
-DTEND;VALUE=DATE:20261204
-SUMMARY:CNGF · 2025
-DESCRIPTION:Censo Nacional de Gobierno Federal · Edición 2026
-URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
- rio
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:544f2e5ae898aa09f12b117280e82a5b9f9172592c90409ebeb6bb2a2580c6a4@luisbu
  endiag.github.io
 DTSTAMP:20261218T060000Z
@@ -1007,6 +983,18 @@ URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:9252b34e1f3e1fbe69d86baab57ec4a9d54212cc401622f4ca95adc044aae5b0@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:INPC · Segunda quincena de Diciembre  de 2026
+DESCRIPTION:Índice Nacional de Precios al Consumidor
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:a243d12b0d96ef0b1294ed79e0666d4f4b3f995b749fb64a2e13d53ffbe6ce32@luisbu
  endiag.github.io
 DTSTAMP:20261218T060000Z
@@ -1290,6 +1278,18 @@ DTSTAMP:20261218T060000Z
 DTSTART;VALUE=DATE:20270209
 DTEND;VALUE=DATE:20270210
 SUMMARY:INPC · Enero de 2027
+DESCRIPTION:Índice Nacional de Precios al Consumidor
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:60aabcbbdf0f715e257d1175455261d105b4642563af6b47f2c2d567c1a4c72e@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270209
+DTEND;VALUE=DATE:20270210
+SUMMARY:INPC · Segunda quincena de Enero      de 2027
 DESCRIPTION:Índice Nacional de Precios al Consumidor
 URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
  rio
@@ -1599,6 +1599,18 @@ URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:1ec99f874d9de8406d2af3ec50e3874021089b3191c91787f190f9816df5cee8@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270309
+DTEND;VALUE=DATE:20270310
+SUMMARY:INPC · Segunda quincena de Febrero    de 2027
+DESCRIPTION:Índice Nacional de Precios al Consumidor
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:8c2fcff67074c34b1c119b4efdb5ff864ad0e36ee3af2366967c04cb96c8ea47@luisbu
  endiag.github.io
 DTSTAMP:20261218T060000Z
@@ -1630,6 +1642,30 @@ DTSTART;VALUE=DATE:20270312
 DTEND;VALUE=DATE:20270313
 SUMMARY:IMAI · Enero de 2027
 DESCRIPTION:Indicador Mensual de la Actividad Industrial
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:890297f74c41e6eb6e7608736c62d0c1a6ce5abfb3d534f47e9a40c31b20eacc@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270317
+DTEND;VALUE=DATE:20270318
+SUMMARY:CNGE · 2025
+DESCRIPTION:Censo Nacional de Gobiernos Estatales · Edición 2026
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:5ad39d0e467b2dbaa2c460f44a814aba811fa193c49b1b6b8464ed1643284574@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270317
+DTEND;VALUE=DATE:20270318
+SUMMARY:CNGF · 2025
+DESCRIPTION:Censo Nacional de Gobierno Federal · Edición 2026
 URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
  rio
 TRANSP:TRANSPARENT
@@ -1834,6 +1870,18 @@ DTSTAMP:20261218T060000Z
 DTSTART;VALUE=DATE:20270408
 DTEND;VALUE=DATE:20270409
 SUMMARY:INPC · Marzo de 2027
+DESCRIPTION:Índice Nacional de Precios al Consumidor
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:db4f756c0556b1fb2f1b98976acf87dabaa13026b896dc519baa1a7098bd15cc@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270408
+DTEND;VALUE=DATE:20270409
+SUMMARY:INPC · Segunda quincena de Marzo      de 2027
 DESCRIPTION:Índice Nacional de Precios al Consumidor
 URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
  rio
@@ -2081,6 +2129,18 @@ URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:db78ac7b657ad75b11ce761aecbed57e4ff25505dd0a930f9318701823c6f307@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270507
+DTEND;VALUE=DATE:20270508
+SUMMARY:INPC · Segunda quincena de Abril      de 2027
+DESCRIPTION:Índice Nacional de Precios al Consumidor
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:70f36b1fd598fe12865b2e1ca5b58be778de3bc59fb091d4001f74b7f39fdf7b@luisbu
  endiag.github.io
 DTSTAMP:20261218T060000Z
@@ -2153,18 +2213,6 @@ URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:7f6ee5a49ca5e4f69442fe31e4aefa7c7e9c6110db40f8260d377b0e4e39ba1f@luisbu
- endiag.github.io
-DTSTAMP:20261218T060000Z
-DTSTART;VALUE=DATE:20270518
-DTEND;VALUE=DATE:20270519
-SUMMARY:IOAE · Abril de 2027
-DESCRIPTION:Indicador Oportuno de la Actividad Económica
-URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
- rio
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:975970c3d688cc69df0ce4b11d64529222aecc4cd04a6eaf5ad777c375ed1aa4@luisbu
  endiag.github.io
 DTSTAMP:20261218T060000Z
@@ -2172,6 +2220,18 @@ DTSTART;VALUE=DATE:20270518
 DTEND;VALUE=DATE:20270519
 SUMMARY:RESERVAS · 14 de mayo de 2027
 DESCRIPTION:Estado de cuenta del Banco de México
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:7f6ee5a49ca5e4f69442fe31e4aefa7c7e9c6110db40f8260d377b0e4e39ba1f@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270519
+DTEND;VALUE=DATE:20270520
+SUMMARY:IOAE · Abril de 2027
+DESCRIPTION:Indicador Oportuno de la Actividad Económica
 URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
  rio
 TRANSP:TRANSPARENT
@@ -2396,6 +2456,18 @@ URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:4dbe1140e42416cba98e756690e52bcdb63837dd4de0cd6bdafcea5f3719874f@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270609
+DTEND;VALUE=DATE:20270610
+SUMMARY:INPC · Segunda quincena de Mayo       de 2027
+DESCRIPTION:Índice Nacional de Precios al Consumidor
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:2b62c688ce4a8ccefff518d109e85e98645e9126ac88cd00acb3a6bb397221ab@luisbu
  endiag.github.io
 DTSTAMP:20261218T060000Z
@@ -2516,6 +2588,31 @@ URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:23bace9e470a6a13d7f548330ccaf1628c0b5692f1c8b6f04a4154215e600a49@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
+SUMMARY:DESOCUP · Mayo de 2027
+DESCRIPTION:ENOE · Indicadores mensuales de ocupación y empleo
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:e67e545871e8249aee7400b0caa00251b926a9729ecd629d61d6a1b11c484a62@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
+SUMMARY:EMOE · Junio de 2027
+DESCRIPTION:Encuesta Mensual de Opinión Empresarial / Indicadores de Confi
+ anza Empresarial
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:aa5f3eb2fc39836ac2fed1ec81fc544d85da36d4d7f04df0812f69972b73ea10@luisbu
  endiag.github.io
 DTSTAMP:20261218T060000Z
@@ -2523,6 +2620,42 @@ DTSTART;VALUE=DATE:20270701
 DTEND;VALUE=DATE:20270702
 SUMMARY:REMESAS · Mayo 2027
 DESCRIPTION:Remesas con el exterior
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:135864bcd75a4bb55c6e93105802f54edb9255362cf01d1ff8810ed72515ce13@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270702
+DTEND;VALUE=DATE:20270703
+SUMMARY:SIC · Abril de 2027
+DESCRIPTION:Sistema de Indicadores Cíclicos
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:9b0d7dc9881a7f4afd4649a1d20983f4b53c42ae8914f0975025723821d9191d@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270706
+DTEND;VALUE=DATE:20270707
+SUMMARY:CONSUMO · Abril de 2027
+DESCRIPTION:Indicador Mensual del Consumo Privado
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:c98c957a70417c036f7ba889b78c6c85409d517f0cf4f334b930d93707b255bb@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270706
+DTEND;VALUE=DATE:20270707
+SUMMARY:IMFBCF · Abril de 2027
+DESCRIPTION:Indicador Mensual de la Formación Bruta de Capital Fijo
 URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
  rio
 TRANSP:TRANSPARENT
@@ -2540,6 +2673,78 @@ URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:633f8d013945dfaf77505990c887c4526ae8a5e120c35ff8c3e2cac7c2a3d51f@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270707
+DTEND;VALUE=DATE:20270708
+SUMMARY:RAIAVL · Junio de 2027
+DESCRIPTION:Vehículos ligeros · Reporte mensual
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:83a17f5d91ae370558c8f8045f9c310af7c0002fb3a5afa79e321bff8a01ca83@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270708
+DTEND;VALUE=DATE:20270709
+SUMMARY:INPC · Junio de 2027
+DESCRIPTION:Índice Nacional de Precios al Consumidor
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:b79d42fceb4af3f051595304f20072411985197b4480d856b927cf125a7ecd1a@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270708
+DTEND;VALUE=DATE:20270709
+SUMMARY:INPC · Segunda quincena de Junio      de 2027
+DESCRIPTION:Índice Nacional de Precios al Consumidor
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:994c5d97a57c1473d446e684afca270cb909c90a9206118aef051da156dd7c17@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270708
+DTEND;VALUE=DATE:20270709
+SUMMARY:INPP · Junio de 2027
+DESCRIPTION:Índice Nacional de Precios Productor
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:5ca9e8a3b194f3068b4b7b101e3cd8994d5181e17e027ff418d95914952f225e@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270709
+DTEND;VALUE=DATE:20270710
+SUMMARY:BCMM · Mayo de 2027
+DESCRIPTION:BCMM · Difusión de datos sin boletín
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:bdf03df53075e25f84ef7e42fbfc944a8d36dad87c0e22ff6ce0f9c3ffa631a7@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270712
+DTEND;VALUE=DATE:20270713
+SUMMARY:IMAI · Mayo de 2027
+DESCRIPTION:Indicador Mensual de la Actividad Industrial
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:c1d737646ca3fcf5063d82c03443bfa5dc2cf3e9fd6b6adc076beef7ebb5df2c@luisbu
  endiag.github.io
 DTSTAMP:20261218T060000Z
@@ -2547,6 +2752,30 @@ DTSTART;VALUE=DATE:20270713
 DTEND;VALUE=DATE:20270714
 SUMMARY:RESERVAS · 9 de julio de 2027
 DESCRIPTION:Estado de cuenta del Banco de México
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:aecfb6009d9a7c1ce6db5bc85f666b85180345075ec55c24596822c7b3d5a14a@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270716
+DTEND;VALUE=DATE:20270717
+SUMMARY:EMIM · Mayo de 2027
+DESCRIPTION:Encuesta Mensual de la Industria Manufacturera
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:925d16989dabb3f57d54bd052ebb77e7c0588d683fd20af1b5fe9aab5f1d01c1@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270720
+DTEND;VALUE=DATE:20270721
+SUMMARY:IOAE · Junio de 2027
+DESCRIPTION:Indicador Oportuno de la Actividad Económica
 URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
  rio
 TRANSP:TRANSPARENT
@@ -2564,6 +2793,30 @@ URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:883e751c4a72af1bd2b93b5f1aeb3a617864a80515f4d46b84b6d13e08d64ddb@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270723
+DTEND;VALUE=DATE:20270724
+SUMMARY:IGAE · Mayo de 2027
+DESCRIPTION:Indicador Global de la Actividad Económica
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:71a879820d6f3b6f1c97647d8d9b5a62738bada5406367577ba899c2ea8ad959@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270726
+DTEND;VALUE=DATE:20270727
+SUMMARY:BCMM · Junio de 2027
+DESCRIPTION:Balanza Comercial de Mercancías de México
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:51366f391bac076c0cc677dc675a494d4dad90830a523547f79d0d301fb1a3f4@luisbu
  endiag.github.io
 DTSTAMP:20261218T060000Z
@@ -2571,6 +2824,43 @@ DTSTART;VALUE=DATE:20270727
 DTEND;VALUE=DATE:20270728
 SUMMARY:RESERVAS · 23 de julio de 2027
 DESCRIPTION:Estado de cuenta del Banco de México
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:48a695615e7568c31f3322c4422f2fcdee794c20987755d1ef768c225b50f615@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270729
+DTEND;VALUE=DATE:20270730
+SUMMARY:DESOCUP · Junio de 2027
+DESCRIPTION:ENOE · Indicadores mensuales de ocupación y empleo
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:8b4141f8e2b6022ee8aae112f35186add6f65d2444ca0d221e6997f78e0ec887@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270730
+DTEND;VALUE=DATE:20270731
+SUMMARY:PIB · Segundo trimestre de 2027
+DESCRIPTION:Estimación Oportuna del Producto Interno Bruto Trimestral
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:233b7bb492156bf29185381e52f447afbe2d22325ea8ce89d83015d64c9d7561@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270802
+DTEND;VALUE=DATE:20270803
+SUMMARY:EMOE · Julio de 2027
+DESCRIPTION:Encuesta Mensual de Opinión Empresarial / Indicadores de Confi
+ anza Empresarial
 URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
  rio
 TRANSP:TRANSPARENT
@@ -2600,6 +2890,102 @@ URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:68b2fe6c2ea8c967416790d51a427f9d611fa0e1b4d7fb4ef24bf329c8cd264a@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270804
+DTEND;VALUE=DATE:20270805
+SUMMARY:SIC · Mayo de 2027
+DESCRIPTION:Sistema de Indicadores Cíclicos
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:e56885b95d423262dd8009c8c2a157f0c52b697e99ea73a9a36d2ea281d237cf@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270806
+DTEND;VALUE=DATE:20270807
+SUMMARY:CONSUMO · Mayo de 2027
+DESCRIPTION:Indicador Mensual del Consumo Privado
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:e4c68c9563a7c2ed92c8340405d2442dde4bf4fb740f284454bd20c81b9f7ffd@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270806
+DTEND;VALUE=DATE:20270807
+SUMMARY:IMFBCF · Mayo de 2027
+DESCRIPTION:Indicador Mensual de la Formación Bruta de Capital Fijo
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2d46549099ab8d5074113bb9fc1cdd4b65ca0f35e40643404dfe59cce2d275ec@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270809
+DTEND;VALUE=DATE:20270810
+SUMMARY:INPC · Julio de 2027
+DESCRIPTION:Índice Nacional de Precios al Consumidor
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:9f012cc6d70640e279909435f03557c897f316f3ff6657c45d9f86f6b7d957de@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270809
+DTEND;VALUE=DATE:20270810
+SUMMARY:INPC · Segunda quincena de Julio      de 2027
+DESCRIPTION:Índice Nacional de Precios al Consumidor
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2ed3eacc6d5014161655a87e3814e69e8d102210abacdbc5c2075fce5a9cce13@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270809
+DTEND;VALUE=DATE:20270810
+SUMMARY:INPP · Julio de 2027
+DESCRIPTION:Índice Nacional de Precios Productor
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fc92d3c2555df091802a37558750f9e241c288eb74372538f6abb53de577d024@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270809
+DTEND;VALUE=DATE:20270810
+SUMMARY:RAIAVL · Julio de 2027
+DESCRIPTION:Vehículos ligeros · Reporte mensual
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:aa3c5cbe1a06658772c24f7f9d22bc2649d6a4e7fa8c15bf421e1c15c85bb8ec@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270810
+DTEND;VALUE=DATE:20270811
+SUMMARY:BCMM · Junio de 2027
+DESCRIPTION:BCMM · Difusión de datos sin boletín
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:a269468663cee4592970fa085a2fed5a62cd3af057ad17b7602104e8186276b4@luisbu
  endiag.github.io
 DTSTAMP:20261218T060000Z
@@ -2607,6 +2993,18 @@ DTSTART;VALUE=DATE:20270810
 DTEND;VALUE=DATE:20270811
 SUMMARY:RESERVAS · 6 de agosto de 2027
 DESCRIPTION:Estado de cuenta del Banco de México
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:5fb11fe5bb08a0facaea236e4da9779fab02cfb23c9d0439beea518f80715a79@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270811
+DTEND;VALUE=DATE:20270812
+SUMMARY:IMAI · Junio de 2027
+DESCRIPTION:Indicador Mensual de la Actividad Industrial
 URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
  rio
 TRANSP:TRANSPARENT
@@ -2624,6 +3022,18 @@ URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:e4d6d080f9856b632a6af8f6aa14d70b69ca1e104e2c7ada7eb3715a1523c011@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270816
+DTEND;VALUE=DATE:20270817
+SUMMARY:EMIM · Junio de 2027
+DESCRIPTION:Encuesta Mensual de la Industria Manufacturera
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:b9aa4b9fca71185c358b86bed47faf471a1abcab9aea7e3bcb9a67551513e2d6@luisbu
  endiag.github.io
 DTSTAMP:20261218T060000Z
@@ -2631,6 +3041,42 @@ DTSTART;VALUE=DATE:20270817
 DTEND;VALUE=DATE:20270818
 SUMMARY:RESERVAS · 13 de agosto de 2027
 DESCRIPTION:Estado de cuenta del Banco de México
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:1516682307ce0d24cb82e9a211009661ad15ef2f9c12dbb096a62f7972dc8b73@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270819
+DTEND;VALUE=DATE:20270820
+SUMMARY:IOAE · Julio de 2027
+DESCRIPTION:Indicador Oportuno de la Actividad Económica
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:05587889afcf6c7f44675f4f77116950c30c547f823961eafe9205644a41f83d@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270824
+DTEND;VALUE=DATE:20270825
+SUMMARY:IGAE · Junio de 2027
+DESCRIPTION:Indicador Global de la Actividad Económica
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:772d05394e7fbdd057d83afa9205f894d2daaea054dae15bff4b6b2277483141@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270824
+DTEND;VALUE=DATE:20270825
+SUMMARY:PIBSEC · Segundo trimestre de 2027
+DESCRIPTION:PIB trimestral por actividad económica\, precios constantes
 URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
  rio
 TRANSP:TRANSPARENT
@@ -2648,6 +3094,30 @@ URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:bcc1ea4c215a2e45be247324d807c60f463d26e61c06e390bcf67159339331f4@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270825
+DTEND;VALUE=DATE:20270826
+SUMMARY:BCMM · Julio de 2027
+DESCRIPTION:Balanza Comercial de Mercancías de México
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:066f404d2eafb993012ebab5574eec6ecd9a35b7e464d95a1dd6a0c84b639ced@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270825
+DTEND;VALUE=DATE:20270826
+SUMMARY:DESOCUP · Segundo trimestre de 2027
+DESCRIPTION:ENOE · Resultados trimestrales
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:39bf8e824469f8a5c7dad66abc09caf87b480aaaae2bcfa6aa706f57eac64679@luisbu
  endiag.github.io
 DTSTAMP:20261218T060000Z
@@ -2655,6 +3125,19 @@ DTSTART;VALUE=DATE:20270831
 DTEND;VALUE=DATE:20270901
 SUMMARY:RESERVAS · 27 de agosto de 2027
 DESCRIPTION:Estado de cuenta del Banco de México
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:c758d648adbd5ea9c8a459ae8a597c58fb07682088a9b079bb4fa4e9022cfac3@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270901
+DTEND;VALUE=DATE:20270902
+SUMMARY:EMOE · Agosto de 2027
+DESCRIPTION:Encuesta Mensual de Opinión Empresarial / Indicadores de Confi
+ anza Empresarial
 URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
  rio
 TRANSP:TRANSPARENT
@@ -2672,6 +3155,92 @@ URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:b67b3716bb38344d8636e21ce5a652661075ffd448395993a0700f10d3deed7e@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270902
+DTEND;VALUE=DATE:20270903
+SUMMARY:DESOCUP · Julio de 2027
+DESCRIPTION:ENOE · Indicadores mensuales de ocupación y empleo
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:25cefee6acd85f2e6176391308afb8cc62be2029e7b386331bda812e4d49f701@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270903
+DTEND;VALUE=DATE:20270904
+SUMMARY:SIC · Junio de 2027
+DESCRIPTION:Sistema de Indicadores Cíclicos
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ca68d59dbd128a7df7c60650f0f529f96fd03e04ee5dd1817ea716ddcf93c545@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270906
+DTEND;VALUE=DATE:20270907
+SUMMARY:CONSUMO · Junio de 2027
+DESCRIPTION:Indicador Mensual del Consumo Privado
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:f8ec909dd95fa4a5f56d814c5e2c136ee7330f10b6e2119b373da5126329d83d@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270906
+DTEND;VALUE=DATE:20270907
+SUMMARY:IMFBCF · Junio de 2027
+DESCRIPTION:Indicador Mensual de la Formación Bruta de Capital Fijo
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:9489a32f35d959fdae836551c10543861e962857028fa033be7c7d8f56e8d6dd@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270907
+DTEND;VALUE=DATE:20270908
+SUMMARY:MEITEF · Primer trimestre de 2027
+DESCRIPTION:Mediciones de la Economía Informal Trimestral por Entidad Fede
+ rativa
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:c81a8e466768130eee0bd2d0b2dbf367ac26a181f2c1febf69990a85a08f88fa@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270907
+DTEND;VALUE=DATE:20270908
+SUMMARY:MTPTREF · Primer trimestre de 2027
+DESCRIPTION:Mediciones Trimestrales de los Puestos de Trabajo y sus Remuner
+ aciones por Entidad Federativa
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:46f0029292c26f301033754b493c767a82b2f87f64089bfc944a868e6d663647@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270907
+DTEND;VALUE=DATE:20270908
+SUMMARY:RAIAVL · Agosto de 2027
+DESCRIPTION:Vehículos ligeros · Reporte mensual
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:0ed02330d05ddefbf21a84c9a212c4327181f8affbea775f8eecadf9c0c81cac@luisbu
  endiag.github.io
 DTSTAMP:20261218T060000Z
@@ -2684,6 +3253,66 @@ URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:1568e61609b2a1e97db8a6f8ddbf6f772edd6859e783fd4b5bc2fc28e8b66a93@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270909
+DTEND;VALUE=DATE:20270910
+SUMMARY:INPC · Agosto de 2027
+DESCRIPTION:Índice Nacional de Precios al Consumidor
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:61c73ff6bce0e55fcff449936dc43791493c6f77a8de6134dad590722ba6ba4c@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270909
+DTEND;VALUE=DATE:20270910
+SUMMARY:INPC · Segunda quincena de Agosto     de 2027
+DESCRIPTION:Índice Nacional de Precios al Consumidor
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:a1f524a21938e29a312e0fa14976b77697fc0152de6336b251117f62f9a734e2@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270909
+DTEND;VALUE=DATE:20270910
+SUMMARY:INPP · Agosto de 2027
+DESCRIPTION:Índice Nacional de Precios Productor
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:f4cf6aee13ea8b16cfbf0f2ddf10f8f4fe86b2dbf9c9fcbcfb625b8dab6e4973@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270910
+DTEND;VALUE=DATE:20270911
+SUMMARY:BCMM · Julio de 2027
+DESCRIPTION:BCMM · Difusión de datos sin boletín
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:528a2b1bb2abbb056421a20dc0589af12fe00e0dc7c4f236736adb1d8506f4a4@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270910
+DTEND;VALUE=DATE:20270911
+SUMMARY:IMAI · Julio de 2027
+DESCRIPTION:Indicador Mensual de la Actividad Industrial
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:8947dd80154a2d30bf0da5de79a2b8682e9478ee0ff7c51e75354ca1822f0be8@luisbu
  endiag.github.io
 DTSTAMP:20261218T060000Z
@@ -2691,6 +3320,30 @@ DTSTART;VALUE=DATE:20270914
 DTEND;VALUE=DATE:20270915
 SUMMARY:RESERVAS · 10 de septiembre de 2027
 DESCRIPTION:Estado de cuenta del Banco de México
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0649859ebca0b983506af7848be5b940d160de1191fb16eed7cd94fc9577e689@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270917
+DTEND;VALUE=DATE:20270918
+SUMMARY:EMIM · Julio de 2027
+DESCRIPTION:Encuesta Mensual de la Industria Manufacturera
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:95030252558dab21647d55a510382f133daf6fc52d086e2e9fb483c2c364bd53@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270921
+DTEND;VALUE=DATE:20270922
+SUMMARY:IOAE · Agosto de 2027
+DESCRIPTION:Indicador Oportuno de la Actividad Económica
 URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
  rio
 TRANSP:TRANSPARENT
@@ -2720,6 +3373,30 @@ URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:168dadaa5b6ddf12ef0dfeb2313bd02e56abbe04a27369afdcee48e197d43c2c@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270924
+DTEND;VALUE=DATE:20270925
+SUMMARY:IGAE · Julio de 2027
+DESCRIPTION:Indicador Global de la Actividad Económica
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:c2109c125e147660027dc1c8ce070dd1aa924375fefec067c744cdb1752b7534@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20270927
+DTEND;VALUE=DATE:20270928
+SUMMARY:BCMM · Agosto de 2027
+DESCRIPTION:Balanza Comercial de Mercancías de México
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:2bc6eeead0837c76c88995a4a9f656e897bae7ef0c00019ebcc5b5f78cf49a06@luisbu
  endiag.github.io
 DTSTAMP:20261218T060000Z
@@ -2727,6 +3404,31 @@ DTSTART;VALUE=DATE:20270928
 DTEND;VALUE=DATE:20270929
 SUMMARY:RESERVAS · 24 de septiembre de 2027
 DESCRIPTION:Estado de cuenta del Banco de México
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:4f2c666d6298d85e63d5e1da432df61b7e6cba7bb375f97a8dfb7e7a6af912a0@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20271001
+DTEND;VALUE=DATE:20271002
+SUMMARY:DESOCUP · Agosto de 2027
+DESCRIPTION:ENOE · Indicadores mensuales de ocupación y empleo
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:035091e1898305235053eb3d8180fa829739664ed5b10a3cf8417d16292dc1b2@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20271001
+DTEND;VALUE=DATE:20271002
+SUMMARY:EMOE · Septiembre de 2027
+DESCRIPTION:Encuesta Mensual de Opinión Empresarial / Indicadores de Confi
+ anza Empresarial
 URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
  rio
 TRANSP:TRANSPARENT
@@ -2744,6 +3446,18 @@ URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:a41a7e9196d4f0b2d22a32425ada60df547f1c473bda16cba403d149285ba4b3@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20271004
+DTEND;VALUE=DATE:20271005
+SUMMARY:SIC · Julio de 2027
+DESCRIPTION:Sistema de Indicadores Cíclicos
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:f248dcfe754f46f3338d6741e8fc1c7ac86155b4c45eb95562ced9cc5e65f1a1@luisbu
  endiag.github.io
 DTSTAMP:20261218T060000Z
@@ -2751,6 +3465,102 @@ DTSTART;VALUE=DATE:20271005
 DTEND;VALUE=DATE:20271006
 SUMMARY:RESERVAS · 1 de octubre de 2027
 DESCRIPTION:Estado de cuenta del Banco de México
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:f7a503e33f8bc3814d736efb83aa99e3f94d2d0edb70a33d5bba6fc0a9d40b95@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20271006
+DTEND;VALUE=DATE:20271007
+SUMMARY:CONSUMO · Julio de 2027
+DESCRIPTION:Indicador Mensual del Consumo Privado
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ccf81c65db8288e1de8503612cddd42023b3959bd8750c3b5f03ce07364cd60f@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20271006
+DTEND;VALUE=DATE:20271007
+SUMMARY:IMFBCF · Julio de 2027
+DESCRIPTION:Indicador Mensual de la Formación Bruta de Capital Fijo
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:71a23c8c06cbc4df310cb0b85beaabaf62340f5d75d193c003dd0109927d5e5d@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20271007
+DTEND;VALUE=DATE:20271008
+SUMMARY:INPC · Segunda quincena de Septiembre de 2027
+DESCRIPTION:Índice Nacional de Precios al Consumidor
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:67cf680585259c4be0d35c9ce4f71a9bd435e09e348ea82ba6ba1331e8bfcae8@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20271007
+DTEND;VALUE=DATE:20271008
+SUMMARY:INPC · Septiembre de 2027
+DESCRIPTION:Índice Nacional de Precios al Consumidor
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:d1621a93ad6ec90bd5c41171ee365fa6ddf51496e9f9bc5cd7e81dc953a90e4b@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20271007
+DTEND;VALUE=DATE:20271008
+SUMMARY:INPP · Septiembre de 2027
+DESCRIPTION:Índice Nacional de Precios Productor
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:3333637faafc601b42b0a570ac1ccc3ac9491dea9056e72d3e91ba94ce62b0e4@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20271007
+DTEND;VALUE=DATE:20271008
+SUMMARY:RAIAVL · Septiembre de 2027
+DESCRIPTION:Vehículos ligeros · Reporte mensual
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:5b1170829ec141a31b2015fa27fe882dae26b84ba5db1cc50a96825da760d9cb@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20271011
+DTEND;VALUE=DATE:20271012
+SUMMARY:BCMM · Agosto de 2027
+DESCRIPTION:BCMM · Difusión de datos sin boletín
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:bf5e0e649205959692ca466d28b10cd8db6b35ed723886ea825d8150c478bee0@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20271012
+DTEND;VALUE=DATE:20271013
+SUMMARY:IMAI · Agosto de 2027
+DESCRIPTION:Indicador Mensual de la Actividad Industrial
 URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
  rio
 TRANSP:TRANSPARENT
@@ -2768,6 +3578,18 @@ URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:e8ca15d5faa07dc40872bef7aa6d942c66b85006df33b362793d3f1363f8fbb1@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20271018
+DTEND;VALUE=DATE:20271019
+SUMMARY:EMIM · Agosto de 2027
+DESCRIPTION:Encuesta Mensual de la Industria Manufacturera
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:e892d2bab8030f9f5d00ea86283a628bdebcbbdfdafaf7aa4df4e4919db454a0@luisbu
  endiag.github.io
 DTSTAMP:20261218T060000Z
@@ -2780,6 +3602,42 @@ URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:41ee3df4f47309399a2ba13fbbe6a3495b33ebe4846ad5e5f7e1438476a60e8f@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20271020
+DTEND;VALUE=DATE:20271021
+SUMMARY:IOAE · Septiembre de 2027
+DESCRIPTION:Indicador Oportuno de la Actividad Económica
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:7a73300e89eb893f5c2e82fbf2f8c2ebed6180d963762d22311c54908e4bdeba@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20271025
+DTEND;VALUE=DATE:20271026
+SUMMARY:IGAE · Agosto de 2027
+DESCRIPTION:Indicador Global de la Actividad Económica
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:574f2b8dc1f6e74e111a750a8174fb2d28d662e030047b1901ab6ab6c1d128ca@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20271026
+DTEND;VALUE=DATE:20271027
+SUMMARY:BCMM · Septiembre de 2027
+DESCRIPTION:Balanza Comercial de Mercancías de México
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:deb43c5ff8868d06e7588eca784c3bd8e0cbfe7122bd4956a6941d183c4ff816@luisbu
  endiag.github.io
 DTSTAMP:20261218T060000Z
@@ -2787,6 +3645,43 @@ DTSTART;VALUE=DATE:20271026
 DTEND;VALUE=DATE:20271027
 SUMMARY:RESERVAS · 22 de octubre de 2027
 DESCRIPTION:Estado de cuenta del Banco de México
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:46ed0c185dd6761a83d5f464b5b96877c029a1937e31cf4d72561cd495d1ec1c@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20271028
+DTEND;VALUE=DATE:20271029
+SUMMARY:DESOCUP · Septiembre de 2027
+DESCRIPTION:ENOE · Indicadores mensuales de ocupación y empleo
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:be1bf97f124b046758a93cc61708c63cbe3bc5241e5700d8b39e1b4f31faf6fe@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20271029
+DTEND;VALUE=DATE:20271030
+SUMMARY:PIB · Tercer trimestre de 2027
+DESCRIPTION:Estimación Oportuna del Producto Interno Bruto Trimestral
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:b13919f060ae94bbbcb2c7c5482f8da3cd3f43491dad7d46c540d802df3bbd99@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20271101
+DTEND;VALUE=DATE:20271102
+SUMMARY:EMOE · Octubre de 2027
+DESCRIPTION:Encuesta Mensual de Opinión Empresarial / Indicadores de Confi
+ anza Empresarial
 URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
  rio
 TRANSP:TRANSPARENT
@@ -2816,6 +3711,18 @@ URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:0c8135f681e8ced4de6f5320000bda06855d116dfb485dd97c3508f412210055@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20271104
+DTEND;VALUE=DATE:20271105
+SUMMARY:SIC · Agosto de 2027
+DESCRIPTION:Sistema de Indicadores Cíclicos
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:6e8a5f33918e9be52be8aee4dc27149f83ebf3fd4393d4d64a57757a534ad832@luisbu
  endiag.github.io
 DTSTAMP:20261218T060000Z
@@ -2823,6 +3730,78 @@ DTSTART;VALUE=DATE:20271104
 DTEND;VALUE=DATE:20271105
 SUMMARY:TASA · 4 de noviembre de 2027
 DESCRIPTION:Anuncio de la Decisión de Política Monetaria
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:986f2d2905343279b5f5ace58a298e970fe3be78d785a78aa3b1abcd744818d6@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20271105
+DTEND;VALUE=DATE:20271106
+SUMMARY:CONSUMO · Agosto de 2027
+DESCRIPTION:Indicador Mensual del Consumo Privado
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:c0b3fc5590f31b18d76e0d492fca9037035ec5e20745a97d2cfbbea3474f65ec@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20271105
+DTEND;VALUE=DATE:20271106
+SUMMARY:IMFBCF · Agosto de 2027
+DESCRIPTION:Indicador Mensual de la Formación Bruta de Capital Fijo
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ce6c31c74e59b1cc99af090abe5a038693a5975f4e301c0bb7e3b313ece01ced@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20271109
+DTEND;VALUE=DATE:20271110
+SUMMARY:INPC · Octubre de 2027
+DESCRIPTION:Índice Nacional de Precios al Consumidor
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:8182b66b2892515e602bcb16a12400046997290232f8a766b4c586c153bad763@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20271109
+DTEND;VALUE=DATE:20271110
+SUMMARY:INPC · Segunda quincena de Octubre    de 2027
+DESCRIPTION:Índice Nacional de Precios al Consumidor
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:37eae6c4bb695598386d4218c9371c273aa9a9f6ca1a494cf61e18c875882531@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20271109
+DTEND;VALUE=DATE:20271110
+SUMMARY:INPP · Octubre de 2027
+DESCRIPTION:Índice Nacional de Precios Productor
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:7b1ee5dc2bada4e44f65faf9f7a4d082d4c23ef377677889995be8f615094845@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20271109
+DTEND;VALUE=DATE:20271110
+SUMMARY:RAIAVL · Octubre de 2027
+DESCRIPTION:Vehículos ligeros · Reporte mensual
 URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
  rio
 TRANSP:TRANSPARENT
@@ -2840,6 +3819,42 @@ URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:a0444cd2eea02005abfd139490f94af6412e5f51c9fc3ef0a45300fc4c3284ae@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20271111
+DTEND;VALUE=DATE:20271112
+SUMMARY:BCMM · Septiembre de 2027
+DESCRIPTION:BCMM · Difusión de datos sin boletín
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:6e48c605cb1178bb878e6132373435dcd15133bbd7bb434dd844be84cc5b68b0@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20271111
+DTEND;VALUE=DATE:20271112
+SUMMARY:IMAI · Septiembre de 2027
+DESCRIPTION:Indicador Mensual de la Actividad Industrial
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0806dbc148253fca9be69e275ca05ebe8e9f53c4ab075a5c67139abedd2ec7b5@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20271117
+DTEND;VALUE=DATE:20271118
+SUMMARY:EMIM · Septiembre de 2027
+DESCRIPTION:Encuesta Mensual de la Industria Manufacturera
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:42636a21af5a653ecba27d3e91c9d79e427557da407e2682ff4c44712749f0c9@luisbu
  endiag.github.io
 DTSTAMP:20261218T060000Z
@@ -2847,6 +3862,18 @@ DTSTART;VALUE=DATE:20271117
 DTEND;VALUE=DATE:20271118
 SUMMARY:RESERVAS · 12 de noviembre de 2027
 DESCRIPTION:Estado de cuenta del Banco de México
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:c5bc5a0f88248ef808485aa0086523171c7d0707509537d13627cda59826e0a7@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20271119
+DTEND;VALUE=DATE:20271120
+SUMMARY:IOAE · Octubre de 2027
+DESCRIPTION:Indicador Oportuno de la Actividad Económica
 URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
  rio
 TRANSP:TRANSPARENT
@@ -2864,6 +3891,42 @@ URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:6575312578c7e501ce704cf8fddcf683ad1afbc7b71029af21cce6f312d79e8c@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20271124
+DTEND;VALUE=DATE:20271125
+SUMMARY:IGAE · Septiembre de 2027
+DESCRIPTION:Indicador Global de la Actividad Económica
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cc37c342e1516e0f50ae41830cda10d4499b59cf65678c3dc4846ef25adda8be@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20271125
+DTEND;VALUE=DATE:20271126
+SUMMARY:BCMM · Octubre de 2027
+DESCRIPTION:Balanza Comercial de Mercancías de México
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:bc169b7491e7b3bbbc3a1e0fe17987fa51c592ac9bc516d7aaeed0ed15fe7cd7@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20271126
+DTEND;VALUE=DATE:20271127
+SUMMARY:DESOCUP · Tercer trimestre de 2027
+DESCRIPTION:ENOE · Resultados trimestrales
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:6e0bfd12328a3ef4b1bd3f73e2603a59e28d3609b041916c919817022643b2c7@luisbu
  endiag.github.io
 DTSTAMP:20261218T060000Z
@@ -2871,6 +3934,19 @@ DTSTART;VALUE=DATE:20271130
 DTEND;VALUE=DATE:20271201
 SUMMARY:RESERVAS · 26 de noviembre de 2027
 DESCRIPTION:Estado de cuenta del Banco de México
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:948da8ba42f3a63612a7fea010310334ea4af683b7126433222575dcf8f456f3@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20271201
+DTEND;VALUE=DATE:20271202
+SUMMARY:EMOE · Noviembre de 2027
+DESCRIPTION:Encuesta Mensual de Opinión Empresarial / Indicadores de Confi
+ anza Empresarial
 URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
  rio
 TRANSP:TRANSPARENT
@@ -2888,6 +3964,92 @@ URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:9f9e5b4c1c4db2de38ca80f012d23b10ab5285ac96ce2c74a081796dcf89290f@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20271203
+DTEND;VALUE=DATE:20271204
+SUMMARY:DESOCUP · Octubre de 2027
+DESCRIPTION:ENOE · Indicadores mensuales de ocupación y empleo
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:b35f3ac72b726baa38c66ab6f4bee2fecc02430883a4707f1c4e2e8b03d58811@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20271203
+DTEND;VALUE=DATE:20271204
+SUMMARY:SIC · Septiembre de 2027
+DESCRIPTION:Sistema de Indicadores Cíclicos
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:f62b4ed02e3de0e38a20f64b3307e7f52e4402fdda6ba680d04fe5257dfbfb02@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20271206
+DTEND;VALUE=DATE:20271207
+SUMMARY:CONSUMO · Septiembre de 2027
+DESCRIPTION:Indicador Mensual del Consumo Privado
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:93717c3cee963dabb2b18c9655bf09371db42ecc27cca52b39f4a248563b593b@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20271206
+DTEND;VALUE=DATE:20271207
+SUMMARY:IMFBCF · Septiembre de 2027
+DESCRIPTION:Indicador Mensual de la Formación Bruta de Capital Fijo
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:1adc4fda8511113324773993981a6e6922add6b0b83c772249a4bb4d83783a1e@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20271207
+DTEND;VALUE=DATE:20271208
+SUMMARY:MEITEF · Segundo trimestre de 2027
+DESCRIPTION:Mediciones de la Economía Informal Trimestral por Entidad Fede
+ rativa
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:6a2bfdbd36bdf5752f7dadc2a2d8ab3a042415943fbdc200406abaf1690ed6fa@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20271207
+DTEND;VALUE=DATE:20271208
+SUMMARY:MTPTREF · Segundo trimestre de 2027
+DESCRIPTION:Mediciones Trimestrales de los Puestos de Trabajo y sus Remuner
+ aciones por Entidad Federativa
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:d97256de5248bb2ac1001ebd11b4aa76a65b022869905e535b9269aff5e2dd0a@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20271207
+DTEND;VALUE=DATE:20271208
+SUMMARY:RAIAVL · Noviembre de 2027
+DESCRIPTION:Vehículos ligeros · Reporte mensual
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:0b325c0d527486e9f4e83ca51155fea7728ac13d54b4aaf68d61a57bc414ab50@luisbu
  endiag.github.io
 DTSTAMP:20261218T060000Z
@@ -2895,6 +4057,66 @@ DTSTART;VALUE=DATE:20271207
 DTEND;VALUE=DATE:20271208
 SUMMARY:RESERVAS · 3 de diciembre de 2027
 DESCRIPTION:Estado de cuenta del Banco de México
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:359f32c67c4df6b235d012558d630faec879ef827b054c0a212be22d67ad8beb@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20271209
+DTEND;VALUE=DATE:20271210
+SUMMARY:INPC · Noviembre de 2027
+DESCRIPTION:Índice Nacional de Precios al Consumidor
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:33e70fb5804c3ffbf9a08869727f9cdb2ece6dbd76fe7e767fe57e52915c763b@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20271209
+DTEND;VALUE=DATE:20271210
+SUMMARY:INPC · Segunda quincena de Noviembre  de 2027
+DESCRIPTION:Índice Nacional de Precios al Consumidor
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:f4d4d4dee0cbc59025f250aff23776e19179de040f96c914019887fa2d82c8e9@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20271209
+DTEND;VALUE=DATE:20271210
+SUMMARY:INPP · Noviembre de 2027
+DESCRIPTION:Índice Nacional de Precios Productor
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:f0f9fd40835bd6094c6c18677101efbb4a1b997695d0e77d60befdefa5b0dbbb@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20271210
+DTEND;VALUE=DATE:20271211
+SUMMARY:BCMM · Octubre de 2027
+DESCRIPTION:BCMM · Difusión de datos sin boletín
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:64946709c2c76d469e1e6fa8bf855f7f1cb34b85dce1edea0ef20fe7855eb4da@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20271210
+DTEND;VALUE=DATE:20271211
+SUMMARY:IMAI · Octubre de 2027
+DESCRIPTION:Indicador Mensual de la Actividad Industrial
 URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
  rio
 TRANSP:TRANSPARENT
@@ -2912,6 +4134,18 @@ URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:a0b0b884f05e6f2b4acefe9f3c3a5c53c101ef538e4e3111496f6965103d3f60@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20271216
+DTEND;VALUE=DATE:20271217
+SUMMARY:EMIM · Octubre de 2027
+DESCRIPTION:Encuesta Mensual de la Industria Manufacturera
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:d451dc52f3773a532baf76028289281960ac284a252907ae5e4e62ba80c7a6e9@luisbu
  endiag.github.io
 DTSTAMP:20261218T060000Z
@@ -2919,6 +4153,18 @@ DTSTART;VALUE=DATE:20271216
 DTEND;VALUE=DATE:20271217
 SUMMARY:TASA · 16 de diciembre de 2027
 DESCRIPTION:Anuncio de la Decisión de Política Monetaria
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:063c5b5c5c5e1cd7bb019c668f19d4f1cbe6971a81cb77aa60d0caba0955ff7e@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20271220
+DTEND;VALUE=DATE:20271221
+SUMMARY:IOAE · Noviembre de 2027
+DESCRIPTION:Indicador Oportuno de la Actividad Económica
 URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
  rio
 TRANSP:TRANSPARENT
@@ -2936,6 +4182,30 @@ URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cb0bf8fdc4c002cf6cd285ed6bc42771ae88c984ee016496e6c0e16b962f3962@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20271223
+DTEND;VALUE=DATE:20271224
+SUMMARY:BCMM · Noviembre de 2027
+DESCRIPTION:Balanza Comercial de Mercancías de México
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:27e9585669d13715143195fd5b1637364a63331d8cbe33cebbc241431410128b@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20271223
+DTEND;VALUE=DATE:20271224
+SUMMARY:IGAE · Octubre de 2027
+DESCRIPTION:Indicador Global de la Actividad Económica
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:eccaf184dc7ff3c83b41f91eaadcc1ab0fe748c147978581ceab6b17eae7f8f5@luisbu
  endiag.github.io
 DTSTAMP:20261218T060000Z
@@ -2943,6 +4213,18 @@ DTSTART;VALUE=DATE:20271228
 DTEND;VALUE=DATE:20271229
 SUMMARY:RESERVAS · 24 de diciembre de 2027
 DESCRIPTION:Estado de cuenta del Banco de México
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:a0881665bcb3fb9051b4914be4125f67eaee6ecd5785b81fde1416eb3949c320@luisbu
+ endiag.github.io
+DTSTAMP:20261218T060000Z
+DTSTART;VALUE=DATE:20271230
+DTEND;VALUE=DATE:20271231
+SUMMARY:DESOCUP · Noviembre de 2027
+DESCRIPTION:ENOE · Indicadores mensuales de ocupación y empleo
 URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
  rio
 TRANSP:TRANSPARENT

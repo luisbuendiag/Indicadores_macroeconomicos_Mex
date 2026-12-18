@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-18T17:45:27+00:00",
+  "generated_at": "2026-12-18T18:24:10+00:00",
   "as_of": "2026-12-18",
   "fuente": "Calendario oficial de difusión",
   "sources": {
     "INEGI Sala de Prensa": {
       "status": "ok",
-      "count": 1479,
-      "message": "1479 eventos consultados del INEGI",
+      "count": 1856,
+      "message": "1856 eventos consultados del INEGI",
       "consulted_at": "2026-12-18",
       "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/"
     },
@@ -18334,6 +18334,35 @@
       "fecha_iso": "2026-10-27"
     },
     {
+      "indicator": "IOAE",
+      "program": "Indicador Oportuno de la Actividad Económica. Cifras preliminares",
+      "product": "Indicador Oportuno de la Actividad Económica",
+      "publication_date": "2026-10-27",
+      "publication_date_display": "27 de octubre de 2026",
+      "reference_period": "Agosto de 2027",
+      "frequency": "Mensual",
+      "status": "publicado",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "IOAE",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Estas fechas son preliminares, están sujetas al indicador de la actividad industrial de los Estados Unidos cuyo calendario de publicación para 2027 aún no está disponible. Incluye boletín de indicador.",
+      "anio": 2026,
+      "mes": 10,
+      "fecha_iso": "2026-10-27"
+    },
+    {
       "indicator": "RESERVAS",
       "program": "Estado de cuenta del Banco de México de la semana al 23 de octubre de 2026",
       "product": "Estado de cuenta del Banco de México",
@@ -20374,6 +20403,35 @@
       "fecha_iso": "2027-01-07"
     },
     {
+      "indicator": "INPC",
+      "program": "Índice Nacional de Precios al Consumidor (INPC). Base 2ª Quincena Julio 2018. 2a quincena. Cifras definitivas",
+      "product": "Índice Nacional de Precios al Consumidor",
+      "publication_date": "2027-01-07",
+      "publication_date_display": "7 de enero de 2027",
+      "reference_period": "Segunda quincena de Diciembre  de 2026",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Precios",
+      "sigla": "INPC",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 1,
+      "fecha_iso": "2027-01-07"
+    },
+    {
       "indicator": "INPP",
       "program": "Índice Nacional de Precios Productor (INPP). Año base julio 2019. Actualización 2025. Cifras definitivas",
       "product": "Índice Nacional de Precios Productor",
@@ -20689,7 +20747,7 @@
           "size": null
         }
       ],
-      "comentario": "Estas fechas son preliminares, están sujetas al indicador de la actividad industrial de los Estados Unidos cuyo calendario de publicación para 2027 aún no está disponible. Incluye boletín de indicador.",
+      "comentario": "Incluye boletín de indicador.",
       "anio": 2027,
       "mes": 1,
       "fecha_iso": "2027-01-20"
@@ -21072,6 +21130,35 @@
       "fecha_iso": "2027-02-09"
     },
     {
+      "indicator": "INPC",
+      "program": "Índice Nacional de Precios al Consumidor (INPC). Base 2ª Quincena Julio 2018. 2a quincena. Cifras definitivas",
+      "product": "Índice Nacional de Precios al Consumidor",
+      "publication_date": "2027-02-09",
+      "publication_date_display": "9 de febrero de 2027",
+      "reference_period": "Segunda quincena de Enero      de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Precios",
+      "sigla": "INPC",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 2,
+      "fecha_iso": "2027-02-09"
+    },
+    {
       "indicator": "INPP",
       "program": "Índice Nacional de Precios Productor (INPP). Año base julio 2019. Actualización 2025. Cifras definitivas",
       "product": "Índice Nacional de Precios Productor",
@@ -21300,7 +21387,7 @@
           "size": null
         }
       ],
-      "comentario": "Estas fechas son preliminares, están sujetas al indicador de la actividad industrial de los Estados Unidos cuyo calendario de publicación para 2027 aún no está disponible. Incluye boletín de indicador.",
+      "comentario": "Incluye boletín de indicador.",
       "anio": 2027,
       "mes": 2,
       "fecha_iso": "2027-02-19"
@@ -21805,6 +21892,35 @@
       "fecha_iso": "2027-03-09"
     },
     {
+      "indicator": "INPC",
+      "program": "Índice Nacional de Precios al Consumidor (INPC). Base 2ª Quincena Julio 2018. 2a quincena. Cifras definitivas",
+      "product": "Índice Nacional de Precios al Consumidor",
+      "publication_date": "2027-03-09",
+      "publication_date_display": "9 de marzo de 2027",
+      "reference_period": "Segunda quincena de Febrero    de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Precios",
+      "sigla": "INPC",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 3,
+      "fecha_iso": "2027-03-09"
+    },
+    {
       "indicator": "INPP",
       "program": "Índice Nacional de Precios Productor (INPP). Año base julio 2019. Actualización 2025. Cifras definitivas",
       "product": "Índice Nacional de Precios Productor",
@@ -21890,6 +22006,68 @@
       "anio": 2027,
       "mes": 3,
       "fecha_iso": "2027-03-12"
+    },
+    {
+      "indicator": "CNGE",
+      "program": "Censo Nacional de Gobiernos Estatales (CNGE) 2026. Actualización. Cifras definitivas",
+      "product": "Censo Nacional de Gobiernos Estatales · Edición 2026",
+      "publication_date": "2027-03-17",
+      "publication_date_display": "17 de marzo de 2027",
+      "reference_period": "2025",
+      "frequency": "Anual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Gobierno",
+      "sigla": "CNGE",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "No se elabora comunicado de prensa, reporte de resultados ni boletín de indicadores.",
+      "anio": 2027,
+      "mes": 3,
+      "fecha_iso": "2027-03-17",
+      "solo_agenda": true,
+      "usar_para_frescura": false
+    },
+    {
+      "indicator": "CNGF",
+      "program": "Censo Nacional de Gobierno Federal (CNGF) 2026. Actualización. Cifras definitivas",
+      "product": "Censo Nacional de Gobierno Federal · Edición 2026",
+      "publication_date": "2027-03-17",
+      "publication_date_display": "17 de marzo de 2027",
+      "reference_period": "2025",
+      "frequency": "Anual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Gobierno",
+      "sigla": "CNGF",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "No se elabora comunicado de prensa, boletín de indicador ni reporte de resultados.",
+      "anio": 2027,
+      "mes": 3,
+      "fecha_iso": "2027-03-17",
+      "solo_agenda": true,
+      "usar_para_frescura": false
     },
     {
       "indicator": "EMIM",
@@ -22002,7 +22180,7 @@
           "size": null
         }
       ],
-      "comentario": "Estas fechas son preliminares, están sujetas al indicador de la actividad industrial de los Estados Unidos cuyo calendario de publicación para 2027 aún no está disponible. Incluye boletín de indicador.",
+      "comentario": "Incluye boletín de indicador.",
       "anio": 2027,
       "mes": 3,
       "fecha_iso": "2027-03-19"
@@ -22387,6 +22565,35 @@
       "fecha_iso": "2027-04-08"
     },
     {
+      "indicator": "INPC",
+      "program": "Índice Nacional de Precios al Consumidor (INPC). Base 2ª Quincena Julio 2018. 2a quincena. Cifras definitivas",
+      "product": "Índice Nacional de Precios al Consumidor",
+      "publication_date": "2027-04-08",
+      "publication_date_display": "8 de abril de 2027",
+      "reference_period": "Segunda quincena de Marzo      de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Precios",
+      "sigla": "INPC",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 4,
+      "fecha_iso": "2027-04-08"
+    },
+    {
       "indicator": "INPP",
       "program": "Índice Nacional de Precios Productor (INPP). Año base julio 2019. Actualización 2025. Cifras definitivas",
       "product": "Índice Nacional de Precios Productor",
@@ -22555,7 +22762,7 @@
           "size": null
         }
       ],
-      "comentario": "Estas fechas son preliminares, están sujetas al indicador de la actividad industrial de los Estados Unidos cuyo calendario de publicación para 2027 aún no está disponible. Incluye boletín de indicador.",
+      "comentario": "Incluye boletín de indicador.",
       "anio": 2027,
       "mes": 4,
       "fecha_iso": "2027-04-19"
@@ -22967,6 +23174,35 @@
       "fecha_iso": "2027-05-07"
     },
     {
+      "indicator": "INPC",
+      "program": "Índice Nacional de Precios al Consumidor (INPC). Base 2ª Quincena Julio 2018. 2a quincena. Cifras definitivas",
+      "product": "Índice Nacional de Precios al Consumidor",
+      "publication_date": "2027-05-07",
+      "publication_date_display": "7 de mayo de 2027",
+      "reference_period": "Segunda quincena de Abril      de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Precios",
+      "sigla": "INPC",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 5,
+      "fecha_iso": "2027-05-07"
+    },
+    {
       "indicator": "INPP",
       "program": "Índice Nacional de Precios Productor (INPP). Año base julio 2019. Actualización 2025. Cifras definitivas",
       "product": "Índice Nacional de Precios Productor",
@@ -23143,35 +23379,6 @@
       "fecha_iso": "2027-05-17"
     },
     {
-      "indicator": "IOAE",
-      "program": "Indicador Oportuno de la Actividad Económica. Cifras preliminares",
-      "product": "Indicador Oportuno de la Actividad Económica",
-      "publication_date": "2027-05-18",
-      "publication_date_display": "18 de mayo de 2027",
-      "reference_period": "Abril de 2027",
-      "frequency": "Mensual",
-      "status": "próximo",
-      "source": "INEGI Sala de Prensa",
-      "institution": "INEGI",
-      "category": "Actividad económica",
-      "sigla": "IOAE",
-      "type": "event",
-      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
-      "deliverables": [
-        {
-          "type": "comunicado",
-          "format": "html",
-          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
-          "label": "Boletín / página oficial",
-          "size": null
-        }
-      ],
-      "comentario": "Estas fechas son preliminares, están sujetas al indicador de la actividad industrial de los Estados Unidos cuyo calendario de publicación para 2027 aún no está disponible. Incluye boletín de indicador.",
-      "anio": 2027,
-      "mes": 5,
-      "fecha_iso": "2027-05-18"
-    },
-    {
       "indicator": "RESERVAS",
       "program": "Estado de cuenta del Banco de México",
       "product": "Estado de cuenta del Banco de México",
@@ -23199,6 +23406,35 @@
       "anio": 2027,
       "mes": 5,
       "fecha_iso": "2027-05-18"
+    },
+    {
+      "indicator": "IOAE",
+      "program": "Indicador Oportuno de la Actividad Económica. Cifras preliminares",
+      "product": "Indicador Oportuno de la Actividad Económica",
+      "publication_date": "2027-05-19",
+      "publication_date_display": "19 de mayo de 2027",
+      "reference_period": "Abril de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "IOAE",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 5,
+      "fecha_iso": "2027-05-19"
     },
     {
       "indicator": "IGAE",
@@ -23729,6 +23965,35 @@
       "fecha_iso": "2027-06-09"
     },
     {
+      "indicator": "INPC",
+      "program": "Índice Nacional de Precios al Consumidor (INPC). Base 2ª Quincena Julio 2018. 2a quincena",
+      "product": "Índice Nacional de Precios al Consumidor",
+      "publication_date": "2027-06-09",
+      "publication_date_display": "9 de junio de 2027",
+      "reference_period": "Segunda quincena de Mayo       de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Precios",
+      "sigla": "INPC",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 6,
+      "fecha_iso": "2027-06-09"
+    },
+    {
       "indicator": "INPP",
       "program": "Índice Nacional de Precios Productor (INPP). Año base julio 2019. Actualización 2025. Cifras definitivas",
       "product": "Índice Nacional de Precios Productor",
@@ -23868,7 +24133,7 @@
           "size": null
         }
       ],
-      "comentario": "Estas fechas son preliminares, están sujetas al indicador de la actividad industrial de los Estados Unidos cuyo calendario de publicación para 2027 aún no está disponible. Incluye boletín de indicador.",
+      "comentario": "Incluye boletín de indicador.",
       "anio": 2027,
       "mes": 6,
       "fecha_iso": "2027-06-18"
@@ -24019,6 +24284,64 @@
       "fecha_iso": "2027-06-29"
     },
     {
+      "indicator": "DESOCUP",
+      "program": "Encuesta Nacional de Ocupación y Empleo (ENOE), población de 15 años y más de edad. Indicadores de Ocupación y Empleo. Cifras definitivas",
+      "product": "ENOE · Indicadores mensuales de ocupación y empleo",
+      "publication_date": "2027-07-01",
+      "publication_date_display": "1 de julio de 2027",
+      "reference_period": "Mayo de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Mercado laboral",
+      "sigla": "ENOE",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 7,
+      "fecha_iso": "2027-07-01"
+    },
+    {
+      "indicator": "EMOE",
+      "program": "Encuesta Mensual de Opinión Empresarial (EMOE). Serie 2018. Indicadores de Confianza Empresarial",
+      "product": "Encuesta Mensual de Opinión Empresarial / Indicadores de Confianza Empresarial",
+      "publication_date": "2027-07-01",
+      "publication_date_display": "1 de julio de 2027",
+      "reference_period": "Junio de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Confianza empresarial",
+      "sigla": "EMOE",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 7,
+      "fecha_iso": "2027-07-01"
+    },
+    {
       "indicator": "REMESAS",
       "program": "Remesas con el exterior, mayo 2027",
       "product": "Remesas con el exterior",
@@ -24046,6 +24369,93 @@
       "anio": 2027,
       "mes": 7,
       "fecha_iso": "2027-07-01"
+    },
+    {
+      "indicator": "SIC",
+      "program": "Sistema de Indicadores Cíclicos. Cifras preliminares",
+      "product": "Sistema de Indicadores Cíclicos",
+      "publication_date": "2027-07-02",
+      "publication_date_display": "2 de julio de 2027",
+      "reference_period": "Abril de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "SIC",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 7,
+      "fecha_iso": "2027-07-02"
+    },
+    {
+      "indicator": "CONSUMO",
+      "program": "Indicador Mensual del Consumo Privado (IMCP). Año base 2018. Cifras preliminares",
+      "product": "Indicador Mensual del Consumo Privado",
+      "publication_date": "2027-07-06",
+      "publication_date_display": "6 de julio de 2027",
+      "reference_period": "Abril de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Consumo e inversión",
+      "sigla": "IMCP",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 7,
+      "fecha_iso": "2027-07-06"
+    },
+    {
+      "indicator": "IMFBCF",
+      "program": "Indicador Mensual de la Formación Bruta de Capital Fijo (IMFBCF). Año base 2018. Cifras preliminares",
+      "product": "Indicador Mensual de la Formación Bruta de Capital Fijo",
+      "publication_date": "2027-07-06",
+      "publication_date_display": "6 de julio de 2027",
+      "reference_period": "Abril de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Consumo e inversión",
+      "sigla": "IMFBCF",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 7,
+      "fecha_iso": "2027-07-06"
     },
     {
       "indicator": "RESERVAS",
@@ -24077,6 +24487,182 @@
       "fecha_iso": "2027-07-06"
     },
     {
+      "indicator": "RAIAVL",
+      "program": "Registro Administrativo de la Industria Automotriz de Vehículos Ligeros (RAIAVL). Reporte del registro de la industria automotriz de vehículos ligeros. Cifras revisadas",
+      "product": "Vehículos ligeros · Reporte mensual",
+      "publication_date": "2027-07-07",
+      "publication_date_display": "7 de julio de 2027",
+      "reference_period": "Junio de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "RAIAVL",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "En caso de incumplimiento en el suministro de información por parte de las empresas, este Programa se dejaría de publicar en las fechas establecidas. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 7,
+      "fecha_iso": "2027-07-07",
+      "solo_agenda": true,
+      "usar_para_frescura": false
+    },
+    {
+      "indicator": "INPC",
+      "program": "Índice Nacional de Precios al Consumidor (INPC). Base 2ª Quincena Julio 2018. 2a quincena. Cifras definitivas",
+      "product": "Índice Nacional de Precios al Consumidor",
+      "publication_date": "2027-07-08",
+      "publication_date_display": "8 de julio de 2027",
+      "reference_period": "Segunda quincena de Junio      de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Precios",
+      "sigla": "INPC",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 7,
+      "fecha_iso": "2027-07-08"
+    },
+    {
+      "indicator": "INPC",
+      "program": "Índice Nacional de Precios al Consumidor (INPC). Base 2ª Quincena Julio 2018. Actualización de Canasta y Ponderadores 2024. Mensual. Cifras definitivas",
+      "product": "Índice Nacional de Precios al Consumidor",
+      "publication_date": "2027-07-08",
+      "publication_date_display": "8 de julio de 2027",
+      "reference_period": "Junio de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Precios",
+      "sigla": "INPC",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 7,
+      "fecha_iso": "2027-07-08"
+    },
+    {
+      "indicator": "INPP",
+      "program": "Índice Nacional de Precios Productor (INPP). Año base julio 2019. Actualización 2025. Cifras definitivas",
+      "product": "Índice Nacional de Precios Productor",
+      "publication_date": "2027-07-08",
+      "publication_date_display": "8 de julio de 2027",
+      "reference_period": "Junio de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Precios",
+      "sigla": "INPP",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye boletín de indicador. Incluye cuadro de estadísticas generales.",
+      "anio": 2027,
+      "mes": 7,
+      "fecha_iso": "2027-07-08"
+    },
+    {
+      "indicator": "BCMM",
+      "program": "Balanza Comercial de Mercancías de México",
+      "product": "BCMM · Difusión de datos sin boletín",
+      "publication_date": "2027-07-09",
+      "publication_date_display": "9 de julio de 2027",
+      "reference_period": "Mayo de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Sector externo",
+      "sigla": "BCMM",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Las fechas de publicación son preliminares, por lo que pueden presentar modificaciones. No se elabora comunicado de prensa, reporte de resultados ni boletín de indicadores.",
+      "anio": 2027,
+      "mes": 7,
+      "fecha_iso": "2027-07-09"
+    },
+    {
+      "indicator": "IMAI",
+      "program": "Indicador Mensual de la Actividad Industrial (IMAI). Año base 2018. Cifras preliminares",
+      "product": "Indicador Mensual de la Actividad Industrial",
+      "publication_date": "2027-07-12",
+      "publication_date_display": "12 de julio de 2027",
+      "reference_period": "Mayo de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "IMAI",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 7,
+      "fecha_iso": "2027-07-12"
+    },
+    {
       "indicator": "RESERVAS",
       "program": "Estado de cuenta del Banco de México",
       "product": "Estado de cuenta del Banco de México",
@@ -24104,6 +24690,64 @@
       "anio": 2027,
       "mes": 7,
       "fecha_iso": "2027-07-13"
+    },
+    {
+      "indicator": "EMIM",
+      "program": "Encuesta Mensual de la Industria Manufacturera (EMIM). Serie 2018. Cifras preliminares",
+      "product": "Encuesta Mensual de la Industria Manufacturera",
+      "publication_date": "2027-07-16",
+      "publication_date_display": "16 de julio de 2027",
+      "reference_period": "Mayo de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "EMIM",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 7,
+      "fecha_iso": "2027-07-16"
+    },
+    {
+      "indicator": "IOAE",
+      "program": "Indicador Oportuno de la Actividad Económica. Cifras preliminares",
+      "product": "Indicador Oportuno de la Actividad Económica",
+      "publication_date": "2027-07-20",
+      "publication_date_display": "20 de julio de 2027",
+      "reference_period": "Junio de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "IOAE",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 7,
+      "fecha_iso": "2027-07-20"
     },
     {
       "indicator": "RESERVAS",
@@ -24135,6 +24779,64 @@
       "fecha_iso": "2027-07-20"
     },
     {
+      "indicator": "IGAE",
+      "program": "Indicador Global de la Actividad Económica (IGAE). Año base 2018. Cifras preliminares",
+      "product": "Indicador Global de la Actividad Económica",
+      "publication_date": "2027-07-23",
+      "publication_date_display": "23 de julio de 2027",
+      "reference_period": "Mayo de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "IGAE",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 7,
+      "fecha_iso": "2027-07-23"
+    },
+    {
+      "indicator": "BCMM",
+      "program": "Balanza Comercial de Mercancías de México. Información oportuna. Cifras preliminares",
+      "product": "Balanza Comercial de Mercancías de México",
+      "publication_date": "2027-07-26",
+      "publication_date_display": "26 de julio de 2027",
+      "reference_period": "Junio de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Sector externo",
+      "sigla": "BCMM",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Las fechas de publicación son preliminares, por lo que pueden presentar modificaciones. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 7,
+      "fecha_iso": "2027-07-26"
+    },
+    {
       "indicator": "RESERVAS",
       "program": "Estado de cuenta del Banco de México",
       "product": "Estado de cuenta del Banco de México",
@@ -24162,6 +24864,93 @@
       "anio": 2027,
       "mes": 7,
       "fecha_iso": "2027-07-27"
+    },
+    {
+      "indicator": "DESOCUP",
+      "program": "Encuesta Nacional de Ocupación y Empleo (ENOE), población de 15 años y más de edad. Indicadores de Ocupación y Empleo. Cifras definitivas",
+      "product": "ENOE · Indicadores mensuales de ocupación y empleo",
+      "publication_date": "2027-07-29",
+      "publication_date_display": "29 de julio de 2027",
+      "reference_period": "Junio de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Mercado laboral",
+      "sigla": "ENOE",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 7,
+      "fecha_iso": "2027-07-29"
+    },
+    {
+      "indicator": "PIB",
+      "program": "Estimación Oportuna del PIB Trimestral. Base 2018",
+      "product": "Estimación Oportuna del Producto Interno Bruto Trimestral",
+      "publication_date": "2027-07-30",
+      "publication_date_display": "30 de julio de 2027",
+      "reference_period": "Segundo trimestre de 2027",
+      "frequency": "Trimestral",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "PIB",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 7,
+      "fecha_iso": "2027-07-30"
+    },
+    {
+      "indicator": "EMOE",
+      "program": "Encuesta Mensual de Opinión Empresarial (EMOE). Serie 2018. Indicadores de Confianza Empresarial",
+      "product": "Encuesta Mensual de Opinión Empresarial / Indicadores de Confianza Empresarial",
+      "publication_date": "2027-08-02",
+      "publication_date_display": "2 de agosto de 2027",
+      "reference_period": "Julio de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Confianza empresarial",
+      "sigla": "EMOE",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 8,
+      "fecha_iso": "2027-08-02"
     },
     {
       "indicator": "REMESAS",
@@ -24222,6 +25011,240 @@
       "fecha_iso": "2027-08-03"
     },
     {
+      "indicator": "SIC",
+      "program": "Sistema de Indicadores Cíclicos. Cifras preliminares",
+      "product": "Sistema de Indicadores Cíclicos",
+      "publication_date": "2027-08-04",
+      "publication_date_display": "4 de agosto de 2027",
+      "reference_period": "Mayo de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "SIC",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 8,
+      "fecha_iso": "2027-08-04"
+    },
+    {
+      "indicator": "CONSUMO",
+      "program": "Indicador Mensual del Consumo Privado (IMCP). Año base 2018. Cifras preliminares",
+      "product": "Indicador Mensual del Consumo Privado",
+      "publication_date": "2027-08-06",
+      "publication_date_display": "6 de agosto de 2027",
+      "reference_period": "Mayo de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Consumo e inversión",
+      "sigla": "IMCP",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 8,
+      "fecha_iso": "2027-08-06"
+    },
+    {
+      "indicator": "IMFBCF",
+      "program": "Indicador Mensual de la Formación Bruta de Capital Fijo (IMFBCF). Año base 2018. Cifras preliminares",
+      "product": "Indicador Mensual de la Formación Bruta de Capital Fijo",
+      "publication_date": "2027-08-06",
+      "publication_date_display": "6 de agosto de 2027",
+      "reference_period": "Mayo de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Consumo e inversión",
+      "sigla": "IMFBCF",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 8,
+      "fecha_iso": "2027-08-06"
+    },
+    {
+      "indicator": "INPC",
+      "program": "Índice Nacional de Precios al Consumidor (INPC). Base 2ª Quincena Julio 2018. Actualización de Canasta y Ponderadores 2024. Mensual. Cifras definitivas",
+      "product": "Índice Nacional de Precios al Consumidor",
+      "publication_date": "2027-08-09",
+      "publication_date_display": "9 de agosto de 2027",
+      "reference_period": "Julio de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Precios",
+      "sigla": "INPC",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 8,
+      "fecha_iso": "2027-08-09"
+    },
+    {
+      "indicator": "INPC",
+      "program": "Índice Nacional de Precios al Consumidor (INPC). Base 2ª Quincena Julio 2018. 2a quincena. Cifras definitivas",
+      "product": "Índice Nacional de Precios al Consumidor",
+      "publication_date": "2027-08-09",
+      "publication_date_display": "9 de agosto de 2027",
+      "reference_period": "Segunda quincena de Julio      de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Precios",
+      "sigla": "INPC",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 8,
+      "fecha_iso": "2027-08-09"
+    },
+    {
+      "indicator": "INPP",
+      "program": "Índice Nacional de Precios Productor (INPP). Año base julio 2019. Actualización 2025. Cifras definitivas",
+      "product": "Índice Nacional de Precios Productor",
+      "publication_date": "2027-08-09",
+      "publication_date_display": "9 de agosto de 2027",
+      "reference_period": "Julio de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Precios",
+      "sigla": "INPP",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye boletín de indicador. Incluye cuadro de estadísticas generales.",
+      "anio": 2027,
+      "mes": 8,
+      "fecha_iso": "2027-08-09"
+    },
+    {
+      "indicator": "RAIAVL",
+      "program": "Registro Administrativo de la Industria Automotriz de Vehículos Ligeros (RAIAVL). Reporte del registro de la industria automotriz de vehículos ligeros. Cifras revisadas",
+      "product": "Vehículos ligeros · Reporte mensual",
+      "publication_date": "2027-08-09",
+      "publication_date_display": "9 de agosto de 2027",
+      "reference_period": "Julio de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "RAIAVL",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "En caso de incumplimiento en el suministro de información por parte de las empresas, este Programa se dejaría de publicar en las fechas establecidas. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 8,
+      "fecha_iso": "2027-08-09",
+      "solo_agenda": true,
+      "usar_para_frescura": false
+    },
+    {
+      "indicator": "BCMM",
+      "program": "Balanza Comercial de Mercancías de México",
+      "product": "BCMM · Difusión de datos sin boletín",
+      "publication_date": "2027-08-10",
+      "publication_date_display": "10 de agosto de 2027",
+      "reference_period": "Junio de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Sector externo",
+      "sigla": "BCMM",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Las fechas de publicación son preliminares, por lo que pueden presentar modificaciones. No se elabora comunicado de prensa, reporte de resultados ni boletín de indicadores.",
+      "anio": 2027,
+      "mes": 8,
+      "fecha_iso": "2027-08-10"
+    },
+    {
       "indicator": "RESERVAS",
       "program": "Estado de cuenta del Banco de México",
       "product": "Estado de cuenta del Banco de México",
@@ -24249,6 +25272,35 @@
       "anio": 2027,
       "mes": 8,
       "fecha_iso": "2027-08-10"
+    },
+    {
+      "indicator": "IMAI",
+      "program": "Indicador Mensual de la Actividad Industrial (IMAI). Año base 2018. Cifras preliminares",
+      "product": "Indicador Mensual de la Actividad Industrial",
+      "publication_date": "2027-08-11",
+      "publication_date_display": "11 de agosto de 2027",
+      "reference_period": "Junio de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "IMAI",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 8,
+      "fecha_iso": "2027-08-11"
     },
     {
       "indicator": "TASA",
@@ -24280,6 +25332,35 @@
       "fecha_iso": "2027-08-12"
     },
     {
+      "indicator": "EMIM",
+      "program": "Encuesta Mensual de la Industria Manufacturera (EMIM). Serie 2018. Cifras preliminares",
+      "product": "Encuesta Mensual de la Industria Manufacturera",
+      "publication_date": "2027-08-16",
+      "publication_date_display": "16 de agosto de 2027",
+      "reference_period": "Junio de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "EMIM",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 8,
+      "fecha_iso": "2027-08-16"
+    },
+    {
       "indicator": "RESERVAS",
       "program": "Estado de cuenta del Banco de México",
       "product": "Estado de cuenta del Banco de México",
@@ -24307,6 +25388,93 @@
       "anio": 2027,
       "mes": 8,
       "fecha_iso": "2027-08-17"
+    },
+    {
+      "indicator": "IOAE",
+      "program": "Indicador Oportuno de la Actividad Económica. Cifras preliminares",
+      "product": "Indicador Oportuno de la Actividad Económica",
+      "publication_date": "2027-08-19",
+      "publication_date_display": "19 de agosto de 2027",
+      "reference_period": "Julio de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "IOAE",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 8,
+      "fecha_iso": "2027-08-19"
+    },
+    {
+      "indicator": "IGAE",
+      "program": "Indicador Global de la Actividad Económica (IGAE). Año base 2018. Cifras preliminares",
+      "product": "Indicador Global de la Actividad Económica",
+      "publication_date": "2027-08-24",
+      "publication_date_display": "24 de agosto de 2027",
+      "reference_period": "Junio de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "IGAE",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 8,
+      "fecha_iso": "2027-08-24"
+    },
+    {
+      "indicator": "PIBSEC",
+      "program": "Producto Interno Bruto Trimestral (PIBT). Año base 2018. Precios Constantes. Cifras preliminares",
+      "product": "PIB trimestral por actividad económica, precios constantes",
+      "publication_date": "2027-08-24",
+      "publication_date_display": "24 de agosto de 2027",
+      "reference_period": "Segundo trimestre de 2027",
+      "frequency": "Trimestral",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "PIBSEC",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye reporte de resultados.",
+      "anio": 2027,
+      "mes": 8,
+      "fecha_iso": "2027-08-24"
     },
     {
       "indicator": "RESERVAS",
@@ -24338,6 +25506,64 @@
       "fecha_iso": "2027-08-24"
     },
     {
+      "indicator": "BCMM",
+      "program": "Balanza Comercial de Mercancías de México. Información oportuna. Cifras preliminares",
+      "product": "Balanza Comercial de Mercancías de México",
+      "publication_date": "2027-08-25",
+      "publication_date_display": "25 de agosto de 2027",
+      "reference_period": "Julio de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Sector externo",
+      "sigla": "BCMM",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Las fechas de publicación son preliminares, por lo que pueden presentar modificaciones. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 8,
+      "fecha_iso": "2027-08-25"
+    },
+    {
+      "indicator": "DESOCUP",
+      "program": "Encuesta Nacional de Ocupación y Empleo (ENOE), población de 15 años y más de edad. Cifras definitivas",
+      "product": "ENOE · Resultados trimestrales",
+      "publication_date": "2027-08-25",
+      "publication_date_display": "25 de agosto de 2027",
+      "reference_period": "Segundo trimestre de 2027",
+      "frequency": "Trimestral",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Mercado laboral",
+      "sigla": "ENOE",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 8,
+      "fecha_iso": "2027-08-25"
+    },
+    {
       "indicator": "RESERVAS",
       "program": "Estado de cuenta del Banco de México",
       "product": "Estado de cuenta del Banco de México",
@@ -24365,6 +25591,35 @@
       "anio": 2027,
       "mes": 8,
       "fecha_iso": "2027-08-31"
+    },
+    {
+      "indicator": "EMOE",
+      "program": "Encuesta Mensual de Opinión Empresarial (EMOE). Serie 2018. Indicadores de Confianza Empresarial",
+      "product": "Encuesta Mensual de Opinión Empresarial / Indicadores de Confianza Empresarial",
+      "publication_date": "2027-09-01",
+      "publication_date_display": "1 de septiembre de 2027",
+      "reference_period": "Agosto de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Confianza empresarial",
+      "sigla": "EMOE",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 9,
+      "fecha_iso": "2027-09-01"
     },
     {
       "indicator": "REMESAS",
@@ -24396,6 +25651,215 @@
       "fecha_iso": "2027-09-01"
     },
     {
+      "indicator": "DESOCUP",
+      "program": "Encuesta Nacional de Ocupación y Empleo (ENOE), población de 15 años y más de edad. Indicadores de Ocupación y Empleo. Cifras definitivas",
+      "product": "ENOE · Indicadores mensuales de ocupación y empleo",
+      "publication_date": "2027-09-02",
+      "publication_date_display": "2 de septiembre de 2027",
+      "reference_period": "Julio de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Mercado laboral",
+      "sigla": "ENOE",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 9,
+      "fecha_iso": "2027-09-02"
+    },
+    {
+      "indicator": "SIC",
+      "program": "Sistema de Indicadores Cíclicos. Cifras preliminares",
+      "product": "Sistema de Indicadores Cíclicos",
+      "publication_date": "2027-09-03",
+      "publication_date_display": "3 de septiembre de 2027",
+      "reference_period": "Junio de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "SIC",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 9,
+      "fecha_iso": "2027-09-03"
+    },
+    {
+      "indicator": "CONSUMO",
+      "program": "Indicador Mensual del Consumo Privado (IMCP). Año base 2018. Cifras preliminares",
+      "product": "Indicador Mensual del Consumo Privado",
+      "publication_date": "2027-09-06",
+      "publication_date_display": "6 de septiembre de 2027",
+      "reference_period": "Junio de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Consumo e inversión",
+      "sigla": "IMCP",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 9,
+      "fecha_iso": "2027-09-06"
+    },
+    {
+      "indicator": "IMFBCF",
+      "program": "Indicador Mensual de la Formación Bruta de Capital Fijo (IMFBCF). Año base 2018. Cifras preliminares",
+      "product": "Indicador Mensual de la Formación Bruta de Capital Fijo",
+      "publication_date": "2027-09-06",
+      "publication_date_display": "6 de septiembre de 2027",
+      "reference_period": "Junio de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Consumo e inversión",
+      "sigla": "IMFBCF",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 9,
+      "fecha_iso": "2027-09-06"
+    },
+    {
+      "indicator": "MEITEF",
+      "program": "Mediciones de la Economía Informal Trimestral por Entidad Federativa (MEITEF). Año base 2018. Cifras preliminares",
+      "product": "Mediciones de la Economía Informal Trimestral por Entidad Federativa",
+      "publication_date": "2027-09-07",
+      "publication_date_display": "7 de septiembre de 2027",
+      "reference_period": "Primer trimestre de 2027",
+      "frequency": "Trimestral",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "MEITEF",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 9,
+      "fecha_iso": "2027-09-07",
+      "solo_agenda": true,
+      "usar_para_frescura": false
+    },
+    {
+      "indicator": "MTPTREF",
+      "program": "Mediciones Trimestrales de los Puestos de Trabajo y sus Remuneraciones por Entidad Federativa (MTPTREF). Año base 2018. Cifras preliminares",
+      "product": "Mediciones Trimestrales de los Puestos de Trabajo y sus Remuneraciones por Entidad Federativa",
+      "publication_date": "2027-09-07",
+      "publication_date_display": "7 de septiembre de 2027",
+      "reference_period": "Primer trimestre de 2027",
+      "frequency": "Trimestral",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Mercado laboral",
+      "sigla": "MTPTREF",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 9,
+      "fecha_iso": "2027-09-07",
+      "solo_agenda": true,
+      "usar_para_frescura": false
+    },
+    {
+      "indicator": "RAIAVL",
+      "program": "Registro Administrativo de la Industria Automotriz de Vehículos Ligeros (RAIAVL). Reporte del registro de la industria automotriz de vehículos ligeros. Cifras revisadas",
+      "product": "Vehículos ligeros · Reporte mensual",
+      "publication_date": "2027-09-07",
+      "publication_date_display": "7 de septiembre de 2027",
+      "reference_period": "Agosto de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "RAIAVL",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "En caso de incumplimiento en el suministro de información por parte de las empresas, este Programa se dejaría de publicar en las fechas establecidas. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 9,
+      "fecha_iso": "2027-09-07",
+      "solo_agenda": true,
+      "usar_para_frescura": false
+    },
+    {
       "indicator": "RESERVAS",
       "program": "Estado de cuenta del Banco de México",
       "product": "Estado de cuenta del Banco de México",
@@ -24425,6 +25889,151 @@
       "fecha_iso": "2027-09-07"
     },
     {
+      "indicator": "INPC",
+      "program": "Índice Nacional de Precios al Consumidor (INPC). Base 2ª Quincena Julio 2018. 2a quincena. Cifras definitivas",
+      "product": "Índice Nacional de Precios al Consumidor",
+      "publication_date": "2027-09-09",
+      "publication_date_display": "9 de septiembre de 2027",
+      "reference_period": "Segunda quincena de Agosto     de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Precios",
+      "sigla": "INPC",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 9,
+      "fecha_iso": "2027-09-09"
+    },
+    {
+      "indicator": "INPC",
+      "program": "Índice Nacional de Precios al Consumidor (INPC). Base 2ª Quincena Julio 2018. Actualización de Canasta y Ponderadores 2024. Mensual. Cifras definitivas",
+      "product": "Índice Nacional de Precios al Consumidor",
+      "publication_date": "2027-09-09",
+      "publication_date_display": "9 de septiembre de 2027",
+      "reference_period": "Agosto de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Precios",
+      "sigla": "INPC",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 9,
+      "fecha_iso": "2027-09-09"
+    },
+    {
+      "indicator": "INPP",
+      "program": "Índice Nacional de Precios Productor (INPP). Año base julio 2019. Actualización 2025. Cifras definitivas",
+      "product": "Índice Nacional de Precios Productor",
+      "publication_date": "2027-09-09",
+      "publication_date_display": "9 de septiembre de 2027",
+      "reference_period": "Agosto de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Precios",
+      "sigla": "INPP",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye boletín de indicador. Incluye cuadro de estadísticas generales.",
+      "anio": 2027,
+      "mes": 9,
+      "fecha_iso": "2027-09-09"
+    },
+    {
+      "indicator": "BCMM",
+      "program": "Balanza Comercial de Mercancías de México",
+      "product": "BCMM · Difusión de datos sin boletín",
+      "publication_date": "2027-09-10",
+      "publication_date_display": "10 de septiembre de 2027",
+      "reference_period": "Julio de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Sector externo",
+      "sigla": "BCMM",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Las fechas de publicación son preliminares, por lo que pueden presentar modificaciones. No se elabora comunicado de prensa, reporte de resultados ni boletín de indicadores.",
+      "anio": 2027,
+      "mes": 9,
+      "fecha_iso": "2027-09-10"
+    },
+    {
+      "indicator": "IMAI",
+      "program": "Indicador Mensual de la Actividad Industrial (IMAI). Año base 2018. Cifras preliminares",
+      "product": "Indicador Mensual de la Actividad Industrial",
+      "publication_date": "2027-09-10",
+      "publication_date_display": "10 de septiembre de 2027",
+      "reference_period": "Julio de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "IMAI",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 9,
+      "fecha_iso": "2027-09-10"
+    },
+    {
       "indicator": "RESERVAS",
       "program": "Estado de cuenta del Banco de México",
       "product": "Estado de cuenta del Banco de México",
@@ -24452,6 +26061,64 @@
       "anio": 2027,
       "mes": 9,
       "fecha_iso": "2027-09-14"
+    },
+    {
+      "indicator": "EMIM",
+      "program": "Encuesta Mensual de la Industria Manufacturera (EMIM). Serie 2018. Cifras preliminares",
+      "product": "Encuesta Mensual de la Industria Manufacturera",
+      "publication_date": "2027-09-17",
+      "publication_date_display": "17 de septiembre de 2027",
+      "reference_period": "Julio de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "EMIM",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 9,
+      "fecha_iso": "2027-09-17"
+    },
+    {
+      "indicator": "IOAE",
+      "program": "Indicador Oportuno de la Actividad Económica. Cifras preliminares",
+      "product": "Indicador Oportuno de la Actividad Económica",
+      "publication_date": "2027-09-21",
+      "publication_date_display": "21 de septiembre de 2027",
+      "reference_period": "Agosto de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "IOAE",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 9,
+      "fecha_iso": "2027-09-21"
     },
     {
       "indicator": "RESERVAS",
@@ -24512,6 +26179,64 @@
       "fecha_iso": "2027-09-23"
     },
     {
+      "indicator": "IGAE",
+      "program": "Indicador Global de la Actividad Económica (IGAE). Año base 2018. Cifras preliminares",
+      "product": "Indicador Global de la Actividad Económica",
+      "publication_date": "2027-09-24",
+      "publication_date_display": "24 de septiembre de 2027",
+      "reference_period": "Julio de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "IGAE",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 9,
+      "fecha_iso": "2027-09-24"
+    },
+    {
+      "indicator": "BCMM",
+      "program": "Balanza Comercial de Mercancías de México. Información oportuna. Cifras preliminares",
+      "product": "Balanza Comercial de Mercancías de México",
+      "publication_date": "2027-09-27",
+      "publication_date_display": "27 de septiembre de 2027",
+      "reference_period": "Agosto de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Sector externo",
+      "sigla": "BCMM",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Las fechas de publicación son preliminares, por lo que pueden presentar modificaciones. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 9,
+      "fecha_iso": "2027-09-27"
+    },
+    {
       "indicator": "RESERVAS",
       "program": "Estado de cuenta del Banco de México",
       "product": "Estado de cuenta del Banco de México",
@@ -24539,6 +26264,64 @@
       "anio": 2027,
       "mes": 9,
       "fecha_iso": "2027-09-28"
+    },
+    {
+      "indicator": "DESOCUP",
+      "program": "Encuesta Nacional de Ocupación y Empleo (ENOE), población de 15 años y más de edad. Indicadores de Ocupación y Empleo. Cifras definitivas",
+      "product": "ENOE · Indicadores mensuales de ocupación y empleo",
+      "publication_date": "2027-10-01",
+      "publication_date_display": "1 de octubre de 2027",
+      "reference_period": "Agosto de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Mercado laboral",
+      "sigla": "ENOE",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 10,
+      "fecha_iso": "2027-10-01"
+    },
+    {
+      "indicator": "EMOE",
+      "program": "Encuesta Mensual de Opinión Empresarial (EMOE). Serie 2018. Indicadores de Confianza Empresarial",
+      "product": "Encuesta Mensual de Opinión Empresarial / Indicadores de Confianza Empresarial",
+      "publication_date": "2027-10-01",
+      "publication_date_display": "1 de octubre de 2027",
+      "reference_period": "Septiembre de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Confianza empresarial",
+      "sigla": "EMOE",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 10,
+      "fecha_iso": "2027-10-01"
     },
     {
       "indicator": "REMESAS",
@@ -24570,6 +26353,35 @@
       "fecha_iso": "2027-10-01"
     },
     {
+      "indicator": "SIC",
+      "program": "Sistema de Indicadores Cíclicos. Cifras preliminares",
+      "product": "Sistema de Indicadores Cíclicos",
+      "publication_date": "2027-10-04",
+      "publication_date_display": "4 de octubre de 2027",
+      "reference_period": "Julio de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "SIC",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 10,
+      "fecha_iso": "2027-10-04"
+    },
+    {
       "indicator": "RESERVAS",
       "program": "Estado de cuenta del Banco de México",
       "product": "Estado de cuenta del Banco de México",
@@ -24597,6 +26409,240 @@
       "anio": 2027,
       "mes": 10,
       "fecha_iso": "2027-10-05"
+    },
+    {
+      "indicator": "CONSUMO",
+      "program": "Indicador Mensual del Consumo Privado (IMCP). Año base 2018. Cifras preliminares",
+      "product": "Indicador Mensual del Consumo Privado",
+      "publication_date": "2027-10-06",
+      "publication_date_display": "6 de octubre de 2027",
+      "reference_period": "Julio de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Consumo e inversión",
+      "sigla": "IMCP",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 10,
+      "fecha_iso": "2027-10-06"
+    },
+    {
+      "indicator": "IMFBCF",
+      "program": "Indicador Mensual de la Formación Bruta de Capital Fijo (IMFBCF). Año base 2018. Cifras preliminares",
+      "product": "Indicador Mensual de la Formación Bruta de Capital Fijo",
+      "publication_date": "2027-10-06",
+      "publication_date_display": "6 de octubre de 2027",
+      "reference_period": "Julio de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Consumo e inversión",
+      "sigla": "IMFBCF",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 10,
+      "fecha_iso": "2027-10-06"
+    },
+    {
+      "indicator": "INPC",
+      "program": "Índice Nacional de Precios al Consumidor (INPC). Base 2ª Quincena Julio 2018. Actualización de Canasta y Ponderadores 2024. Mensual. Cifras definitivas",
+      "product": "Índice Nacional de Precios al Consumidor",
+      "publication_date": "2027-10-07",
+      "publication_date_display": "7 de octubre de 2027",
+      "reference_period": "Septiembre de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Precios",
+      "sigla": "INPC",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 10,
+      "fecha_iso": "2027-10-07"
+    },
+    {
+      "indicator": "INPC",
+      "program": "Índice Nacional de Precios al Consumidor (INPC). Base 2ª Quincena Julio 2018. 2a quincena. Cifras definitivas",
+      "product": "Índice Nacional de Precios al Consumidor",
+      "publication_date": "2027-10-07",
+      "publication_date_display": "7 de octubre de 2027",
+      "reference_period": "Segunda quincena de Septiembre de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Precios",
+      "sigla": "INPC",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 10,
+      "fecha_iso": "2027-10-07"
+    },
+    {
+      "indicator": "INPP",
+      "program": "Índice Nacional de Precios Productor (INPP). Año base julio 2019. Actualización 2025. Cifras definitivas",
+      "product": "Índice Nacional de Precios Productor",
+      "publication_date": "2027-10-07",
+      "publication_date_display": "7 de octubre de 2027",
+      "reference_period": "Septiembre de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Precios",
+      "sigla": "INPP",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye boletín de indicador. Incluye cuadro de estadísticas generales.",
+      "anio": 2027,
+      "mes": 10,
+      "fecha_iso": "2027-10-07"
+    },
+    {
+      "indicator": "RAIAVL",
+      "program": "Registro Administrativo de la Industria Automotriz de Vehículos Ligeros (RAIAVL). Reporte del registro de la industria automotriz de vehículos ligeros. Cifras revisadas",
+      "product": "Vehículos ligeros · Reporte mensual",
+      "publication_date": "2027-10-07",
+      "publication_date_display": "7 de octubre de 2027",
+      "reference_period": "Septiembre de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "RAIAVL",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "En caso de incumplimiento en el suministro de información por parte de las empresas, este Programa se dejaría de publicar en las fechas establecidas. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 10,
+      "fecha_iso": "2027-10-07",
+      "solo_agenda": true,
+      "usar_para_frescura": false
+    },
+    {
+      "indicator": "BCMM",
+      "program": "Balanza Comercial de Mercancías de México",
+      "product": "BCMM · Difusión de datos sin boletín",
+      "publication_date": "2027-10-11",
+      "publication_date_display": "11 de octubre de 2027",
+      "reference_period": "Agosto de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Sector externo",
+      "sigla": "BCMM",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Las fechas de publicación son preliminares, por lo que pueden presentar modificaciones. No se elabora comunicado de prensa, reporte de resultados ni boletín de indicadores.",
+      "anio": 2027,
+      "mes": 10,
+      "fecha_iso": "2027-10-11"
+    },
+    {
+      "indicator": "IMAI",
+      "program": "Indicador Mensual de la Actividad Industrial (IMAI). Año base 2018. Cifras preliminares",
+      "product": "Indicador Mensual de la Actividad Industrial",
+      "publication_date": "2027-10-12",
+      "publication_date_display": "12 de octubre de 2027",
+      "reference_period": "Agosto de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "IMAI",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 10,
+      "fecha_iso": "2027-10-12"
     },
     {
       "indicator": "RESERVAS",
@@ -24628,6 +26674,35 @@
       "fecha_iso": "2027-10-12"
     },
     {
+      "indicator": "EMIM",
+      "program": "Encuesta Mensual de la Industria Manufacturera (EMIM). Serie 2018. Cifras preliminares",
+      "product": "Encuesta Mensual de la Industria Manufacturera",
+      "publication_date": "2027-10-18",
+      "publication_date_display": "18 de octubre de 2027",
+      "reference_period": "Agosto de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "EMIM",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 10,
+      "fecha_iso": "2027-10-18"
+    },
+    {
       "indicator": "RESERVAS",
       "program": "Estado de cuenta del Banco de México",
       "product": "Estado de cuenta del Banco de México",
@@ -24657,6 +26732,93 @@
       "fecha_iso": "2027-10-19"
     },
     {
+      "indicator": "IOAE",
+      "program": "Indicador Oportuno de la Actividad Económica. Cifras preliminares",
+      "product": "Indicador Oportuno de la Actividad Económica",
+      "publication_date": "2027-10-20",
+      "publication_date_display": "20 de octubre de 2027",
+      "reference_period": "Septiembre de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "IOAE",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 10,
+      "fecha_iso": "2027-10-20"
+    },
+    {
+      "indicator": "IGAE",
+      "program": "Indicador Global de la Actividad Económica (IGAE). Año base 2018. Cifras preliminares",
+      "product": "Indicador Global de la Actividad Económica",
+      "publication_date": "2027-10-25",
+      "publication_date_display": "25 de octubre de 2027",
+      "reference_period": "Agosto de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "IGAE",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 10,
+      "fecha_iso": "2027-10-25"
+    },
+    {
+      "indicator": "BCMM",
+      "program": "Balanza Comercial de Mercancías de México. Información oportuna. Cifras preliminares",
+      "product": "Balanza Comercial de Mercancías de México",
+      "publication_date": "2027-10-26",
+      "publication_date_display": "26 de octubre de 2027",
+      "reference_period": "Septiembre de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Sector externo",
+      "sigla": "BCMM",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Las fechas de publicación son preliminares, por lo que pueden presentar modificaciones. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 10,
+      "fecha_iso": "2027-10-26"
+    },
+    {
       "indicator": "RESERVAS",
       "program": "Estado de cuenta del Banco de México",
       "product": "Estado de cuenta del Banco de México",
@@ -24684,6 +26846,93 @@
       "anio": 2027,
       "mes": 10,
       "fecha_iso": "2027-10-26"
+    },
+    {
+      "indicator": "DESOCUP",
+      "program": "Encuesta Nacional de Ocupación y Empleo (ENOE), población de 15 años y más de edad. Indicadores de Ocupación y Empleo. Cifras definitivas",
+      "product": "ENOE · Indicadores mensuales de ocupación y empleo",
+      "publication_date": "2027-10-28",
+      "publication_date_display": "28 de octubre de 2027",
+      "reference_period": "Septiembre de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Mercado laboral",
+      "sigla": "ENOE",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 10,
+      "fecha_iso": "2027-10-28"
+    },
+    {
+      "indicator": "PIB",
+      "program": "Estimación Oportuna del PIB Trimestral. Base 2018",
+      "product": "Estimación Oportuna del Producto Interno Bruto Trimestral",
+      "publication_date": "2027-10-29",
+      "publication_date_display": "29 de octubre de 2027",
+      "reference_period": "Tercer trimestre de 2027",
+      "frequency": "Trimestral",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "PIB",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 10,
+      "fecha_iso": "2027-10-29"
+    },
+    {
+      "indicator": "EMOE",
+      "program": "Encuesta Mensual de Opinión Empresarial (EMOE). Serie 2018. Indicadores de Confianza Empresarial",
+      "product": "Encuesta Mensual de Opinión Empresarial / Indicadores de Confianza Empresarial",
+      "publication_date": "2027-11-01",
+      "publication_date_display": "1 de noviembre de 2027",
+      "reference_period": "Octubre de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Confianza empresarial",
+      "sigla": "EMOE",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 11,
+      "fecha_iso": "2027-11-01"
     },
     {
       "indicator": "REMESAS",
@@ -24744,6 +26993,35 @@
       "fecha_iso": "2027-11-03"
     },
     {
+      "indicator": "SIC",
+      "program": "Sistema de Indicadores Cíclicos. Cifras preliminares",
+      "product": "Sistema de Indicadores Cíclicos",
+      "publication_date": "2027-11-04",
+      "publication_date_display": "4 de noviembre de 2027",
+      "reference_period": "Agosto de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "SIC",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 11,
+      "fecha_iso": "2027-11-04"
+    },
+    {
       "indicator": "TASA",
       "program": "Anuncio de la Decisión de Política Monetaria",
       "product": "Anuncio de la Decisión de Política Monetaria",
@@ -24771,6 +27049,182 @@
       "anio": 2027,
       "mes": 11,
       "fecha_iso": "2027-11-04"
+    },
+    {
+      "indicator": "CONSUMO",
+      "program": "Indicador Mensual del Consumo Privado (IMCP). Año base 2018. Cifras preliminares",
+      "product": "Indicador Mensual del Consumo Privado",
+      "publication_date": "2027-11-05",
+      "publication_date_display": "5 de noviembre de 2027",
+      "reference_period": "Agosto de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Consumo e inversión",
+      "sigla": "IMCP",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 11,
+      "fecha_iso": "2027-11-05"
+    },
+    {
+      "indicator": "IMFBCF",
+      "program": "Indicador Mensual de la Formación Bruta de Capital Fijo (IMFBCF). Año base 2018. Cifras preliminares",
+      "product": "Indicador Mensual de la Formación Bruta de Capital Fijo",
+      "publication_date": "2027-11-05",
+      "publication_date_display": "5 de noviembre de 2027",
+      "reference_period": "Agosto de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Consumo e inversión",
+      "sigla": "IMFBCF",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 11,
+      "fecha_iso": "2027-11-05"
+    },
+    {
+      "indicator": "INPC",
+      "program": "Índice Nacional de Precios al Consumidor (INPC). Base 2ª Quincena Julio 2018. Actualización de Canasta y Ponderadores 2024. Mensual. Cifras definitivas",
+      "product": "Índice Nacional de Precios al Consumidor",
+      "publication_date": "2027-11-09",
+      "publication_date_display": "9 de noviembre de 2027",
+      "reference_period": "Octubre de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Precios",
+      "sigla": "INPC",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 11,
+      "fecha_iso": "2027-11-09"
+    },
+    {
+      "indicator": "INPC",
+      "program": "Índice Nacional de Precios al Consumidor (INPC). Base 2ª Quincena Julio 2018. 2a quincena. Cifras definitivas",
+      "product": "Índice Nacional de Precios al Consumidor",
+      "publication_date": "2027-11-09",
+      "publication_date_display": "9 de noviembre de 2027",
+      "reference_period": "Segunda quincena de Octubre    de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Precios",
+      "sigla": "INPC",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 11,
+      "fecha_iso": "2027-11-09"
+    },
+    {
+      "indicator": "INPP",
+      "program": "Índice Nacional de Precios Productor (INPP). Año base julio 2019. Actualización 2025. Cifras definitivas",
+      "product": "Índice Nacional de Precios Productor",
+      "publication_date": "2027-11-09",
+      "publication_date_display": "9 de noviembre de 2027",
+      "reference_period": "Octubre de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Precios",
+      "sigla": "INPP",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye boletín de indicador. Incluye cuadro de estadísticas generales.",
+      "anio": 2027,
+      "mes": 11,
+      "fecha_iso": "2027-11-09"
+    },
+    {
+      "indicator": "RAIAVL",
+      "program": "Registro Administrativo de la Industria Automotriz de Vehículos Ligeros (RAIAVL). Reporte del registro de la industria automotriz de vehículos ligeros. Cifras revisadas",
+      "product": "Vehículos ligeros · Reporte mensual",
+      "publication_date": "2027-11-09",
+      "publication_date_display": "9 de noviembre de 2027",
+      "reference_period": "Octubre de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "RAIAVL",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "En caso de incumplimiento en el suministro de información por parte de las empresas, este Programa se dejaría de publicar en las fechas establecidas. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 11,
+      "fecha_iso": "2027-11-09",
+      "solo_agenda": true,
+      "usar_para_frescura": false
     },
     {
       "indicator": "RESERVAS",
@@ -24802,6 +27256,93 @@
       "fecha_iso": "2027-11-09"
     },
     {
+      "indicator": "BCMM",
+      "program": "Balanza Comercial de Mercancías de México",
+      "product": "BCMM · Difusión de datos sin boletín",
+      "publication_date": "2027-11-11",
+      "publication_date_display": "11 de noviembre de 2027",
+      "reference_period": "Septiembre de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Sector externo",
+      "sigla": "BCMM",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Las fechas de publicación son preliminares, por lo que pueden presentar modificaciones. No se elabora comunicado de prensa, reporte de resultados ni boletín de indicadores.",
+      "anio": 2027,
+      "mes": 11,
+      "fecha_iso": "2027-11-11"
+    },
+    {
+      "indicator": "IMAI",
+      "program": "Indicador Mensual de la Actividad Industrial (IMAI). Año base 2018. Cifras preliminares",
+      "product": "Indicador Mensual de la Actividad Industrial",
+      "publication_date": "2027-11-11",
+      "publication_date_display": "11 de noviembre de 2027",
+      "reference_period": "Septiembre de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "IMAI",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 11,
+      "fecha_iso": "2027-11-11"
+    },
+    {
+      "indicator": "EMIM",
+      "program": "Encuesta Mensual de la Industria Manufacturera (EMIM). Serie 2018. Cifras preliminares",
+      "product": "Encuesta Mensual de la Industria Manufacturera",
+      "publication_date": "2027-11-17",
+      "publication_date_display": "17 de noviembre de 2027",
+      "reference_period": "Septiembre de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "EMIM",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 11,
+      "fecha_iso": "2027-11-17"
+    },
+    {
       "indicator": "RESERVAS",
       "program": "Estado de cuenta del Banco de México",
       "product": "Estado de cuenta del Banco de México",
@@ -24829,6 +27370,35 @@
       "anio": 2027,
       "mes": 11,
       "fecha_iso": "2027-11-17"
+    },
+    {
+      "indicator": "IOAE",
+      "program": "Indicador Oportuno de la Actividad Económica. Cifras preliminares",
+      "product": "Indicador Oportuno de la Actividad Económica",
+      "publication_date": "2027-11-19",
+      "publication_date_display": "19 de noviembre de 2027",
+      "reference_period": "Octubre de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "IOAE",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 11,
+      "fecha_iso": "2027-11-19"
     },
     {
       "indicator": "RESERVAS",
@@ -24860,6 +27430,93 @@
       "fecha_iso": "2027-11-23"
     },
     {
+      "indicator": "IGAE",
+      "program": "Indicador Global de la Actividad Económica (IGAE). Año base 2018. Cifras preliminares",
+      "product": "Indicador Global de la Actividad Económica",
+      "publication_date": "2027-11-24",
+      "publication_date_display": "24 de noviembre de 2027",
+      "reference_period": "Septiembre de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "IGAE",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 11,
+      "fecha_iso": "2027-11-24"
+    },
+    {
+      "indicator": "BCMM",
+      "program": "Balanza Comercial de Mercancías de México. Información oportuna. Cifras preliminares",
+      "product": "Balanza Comercial de Mercancías de México",
+      "publication_date": "2027-11-25",
+      "publication_date_display": "25 de noviembre de 2027",
+      "reference_period": "Octubre de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Sector externo",
+      "sigla": "BCMM",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Las fechas de publicación son preliminares, por lo que pueden presentar modificaciones. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 11,
+      "fecha_iso": "2027-11-25"
+    },
+    {
+      "indicator": "DESOCUP",
+      "program": "Encuesta Nacional de Ocupación y Empleo (ENOE), población de 15 años y más de edad. Cifras definitivas",
+      "product": "ENOE · Resultados trimestrales",
+      "publication_date": "2027-11-26",
+      "publication_date_display": "26 de noviembre de 2027",
+      "reference_period": "Tercer trimestre de 2027",
+      "frequency": "Trimestral",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Mercado laboral",
+      "sigla": "ENOE",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 11,
+      "fecha_iso": "2027-11-26"
+    },
+    {
       "indicator": "RESERVAS",
       "program": "Estado de cuenta del Banco de México",
       "product": "Estado de cuenta del Banco de México",
@@ -24887,6 +27544,35 @@
       "anio": 2027,
       "mes": 11,
       "fecha_iso": "2027-11-30"
+    },
+    {
+      "indicator": "EMOE",
+      "program": "Encuesta Mensual de Opinión Empresarial (EMOE). Serie 2018. Indicadores de Confianza Empresarial",
+      "product": "Encuesta Mensual de Opinión Empresarial / Indicadores de Confianza Empresarial",
+      "publication_date": "2027-12-01",
+      "publication_date_display": "1 de diciembre de 2027",
+      "reference_period": "Noviembre de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Confianza empresarial",
+      "sigla": "EMOE",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 12,
+      "fecha_iso": "2027-12-01"
     },
     {
       "indicator": "REMESAS",
@@ -24918,6 +27604,215 @@
       "fecha_iso": "2027-12-01"
     },
     {
+      "indicator": "DESOCUP",
+      "program": "Encuesta Nacional de Ocupación y Empleo (ENOE), población de 15 años y más de edad. Indicadores de Ocupación y Empleo. Cifras definitivas",
+      "product": "ENOE · Indicadores mensuales de ocupación y empleo",
+      "publication_date": "2027-12-03",
+      "publication_date_display": "3 de diciembre de 2027",
+      "reference_period": "Octubre de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Mercado laboral",
+      "sigla": "ENOE",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 12,
+      "fecha_iso": "2027-12-03"
+    },
+    {
+      "indicator": "SIC",
+      "program": "Sistema de Indicadores Cíclicos. Cifras preliminares",
+      "product": "Sistema de Indicadores Cíclicos",
+      "publication_date": "2027-12-03",
+      "publication_date_display": "3 de diciembre de 2027",
+      "reference_period": "Septiembre de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "SIC",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 12,
+      "fecha_iso": "2027-12-03"
+    },
+    {
+      "indicator": "CONSUMO",
+      "program": "Indicador Mensual del Consumo Privado (IMCP). Año base 2018. Cifras preliminares",
+      "product": "Indicador Mensual del Consumo Privado",
+      "publication_date": "2027-12-06",
+      "publication_date_display": "6 de diciembre de 2027",
+      "reference_period": "Septiembre de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Consumo e inversión",
+      "sigla": "IMCP",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 12,
+      "fecha_iso": "2027-12-06"
+    },
+    {
+      "indicator": "IMFBCF",
+      "program": "Indicador Mensual de la Formación Bruta de Capital Fijo (IMFBCF). Año base 2018. Cifras preliminares",
+      "product": "Indicador Mensual de la Formación Bruta de Capital Fijo",
+      "publication_date": "2027-12-06",
+      "publication_date_display": "6 de diciembre de 2027",
+      "reference_period": "Septiembre de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Consumo e inversión",
+      "sigla": "IMFBCF",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 12,
+      "fecha_iso": "2027-12-06"
+    },
+    {
+      "indicator": "MEITEF",
+      "program": "Mediciones de la Economía Informal Trimestral por Entidad Federativa (MEITEF). Año base 2018. Cifras preliminares",
+      "product": "Mediciones de la Economía Informal Trimestral por Entidad Federativa",
+      "publication_date": "2027-12-07",
+      "publication_date_display": "7 de diciembre de 2027",
+      "reference_period": "Segundo trimestre de 2027",
+      "frequency": "Trimestral",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "MEITEF",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 12,
+      "fecha_iso": "2027-12-07",
+      "solo_agenda": true,
+      "usar_para_frescura": false
+    },
+    {
+      "indicator": "MTPTREF",
+      "program": "Mediciones Trimestrales de los Puestos de Trabajo y sus Remuneraciones por Entidad Federativa (MTPTREF). Año base 2018. Cifras preliminares",
+      "product": "Mediciones Trimestrales de los Puestos de Trabajo y sus Remuneraciones por Entidad Federativa",
+      "publication_date": "2027-12-07",
+      "publication_date_display": "7 de diciembre de 2027",
+      "reference_period": "Segundo trimestre de 2027",
+      "frequency": "Trimestral",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Mercado laboral",
+      "sigla": "MTPTREF",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 12,
+      "fecha_iso": "2027-12-07",
+      "solo_agenda": true,
+      "usar_para_frescura": false
+    },
+    {
+      "indicator": "RAIAVL",
+      "program": "Registro Administrativo de la Industria Automotriz de Vehículos Ligeros (RAIAVL). Reporte del registro de la industria automotriz de vehículos ligeros. Cifras revisadas",
+      "product": "Vehículos ligeros · Reporte mensual",
+      "publication_date": "2027-12-07",
+      "publication_date_display": "7 de diciembre de 2027",
+      "reference_period": "Noviembre de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "RAIAVL",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "En caso de incumplimiento en el suministro de información por parte de las empresas, este Programa se dejaría de publicar en las fechas establecidas. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 12,
+      "fecha_iso": "2027-12-07",
+      "solo_agenda": true,
+      "usar_para_frescura": false
+    },
+    {
       "indicator": "RESERVAS",
       "program": "Estado de cuenta del Banco de México",
       "product": "Estado de cuenta del Banco de México",
@@ -24945,6 +27840,151 @@
       "anio": 2027,
       "mes": 12,
       "fecha_iso": "2027-12-07"
+    },
+    {
+      "indicator": "INPC",
+      "program": "Índice Nacional de Precios al Consumidor (INPC). Base 2ª Quincena Julio 2018. 2a quincena. Cifras definitivas",
+      "product": "Índice Nacional de Precios al Consumidor",
+      "publication_date": "2027-12-09",
+      "publication_date_display": "9 de diciembre de 2027",
+      "reference_period": "Segunda quincena de Noviembre  de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Precios",
+      "sigla": "INPC",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 12,
+      "fecha_iso": "2027-12-09"
+    },
+    {
+      "indicator": "INPC",
+      "program": "Índice Nacional de Precios al Consumidor (INPC). Base 2ª Quincena Julio 2018. Actualización de Canasta y Ponderadores 2024. Mensual. Cifras definitivas",
+      "product": "Índice Nacional de Precios al Consumidor",
+      "publication_date": "2027-12-09",
+      "publication_date_display": "9 de diciembre de 2027",
+      "reference_period": "Noviembre de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Precios",
+      "sigla": "INPC",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 12,
+      "fecha_iso": "2027-12-09"
+    },
+    {
+      "indicator": "INPP",
+      "program": "Índice Nacional de Precios Productor (INPP). Año base julio 2019. Actualización 2025. Cifras definitivas",
+      "product": "Índice Nacional de Precios Productor",
+      "publication_date": "2027-12-09",
+      "publication_date_display": "9 de diciembre de 2027",
+      "reference_period": "Noviembre de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Precios",
+      "sigla": "INPP",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye boletín de indicador. Incluye cuadro de estadísticas generales.",
+      "anio": 2027,
+      "mes": 12,
+      "fecha_iso": "2027-12-09"
+    },
+    {
+      "indicator": "BCMM",
+      "program": "Balanza Comercial de Mercancías de México",
+      "product": "BCMM · Difusión de datos sin boletín",
+      "publication_date": "2027-12-10",
+      "publication_date_display": "10 de diciembre de 2027",
+      "reference_period": "Octubre de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Sector externo",
+      "sigla": "BCMM",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Las fechas de publicación son preliminares, por lo que pueden presentar modificaciones. No se elabora comunicado de prensa, reporte de resultados ni boletín de indicadores.",
+      "anio": 2027,
+      "mes": 12,
+      "fecha_iso": "2027-12-10"
+    },
+    {
+      "indicator": "IMAI",
+      "program": "Indicador Mensual de la Actividad Industrial (IMAI). Año base 2018. Cifras preliminares",
+      "product": "Indicador Mensual de la Actividad Industrial",
+      "publication_date": "2027-12-10",
+      "publication_date_display": "10 de diciembre de 2027",
+      "reference_period": "Octubre de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "IMAI",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 12,
+      "fecha_iso": "2027-12-10"
     },
     {
       "indicator": "RESERVAS",
@@ -24976,6 +28016,35 @@
       "fecha_iso": "2027-12-14"
     },
     {
+      "indicator": "EMIM",
+      "program": "Encuesta Mensual de la Industria Manufacturera (EMIM). Serie 2018. Cifras preliminares",
+      "product": "Encuesta Mensual de la Industria Manufacturera",
+      "publication_date": "2027-12-16",
+      "publication_date_display": "16 de diciembre de 2027",
+      "reference_period": "Octubre de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "EMIM",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 12,
+      "fecha_iso": "2027-12-16"
+    },
+    {
       "indicator": "TASA",
       "program": "Anuncio de la Decisión de Política Monetaria",
       "product": "Anuncio de la Decisión de Política Monetaria",
@@ -25003,6 +28072,35 @@
       "anio": 2027,
       "mes": 12,
       "fecha_iso": "2027-12-16"
+    },
+    {
+      "indicator": "IOAE",
+      "program": "Indicador Oportuno de la Actividad Económica. Cifras preliminares",
+      "product": "Indicador Oportuno de la Actividad Económica",
+      "publication_date": "2027-12-20",
+      "publication_date_display": "20 de diciembre de 2027",
+      "reference_period": "Noviembre de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "IOAE",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 12,
+      "fecha_iso": "2027-12-20"
     },
     {
       "indicator": "RESERVAS",
@@ -25034,6 +28132,64 @@
       "fecha_iso": "2027-12-21"
     },
     {
+      "indicator": "BCMM",
+      "program": "Balanza Comercial de Mercancías de México. Información oportuna. Cifras preliminares",
+      "product": "Balanza Comercial de Mercancías de México",
+      "publication_date": "2027-12-23",
+      "publication_date_display": "23 de diciembre de 2027",
+      "reference_period": "Noviembre de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Sector externo",
+      "sigla": "BCMM",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Las fechas de publicación son preliminares, por lo que pueden presentar modificaciones. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 12,
+      "fecha_iso": "2027-12-23"
+    },
+    {
+      "indicator": "IGAE",
+      "program": "Indicador Global de la Actividad Económica (IGAE). Año base 2018. Cifras preliminares",
+      "product": "Indicador Global de la Actividad Económica",
+      "publication_date": "2027-12-23",
+      "publication_date_display": "23 de diciembre de 2027",
+      "reference_period": "Octubre de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "IGAE",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 12,
+      "fecha_iso": "2027-12-23"
+    },
+    {
       "indicator": "RESERVAS",
       "program": "Estado de cuenta del Banco de México",
       "product": "Estado de cuenta del Banco de México",
@@ -25061,6 +28217,35 @@
       "anio": 2027,
       "mes": 12,
       "fecha_iso": "2027-12-28"
+    },
+    {
+      "indicator": "DESOCUP",
+      "program": "Encuesta Nacional de Ocupación y Empleo (ENOE), población de 15 años y más de edad. Indicadores de Ocupación y Empleo. Cifras definitivas",
+      "product": "ENOE · Indicadores mensuales de ocupación y empleo",
+      "publication_date": "2027-12-30",
+      "publication_date_display": "30 de diciembre de 2027",
+      "reference_period": "Noviembre de 2027",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Mercado laboral",
+      "sigla": "ENOE",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 12,
+      "fecha_iso": "2027-12-30"
     },
     {
       "indicator": "IED",
@@ -25383,6 +28568,35 @@
       "fecha_iso": "2027-01-07"
     },
     {
+      "indicator": "INPC",
+      "program": "Índice Nacional de Precios al Consumidor (INPC). Base 2ª Quincena Julio 2018. 2a quincena. Cifras definitivas",
+      "product": "Índice Nacional de Precios al Consumidor",
+      "publication_date": "2027-01-07",
+      "publication_date_display": "7 de enero de 2027",
+      "reference_period": "Segunda quincena de Diciembre  de 2026",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Precios",
+      "sigla": "INPC",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 1,
+      "fecha_iso": "2027-01-07"
+    },
+    {
       "indicator": "INPP",
       "program": "Índice Nacional de Precios Productor (INPP). Año base julio 2019. Actualización 2025. Cifras definitivas",
       "product": "Índice Nacional de Precios Productor",
@@ -25673,35 +28887,6 @@
       "anio": 2027,
       "mes": 1,
       "fecha_iso": "2027-01-19"
-    },
-    {
-      "indicator": "IOAE",
-      "program": "Indicador Oportuno de la Actividad Económica. Cifras preliminares",
-      "product": "Indicador Oportuno de la Actividad Económica",
-      "publication_date": "2027-01-20",
-      "publication_date_display": "20 de enero de 2027",
-      "reference_period": "Diciembre de 2026",
-      "frequency": "Mensual",
-      "status": "próximo",
-      "source": "INEGI Sala de Prensa",
-      "institution": "INEGI",
-      "category": "Actividad económica",
-      "sigla": "IOAE",
-      "type": "event",
-      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
-      "deliverables": [
-        {
-          "type": "comunicado",
-          "format": "html",
-          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
-          "label": "Boletín / página oficial",
-          "size": null
-        }
-      ],
-      "comentario": "Estas fechas son preliminares, están sujetas al indicador de la actividad industrial de los Estados Unidos cuyo calendario de publicación para 2027 aún no está disponible. Incluye boletín de indicador.",
-      "anio": 2027,
-      "mes": 1,
-      "fecha_iso": "2027-01-20"
     }
   ],
   "recent": [
