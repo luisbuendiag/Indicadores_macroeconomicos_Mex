@@ -627,6 +627,12 @@ def _build_events(as_of: date, offline: bool) -> tuple[list[dict], list[dict], d
 
     # Rellenar los indicadores ausentes y los trimestres PIBT que falten.
     present = {ev.get("indicator") for ev in events}
+    # INEGI se consulta por año. Una respuesta de enero del siguiente
+    # año no cubre las publicaciones de diciembre del año en curso.
+    covered_years = {
+        (ev.get("indicator"), ev["date"].year)
+        for ev in events if ev.get("date")
+    }
     meta = _load_meta()
     target_keys = set(meta.get("principal", [])) | set(meta.get("complementario", []))
     missing_keys = target_keys - present
@@ -641,7 +647,11 @@ def _build_events(as_of: date, offline: bool) -> tuple[list[dict], list[dict], d
             if period not in pibt_periods:
                 events.append(ev)
                 pibt_periods.add(period)
-        elif key in missing_keys:
+        elif key in missing_keys or (
+            key in target_keys and ev.get("institution") == "INEGI"
+            and ev.get("date") and ev["date"].year == as_of.year
+            and (key, as_of.year) not in covered_years
+        ):
             events.append(ev)
 
     events = [_precise_event(e) for e in _dedup_events(events)]
