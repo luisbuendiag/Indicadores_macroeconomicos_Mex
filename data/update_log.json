@@ -1,5 +1,5 @@
 {
-  "started_at": "2026-12-18T19:09:17+00:00",
+  "started_at": "2026-12-18T19:46:29+00:00",
   "mode": "online",
   "network_calls": true,
   "warnings": [
@@ -311,7 +311,7 @@
     "imoam: actualizado IMOAM (última obs Oct 26, sin cambio de periodo)",
     "banxico: actualizado TIPOCAMBIO (última obs 2026-12-18, sin cambio de periodo)",
     "banxico: actualizado REMESAS (última obs Oct 26, sin cambio de periodo)",
-    "banxico: actualizado TASA (última obs 2026-12-18, sin cambio de periodo)",
+    "banxico: actualizado TASA (última obs 2026-12-19, dato nuevo)",
     "banxico: actualizado RESERVAS (última obs 2026-12-11, sin cambio de periodo)",
     "inegi: actualizado SIC (última obs Oct 26, dato nuevo)",
     "inegi: actualizado SIC (última obs Oct 26, dato nuevo)",
@@ -516,7 +516,7 @@
     "frescura: IMOAM -> ACTUALIZADO",
     "frescura: REMESAS -> ACTUALIZADO",
     "métricas: data/metrics.json regenerado",
-    "meta: last_update_ct=2026-12-18T13:24:27-06:00",
+    "meta: last_update_ct=2026-12-18T13:59:38-06:00",
     "notas: 15 vigentes (0 provisionadas desde machote)"
   ],
   "consultas": [
@@ -2412,12 +2412,12 @@
       "fuente": "banxico",
       "indicador": "TASA",
       "serie": "SF61745",
-      "observaciones": 6811,
-      "ultima_observacion": "2026-12-18",
+      "observaciones": 6812,
+      "ultima_observacion": "2026-12-19",
       "ultimo_valor": 6.25,
       "observacion_previa": "2026-12-18",
       "actualizacion_fuente": null,
-      "dato_nuevo": false,
+      "dato_nuevo": true,
       "resultado": "consulta válida"
     },
     {
@@ -3936,5 +3936,5 @@
     "pendientes": []
   },
   "result": "OK",
-  "finished_at": "2026-12-18T19:24:37+00:00"
+  "finished_at": "2026-12-18T19:59:45+00:00"
 }

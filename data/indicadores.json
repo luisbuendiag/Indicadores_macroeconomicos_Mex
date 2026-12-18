@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-18T19:24:27+00:00",
+    "generated_at": "2026-12-18T19:59:38+00:00",
     "base_year": 2018,
     "default_window": "since_2018",
     "windows": [
@@ -10,7 +10,7 @@
       "max"
     ],
     "note": "Datos inicializados desde el dashboard legado; el pipeline los actualiza.",
-    "last_update_ct": "2026-12-18T13:24:27-06:00",
+    "last_update_ct": "2026-12-18T13:59:38-06:00",
     "periodo_referencia_reciente": {
       "period": "Nov 26",
       "period_long": "Nov 26"
@@ -174961,9 +174961,15 @@
           "values": [
             6.25
           ]
+        },
+        {
+          "period": "2026-12-19",
+          "values": [
+            6.25
+          ]
         }
       ],
-      "last_observation": "2026-12-18",
+      "last_observation": "2026-12-19",
       "last_updated": "2026-12-18",
       "last_checked": "2026-12-18",
       "requiere_token": "BANXICO",
@@ -174972,7 +174978,7 @@
       "estado": "ACTUALIZADO",
       "origen_dato": "api",
       "fecha_publicacion": null,
-      "periodo_referencia": "2026-12-18",
+      "periodo_referencia": "2026-12-19",
       "fecha_consulta": "2026-12-18",
       "source_origin": "api",
       "metrics": {
@@ -175055,7 +175061,7 @@
       "periodo_referencia_oficial": "Dic 26",
       "fecha_publicacion_oficial": null,
       "proxima_publicacion": null,
-      "motivo_frescura": "El periodo cargado (2026-12-18) coincide con el último periodo esperado (Dic 26).",
+      "motivo_frescura": "El periodo cargado (2026-12-19) coincide con el último periodo esperado (Dic 26).",
       "url_boletin_oficial": "https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/{14AC4FB4-390E-3B0C-BA3D-C035E78959FF}.pdf",
       "xlsx_disponible": true,
       "url_excel_individual": "downloads/indicadores/TASA/TASA_datos.xlsx",
@@ -175064,7 +175070,7 @@
       "nota_causa": null,
       "url_nota_individual": "downloads/indicadores/TASA/nota/TASA_nota.docx",
       "frecuencia_original": "Diaria",
-      "fecha_ultima_observacion": "2026-12-18",
+      "fecha_ultima_observacion": "2026-12-19",
       "url_fuente_oficial": "https://www.banxico.org.mx/mercados/tasas-de-referencia.html",
       "fecha_ultima_publicacion": null,
       "regla_publicacion": null,
@@ -177803,7 +177809,7 @@
         "format": "docx",
         "automatic": false,
         "generated_from": "snapshot_oficial",
-        "periodo": "2026-12-18",
+        "periodo": "2026-12-19",
         "path": "downloads/indicadores/TASA/nota/TASA_nota.docx",
         "status": "vigente"
       }
