@@ -1,10 +1,8 @@
 // El catálogo se genera para Pages. Las rutas canónicas siguen funcionando sin él.
 const base = new URL("../../", import.meta.url);
-let request;
 async function catalog() {
-  if (!request) request = fetch(new URL("downloads/SE/catalogo.json", base), {cache:"no-cache"})
-    .then(r => r.ok ? r.json() : {}).catch(() => ({}));
-  return request;
+  return fetch(new URL("downloads/SE/catalogo.json", base), {cache:"no-cache"})
+    .then(r => r.ok ? r.json() : {}).then(data => data ?? {}).catch(() => ({}));
 }
 
 export async function productName(url, fallback) {
@@ -27,9 +25,21 @@ export function installNames() {
         || !/\.(xlsx|docx|pdf|csv|png)$/.test(key)) return;
     e.preventDefault();
     const target = document.createElement("a");
-    target.href = url.href;
-    target.download = await productName(url, link.download || key.split("/").pop());
+    const fallback = link.download || key.split("/").pop();
+    const name = await productName(url, "");
+    // Usar la copia de la versión elegida. Si Pages cambió entre solicitudes,
+    // volver al enlace original sin etiquetar los bytes con otra versión.
+    let objectURL;
+    if (name) {
+      try {
+        const response = await fetch(new URL("downloads/SE/" + name, base));
+        if (response.ok) objectURL = URL.createObjectURL(await response.blob());
+      } catch { /* La ruta canónica sigue disponible. */ }
+    }
+    target.href = objectURL || url.href;
+    target.download = objectURL ? name : fallback;
     // El enlace temporal se activa fuera del documento para evitar recursión.
     target.click();
+    if (objectURL) setTimeout(() => URL.revokeObjectURL(objectURL), 30000);
   });
 }
