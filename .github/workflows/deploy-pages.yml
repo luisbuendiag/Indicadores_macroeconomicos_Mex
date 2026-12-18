@@ -37,6 +37,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - name: Preparar nombres de descarga institucionales
+        run: python scripts/nombres_se.py || echo "::warning::Se conservan las descargas originales"
       - name: Empaquetar sitio
         uses: actions/upload-pages-artifact@v3
         with:

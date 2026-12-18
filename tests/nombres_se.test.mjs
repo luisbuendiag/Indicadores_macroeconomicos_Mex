@@ -1,0 +1,18 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { productName } from "../assets/js/nombres-se.mjs";
+
+test("No usar nombres de otro origen, extensión equivocada o rutas no incluidas", async () => {
+  const before = globalThis.fetch;
+  globalThis.fetch = async () => ({ok:true,json:async()=>({
+    "downloads/a.xlsx":"SE_INPC_2026-11_01234567.xlsx",
+    "downloads/b.pdf":"SE_INPC_2026-11_01234567.xlsx",
+    "downloads/c.pdf":"../SE_roto_01234567.pdf"
+  })});
+  try {
+    assert.equal(await productName("downloads/a.xlsx?v=1","a.xlsx"),"SE_INPC_2026-11_01234567.xlsx");
+    for (const url of ["downloads/b.pdf","downloads/c.pdf","downloads/d.pdf","https://example.org/downloads/a.xlsx"]) {
+      assert.equal(await productName(url,"original"),"original");
+    }
+  } finally { globalThis.fetch = before; }
+});
