@@ -11193,7 +11193,7 @@
       "requiere_token": "INEGI",
       "serie_confirmada": true,
       "clasificacion": "principal",
-      "estado": "REZAGADO",
+      "estado": "ACTUALIZADO",
       "origen_dato": "api",
       "fecha_publicacion": "23 de noviembre de 2026",
       "periodo_referencia": "Sep 26",
@@ -12048,14 +12048,14 @@
           "La variación se clasifica como adversa según la lectura económica del indicador."
         ]
       },
-      "periodo_referencia_oficial": "Nov 26",
-      "fecha_publicacion_oficial": null,
+      "periodo_referencia_oficial": "Septiembre de 2026",
+      "fecha_publicacion_oficial": "23 de noviembre de 2026",
       "proxima_publicacion": {
-        "fecha_publicacion": "25 de enero de 2027",
-        "periodo_referencia": "Noviembre de 2026",
-        "tipo": "calculada"
+        "fecha_publicacion": "23 de diciembre de 2026",
+        "periodo_referencia": "Octubre de 2026",
+        "tipo": "oficial"
       },
-      "motivo_frescura": "El periodo esperado es Nov 26, pero el dashboard aún muestra Sep 26.",
+      "motivo_frescura": "El periodo cargado (Sep 26) coincide con el último periodo esperado (Septiembre de 2026).",
       "url_boletin_oficial": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/igae/igae2026_11.pdf",
       "xlsx_disponible": true,
       "url_excel_individual": "downloads/indicadores/IGAE/IGAE_datos.xlsx",
@@ -12064,7 +12064,7 @@
       "nota_causa": null,
       "url_nota_individual": "downloads/indicadores/IGAE/nota/IGAE_nota.docx",
       "url_fuente_oficial": "https://www.inegi.org.mx/app/indicadores/?tm=3&t=603589#D737121",
-      "fecha_ultima_publicacion": null,
+      "fecha_ultima_publicacion": "23 de noviembre de 2026",
       "regla_publicacion": null,
       "periodo_boletin": "Sep 26",
       "numero_boletin": "698/26",
@@ -29777,7 +29777,7 @@
       "requiere_token": "INEGI",
       "serie_confirmada": true,
       "clasificacion": "principal",
-      "estado": "REZAGADO",
+      "estado": "ACTUALIZADO",
       "origen_dato": "api",
       "fecha_publicacion": "26 de noviembre de 2026",
       "periodo_referencia": "Oct 26",
@@ -30095,14 +30095,14 @@
           "La población ocupada se ubicó en 60.7 millones de personas en octubre de 2026 (dato mensual original)."
         ]
       },
-      "periodo_referencia_oficial": "4T-26",
-      "fecha_publicacion_oficial": null,
+      "periodo_referencia_oficial": "Octubre de 2026",
+      "fecha_publicacion_oficial": "26 de noviembre de 2026",
       "proxima_publicacion": {
-        "fecha_publicacion": "21 de enero de 2027",
-        "periodo_referencia": "Diciembre de 2026",
-        "tipo": "calculada"
+        "fecha_publicacion": "24 de diciembre de 2026",
+        "periodo_referencia": "Noviembre de 2026",
+        "tipo": "oficial"
       },
-      "motivo_frescura": "El periodo esperado es 4T-26, pero el dashboard aún muestra Oct 26.",
+      "motivo_frescura": "El periodo cargado (Oct 26) coincide con el último periodo esperado (Octubre de 2026).",
       "url_boletin_oficial": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/iooe/IOE2026_11.pdf",
       "xlsx_disponible": true,
       "url_excel_individual": "downloads/indicadores/DESOCUP/DESOCUP_datos.xlsx",
@@ -30111,7 +30111,7 @@
       "nota_causa": null,
       "url_nota_individual": "downloads/indicadores/DESOCUP/nota/DESOCUP_nota.docx",
       "url_fuente_oficial": "https://www.inegi.org.mx/app/indicadores/?tm=3&t=4#D444603",
-      "fecha_ultima_publicacion": null,
+      "fecha_ultima_publicacion": "26 de noviembre de 2026",
       "regla_publicacion": null,
       "periodo_boletin": "Oct 26",
       "numero_boletin": "738/26",
@@ -54120,14 +54120,14 @@
           "La variación se clasifica como adversa según la lectura económica del indicador."
         ]
       },
-      "periodo_referencia_oficial": "Nov 26",
-      "fecha_publicacion_oficial": null,
+      "periodo_referencia_oficial": "Noviembre de 2026",
+      "fecha_publicacion_oficial": "18 de diciembre de 2026",
       "proxima_publicacion": {
         "fecha_publicacion": "20 de enero de 2027",
         "periodo_referencia": "Diciembre de 2026",
         "tipo": "oficial"
       },
-      "motivo_frescura": "El periodo cargado (Nov 26) coincide con el último periodo esperado (Nov 26).",
+      "motivo_frescura": "El periodo cargado (Nov 26) coincide con el último periodo esperado (Noviembre de 2026).",
       "url_boletin_oficial": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ioae/ioae2026_12.pdf",
       "xlsx_disponible": true,
       "url_excel_individual": "downloads/indicadores/IOAE/IOAE_datos.xlsx",
@@ -54136,7 +54136,7 @@
       "nota_causa": null,
       "url_nota_individual": "downloads/indicadores/IOAE/nota/IOAE_nota.docx",
       "url_fuente_oficial": "https://www.inegi.org.mx/investigacion/ioae/",
-      "fecha_ultima_publicacion": null,
+      "fecha_ultima_publicacion": "18 de diciembre de 2026",
       "regla_publicacion": null,
       "periodo_boletin": "Nov 26",
       "numero_boletin": "801/26",
@@ -218889,7 +218889,7 @@
       "requiere_token": "INEGI",
       "serie_confirmada": true,
       "clasificacion": "principal",
-      "estado": "REZAGADO",
+      "estado": "ACTUALIZADO",
       "origen_dato": "api",
       "fecha_publicacion": "27 de noviembre de 2026",
       "periodo_referencia": "Oct 26",
@@ -220089,14 +220089,14 @@
           "Las importaciones por tipo de bien se componen de consumo +12.0%, intermedios +81.6% y capital +6.4%."
         ]
       },
-      "periodo_referencia_oficial": "Nov 26",
-      "fecha_publicacion_oficial": null,
+      "periodo_referencia_oficial": "Octubre de 2026",
+      "fecha_publicacion_oficial": "27 de noviembre de 2026",
       "proxima_publicacion": {
-        "fecha_publicacion": "26 de enero de 2027",
-        "periodo_referencia": "Diciembre de 2026",
-        "tipo": "calculada"
+        "fecha_publicacion": "23 de diciembre de 2026",
+        "periodo_referencia": "Noviembre de 2026",
+        "tipo": "oficial"
       },
-      "motivo_frescura": "El periodo esperado es Nov 26, pero el dashboard aún muestra Oct 26.",
+      "motivo_frescura": "El periodo cargado (Oct 26) coincide con el último periodo esperado (Octubre de 2026).",
       "url_boletin_oficial": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/comext_o/balcom_o2026_11.pdf",
       "xlsx_disponible": true,
       "xlsx_causa": null,
@@ -220106,7 +220106,7 @@
       "url_nota_individual": "downloads/indicadores/BCMM/nota/BCMM_nota.docx",
       "source_origin": "api",
       "url_fuente_oficial": "https://www.inegi.org.mx/app/indicadores/?tm=3&t=36695#D6204198547",
-      "fecha_ultima_publicacion": null,
+      "fecha_ultima_publicacion": "27 de noviembre de 2026",
       "regla_publicacion": null,
       "periodo_boletin": "Oct 26",
       "numero_boletin": "773/26",

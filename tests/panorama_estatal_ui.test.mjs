@@ -9,6 +9,8 @@ class Element {
   attributes = {};
   classList = { add() {} };
   append(...items) { this.children.push(...items.map(item => item instanceof Element ? item : String(item))); }
+  prepend(...items) { this.children.unshift(...items.map(item => item instanceof Element ? item : String(item))); }
+  getBBox() { return { x: 0, y: 0, width: 100, height: 80 }; }
   replaceChildren(...items) { this.children = []; this.append(...items); }
   setAttribute(name, value) { this.attributes[name] = value; }
   addEventListener() {}
