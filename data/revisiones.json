@@ -1,10 +1,10 @@
 {
-  "actualizado": "2026-12-18T16:42:00+00:00",
+  "actualizado": "2026-12-18T17:45:03+00:00",
   "ventana_dias": 45,
   "ultimas": {
     "IOAE": {
-      "edicion": "2026-12-18T16:42:00+00:00",
-      "fecha": "2026-12-18T10:42:00-06:00",
+      "edicion": "2026-12-18T17:45:03+00:00",
+      "fecha": "2026-12-18T11:45:03-06:00",
       "n": 8,
       "recalculo": false,
       "cambios": [
@@ -12,57 +12,57 @@
           "periodo": "Oct 21",
           "columna": "IGAE var. anual nowcast desest. (%)",
           "formato": "pct-frac",
-          "antes": 0.019,
-          "despues": 0.012
+          "antes": 0.012,
+          "despues": 0.019
         },
         {
           "periodo": "Oct 21",
           "columna": "IC95 inferior IGAE desest. (%)",
           "formato": "pct-frac",
-          "antes": 0.007,
-          "despues": 0.001
+          "antes": 0.001,
+          "despues": 0.007
         },
         {
           "periodo": "Oct 21",
           "columna": "IC95 superior IGAE desest. (%)",
           "formato": "pct-frac",
-          "antes": 0.031,
-          "despues": 0.023
+          "antes": 0.023,
+          "despues": 0.031
         },
         {
           "periodo": "Oct 21",
           "columna": "IGAE var. mensual nowcast desest. (%)",
           "formato": "pct-frac",
-          "antes": 0.006,
-          "despues": 0.009
+          "antes": 0.009,
+          "despues": 0.006
         },
         {
           "periodo": "Oct 21",
           "columna": "Actividades secundarias var. anual nowcast desest. (%)",
           "formato": "pct-frac",
-          "antes": 0.013,
-          "despues": 0.016
+          "antes": 0.016,
+          "despues": 0.013
         },
         {
           "periodo": "Oct 21",
           "columna": "Actividades terciarias var. anual nowcast desest. (%)",
           "formato": "pct-frac",
-          "antes": 0.02,
-          "despues": 0.014
+          "antes": 0.014,
+          "despues": 0.02
         },
         {
           "periodo": "Oct 21",
           "columna": "IC95 inferior terciarias desest. (%)",
           "formato": "pct-frac",
-          "antes": 0.008,
-          "despues": 0.001
+          "antes": 0.001,
+          "despues": 0.008
         },
         {
           "periodo": "Oct 21",
           "columna": "IC95 superior terciarias desest. (%)",
           "formato": "pct-frac",
-          "antes": 0.033,
-          "despues": 0.026
+          "antes": 0.026,
+          "despues": 0.033
         }
       ]
     },
@@ -160,6 +160,13 @@
     }
   },
   "historial": [
+    {
+      "edicion": "2026-12-18T17:45:03+00:00",
+      "fecha": "2026-12-18T11:45:03-06:00",
+      "indicadores": {
+        "IOAE": 8
+      }
+    },
     {
       "edicion": "2026-12-18T16:42:00+00:00",
       "fecha": "2026-12-18T10:42:00-06:00",

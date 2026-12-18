@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-18T16:42:00+00:00",
+    "generated_at": "2026-12-18T17:45:03+00:00",
     "base_year": 2018,
     "default_window": "since_2018",
     "windows": [
@@ -10,7 +10,7 @@
       "max"
     ],
     "note": "Datos inicializados desde el dashboard legado; el pipeline los actualiza.",
-    "last_update_ct": "2026-12-18T10:42:00-06:00",
+    "last_update_ct": "2026-12-18T11:45:03-06:00",
     "periodo_referencia_reciente": {
       "period": "Nov 26",
       "period_long": "Nov 26"
@@ -569,14 +569,14 @@
       "fecha_publicacion": "30 de octubre de 2026",
       "periodo_referencia": "3T-26 P",
       "fecha_consulta": "2026-12-18",
-      "periodo_referencia_oficial": "3T-26",
-      "fecha_publicacion_oficial": null,
+      "periodo_referencia_oficial": "Tercer trimestre de 2026",
+      "fecha_publicacion_oficial": "30 de octubre de 2026",
       "proxima_publicacion": {
         "fecha_publicacion": "29 de enero de 2027",
         "periodo_referencia": "4T-26",
         "tipo": "oficial"
       },
-      "motivo_frescura": "El periodo cargado (3T-26) coincide con el último periodo esperado (3T-26).",
+      "motivo_frescura": "El periodo cargado (3T-26) coincide con el último periodo esperado (Tercer trimestre de 2026).",
       "url_boletin_oficial": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/pibo/pib_eo2026_10.pdf",
       "xlsx_disponible": true,
       "url_excel_individual": "downloads/indicadores/PIB/PIB_datos.xlsx",
@@ -586,7 +586,7 @@
       "url_nota_individual": "downloads/indicadores/PIB/nota/PIB_nota.docx",
       "data_quality": [],
       "url_fuente_oficial": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/pibo/pib_eo2026_07.pdf",
-      "fecha_ultima_publicacion": null,
+      "fecha_ultima_publicacion": "30 de octubre de 2026",
       "regla_publicacion": null,
       "periodo_boletin": "3T-26 P",
       "numero_boletin": "673/26",
@@ -4943,14 +4943,14 @@
           "A nivel subsectorial, con cifras originales, los mayores dinamismos anuales fueron Comercio al por mayor (+12.0%), de agua (+7.0%), Servicios de esparcimiento culturales y (+4.4%); los mayores retrocesos: deportivos (-2.2%), Servicios de apoyo a los negocios (-1.7%), muebles e intangibles 54 Servicios profesionales (-0.8%)."
         ]
       },
-      "periodo_referencia_oficial": "3er trimestre 2026",
+      "periodo_referencia_oficial": "Tercer trimestre de 2026",
       "fecha_publicacion_oficial": "23 de noviembre de 2026",
       "proxima_publicacion": {
         "fecha_publicacion": "24 de febrero de 2027",
         "periodo_referencia": "Cuarto trimestre de 2026",
         "tipo": "oficial"
       },
-      "motivo_frescura": "El periodo cargado (3T-26) coincide con el último periodo esperado (3er trimestre 2026).",
+      "motivo_frescura": "El periodo cargado (3T-26) coincide con el último periodo esperado (Tercer trimestre de 2026).",
       "url_boletin_oficial": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/pibt/pib_Pconst2026_11.pdf",
       "xlsx_disponible": true,
       "url_excel_individual": "downloads/indicadores/PIBSEC/PIBSEC_datos.xlsx",
@@ -22842,14 +22842,14 @@
           "A tasa anual desestacionalizada, Construcción (10.6%) y Energía, agua y gas (1.9%) avanzaron, mientras que Minería (-1.4%) retrocedieron."
         ]
       },
-      "periodo_referencia_oficial": "Oct 26",
-      "fecha_publicacion_oficial": null,
+      "periodo_referencia_oficial": "Octubre de 2026",
+      "fecha_publicacion_oficial": "11 de diciembre de 2026",
       "proxima_publicacion": {
         "fecha_publicacion": "11 de enero de 2027",
         "periodo_referencia": "Noviembre de 2026",
         "tipo": "oficial"
       },
-      "motivo_frescura": "El periodo cargado (Oct 26) coincide con el último periodo esperado (Oct 26).",
+      "motivo_frescura": "El periodo cargado (Oct 26) coincide con el último periodo esperado (Octubre de 2026).",
       "url_boletin_oficial": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imai/imai2026_12.pdf",
       "xlsx_disponible": true,
       "url_excel_individual": "downloads/indicadores/IMAI/IMAI_datos.xlsx",
@@ -22858,7 +22858,7 @@
       "nota_causa": null,
       "url_nota_individual": "downloads/indicadores/IMAI/nota/IMAI_nota.docx",
       "url_fuente_oficial": "https://www.inegi.org.mx/app/indicadores/?tm=3&t=603729#D737233",
-      "fecha_ultima_publicacion": null,
+      "fecha_ultima_publicacion": "11 de diciembre de 2026",
       "regla_publicacion": null,
       "periodo_boletin": "Oct 26",
       "numero_boletin": "793/26",
@@ -26433,14 +26433,14 @@
           "La variación se clasifica como favorable según la lectura económica del indicador."
         ]
       },
-      "periodo_referencia_oficial": "Sep 26",
-      "fecha_publicacion_oficial": null,
+      "periodo_referencia_oficial": "Septiembre de 2026",
+      "fecha_publicacion_oficial": "4 de diciembre de 2026",
       "proxima_publicacion": {
         "fecha_publicacion": "14 de enero de 2027",
         "periodo_referencia": "Octubre de 2026",
         "tipo": "oficial"
       },
-      "motivo_frescura": "El periodo cargado (Sep 26) coincide con el último periodo esperado (Sep 26).",
+      "motivo_frescura": "El periodo cargado (Sep 26) coincide con el último periodo esperado (Septiembre de 2026).",
       "url_boletin_oficial": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imcp/imcpmi2026_12.pdf",
       "xlsx_disponible": true,
       "url_excel_individual": "downloads/indicadores/CONSUMO/CONSUMO_datos.xlsx",
@@ -26449,7 +26449,7 @@
       "nota_causa": null,
       "url_nota_individual": "downloads/indicadores/CONSUMO/nota/CONSUMO_nota.docx",
       "url_fuente_oficial": "https://www.inegi.org.mx/programas/imcp/",
-      "fecha_ultima_publicacion": null,
+      "fecha_ultima_publicacion": "4 de diciembre de 2026",
       "regla_publicacion": null,
       "periodo_boletin": "Sep 26",
       "numero_boletin": "785/26",
@@ -33026,14 +33026,14 @@
           "La variación no tiene una clasificación clara de favorable/adversa sin contexto adicional."
         ]
       },
-      "periodo_referencia_oficial": "Nov 26",
-      "fecha_publicacion_oficial": null,
+      "periodo_referencia_oficial": "Noviembre de 2026",
+      "fecha_publicacion_oficial": "9 de diciembre de 2026",
       "proxima_publicacion": {
         "fecha_publicacion": "7 de enero de 2027",
         "periodo_referencia": "Diciembre de 2026",
         "tipo": "oficial"
       },
-      "motivo_frescura": "El periodo cargado (Nov 26) coincide con el último periodo esperado (Nov 26).",
+      "motivo_frescura": "El periodo cargado (Nov 26) coincide con el último periodo esperado (Noviembre de 2026).",
       "url_boletin_oficial": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/inpc/inpc_2q2026_12.pdf",
       "xlsx_disponible": true,
       "url_excel_individual": "downloads/indicadores/INPC/INPC_datos.xlsx",
@@ -33042,7 +33042,7 @@
       "nota_causa": null,
       "url_nota_individual": "downloads/indicadores/INPC/nota/INPC_nota.docx",
       "url_fuente_oficial": "https://www.inegi.org.mx/app/tabulados/inp/default.aspx?nc=ca55_2018a",
-      "fecha_ultima_publicacion": null,
+      "fecha_ultima_publicacion": "9 de diciembre de 2026",
       "regla_publicacion": null,
       "periodo_boletin": "Nov 26",
       "numero_boletin": "788/26",
@@ -52494,14 +52494,14 @@
           "A tasa anual desestacionalizada, todos los componentes avanzaron; destacaron Equipo de transporte importado (24.2%) y No residencial (10.8%)."
         ]
       },
-      "periodo_referencia_oficial": "Sep 26",
-      "fecha_publicacion_oficial": null,
+      "periodo_referencia_oficial": "Septiembre de 2026",
+      "fecha_publicacion_oficial": "4 de diciembre de 2026",
       "proxima_publicacion": {
         "fecha_publicacion": "14 de enero de 2027",
         "periodo_referencia": "Octubre de 2026",
         "tipo": "oficial"
       },
-      "motivo_frescura": "El periodo cargado (Sep 26) coincide con el último periodo esperado (Sep 26).",
+      "motivo_frescura": "El periodo cargado (Sep 26) coincide con el último periodo esperado (Septiembre de 2026).",
       "url_boletin_oficial": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ifb/imfbcf2026_12.pdf",
       "xlsx_disponible": true,
       "url_excel_individual": "downloads/indicadores/IMFBCF/IMFBCF_datos.xlsx",
@@ -52510,7 +52510,7 @@
       "nota_causa": null,
       "url_nota_individual": "downloads/indicadores/IMFBCF/nota/IMFBCF_nota.docx",
       "url_fuente_oficial": "https://www.banxico.org.mx/SieInternet/consultarDirectorioInternetAction.do?accion=consultarCuadro&idCuadro=CR363",
-      "fecha_ultima_publicacion": null,
+      "fecha_ultima_publicacion": "4 de diciembre de 2026",
       "regla_publicacion": null,
       "periodo_boletin": "Sep 26",
       "numero_boletin": "784/26",
@@ -52809,16 +52809,16 @@
         {
           "period": "Oct 21",
           "values": [
-            0.012,
-            0.001,
-            0.023,
-            0.009,
-            0.016,
+            0.019,
+            0.007,
+            0.031,
+            0.006,
+            0.013,
             -0.004,
             0.031,
-            0.014,
-            0.001,
-            0.026,
+            0.02,
+            0.008,
+            0.033,
             "18 nov 2021",
             "estimado",
             null
@@ -53964,7 +53964,7 @@
             0.099,
             0.068,
             0.05,
-            0.012,
+            0.019,
             0.012,
             -0.002,
             0.007,
@@ -60489,14 +60489,14 @@
           "A nivel subsectorial, los mayores dinamismos anuales fueron Fabricación de productos derivados del petróleo (+17.6%), Industria química (+4.5%), Fabricación de maquinaria (+4.1%); los mayores retrocesos: Fabricación de equipo de transporte (-8.8%), Fabricación de muebles (-3.6%), Industria alimentaria (-2.2%)."
         ]
       },
-      "periodo_referencia_oficial": "Oct 26",
-      "fecha_publicacion_oficial": null,
+      "periodo_referencia_oficial": "Octubre de 2026",
+      "fecha_publicacion_oficial": "16 de diciembre de 2026",
       "proxima_publicacion": {
         "fecha_publicacion": "18 de enero de 2027",
         "periodo_referencia": "Noviembre de 2026",
         "tipo": "oficial"
       },
-      "motivo_frescura": "El periodo cargado (Oct 26) coincide con el último periodo esperado (Oct 26).",
+      "motivo_frescura": "El periodo cargado (Oct 26) coincide con el último periodo esperado (Octubre de 2026).",
       "url_boletin_oficial": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/emim/emim2026_12.pdf",
       "xlsx_disponible": true,
       "url_excel_individual": "downloads/indicadores/EMIM/EMIM_datos.xlsx",
@@ -60505,7 +60505,7 @@
       "nota_causa": null,
       "url_nota_individual": "downloads/indicadores/EMIM/nota/EMIM_nota.docx",
       "url_fuente_oficial": "https://www.inegi.org.mx/programas/emim/",
-      "fecha_ultima_publicacion": null,
+      "fecha_ultima_publicacion": "16 de diciembre de 2026",
       "regla_publicacion": null,
       "periodo_boletin": "Oct 26",
       "numero_boletin": "797/26",
@@ -199567,14 +199567,14 @@
           "La variación no tiene una clasificación clara de favorable/adversa sin contexto adicional."
         ]
       },
-      "periodo_referencia_oficial": "Nov 26",
-      "fecha_publicacion_oficial": null,
+      "periodo_referencia_oficial": "Noviembre de 2026",
+      "fecha_publicacion_oficial": "1 de diciembre de 2026",
       "proxima_publicacion": {
         "fecha_publicacion": "4 de enero de 2027",
         "periodo_referencia": "Diciembre de 2026",
         "tipo": "oficial"
       },
-      "motivo_frescura": "El periodo cargado (Nov 26) coincide con el último periodo esperado (Nov 26).",
+      "motivo_frescura": "El periodo cargado (Nov 26) coincide con el último periodo esperado (Noviembre de 2026).",
       "url_boletin_oficial": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ice/ice2026_12.pdf",
       "xlsx_disponible": true,
       "xlsx_causa": null,
@@ -199584,7 +199584,7 @@
       "url_nota_individual": "downloads/indicadores/EMOE/nota/EMOE_nota.docx",
       "source_origin": "api",
       "url_fuente_oficial": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ice/ice2026_08.pdf",
-      "fecha_ultima_publicacion": null,
+      "fecha_ultima_publicacion": "1 de diciembre de 2026",
       "regla_publicacion": null,
       "periodo_boletin": "Nov 26",
       "numero_boletin": "778/26",
@@ -222685,17 +222685,17 @@
           "La variación no tiene una clasificación clara de favorable/adversa sin contexto adicional."
         ]
       },
-      "periodo_referencia_oficial": "Nov 26",
-      "fecha_publicacion_oficial": null,
+      "periodo_referencia_oficial": "Noviembre de 2026",
+      "fecha_publicacion_oficial": "9 de diciembre de 2026",
       "proxima_publicacion": {
         "fecha_publicacion": "7 de enero de 2027",
         "periodo_referencia": "Diciembre de 2026",
         "tipo": "oficial"
       },
-      "motivo_frescura": "El periodo cargado (Nov 26) coincide con el último periodo esperado (Nov 26).",
+      "motivo_frescura": "El periodo cargado (Nov 26) coincide con el último periodo esperado (Noviembre de 2026).",
       "url_fuente_oficial": "https://www.inegi.org.mx/programas/inpp/2019a/",
       "url_boletin_oficial": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/inpp/inpp2026_12.pdf",
-      "fecha_ultima_publicacion": null,
+      "fecha_ultima_publicacion": "9 de diciembre de 2026",
       "regla_publicacion": null,
       "periodo_boletin": "Nov 26",
       "tipo_documento": "PDF",
@@ -236984,7 +236984,7 @@
         "periodo_referencia": "Octubre de 2026",
         "tipo": "oficial"
       },
-      "motivo_frescura": "El boletín oficial del SIC confirma el periodo cargado (Sep 26).",
+      "motivo_frescura": "El periodo cargado (Sep 26) coincide con el último periodo esperado (Septiembre de 2026).",
       "url_fuente_oficial": "https://www.inegi.org.mx/app/relojcicloseconomicos/",
       "url_boletin_oficial": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/sic_cya/sic2026_12.pdf",
       "fecha_ultima_publicacion": "3 de diciembre de 2026",
@@ -237011,8 +237011,7 @@
       },
       "periodo_boletin": "Sep 26",
       "numero_boletin": "781/26",
-      "producto_boletin": "Sistema de Indicadores Cíclicos",
-      "boletin_validado": true
+      "producto_boletin": "Sistema de Indicadores Cíclicos"
     },
     "IMOAM": {
       "key": "IMOAM",

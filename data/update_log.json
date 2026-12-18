@@ -1,5 +1,5 @@
 {
-  "started_at": "2026-12-18T16:18:53+00:00",
+  "started_at": "2026-12-18T17:28:50+00:00",
   "mode": "online",
   "network_calls": true,
   "warnings": [
@@ -116,12 +116,7 @@
     "INEGI INPP: 87 observaciones (serie 1801005, base BIE-BISE); última Nov 26 = 18.776539; actualización BIE 09/12/2026 12:00:00 a. m..",
     "INEGI INPP: 107 observaciones (serie 1801007, base BIE-BISE); última Nov 26 = 6.71313; actualización BIE 09/12/2026 12:00:00 a. m..",
     "INEGI INPP: 107 observaciones (serie 1801008, base BIE-BISE); última Nov 26 = 4.088288; actualización BIE 09/12/2026 12:00:00 a. m..",
-    "INEGI INPP: 107 observaciones (serie 1801009, base BIE-BISE); última Nov 26 = 6.731597; actualización BIE 09/12/2026 12:00:00 a. m..",
-    "World Bank INFLACION_ANUAL (FP.CPI.TOTL.ZG) falló: The read operation timed out.",
-    "World Bank DESEMPLEO_ANUAL (SL.UEM.TOTL.ZS) falló: The read operation timed out.",
-    "IGAE: REZAGADO – El periodo esperado es Nov 26, pero el dashboard aún muestra Sep 26.",
-    "DESOCUP: REZAGADO – El periodo esperado es 4T-26, pero el dashboard aún muestra Oct 26.",
-    "BCMM: REZAGADO – El periodo esperado es Nov 26, pero el dashboard aún muestra Oct 26."
+    "INEGI INPP: 107 observaciones (serie 1801009, base BIE-BISE); última Nov 26 = 6.731597; actualización BIE 09/12/2026 12:00:00 a. m.."
   ],
   "changes": [
     "IGAE: fuente normalizada a serie total 737121",
@@ -524,12 +519,12 @@
     "calendario: regenerado con as_of=2026-12-18",
     "frescura: PIB -> ACTUALIZADO",
     "frescura: PIBSEC -> ACTUALIZADO",
-    "frescura: IGAE -> REZAGADO",
+    "frescura: IGAE -> ACTUALIZADO",
     "frescura: IMAI -> ACTUALIZADO",
     "frescura: CONSUMO -> ACTUALIZADO",
     "frescura: IED -> ACTUALIZADO",
     "boletín: DESOCUP descubierto https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/iooe/IOE2026_11.pdf",
-    "frescura: DESOCUP -> REZAGADO",
+    "frescura: DESOCUP -> ACTUALIZADO",
     "boletín: INPC descubierto https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/inpc/inpc_2q2026_12.pdf",
     "frescura: INPC -> ACTUALIZADO",
     "frescura: IMFBCF -> ACTUALIZADO",
@@ -541,13 +536,13 @@
     "boletín: EMOE descubierto https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ice/ice2026_12.pdf",
     "frescura: EMOE -> ACTUALIZADO",
     "boletín: BCMM descubierto https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/comext_o/balcom_o2026_11.pdf",
-    "frescura: BCMM -> REZAGADO",
+    "frescura: BCMM -> ACTUALIZADO",
     "frescura: INPP -> ACTUALIZADO",
     "frescura: SIC -> ACTUALIZADO",
     "frescura: IMOAM -> ACTUALIZADO",
     "frescura: REMESAS -> ACTUALIZADO",
     "métricas: data/metrics.json regenerado",
-    "meta: last_update_ct=2026-12-18T10:42:00-06:00",
+    "meta: last_update_ct=2026-12-18T11:45:03-06:00",
     "notas: 15 vigentes (0 provisionadas desde machote)"
   ],
   "consultas": [
@@ -1035,7 +1030,7 @@
       "fuente": "inegi",
       "indicador": "IOAE",
       "serie": "IOAE_pdf",
-      "observaciones": 65,
+      "observaciones": 71,
       "ultima_observacion": "Nov 26",
       "ultimo_valor": 0.028,
       "observacion_previa": "Nov 26",
@@ -1047,7 +1042,7 @@
       "fuente": "inegi",
       "indicador": "IOAE",
       "serie": "IOAE_pdf",
-      "observaciones": 65,
+      "observaciones": 71,
       "ultima_observacion": "Nov 26",
       "ultimo_valor": 0.017,
       "observacion_previa": "Nov 26",
@@ -1059,7 +1054,7 @@
       "fuente": "inegi",
       "indicador": "IOAE",
       "serie": "IOAE_pdf",
-      "observaciones": 65,
+      "observaciones": 71,
       "ultima_observacion": "Nov 26",
       "ultimo_valor": 0.04,
       "observacion_previa": "Nov 26",
@@ -1071,7 +1066,7 @@
       "fuente": "inegi",
       "indicador": "IOAE",
       "serie": "IOAE_pdf",
-      "observaciones": 62,
+      "observaciones": 68,
       "ultima_observacion": "Nov 26",
       "ultimo_valor": -0.001,
       "observacion_previa": "Nov 26",
@@ -1083,7 +1078,7 @@
       "fuente": "inegi",
       "indicador": "IOAE",
       "serie": "IOAE_pdf",
-      "observaciones": 65,
+      "observaciones": 71,
       "ultima_observacion": "Nov 26",
       "ultimo_valor": 0.019,
       "observacion_previa": "Nov 26",
@@ -1095,7 +1090,7 @@
       "fuente": "inegi",
       "indicador": "IOAE",
       "serie": "IOAE_pdf",
-      "observaciones": 62,
+      "observaciones": 69,
       "ultima_observacion": "Nov 26",
       "ultimo_valor": -0.003,
       "observacion_previa": "Nov 26",
@@ -1107,7 +1102,7 @@
       "fuente": "inegi",
       "indicador": "IOAE",
       "serie": "IOAE_pdf",
-      "observaciones": 62,
+      "observaciones": 69,
       "ultima_observacion": "Nov 26",
       "ultimo_valor": 0.041,
       "observacion_previa": "Nov 26",
@@ -1119,7 +1114,7 @@
       "fuente": "inegi",
       "indicador": "IOAE",
       "serie": "IOAE_pdf",
-      "observaciones": 65,
+      "observaciones": 71,
       "ultima_observacion": "Nov 26",
       "ultimo_valor": 0.035,
       "observacion_previa": "Nov 26",
@@ -1131,7 +1126,7 @@
       "fuente": "inegi",
       "indicador": "IOAE",
       "serie": "IOAE_pdf",
-      "observaciones": 65,
+      "observaciones": 71,
       "ultima_observacion": "Nov 26",
       "ultimo_valor": 0.021,
       "observacion_previa": "Nov 26",
@@ -1143,7 +1138,7 @@
       "fuente": "inegi",
       "indicador": "IOAE",
       "serie": "IOAE_pdf",
-      "observaciones": 65,
+      "observaciones": 71,
       "ultima_observacion": "Nov 26",
       "ultimo_valor": 0.049,
       "observacion_previa": "Nov 26",
@@ -1155,7 +1150,7 @@
       "fuente": "inegi",
       "indicador": "IOAE",
       "serie": "IOAE_pdf",
-      "observaciones": 62,
+      "observaciones": 69,
       "ultima_observacion": "Nov 26",
       "ultimo_valor": "18 dic 2026",
       "observacion_previa": "Nov 26",
@@ -1167,7 +1162,7 @@
       "fuente": "inegi",
       "indicador": "IOAE",
       "serie": "IOAE_pdf",
-      "observaciones": 62,
+      "observaciones": 69,
       "ultima_observacion": "Nov 26",
       "ultimo_valor": "estimado",
       "observacion_previa": "Nov 26",
@@ -4201,11 +4196,11 @@
           }
         }
       },
-      "TASA": {
+      "RESERVAS": {
         "decision": "directo",
         "motivo": "fuente oficial configurada"
       },
-      "RESERVAS": {
+      "TASA": {
         "decision": "directo",
         "motivo": "fuente oficial configurada"
       }
@@ -4219,5 +4214,5 @@
     "pendientes": []
   },
   "result": "OK",
-  "finished_at": "2026-12-18T16:42:08+00:00"
+  "finished_at": "2026-12-18T17:45:11+00:00"
 }
