@@ -194,17 +194,17 @@
   "IOAE": {
     "status": "vigente",
     "message": "Nota generada y validada por reglas Python",
-    "target_period": "Oct 26",
+    "target_period": "Nov 26",
     "published": {
-      "periodo": "Oct 26",
-      "generated_at": "2026-11-19T16:58:57+00:00",
-      "source_sha256": "9e6dd7896be4c705008e680c359c31b5f8288e809bbc57cbb0721e3d900d1cad",
-      "fingerprint": "093ebc89f7425e7c1b0f08d948aa3b7d3dc3508b15619a7d50ab99a9535c2d77",
-      "docx_sha256": "018d3f4435d0ede6fbae106e7e48d9e607bdaf1134b0a5315a20858719add113",
-      "source_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ioae/ioae2026_11.pdf",
+      "periodo": "Nov 26",
+      "generated_at": "2026-12-18T14:08:37+00:00",
+      "source_sha256": "06bb6f4224925abd42026d286748e4e6dc4ebab8561edd06726a209001fe005d",
+      "fingerprint": "7332a22bdafc9fb46df24716ec769e937e62510dc66d751435159affe313a1dd",
+      "docx_sha256": "177f0086d1744986262ff8a1d60d6ab8541b2286aabe4f96790a1aae7922e2c8",
+      "source_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ioae/ioae2026_12.pdf",
       "review_model": "ioae-python-1",
       "review_kind": "reglas_python",
-      "archive": "data/notas/IOAE/093ebc89f7425e7c1b0f08d948aa3b7d3dc3508b15619a7d50ab99a9535c2d77-018d3f4435d0"
+      "archive": "data/notas/IOAE/7332a22bdafc9fb46df24716ec769e937e62510dc66d751435159affe313a1dd-177f0086d174"
     }
   },
   "DESOCUP": {

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-18T08:40:03+00:00",
+    "generated_at": "2026-12-18T14:04:04+00:00",
     "base_year": 2018,
     "default_window": "since_2018",
     "windows": [
@@ -10,7 +10,7 @@
       "max"
     ],
     "note": "Datos inicializados desde el dashboard legado; el pipeline los actualiza.",
-    "last_update_ct": "2026-12-18T02:40:03-06:00",
+    "last_update_ct": "2026-12-18T08:04:03-06:00",
     "periodo_referencia_reciente": {
       "period": "Nov 26",
       "period_long": "Nov 26"
@@ -53903,9 +53903,27 @@
             "estimado",
             null
           ]
+        },
+        {
+          "period": "Nov 26",
+          "values": [
+            0.028,
+            0.017,
+            0.04,
+            -0.001,
+            0.019,
+            -0.003,
+            0.041,
+            0.035,
+            0.021,
+            0.049,
+            "18 dic 2026",
+            "estimado",
+            null
+          ]
         }
       ],
-      "last_observation": "Oct 26",
+      "last_observation": "Nov 26",
       "last_updated": "2026-12-18",
       "last_checked": "2026-12-18",
       "requiere_token": null,
@@ -53913,21 +53931,21 @@
       "clasificacion": "principal",
       "estado": "ACTUALIZADO",
       "origen_dato": "api",
-      "fecha_publicacion": "19 de noviembre de 2026",
-      "periodo_referencia": "Oct 26",
+      "fecha_publicacion": "18 de diciembre de 2026",
+      "periodo_referencia": "Nov 26",
       "fecha_consulta": "2026-12-18",
       "source_origin": "api",
       "metrics": {
         "kpi": {
-          "assessment": "favorable",
-          "dir": "up",
-          "ultimoFmt": "2.3%",
-          "ultimoRaw": 0.023,
-          "ultimoP": "Oct 26",
-          "varText": "+0.2%",
-          "varMag": 0.2,
-          "pos": true,
-          "varColor": "#1e5b4f",
+          "assessment": "adverso",
+          "dir": "down",
+          "ultimoFmt": "2.8%",
+          "ultimoRaw": 0.028,
+          "ultimoP": "Nov 26",
+          "varText": "-0.1%",
+          "varMag": -0.1,
+          "pos": false,
+          "varColor": "#9b2247",
           "varLabel": "Var. mensual estimada (desest.)",
           "maxFmt": "24.8%",
           "maxRaw": 0.248,
@@ -53935,7 +53953,7 @@
           "minFmt": "-4.0%",
           "minRaw": -0.04,
           "minP": "Ene 21",
-          "lastI": 69,
+          "lastI": 70,
           "series": [
             -0.04,
             -0.04,
@@ -54006,7 +54024,8 @@
             0.027,
             0.025,
             0.037,
-            0.023
+            0.023,
+            0.028
           ],
           "periods": [
             "Ene 21",
@@ -54078,12 +54097,13 @@
             "Jul 26",
             "Ago 26",
             "Sep 26",
-            "Oct 26"
+            "Oct 26",
+            "Nov 26"
           ],
-          "semaforo": "bueno",
-          "icWidth": 1.8000000000000003,
-          "icWidthText": "±1.80 pp",
-          "monthlyText": "+0.2%",
+          "semaforo": "malo",
+          "icWidth": 2.3,
+          "icWidthText": "±2.30 pp",
+          "monthlyText": "-0.1%",
           "latestObservedP": "Sep 26",
           "latestObservedText": "+3.0%",
           "latestErrorPP": -0.7,
@@ -54095,20 +54115,20 @@
         },
         "yoy": null,
         "resumen": [
-          "En octubre de 2026, el indicador oportuno de la actividad económica se ubicó en 2.3% (variación anual estimada con intervalo de confianza al 95%). El valor de var. mensual estimada (desest.) fue de +0.2% frente al mes previo.",
+          "En noviembre de 2026, el indicador oportuno de la actividad económica se ubicó en 2.8% (variación anual estimada con intervalo de confianza al 95%). El valor de var. mensual estimada (desest.) fue de -0.1% frente al mes previo.",
           "En la serie mostrada, el indicador oscila entre un máximo de 24.8% (mayo de 2021) y un mínimo de -4.0% (enero de 2021). El último dato se ubica dentro del rango observado en el periodo mostrado.",
-          "La variación se clasifica como favorable según la lectura económica del indicador."
+          "La variación se clasifica como adversa según la lectura económica del indicador."
         ]
       },
-      "periodo_referencia_oficial": "Octubre de 2026",
-      "fecha_publicacion_oficial": "19 de noviembre de 2026",
+      "periodo_referencia_oficial": "Noviembre de 2026",
+      "fecha_publicacion_oficial": "18 de diciembre de 2026",
       "proxima_publicacion": {
-        "fecha_publicacion": "18 de diciembre de 2026",
-        "periodo_referencia": "Noviembre de 2026",
+        "fecha_publicacion": "20 de enero de 2027",
+        "periodo_referencia": "Diciembre de 2026",
         "tipo": "oficial"
       },
-      "motivo_frescura": "El periodo cargado (Oct 26) coincide con el último periodo esperado (Octubre de 2026).",
-      "url_boletin_oficial": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ioae/ioae2026_11.pdf",
+      "motivo_frescura": "El periodo cargado (Nov 26) coincide con el último periodo esperado (Noviembre de 2026).",
+      "url_boletin_oficial": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ioae/ioae2026_12.pdf",
       "xlsx_disponible": true,
       "url_excel_individual": "downloads/indicadores/IOAE/IOAE_datos.xlsx",
       "xlsx_causa": null,
@@ -54116,10 +54136,10 @@
       "nota_causa": null,
       "url_nota_individual": "downloads/indicadores/IOAE/nota/IOAE_nota.docx",
       "url_fuente_oficial": "https://www.inegi.org.mx/investigacion/ioae/",
-      "fecha_ultima_publicacion": "19 de noviembre de 2026",
+      "fecha_ultima_publicacion": "18 de diciembre de 2026",
       "regla_publicacion": null,
-      "periodo_boletin": "Oct 26",
-      "numero_boletin": "695/26",
+      "periodo_boletin": "Nov 26",
+      "numero_boletin": "801/26",
       "tipo_documento": "PDF",
       "producto_boletin": "Indicador Oportuno de la Actividad Económica",
       "windows": [
@@ -54154,14 +54174,14 @@
         "available": true,
         "format": "docx",
         "path": "downloads/indicadores/IOAE/nota/IOAE_nota.docx",
-        "periodo": "Oct 26",
+        "periodo": "Nov 26",
         "generated_from": "boletin_validado",
         "automatic": true,
-        "generated_at": "2026-11-19T16:58:57+00:00",
-        "source_sha256": "9e6dd7896be4c705008e680c359c31b5f8288e809bbc57cbb0721e3d900d1cad",
-        "fingerprint": "093ebc89f7425e7c1b0f08d948aa3b7d3dc3508b15619a7d50ab99a9535c2d77",
+        "generated_at": "2026-12-18T14:08:37+00:00",
+        "source_sha256": "06bb6f4224925abd42026d286748e4e6dc4ebab8561edd06726a209001fe005d",
+        "fingerprint": "7332a22bdafc9fb46df24716ec769e937e62510dc66d751435159affe313a1dd",
         "status": "vigente",
-        "target_period": "Oct 26",
+        "target_period": "Nov 26",
         "message": "Nota generada y validada por reglas Python"
       },
       "observed_basis": "annual_seasonally_adjusted",
@@ -60793,7 +60813,7 @@
     },
     "TIPOCAMBIO": {
       "key": "TIPOCAMBIO",
-      "nombre": "Tipo de cambio FIX (pesos por dólar)",
+      "nombre": "Tipo de cambio FIX",
       "descripcion": "Tipo de cambio de referencia (peso por dólar) determinado por el Banco de México, utilizado para solventar obligaciones denominadas en dólares.",
       "frecuencia": "Diaria",
       "unidad": "Pesos por dólar",

@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-18T08:40:03+00:00",
-  "last_update_ct": "2026-12-17T13:59:09-06:00",
+  "generated_at": "2026-12-18T14:04:03+00:00",
+  "last_update_ct": "2026-12-18T02:40:03-06:00",
   "indicators": {
     "PIB": {
       "kpi": {
@@ -4179,15 +4179,15 @@
     },
     "IOAE": {
       "kpi": {
-        "assessment": "favorable",
-        "dir": "up",
-        "ultimoFmt": "2.3%",
-        "ultimoRaw": 0.023,
-        "ultimoP": "Oct 26",
-        "varText": "+0.2%",
-        "varMag": 0.2,
-        "pos": true,
-        "varColor": "#1e5b4f",
+        "assessment": "adverso",
+        "dir": "down",
+        "ultimoFmt": "2.8%",
+        "ultimoRaw": 0.028,
+        "ultimoP": "Nov 26",
+        "varText": "-0.1%",
+        "varMag": -0.1,
+        "pos": false,
+        "varColor": "#9b2247",
         "varLabel": "Var. mensual estimada (desest.)",
         "maxFmt": "24.8%",
         "maxRaw": 0.248,
@@ -4195,7 +4195,7 @@
         "minFmt": "-4.0%",
         "minRaw": -0.04,
         "minP": "Ene 21",
-        "lastI": 69,
+        "lastI": 70,
         "series": [
           -0.04,
           -0.04,
@@ -4266,7 +4266,8 @@
           0.027,
           0.025,
           0.037,
-          0.023
+          0.023,
+          0.028
         ],
         "periods": [
           "Ene 21",
@@ -4338,12 +4339,13 @@
           "Jul 26",
           "Ago 26",
           "Sep 26",
-          "Oct 26"
+          "Oct 26",
+          "Nov 26"
         ],
-        "semaforo": "bueno",
-        "icWidth": 1.8000000000000003,
-        "icWidthText": "±1.80 pp",
-        "monthlyText": "+0.2%",
+        "semaforo": "malo",
+        "icWidth": 2.3,
+        "icWidthText": "±2.30 pp",
+        "monthlyText": "-0.1%",
         "latestObservedP": "Sep 26",
         "latestObservedText": "+3.0%",
         "latestErrorPP": -0.7,
@@ -4354,13 +4356,13 @@
         "yoyLabel": "—"
       },
       "analysis": [
-        "En octubre de 2026, el indicador oportuno de la actividad económica se ubicó en 2.3% (variación anual estimada con intervalo de confianza al 95%), con un variación mensual estimada marginal de +0.20% frente al mes previo. Este resultado refleja una ligera aceleración respecto a septiembre de 2026 (+0.10%), y deja al indicador por debajo del promedio del periodo mostrado de 2.6%.",
-        "A lo largo de la serie mostrada, el indicador osciló entre un máximo de 24.8% (mayo de 2021) y un mínimo de -4.0% (enero de 2021). El resultado más reciente se ubicó por debajo del promedio del periodo mostrado. El último dato fue inferior al del inicio del periodo mostrado."
+        "En noviembre de 2026, el indicador oportuno de la actividad económica se ubicó en 2.8% (variación anual estimada con intervalo de confianza al 95%), con un variación mensual estimada marginal de -0.10% frente al mes previo. Este resultado refleja una contracción respecto a octubre de 2026 (+0.20%), y deja al indicador por encima del promedio del periodo mostrado de 2.6%.",
+        "A lo largo de la serie mostrada, el indicador osciló entre un máximo de 24.8% (mayo de 2021) y un mínimo de -4.0% (enero de 2021). El resultado más reciente se ubicó por encima del promedio del periodo mostrado. El último dato fue superior al del inicio del periodo mostrado."
       ],
       "resumen": [
-        "En octubre de 2026, el indicador oportuno de la actividad económica se ubicó en 2.3% (variación anual estimada con intervalo de confianza al 95%). El valor de var. mensual estimada (desest.) fue de +0.2% frente al mes previo.",
+        "En noviembre de 2026, el indicador oportuno de la actividad económica se ubicó en 2.8% (variación anual estimada con intervalo de confianza al 95%). El valor de var. mensual estimada (desest.) fue de -0.1% frente al mes previo.",
         "En la serie mostrada, el indicador oscila entre un máximo de 24.8% (mayo de 2021) y un mínimo de -4.0% (enero de 2021). El último dato se ubica dentro del rango observado en el periodo mostrado.",
-        "La variación se clasifica como favorable según la lectura económica del indicador."
+        "La variación se clasifica como adversa según la lectura económica del indicador."
       ],
       "annualVar": null
     },
