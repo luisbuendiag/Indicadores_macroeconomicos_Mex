@@ -9,6 +9,14 @@ function sameDate(date, iso) {
   return date === iso || date?.toLowerCase() === officialDate.format(new Date(iso + "T12:00:00Z"));
 }
 
+// El respaldo anual usa «Noviembre 2026» y Sala de Prensa «Noviembre de 2026».
+function samePeriod(a, b) {
+  if (a === b) return true;
+  const monthly = /^(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre) (?:de )?([0-9]{4})$/i;
+  const left = monthly.exec(a), right = monthly.exec(b);
+  return Boolean(left && right && left[1].toLowerCase() === right[1].toLowerCase() && left[2] === right[2]);
+}
+
 export function dailyRows(state, now = new Date()) {
   const day = civilDay(now);
   const indicators = state.data.indicators;
@@ -20,7 +28,7 @@ export function dailyRows(state, now = new Date()) {
     if (!ind || !event.reference_period) continue;
     const weekly = key === "RESERVAS" && ind.fecha_ultima_observacion && sameDate(event.reference_period, ind.fecha_ultima_observacion);
     const confirmed = event.publication_confirmed === true &&
-      sameDate(ind.fecha_publicacion_oficial, day) && ind.periodo_referencia_oficial === event.reference_period;
+      sameDate(ind.fecha_publicacion_oficial, day) && samePeriod(ind.periodo_referencia_oficial, event.reference_period);
     const kpi = ind.metrics?.kpi;
     if ((!weekly && !confirmed) || ind.estado !== "ACTUALIZADO" || !Number.isFinite(kpi?.ultimoRaw) ||
         !kpi.ultimoFmt || !kpi.ultimoP) {
