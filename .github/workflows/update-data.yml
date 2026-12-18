@@ -304,6 +304,8 @@ jobs:
       - name: Preparar vistas ligeras para Pages
         run: python scripts/vistas_ligeras.py || echo "::warning::Se utilizarán las bases completas"
 
+      - name: Preparar nombres de descarga institucionales
+        run: python scripts/nombres_se.py || echo "::warning::Se conservan las descargas originales"
       - name: Empaquetar sitio para GitHub Pages
         uses: actions/upload-pages-artifact@v3
         with:

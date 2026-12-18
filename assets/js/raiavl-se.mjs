@@ -1,3 +1,4 @@
+import { productName } from "./nombres-se.mjs";
 const base = "downloads/raiavl/RAIAVL.";
 const series = ["Ventas internas","Producción","Exportaciones"];
 const count = new Intl.NumberFormat("es-MX");
@@ -15,7 +16,7 @@ async function download(btn,label,data,ext) {
     if (Array.from(actual,b=>b.toString(16).padStart(2,"0")).join("")!==hash) throw Error();
     const a = document.createElement("a");
     a.href = URL.createObjectURL(file);
-    a.download = "SE_RAIAVL_"+data.periodo+"."+ext;
+    a.download = await productName(base+ext, "SE_RAIAVL_"+data.periodo+"."+ext);
     a.click();
     setTimeout(()=>URL.revokeObjectURL(a.href),30000);
     btn.textContent = label;

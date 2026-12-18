@@ -1,3 +1,5 @@
+import { installNames } from "./nombres-se.mjs";
+installNames();
 import { mountDaily } from "./publicaciones-dia.mjs";
 // Orquestador del tablero macroeconómico V3 (navegación por indicador).
 import { SOURCE_GROUPS, sourceView, ORDER, PRINCIPAL, COMPLEMENTARIOS, LABELS, SIGLA, CAPTIONS, WINDOWS, IED_WINDOWS, IED_WINDOWS_FLUJO, COLORS, KPICFG, VIEWS, ESTADOS } from "./config.js?v=sources-20261110";
@@ -2251,7 +2253,7 @@ function renderAll() {
   resizeVisibleCharts();
 }
 
-function downloadExcel() {  window.location.href = "downloads/Indicadores_Macroeconomicos_Mexico_Actualizado.xlsx"; }
+function downloadExcel() { downloadProduct("downloads/Indicadores_Macroeconomicos_Mexico_Actualizado.xlsx"); }
 
 // Pie de página institucional dinámico para impresión de fichas.
 function updatePrintFooter() {
