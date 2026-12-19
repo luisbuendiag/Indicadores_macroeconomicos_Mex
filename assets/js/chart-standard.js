@@ -178,13 +178,54 @@
     return opt;
   }
 
+  // Paneles en dos columnas (niveles del IGAE, PIB por actividad…): en pantallas angostas
+  // cada panel queda de 42 % del ancho, con etiquetas del eje Y cortadas y títulos encimados.
+  // Debajo de ANGOSTO px se apilan en una sola columna y el contenedor crece en altura.
+  var ANGOSTO = 560, ALTO_PANEL = 170, SEPARACION = 54;
+  function apilarPaneles(opt, dom) {
+    var grids = arr(opt.grid);
+    var dosColumnas = grids.length > 1 && grids.some(function (g) { var l = pct(g && g.left); return l != null && l >= 40; });
+    var estrecho = dom && dom.clientWidth > 0 && dom.clientWidth < ANGOSTO;
+    if (dom) { if (dosColumnas) dom.dataset.seDosColumnas = "1"; else delete dom.dataset.seDosColumnas; }
+    if (!dosColumnas || !estrecho) {
+      if (dom && dom.dataset.seApilado) { dom.style.height = dom.dataset.seApilado === "-" ? "" : dom.dataset.seApilado; delete dom.dataset.seApilado; return true; }
+      return false;
+    }
+    var conLeyenda = arr(opt.legend).some(function (lg) { return lg && lg.show !== false; });
+    var inicio = conLeyenda ? 64 : 30;
+    var titles = arr(opt.title);
+    grids.forEach(function (g, i) {
+      var top = inicio + i * (ALTO_PANEL + SEPARACION);
+      grids[i] = Object.assign({}, g, { left: 64, right: 16, top: top, height: ALTO_PANEL, containLabel: false });
+      delete grids[i].width; delete grids[i].bottom;
+      var t = titles[i];
+      if (t) { t.left = "center"; delete t.textAlign; t.top = top - 26; }
+    });
+    opt.grid = grids;
+    arr(opt.yAxis).forEach(function (ax) { if (ax && ax.name) { ax.nameGap = 46; ax.nameTextStyle = Object.assign({}, ax.nameTextStyle, { fontSize: 10 }); } });
+    var alto = inicio + grids.length * (ALTO_PANEL + SEPARACION) - 10;
+    if (!dom.dataset.seApilado) dom.dataset.seApilado = dom.style.height || "-";
+    var antes = dom.style.height;
+    dom.style.height = alto + "px";
+    return antes !== dom.style.height;
+  }
+
+  // Tras girar el celular o cambiar el ancho: ¿el acomodo dibujado ya no corresponde al ancho actual?
+  window.echarts.__seNecesitaReacomodo = function (dom) {
+    if (!dom || !dom.dataset.seDosColumnas || !(dom.clientWidth > 0)) return false;
+    return (dom.clientWidth < ANGOSTO) !== Boolean(dom.dataset.seApilado);
+  };
+
   var origInit = window.echarts.init;
   window.echarts.init = function (dom) {
     var chart = origInit.apply(this, arguments);
     var origSet = chart.setOption;
     chart.setOption = function (opt) {
-      try { normalize(opt, vistaDe(dom)); } catch (e) { if (window.console) console.warn("F-014: opción sin normalizar", e); }
-      return origSet.apply(this, arguments);
+      var cambioAlto = false;
+      try { normalize(opt, vistaDe(dom)); cambioAlto = apilarPaneles(opt, dom); } catch (e) { if (window.console) console.warn("F-014: opción sin normalizar", e); }
+      var r = origSet.apply(this, arguments);
+      if (cambioAlto) chart.resize();
+      return r;
     };
     return chart;
   };

@@ -3,7 +3,7 @@
 Fuentes:
   - Nivel total con/sin petróleo y variaciones: BIE-BISE 910492, 910491,
     1800002/1801002/1802002 (con) y 1800001/1801001/1802001 (sin).
-  - Bienes intermedios y actividades primarias: BIE-BISE 910493, 1700003.
+  - Uso intermedio sin petróleo y actividades primarias: BIE-BISE 910493, 1700003.
   - Subsectores: variaciones anuales del BIE 1801003-1801009.
 
 Las variaciones porcentuales vienen de INEGI como números en porcentaje
@@ -35,8 +35,8 @@ SPECS = [
     {"serie": "1800001", "columna_objetivo": 5, "nombre": "INPP sin petróleo var. mensual (%)", "link": INPP_LINK},
     {"serie": "1801001", "columna_objetivo": 6, "nombre": "INPP sin petróleo var. anual (%)", "link": INPP_LINK},
     {"serie": "1802001", "columna_objetivo": 7, "nombre": "INPP sin petróleo var. acumulada (%)", "link": INPP_LINK},
-    # Bienes intermedios y actividades primarias (se computa yoy desde nivel)
-    {"serie": "910493", "columna_objetivo": 8, "transform": "yoy", "factor": 1, "nombre": "Bienes intermedios var. anual (%)", "link": INPP_LINK},
+    # Uso intermedio sin petróleo y actividades primarias (se computa yoy desde nivel)
+    {"serie": "910493", "columna_objetivo": 8, "transform": "yoy", "factor": 1, "nombre": "Mercancías y servicios de uso intermedio sin petróleo var. anual (%)", "link": INPP_LINK},
     {"serie": "1700003", "columna_objetivo": 9, "transform": "yoy", "factor": 1, "nombre": "Actividades primarias var. anual (%)", "link": INPP_LINK},
     # Subsectores: variación anual oficial del BIE
     {"serie": "1801003", "columna_objetivo": 10, "nombre": "Agricultura var. anual (%)", "link": INPP_LINK},

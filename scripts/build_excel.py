@@ -125,7 +125,7 @@ class Model:
         self.coords={}; self.headers={}; self.pending=[]; self.coverage=[]; self.chart_plans=[]
         self.numeric_sources=0; self.formulas=0; self.table_id=0
 
-    def sheet(self,name,ind,frequency=None):
+    def sheet(self,name,ind,frequency=None,*,method_note=None):
         ws=self.wb.create_sheet(name)
         ws.sheet_view.showGridLines=False; ws.sheet_view.zoomScale=90
         ws.freeze_panes=None
@@ -147,10 +147,16 @@ class Model:
         if ind['key']=='PIBSEC':unit='Porcentaje' if name=='Variaciones' else 'Millones de pesos de 2018' if name=='Niveles' else 'Millones de pesos de 2018 y porcentaje, según bloque'
         ws['A2']=f"Frecuencia: {frequency or ind.get('frecuencia','')}   Unidad: {unit}"
         ws['A4']=f"Consulta: {consult}"+(f"   Última edición: {pub}" if pub else '')
-        ws['A5']=NOTES.get(ind['key'],'')
+        ws['A5']=method_note if method_note is not None else NOTES.get(ind['key'],'')
+        earnings = ind.get('historico_remuneraciones')
+        if earnings:
+            ws['A5'] = earnings['nota']
+            ws['A5'].hyperlink = earnings['fuente']
         for r in (2,3,4,5):
             ws.cell(r,1).font=Font(name=FONT,size=9,color='4C5650')
             ws.row_dimensions[r].height=30 if ws.cell(r,1).value else 8
+        if earnings:
+            ws.row_dimensions[5].height = 86
         for row in ws.iter_rows(min_row=1,max_row=5):
             for cell in row: cell.alignment=Alignment(vertical='center',wrap_text=True)
         ws.print_options.horizontalCentered=False
@@ -194,6 +200,9 @@ class Model:
             header=meta_row+1
             status=any(re.search(r'\s[PR]$',o['period']) for _,o,_,_ in data)
             labels=['Periodo']+[by_index[i]['label'] for i in ids]+(['Carácter publicado'] if status else [])
+            earnings_status = key == 'EMIM' and 15 in ids and ind.get('historico_remuneraciones')
+            if earnings_status:
+                labels.append('Estatus del índice de remuneraciones')
             for c,label in enumerate(labels,1):
                 cell=ws.cell(header,c,label);cell.font=Font(name=FONT,size=10,bold=True,color=INK)
                 cell.fill=PatternFill('solid',fgColor='EBEEEB')
@@ -223,7 +232,9 @@ class Model:
                         if recipe: self.pending.append((cell,key,recipe))
                 if status:
                     m=re.search(r'\s([PR])$',o['period'])
-                    ws.cell(n,len(labels),{'P':'Preliminar','R':'Revisado'}[m[1]] if m else None)
+                    ws.cell(n,len(ids)+2,{'P':'Preliminar','R':'Revisado'}[m[1]] if m else None)
+                if earnings_status:
+                    ws.cell(n,len(labels),o.get('estatus_remuneraciones'))
                 for cell in ws[n][:len(labels)]:
                     cell.font=Font(name=FONT,size=10,color=INK)
                     cell.alignment=Alignment(vertical='center',horizontal='left' if cell.column==1 else 'right')
@@ -393,7 +404,9 @@ def build_workbook(indicators,general=False):
             regular=[(SIGLA.get(key,key),[group for _,groups in ordinary for group in groups])]+rest
         for name,groups in regular:
             frequency=('Trimestral' if name=='Población ocupada' else 'Mensual') if key=='DESOCUP' else ind.get('frecuencia','Mensual')
-            ws=model.sheet(name,ind,frequency)
+            method_note = ("Cambio YTD: diferencia respecto a la última observación semanal del año anterior, no al cierre oficial de Banxico."
+                           if key == 'RESERVAS' and not general else None)
+            ws=model.sheet(name,ind,frequency,method_note=method_note)
             row=7;anchors=[];indices=[]
             for title,ids in groups:
                 ids=[i for i in ids if i<len(ind['columns'])]
@@ -522,6 +535,8 @@ def workbook_signatures(indicators):
         inputs['consultation'] = ind.get('fecha_consulta') or ind.get('last_checked') or ind.get('last_updated')
         if key == 'TASA':
             inputs['decisions'] = ind.get('policy_decisions')
+        if key == 'EMIM':
+            inputs['remuneraciones'] = ind.get('historico_remuneraciones')
         if key == 'CONSUMO':
             history = ind.get('imcp_history') or {}
             inputs['revised'] = [history.get(k) for k in ('observations', 'fuente', 'consultado_en')]

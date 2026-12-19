@@ -128,6 +128,20 @@ def fetch_for_bulletin(indicator):
     return for_bulletin(build_history(http_get_bytes(export_url(now), timeout=20), now), indicator)
 
 
+def refresh(indicator, warnings):
+    """Preserva la última edición validada ante una descarga incompleta."""
+    try:
+        candidate = fetch_for_bulletin(indicator)
+    except Exception as exc:
+        warnings.append(f"IMCP revisado: no se pudo validar CR362 ({type(exc).__name__})")
+        return False
+    previous = indicator.get("imcp_history") or {}
+    if previous.get("observations") == candidate["observations"]:
+        return False
+    indicator["imcp_history"] = candidate
+    return True
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archivo", type=Path, help="Exportación XLSX del cuadro CR362")

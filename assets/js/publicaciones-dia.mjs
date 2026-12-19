@@ -36,6 +36,15 @@ export function dailyRows(state, now = new Date()) {
       continue;
     }
     const note = ind.nota;
+    const folio = event.numero_boletin || event.folio;
+    const evidence = event.publication_evidence_url;
+    if ((folio && folio !== ind.numero_boletin) ||
+        (evidence && ind.url_boletin_oficial && evidence !== ind.url_boletin_oficial) ||
+        (event.source_sha256 && event.source_sha256 !== note?.source_sha256) ||
+        (event.note_sha256 && event.note_sha256 !== note?.sha256)) {
+      pending = true;
+      continue;
+    }
     const valid = note?.available && note.status === "vigente" && note.path === ind.url_nota_individual &&
       [kpi.ultimoP, ind.fecha_ultima_observacion, ind.periodo_referencia_oficial].filter(Boolean).includes(note.periodo);
     const source = ind.url_boletin_oficial || event.url || ind.url_fuente_oficial;
@@ -52,16 +61,35 @@ export function dailyRows(state, now = new Date()) {
 
 export function mountDaily(el, host, state, labels) {
   const block = el("section", {class:"panel", "aria-label":"Publicaciones del día"});
-  let shown;
+  let shown, snapshot, inFlight, partial = false;
+  function revalidate() {
+    if (document.hidden || inFlight || !host.isConnected || (state.active && state.active !== "panorama")) return;
+    inFlight = fetch("data/publicaciones_se.json", {cache:"no-cache"})
+      .then(async response => {
+        if (!response.ok) throw new Error("Consulta parcial");
+        const next = await response.json();
+        if (!next.data?.indicators || !Array.isArray(next.calendario?.events) ||
+            next.day !== civilDay(new Date()) || !Number.isFinite(Date.parse(next.edition)) ||
+            Date.parse(next.edition) < Date.parse(snapshot?.edition || state.data.meta?.generated_at))
+          throw new Error("Edición incompatible");
+        dailyRows(next);
+        snapshot = next;
+        partial = false;
+      })
+      .catch(() => { partial = true; })
+      .finally(() => { inFlight = null; refresh(); });
+  }
   function refresh() {
-    const model = dailyRows(state);
-    if (model.day === shown) return;
-    shown = model.day;
-    if (!model.published.length && !model.revisions.length && !model.pending) {
+    const model = dailyRows(snapshot?.day === civilDay(new Date()) ? snapshot : state);
+    const signature = JSON.stringify([model, partial]);
+    if (signature === shown) return;
+    shown = signature;
+    const active = block.contains(document.activeElement) ? document.activeElement.getAttribute("href") : null;
+    if (!model.published.length && !model.revisions.length && !model.pending && !partial) {
       block.remove();
       return;
     }
-    block.replaceChildren(el("h3", {}, "Publicaciones del día · " + shown.split("-").reverse().join("/")));
+    block.replaceChildren(el("h3", {}, "Publicaciones del día · " + model.day.split("-").reverse().join("/")));
     for (const {key, period, value, note, source} of model.published) {
       block.append(el("p", {}, el("a", {href:"#"+key}, labels[key] || key),
         " · " + period + " · ", el("strong", {}, value),
@@ -74,11 +102,15 @@ export function mountDaily(el, host, state, labels) {
       for (const key of model.revisions) p.append(" · ", el("a", {href:"#"+key}, labels[key] || key));
       block.append(p);
     }
-    host.prepend(block);
+    if (partial) block.append(el("p",{class:"muted",role:"status"},
+      "No se pudo verificar la última edición. Se conservan los datos disponibles."));
+    if (!block.isConnected) host.prepend(block);
+    if (active) Array.from(block.querySelectorAll("a")).find(a => a.getAttribute("href") === active)?.focus({preventScroll:true});
   }
   refresh();
-  window.addEventListener("pageshow", refresh);
-  window.addEventListener("hashchange", refresh);
-  document.addEventListener("visibilitychange", refresh);
+  window.addEventListener("pageshow", e => { if (e.persisted) revalidate(); });
+  window.addEventListener("hashchange", () => { if (location.hash === "#panorama") revalidate(); });
+  document.addEventListener("visibilitychange", revalidate);
+  window.setInterval(() => { if (state.active === "panorama") revalidate(); }, 300000);
   window.setInterval(refresh, 60000);
 }

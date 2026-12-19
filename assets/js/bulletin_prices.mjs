@@ -24,8 +24,11 @@ export function priceGenerics(layout,key){
  }
  if(new Set(out.map(r=>r.label)).size!==out.length)fail('Hay productos genéricos duplicados.');return out;
 }
+const PRICE_PAGE_COUNTS=Object.freeze({INPC:Object.freeze([6,7]),INPP:Object.freeze([8])});
+export function pricePageCounts(key){return Object.hasOwn(PRICE_PAGE_COUNTS,key)?PRICE_PAGE_COUNTS[key]:null;}
 export function parsePrices(key,input,layout){
- const cp=key==='INPC',count=cp?6:8;if(input.length!==count||input.some(p=>!p.trim()))fail(`El boletín ${key} requiere ${count} páginas con texto seleccionable.`);
+ const cp=key==='INPC',count=input.length,allowed=pricePageCounts(key);
+ if(!allowed?.includes(count)||input.some(p=>!p.trim()))fail(`El boletín ${key} requiere ${allowed?.join(' o ')??'un número válido de'} páginas con texto seleccionable.`);
  const pages=input.map(clean),cover=pages[0],pub=cover.match(/(\d{1,2})\s+de\s+(\p{L}+)\s+de\s+(\d{4})/iu),ref=cover.match(/\ben\s+(\p{L}+)\s+de\s+(\d{4})/iu),number=cover.match(/BOLETÍN\s+DE\s+INDICADOR\s+(\d+\s*\/\s*\d+)/i)?.[1].replace(/\s/g,'');
  if(!pub||!ref||!number)fail('No se identificaron la fecha y el periodo del boletín.');const pm=MONTHS.indexOf(pub[2].toLowerCase())+1,py=+pub[3],pd=+pub[1],month=MONTHS.indexOf(ref[1].toLowerCase())+1,year=+ref[2],date=new Date(Date.UTC(py,pm-1,pd));
  if(!pm||!month||date.getUTCMonth()!==pm-1||date.getUTCDate()!==pd||year*12+month>=py*12+pm)fail('Las fechas del archivo son incompatibles.');if(py!==2026)fail('Se requiere actualizar el membrete institucional para ese año.');

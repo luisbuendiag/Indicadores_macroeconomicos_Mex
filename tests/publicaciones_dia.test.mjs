@@ -50,3 +50,17 @@ test("El respaldo mensual admite el mismo mes sin de y exige fecha y confirmaciÃ
   s.calendario.events.forEach(e=>e.publication_confirmed=false);
   assert.equal(dailyRows(s,now).published.length,0);
 });
+
+test("Una ediciÃ³n distinta no acredita la cifra aunque el periodo coincida",()=>{
+  for(const field of ["folio","source_sha256","note_sha256","publication_evidence_url"]){
+    const state=fixture(), ind=state.data.indicators.IMAI;
+    ind.numero_boletin="123/26";
+    ind.url_boletin_oficial="https://www.inegi.org.mx/actual.pdf";
+    ind.nota.sha256="a".repeat(64);
+    ind.nota.source_sha256="b".repeat(64);
+    state.calendario.events.forEach(e=>e[field]="otro");
+    const model=dailyRows(state,now);
+    assert.equal(model.published.length,0);
+    assert.equal(model.pending,true);
+  }
+});

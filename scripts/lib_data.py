@@ -269,9 +269,19 @@ def write_csvs(payload: dict) -> None:
     for key, ind in payload["indicators"].items():
         with (csv_dir / f"{key}.csv").open("w", newline="", encoding="utf-8") as fh:
             w = csv.writer(fh)
-            w.writerow(["periodo"] + [c["label"] for c in ind["columns"]])
+            history = ind.get("historico_remuneraciones") if key == "EMIM" else None
+            extra = ["Estatus del índice de remuneraciones", "Edición del índice de remuneraciones", "Fuente del índice"] if history else []
+            w.writerow(["periodo"] + [c["label"] for c in ind["columns"]] + extra)
             for o in ind["observations"]:
-                w.writerow([o["period"]] + ["" if v is None else v for v in o["values"]])
+                metadata = []
+                if history:
+                    status = o.get("estatus_remuneraciones")
+                    if status == "Boletín (preliminar)":
+                        metadata = [status, o.get("edicion_remuneraciones", o["period"]),
+                                    o.get("fuente_remuneraciones") or ""]
+                    else:
+                        metadata = [status, history["edicion"], history["fuente"]] if status else ["", "", ""]
+                w.writerow([o["period"]] + ["" if v is None else v for v in o["values"]] + metadata)
 
 
 def write_manifest(payload: dict) -> None:

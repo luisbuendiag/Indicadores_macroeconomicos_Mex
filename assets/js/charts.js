@@ -131,7 +131,7 @@ function chartSpec(ind, obs) {
     case "INPP": return { periods: P, lines: [
       { name: "INPP con petróleo", values: col(2), color: G },
       { name: "INPP sin petróleo", values: col(6), color: SEC },
-      { name: "Bienes intermedios", values: col(8), color: Go }
+      { name: "Uso intermedio sin petróleo", values: col(8), color: Go }
     ], leftName: "Variación anual (%)", leftFmt: "pct" };
     case "DESOCUP": return { periods: P, lines: [{ name: "Tasa de desocupación nacional", values: col(0).map((v) => v == null ? null : v * 100), color: G }], leftName: "Porcentaje (%)", leftFmt: "pct" };
     case "IED": return { periods: P, stack: "ied", bars: [{ name: "Nuevas inversiones", values: col(1), color: G }, { name: "Reinversión de utilidades", values: col(2), color: SEC }, { name: "Cuentas entre compañías", values: col(3), color: Go }], lines: [{ name: "IED total", values: col(0), color: REF, dash: true }], leftName: "Millones de dólares", leftFmt: "compact" };
@@ -1202,7 +1202,7 @@ export function buildEmimVariations(obs) {
       const yoyData = obs.map((o) => (o.values && o.values.length > cfg.orig && o.values[cfg.orig] != null ? o.values[cfg.orig] * 100 : null));
       yoyAll.push(...yoyData);
       series.push({
-        name: cfg.name, type: "bar",
+        name: `${cfg.name} (original)`, type: "bar",
         data: yoyData, itemStyle: { color: cfg.color }, barMaxWidth: 12,
         emphasis: { focus: "series" },
         markLine: si === 0 ? { symbol: "none", data: [{ yAxis: 0, lineStyle: { color: COLORS.GRAY, type: "dashed", width: 1 }, label: { show: false } }], animation: false } : undefined,
@@ -1217,7 +1217,7 @@ export function buildEmimVariations(obs) {
       });
       yoyAll.push(...desestData);
       series.push({
-        name: `${cfg.name} (desest.)`, type: "line",
+        name: `${cfg.name} (desestacionalizada)`, type: "line",
         data: desestData, itemStyle: { color: cfg.color },
         symbol: "circle", symbolSize: 8, showSymbol: true,
         lineStyle: { color: cfg.color, type: "dashed", width: 2 },
@@ -1248,7 +1248,7 @@ export function buildEmimVariations(obs) {
         const p0 = params[0];
         let html = `<div style="font-family:'Noto Sans',sans-serif;font-weight:600;color:#10312B;margin-bottom:5px">${p0.axisValue}</div>`;
         params.forEach((p) => {
-          const cfg = EMIM_VAR.find((c) => p.seriesName === c.name || p.seriesName === `${c.name} (desest.)`);
+          const cfg = EMIM_VAR.find((c) => p.seriesName === `${c.name} (original)` || p.seriesName === `${c.name} (desestacionalizada)`);
           html += pctTip(p.value, p.seriesName, cfg ? cfg.color : COLORS.GRAY);
         });
         return html;

@@ -65,3 +65,18 @@ test('IMOAM conserva rechazo si falta año o término metodológico exacto',() =
     assert.throws(()=>parseBulletin('IMOAM',p),/Cambió el bloque de evaluación o metodología/);
   }
 });
+
+test('INPC acepta el mensual de siete páginas sin relajar orden ni pertenencia de edición',()=>{
+ const p=priceFixture('INPC');
+ const ordered=p.pages.slice(0,5).map(page=>page.replace(/Página (\d+)\/6/,'Página $1/7'));
+ const last=p.pages[5].replace('Página 6/6','Página 7/7');
+ const appendix=last.split('I. FICHA METODOLÓGICA')[0].replace('Página 7/7','Página 6/7')+'Apéndice adicional de prueba.';
+ ordered.push(appendix,last);
+ const fact=parseBulletin('INPC',ordered,geometry(p));
+ assert.equal(fact.ym,'2026-09');
+ assert.equal(fact.index,146.075);
+ assert.equal(fact.rows[0].yoy,3.45);
+ assert.throws(()=>parseBulletin('INPC',[...ordered.slice(0,5),last,appendix],geometry(p)),/misma edición/);
+ assert.throws(()=>parseBulletin('INPC',[...ordered.slice(0,5),appendix.replace('619/26','699/26'),last],geometry(p)),/misma edición/);
+ assert.throws(()=>parseBulletin('INPC',[...ordered.slice(0,5)],geometry(p)),/6 o 7 páginas/);
+});

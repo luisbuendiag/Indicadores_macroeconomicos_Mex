@@ -1,0 +1,959 @@
+{
+  "fuente": "https://www.inegi.org.mx/contenidos/programas/emim/2018/datosabiertos/conjunto_de_datos_emim_indices_nac_csv.zip",
+  "archivo": "conjunto_de_datos/tr_indice_tot_mensual_nac_2007_2026.csv",
+  "sha256_csv": "c935a83d4bac0b14eb69fef640390501c74e98116675352f2d67a7da2c5a29d8",
+  "serie": "I_J001A_RP",
+  "actividad": "31-33",
+  "edicion": "Septiembre de 2026",
+  "nota": "Remuneraciones medias reales por persona: INEGI, EMIM serie 2018, I_J001A_RP, total nacional 31-33. Edición de septiembre de 2026, enero de 2007 a septiembre de 2026. Cifras definitivas hasta diciembre de 2025, revisadas de enero a julio de 2026 y preliminares en agosto y septiembre. Tasas ajustadas disponibles desde noviembre de 2024.",
+  "mensual": {
+    "2007-01": [
+      87.2,
+      "Cifras definitivas"
+    ],
+    "2007-02": [
+      87.0,
+      "Cifras definitivas"
+    ],
+    "2007-03": [
+      93.4,
+      "Cifras definitivas"
+    ],
+    "2007-04": [
+      93.1,
+      "Cifras definitivas"
+    ],
+    "2007-05": [
+      112.0,
+      "Cifras definitivas"
+    ],
+    "2007-06": [
+      94.3,
+      "Cifras definitivas"
+    ],
+    "2007-07": [
+      90.3,
+      "Cifras definitivas"
+    ],
+    "2007-08": [
+      94.3,
+      "Cifras definitivas"
+    ],
+    "2007-09": [
+      90.8,
+      "Cifras definitivas"
+    ],
+    "2007-10": [
+      94.4,
+      "Cifras definitivas"
+    ],
+    "2007-11": [
+      92.3,
+      "Cifras definitivas"
+    ],
+    "2007-12": [
+      116.4,
+      "Cifras definitivas"
+    ],
+    "2008-01": [
+      89.3,
+      "Cifras definitivas"
+    ],
+    "2008-02": [
+      88.8,
+      "Cifras definitivas"
+    ],
+    "2008-03": [
+      91.2,
+      "Cifras definitivas"
+    ],
+    "2008-04": [
+      96.6,
+      "Cifras definitivas"
+    ],
+    "2008-05": [
+      110.1,
+      "Cifras definitivas"
+    ],
+    "2008-06": [
+      95.0,
+      "Cifras definitivas"
+    ],
+    "2008-07": [
+      91.8,
+      "Cifras definitivas"
+    ],
+    "2008-08": [
+      90.5,
+      "Cifras definitivas"
+    ],
+    "2008-09": [
+      92.5,
+      "Cifras definitivas"
+    ],
+    "2008-10": [
+      95.6,
+      "Cifras definitivas"
+    ],
+    "2008-11": [
+      90.9,
+      "Cifras definitivas"
+    ],
+    "2008-12": [
+      117.0,
+      "Cifras definitivas"
+    ],
+    "2009-01": [
+      87.6,
+      "Cifras definitivas"
+    ],
+    "2009-02": [
+      86.9,
+      "Cifras definitivas"
+    ],
+    "2009-03": [
+      92.3,
+      "Cifras definitivas"
+    ],
+    "2009-04": [
+      94.1,
+      "Cifras definitivas"
+    ],
+    "2009-05": [
+      107.4,
+      "Cifras definitivas"
+    ],
+    "2009-06": [
+      92.6,
+      "Cifras definitivas"
+    ],
+    "2009-07": [
+      92.8,
+      "Cifras definitivas"
+    ],
+    "2009-08": [
+      89.4,
+      "Cifras definitivas"
+    ],
+    "2009-09": [
+      91.6,
+      "Cifras definitivas"
+    ],
+    "2009-10": [
+      91.9,
+      "Cifras definitivas"
+    ],
+    "2009-11": [
+      89.9,
+      "Cifras definitivas"
+    ],
+    "2009-12": [
+      117.7,
+      "Cifras definitivas"
+    ],
+    "2010-01": [
+      87.6,
+      "Cifras definitivas"
+    ],
+    "2010-02": [
+      85.9,
+      "Cifras definitivas"
+    ],
+    "2010-03": [
+      93.6,
+      "Cifras definitivas"
+    ],
+    "2010-04": [
+      92.4,
+      "Cifras definitivas"
+    ],
+    "2010-05": [
+      103.9,
+      "Cifras definitivas"
+    ],
+    "2010-06": [
+      93.8,
+      "Cifras definitivas"
+    ],
+    "2010-07": [
+      90.6,
+      "Cifras definitivas"
+    ],
+    "2010-08": [
+      90.7,
+      "Cifras definitivas"
+    ],
+    "2010-09": [
+      90.8,
+      "Cifras definitivas"
+    ],
+    "2010-10": [
+      89.8,
+      "Cifras definitivas"
+    ],
+    "2010-11": [
+      89.1,
+      "Cifras definitivas"
+    ],
+    "2010-12": [
+      115.5,
+      "Cifras definitivas"
+    ],
+    "2011-01": [
+      87.2,
+      "Cifras definitivas"
+    ],
+    "2011-02": [
+      85.9,
+      "Cifras definitivas"
+    ],
+    "2011-03": [
+      94.1,
+      "Cifras definitivas"
+    ],
+    "2011-04": [
+      90.6,
+      "Cifras definitivas"
+    ],
+    "2011-05": [
+      107.1,
+      "Cifras definitivas"
+    ],
+    "2011-06": [
+      94.8,
+      "Cifras definitivas"
+    ],
+    "2011-07": [
+      90.1,
+      "Cifras definitivas"
+    ],
+    "2011-08": [
+      93.6,
+      "Cifras definitivas"
+    ],
+    "2011-09": [
+      92.7,
+      "Cifras definitivas"
+    ],
+    "2011-10": [
+      91.4,
+      "Cifras definitivas"
+    ],
+    "2011-11": [
+      92.2,
+      "Cifras definitivas"
+    ],
+    "2011-12": [
+      116.5,
+      "Cifras definitivas"
+    ],
+    "2012-01": [
+      89.6,
+      "Cifras definitivas"
+    ],
+    "2012-02": [
+      89.1,
+      "Cifras definitivas"
+    ],
+    "2012-03": [
+      94.1,
+      "Cifras definitivas"
+    ],
+    "2012-04": [
+      92.3,
+      "Cifras definitivas"
+    ],
+    "2012-05": [
+      112.4,
+      "Cifras definitivas"
+    ],
+    "2012-06": [
+      94.4,
+      "Cifras definitivas"
+    ],
+    "2012-07": [
+      92.5,
+      "Cifras definitivas"
+    ],
+    "2012-08": [
+      94.3,
+      "Cifras definitivas"
+    ],
+    "2012-09": [
+      90.3,
+      "Cifras definitivas"
+    ],
+    "2012-10": [
+      91.1,
+      "Cifras definitivas"
+    ],
+    "2012-11": [
+      92.8,
+      "Cifras definitivas"
+    ],
+    "2012-12": [
+      113.9,
+      "Cifras definitivas"
+    ],
+    "2013-01": [
+      93.8,
+      "Cifras definitivas"
+    ],
+    "2013-02": [
+      88.4,
+      "Cifras definitivas"
+    ],
+    "2013-03": [
+      92.8,
+      "Cifras definitivas"
+    ],
+    "2013-04": [
+      94.4,
+      "Cifras definitivas"
+    ],
+    "2013-05": [
+      110.6,
+      "Cifras definitivas"
+    ],
+    "2013-06": [
+      93.0,
+      "Cifras definitivas"
+    ],
+    "2013-07": [
+      94.9,
+      "Cifras definitivas"
+    ],
+    "2013-08": [
+      94.1,
+      "Cifras definitivas"
+    ],
+    "2013-09": [
+      90.4,
+      "Cifras definitivas"
+    ],
+    "2013-10": [
+      94.9,
+      "Cifras definitivas"
+    ],
+    "2013-11": [
+      92.2,
+      "Cifras definitivas"
+    ],
+    "2013-12": [
+      115.3,
+      "Cifras definitivas"
+    ],
+    "2014-01": [
+      92.8,
+      "Cifras definitivas"
+    ],
+    "2014-02": [
+      88.4,
+      "Cifras definitivas"
+    ],
+    "2014-03": [
+      91.5,
+      "Cifras definitivas"
+    ],
+    "2014-04": [
+      94.1,
+      "Cifras definitivas"
+    ],
+    "2014-05": [
+      111.5,
+      "Cifras definitivas"
+    ],
+    "2014-06": [
+      94.6,
+      "Cifras definitivas"
+    ],
+    "2014-07": [
+      96.6,
+      "Cifras definitivas"
+    ],
+    "2014-08": [
+      92.6,
+      "Cifras definitivas"
+    ],
+    "2014-09": [
+      91.6,
+      "Cifras definitivas"
+    ],
+    "2014-10": [
+      95.3,
+      "Cifras definitivas"
+    ],
+    "2014-11": [
+      91.9,
+      "Cifras definitivas"
+    ],
+    "2014-12": [
+      115.2,
+      "Cifras definitivas"
+    ],
+    "2015-01": [
+      90.8,
+      "Cifras definitivas"
+    ],
+    "2015-02": [
+      89.3,
+      "Cifras definitivas"
+    ],
+    "2015-03": [
+      93.7,
+      "Cifras definitivas"
+    ],
+    "2015-04": [
+      95.2,
+      "Cifras definitivas"
+    ],
+    "2015-05": [
+      112.2,
+      "Cifras definitivas"
+    ],
+    "2015-06": [
+      95.3,
+      "Cifras definitivas"
+    ],
+    "2015-07": [
+      97.1,
+      "Cifras definitivas"
+    ],
+    "2015-08": [
+      93.1,
+      "Cifras definitivas"
+    ],
+    "2015-09": [
+      92.7,
+      "Cifras definitivas"
+    ],
+    "2015-10": [
+      96.0,
+      "Cifras definitivas"
+    ],
+    "2015-11": [
+      93.9,
+      "Cifras definitivas"
+    ],
+    "2015-12": [
+      118.6,
+      "Cifras definitivas"
+    ],
+    "2016-01": [
+      91.1,
+      "Cifras definitivas"
+    ],
+    "2016-02": [
+      91.3,
+      "Cifras definitivas"
+    ],
+    "2016-03": [
+      97.0,
+      "Cifras definitivas"
+    ],
+    "2016-04": [
+      97.2,
+      "Cifras definitivas"
+    ],
+    "2016-05": [
+      119.4,
+      "Cifras definitivas"
+    ],
+    "2016-06": [
+      99.9,
+      "Cifras definitivas"
+    ],
+    "2016-07": [
+      96.1,
+      "Cifras definitivas"
+    ],
+    "2016-08": [
+      96.9,
+      "Cifras definitivas"
+    ],
+    "2016-09": [
+      98.1,
+      "Cifras definitivas"
+    ],
+    "2016-10": [
+      96.2,
+      "Cifras definitivas"
+    ],
+    "2016-11": [
+      96.4,
+      "Cifras definitivas"
+    ],
+    "2016-12": [
+      120.4,
+      "Cifras definitivas"
+    ],
+    "2017-01": [
+      91.9,
+      "Cifras definitivas"
+    ],
+    "2017-02": [
+      91.3,
+      "Cifras definitivas"
+    ],
+    "2017-03": [
+      98.2,
+      "Cifras definitivas"
+    ],
+    "2017-04": [
+      95.7,
+      "Cifras definitivas"
+    ],
+    "2017-05": [
+      120.9,
+      "Cifras definitivas"
+    ],
+    "2017-06": [
+      99.4,
+      "Cifras definitivas"
+    ],
+    "2017-07": [
+      93.8,
+      "Cifras definitivas"
+    ],
+    "2017-08": [
+      96.7,
+      "Cifras definitivas"
+    ],
+    "2017-09": [
+      94.9,
+      "Cifras definitivas"
+    ],
+    "2017-10": [
+      95.7,
+      "Cifras definitivas"
+    ],
+    "2017-11": [
+      96.7,
+      "Cifras definitivas"
+    ],
+    "2017-12": [
+      116.9,
+      "Cifras definitivas"
+    ],
+    "2018-01": [
+      91.8,
+      "Cifras definitivas"
+    ],
+    "2018-02": [
+      92.2,
+      "Cifras definitivas"
+    ],
+    "2018-03": [
+      98.4,
+      "Cifras definitivas"
+    ],
+    "2018-04": [
+      96.0,
+      "Cifras definitivas"
+    ],
+    "2018-05": [
+      128.0,
+      "Cifras definitivas"
+    ],
+    "2018-06": [
+      98.6,
+      "Cifras definitivas"
+    ],
+    "2018-07": [
+      94.2,
+      "Cifras definitivas"
+    ],
+    "2018-08": [
+      98.4,
+      "Cifras definitivas"
+    ],
+    "2018-09": [
+      93.0,
+      "Cifras definitivas"
+    ],
+    "2018-10": [
+      95.8,
+      "Cifras definitivas"
+    ],
+    "2018-11": [
+      95.9,
+      "Cifras definitivas"
+    ],
+    "2018-12": [
+      117.6,
+      "Cifras definitivas"
+    ],
+    "2019-01": [
+      95.0,
+      "Cifras definitivas"
+    ],
+    "2019-02": [
+      92.7,
+      "Cifras definitivas"
+    ],
+    "2019-03": [
+      97.2,
+      "Cifras definitivas"
+    ],
+    "2019-04": [
+      97.4,
+      "Cifras definitivas"
+    ],
+    "2019-05": [
+      128.5,
+      "Cifras definitivas"
+    ],
+    "2019-06": [
+      97.6,
+      "Cifras definitivas"
+    ],
+    "2019-07": [
+      96.0,
+      "Cifras definitivas"
+    ],
+    "2019-08": [
+      99.7,
+      "Cifras definitivas"
+    ],
+    "2019-09": [
+      95.7,
+      "Cifras definitivas"
+    ],
+    "2019-10": [
+      98.6,
+      "Cifras definitivas"
+    ],
+    "2019-11": [
+      96.4,
+      "Cifras definitivas"
+    ],
+    "2019-12": [
+      121.4,
+      "Cifras definitivas"
+    ],
+    "2020-01": [
+      95.7,
+      "Cifras definitivas"
+    ],
+    "2020-02": [
+      94.6,
+      "Cifras definitivas"
+    ],
+    "2020-03": [
+      97.1,
+      "Cifras definitivas"
+    ],
+    "2020-04": [
+      97.5,
+      "Cifras definitivas"
+    ],
+    "2020-05": [
+      119.0,
+      "Cifras definitivas"
+    ],
+    "2020-06": [
+      96.7,
+      "Cifras definitivas"
+    ],
+    "2020-07": [
+      98.7,
+      "Cifras definitivas"
+    ],
+    "2020-08": [
+      97.3,
+      "Cifras definitivas"
+    ],
+    "2020-09": [
+      96.5,
+      "Cifras definitivas"
+    ],
+    "2020-10": [
+      100.9,
+      "Cifras definitivas"
+    ],
+    "2020-11": [
+      96.9,
+      "Cifras definitivas"
+    ],
+    "2020-12": [
+      125.8,
+      "Cifras definitivas"
+    ],
+    "2021-01": [
+      96.1,
+      "Cifras definitivas"
+    ],
+    "2021-02": [
+      95.3,
+      "Cifras definitivas"
+    ],
+    "2021-03": [
+      101.5,
+      "Cifras definitivas"
+    ],
+    "2021-04": [
+      99.6,
+      "Cifras definitivas"
+    ],
+    "2021-05": [
+      124.1,
+      "Cifras definitivas"
+    ],
+    "2021-06": [
+      98.2,
+      "Cifras definitivas"
+    ],
+    "2021-07": [
+      100.6,
+      "Cifras definitivas"
+    ],
+    "2021-08": [
+      98.9,
+      "Cifras definitivas"
+    ],
+    "2021-09": [
+      100.5,
+      "Cifras definitivas"
+    ],
+    "2021-10": [
+      100.3,
+      "Cifras definitivas"
+    ],
+    "2021-11": [
+      98.7,
+      "Cifras definitivas"
+    ],
+    "2021-12": [
+      132.2,
+      "Cifras definitivas"
+    ],
+    "2022-01": [
+      97.7,
+      "Cifras definitivas"
+    ],
+    "2022-02": [
+      99.3,
+      "Cifras definitivas"
+    ],
+    "2022-03": [
+      104.7,
+      "Cifras definitivas"
+    ],
+    "2022-04": [
+      104.7,
+      "Cifras definitivas"
+    ],
+    "2022-05": [
+      129.4,
+      "Cifras definitivas"
+    ],
+    "2022-06": [
+      105.1,
+      "Cifras definitivas"
+    ],
+    "2022-07": [
+      101.4,
+      "Cifras definitivas"
+    ],
+    "2022-08": [
+      101.0,
+      "Cifras definitivas"
+    ],
+    "2022-09": [
+      102.7,
+      "Cifras definitivas"
+    ],
+    "2022-10": [
+      100.3,
+      "Cifras definitivas"
+    ],
+    "2022-11": [
+      100.4,
+      "Cifras definitivas"
+    ],
+    "2022-12": [
+      132.8,
+      "Cifras definitivas"
+    ],
+    "2023-01": [
+      100.4,
+      "Cifras definitivas"
+    ],
+    "2023-02": [
+      100.7,
+      "Cifras definitivas"
+    ],
+    "2023-03": [
+      109.4,
+      "Cifras definitivas"
+    ],
+    "2023-04": [
+      106.8,
+      "Cifras definitivas"
+    ],
+    "2023-05": [
+      138.1,
+      "Cifras definitivas"
+    ],
+    "2023-06": [
+      110.9,
+      "Cifras definitivas"
+    ],
+    "2023-07": [
+      104.4,
+      "Cifras definitivas"
+    ],
+    "2023-08": [
+      107.5,
+      "Cifras definitivas"
+    ],
+    "2023-09": [
+      105.9,
+      "Cifras definitivas"
+    ],
+    "2023-10": [
+      105.8,
+      "Cifras definitivas"
+    ],
+    "2023-11": [
+      106.9,
+      "Cifras definitivas"
+    ],
+    "2023-12": [
+      137.4,
+      "Cifras definitivas"
+    ],
+    "2024-01": [
+      105.3,
+      "Cifras definitivas"
+    ],
+    "2024-02": [
+      108.7,
+      "Cifras definitivas"
+    ],
+    "2024-03": [
+      112.1,
+      "Cifras definitivas"
+    ],
+    "2024-04": [
+      111.5,
+      "Cifras definitivas"
+    ],
+    "2024-05": [
+      146.3,
+      "Cifras definitivas"
+    ],
+    "2024-06": [
+      111.6,
+      "Cifras definitivas"
+    ],
+    "2024-07": [
+      108.1,
+      "Cifras definitivas"
+    ],
+    "2024-08": [
+      112.7,
+      "Cifras definitivas"
+    ],
+    "2024-09": [
+      108.0,
+      "Cifras definitivas"
+    ],
+    "2024-10": [
+      113.3,
+      "Cifras definitivas"
+    ],
+    "2024-11": [
+      110.1,
+      "Cifras definitivas"
+    ],
+    "2024-12": [
+      142.5,
+      "Cifras definitivas"
+    ],
+    "2025-01": [
+      112.7,
+      "Cifras definitivas"
+    ],
+    "2025-02": [
+      111.1,
+      "Cifras definitivas"
+    ],
+    "2025-03": [
+      115.0,
+      "Cifras definitivas"
+    ],
+    "2025-04": [
+      119.7,
+      "Cifras definitivas"
+    ],
+    "2025-05": [
+      150.5,
+      "Cifras definitivas"
+    ],
+    "2025-06": [
+      116.6,
+      "Cifras definitivas"
+    ],
+    "2025-07": [
+      116.1,
+      "Cifras definitivas"
+    ],
+    "2025-08": [
+      116.6,
+      "Cifras definitivas"
+    ],
+    "2025-09": [
+      112.4,
+      "Cifras definitivas"
+    ],
+    "2025-10": [
+      119.7,
+      "Cifras definitivas"
+    ],
+    "2025-11": [
+      112.7,
+      "Cifras definitivas"
+    ],
+    "2025-12": [
+      151.1,
+      "Cifras definitivas"
+    ],
+    "2026-01": [
+      115.2,
+      "Cifras revisadas"
+    ],
+    "2026-02": [
+      114.7,
+      "Cifras revisadas"
+    ],
+    "2026-03": [
+      118.1,
+      "Cifras revisadas"
+    ],
+    "2026-04": [
+      124.3,
+      "Cifras revisadas"
+    ],
+    "2026-05": [
+      150.4,
+      "Cifras revisadas"
+    ],
+    "2026-06": [
+      120.0,
+      "Cifras revisadas"
+    ],
+    "2026-07": [
+      121.9,
+      "Cifras revisadas"
+    ],
+    "2026-08": [
+      119.1,
+      "Cifras preliminares"
+    ],
+    "2026-09": [
+      117.2,
+      "Cifras preliminares"
+    ]
+  }
+}
