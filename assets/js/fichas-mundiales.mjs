@@ -627,6 +627,7 @@ export function renderMundial(root, data, geo, acuerdos, opts = {}) {
       prod.pdf ? h("a", { class: "pm-btn", href: prod.pdf, download: `Ficha_Mexico_${iso}_${R.fin}.pdf` }, "Descargar PDF") : null,
       prod.xlsx ? h("a", { class: "pm-btn ghost", href: prod.xlsx, download: `Comercio_Mexico_${iso}_${R.fin}.xlsx` }, "Excel") : null,
       prod.png ? h("a", { class: "pm-btn ghost", href: prod.png, download: `Comercio_Mexico_${iso}_${R.fin}.png` }, "Tarjeta") : null,
+      prod.png ? h("a", { class: "pm-btn ghost", href: `consulta/socio/${iso}/tarjeta.png`, download: `SE_${iso}_${R.fin}.png` }, "Tarjeta horizontal") : null,
     ].filter(Boolean) : [];
 
     if (R.porIso[iso]) botones.push(h("button", { type: "button", class: "pm-btn ghost", onclick: () => abrirCmp([iso]) }, "Comparar"));

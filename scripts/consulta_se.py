@@ -1,0 +1,100 @@
+"""Páginas estáticas de consulta para Pages. Sin rastreadores ni datos personales."""
+import json
+import re
+import subprocess
+from html import escape
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageFont
+
+BASE = "https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/consulta/"
+GREEN = "#1e5b4f"
+WINE = "#811d41"
+
+
+def card(row, period, dest):
+    image = Image.new("RGB", (1200, 630), "white")
+    draw = ImageDraw.Draw(image)
+
+    def line(x, y, text, size, color=GREEN, width=1080):
+        while size >= 17:
+            font = ImageFont.truetype(FONT, size)
+            if draw.textlength(text, font=font) <= width:
+                draw.text((x, y), text, font=font, fill=color, anchor="lt")
+                return
+            size -= 1
+        raise ValueError(text)
+
+    line(60, 52, "Secretaría de Economía", 33)
+    draw.rectangle((60, 116, 1140, 119), fill="#a57f2c")
+    line(60, 158, "Comercio de México con " + row["nombre"], 52)
+    line(60, 250, period + "   ·   Millones de dólares", 26, WINE)
+    for j, (label, val) in enumerate(zip(("Exportaciones", "Importaciones", "Saldo"),
+                                        (row["X"], row["M"], row["X"]-row["M"]))):
+        x = 60 + j*367
+        line(x, 351, label, 27, "#373737", 340)
+        line(x, 415, f"{val:,.1f}", 48, WINE if val < 0 else GREEN, 340)
+    draw.line((60, 532, 1140, 532), fill="#a57f2c", width=2)
+    line(60, 566, "Fuente · Banco de México, Sistema de Información Económica", 21, "#373737")
+    image.save(dest)
+
+
+def build(root):
+    global FONT
+    FONT = subprocess.check_output(["fc-match", "-f", "%{file}", "Noto Sans:bold"], text=True)
+    folder = root/"consulta"
+    links = []
+    read = lambda path: json.loads((root/path).read_bytes())
+
+    def page(group, code, title, detail, source, fragment):
+        if not re.fullmatch("[A-Z0-9_-]+", code):
+            raise ValueError(code)
+        route = f"{group}/{code}/"
+        dest = folder/route
+        dest.mkdir(parents=True, exist_ok=True)
+        title, detail, source = map(escape, (title, detail, source))
+        url = BASE + route
+        meta = f'<meta property="og:image" content="{url}tarjeta.png">' if group == "socio" else ""
+        (dest/"index.html").write_text(f"""<!doctype html><html lang="es-MX"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title} · Secretaría de Economía</title><link rel="canonical" href="{url}">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{detail}">
+<meta property="og:url" content="{url}"><meta property="og:type" content="website">{meta}
+<style>body{{font:1.1rem/1.55 'Noto Sans',sans-serif;margin:8vh auto;max-width:40rem;padding:1rem;color:#222}}h1,a{{color:{GREEN}}}strong{{color:{WINE}}}</style>
+<main><strong>Secretaría de Economía</strong><h1>{title}</h1><p>{detail}</p><p>Fuente · {source}</p>
+<a href="../../../#{fragment}">Abrir ficha interactiva</a> · <a href="../../">Directorio</a></main></html>""", encoding="utf-8")
+        links.append(f'<li><a href="{route}">{title}</a></li>')
+        return dest
+
+    for k, ind in read("data/indicadores.json")["indicators"].items():
+        v = ind["metrics"]["kpi"]
+        value = v["ultimoFmt"]
+        units = ind["unidad"].split(" / ")[0] if re.fullmatch(r"[0-9,.$+-]+", value) else ""
+        page("indicador", k, ind["nombre"], f'{v["ultimoP"]} · {value} {units}', ind["fuente"]["nombre"], k)
+    states = read("data/estados.json")
+    meta = next(m for m in states["indicadores"] if m["clave"] == "ITAEE")
+    for ent in states["entidades"]:
+        val = ent["ind"].get("ITAEE", {}).get("valor")
+        value = "Sin dato" if val is None else f"{val:+.1f}%"
+        page("estado", ent["clave"], ent["nombre"], f'ITAEE · {meta["periodo"]} · {meta["medida"]} · {value}',
+             meta["fuente"], "estatal-"+ent["clave"])
+    world = read("downloads/mundial/mapa.json")
+    edition = read("downloads/mundial/edicion.json")
+    if edition["periodo"] != world["fin"]:
+        raise ValueError("Ediciones comerciales distintas")
+    period = world["inicio"]+" a "+world["fin"]
+    for row in world["socios"]:
+        iso = row["iso"]
+        if iso+"/tarjeta.png" in edition["archivos"]:
+            dest = page("socio", iso, "Comercio de México con "+row["nombre"],
+                        f'{period} · Exportaciones {row["X"]:,.1f} e importaciones {row["M"]:,.1f} millones de dólares',
+                        "Banco de México, SIE", "mundial-"+iso)
+            card(row, period, dest/"tarjeta.png")
+    (folder/"index.html").write_text('<!doctype html><html lang="es-MX"><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width,initial-scale=1"><title>Directorio económico</title>'
+        '<style>body{font:1rem/1.8 "Noto Sans",sans-serif;padding:1rem}a,h1{color:#1e5b4f}</style>'
+        '<a href="../">Secretaría de Economía</a><h1>Directorio económico</h1><ul>'+''.join(links)+'</ul></html>', encoding="utf-8")
+    print(len(links), "fichas de consulta")
+
+
+if __name__ == "__main__":
+    build(Path(__file__).resolve().parents[1])

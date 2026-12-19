@@ -148,6 +148,11 @@ def _generate(root, keys, *, selective):
     documents = {}
     for key in keys:
         f = facts(payload['indicators'][key])
+        if key == 'IED' and (root / 'data/ied_estatal.json').is_file():
+            from ied_nacional_se import comparar
+            detalle = comparar(json.loads((root / 'data/ied_estatal.json').read_bytes()), payload['indicators'][key])
+            if detalle:
+                f['extra'].insert(1, detalle)
         dest = root / f'downloads/indicadores/{key}/nota/{key}_nota.docx'
         if selective:
             signature = note_signature(f, recipe)

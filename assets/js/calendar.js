@@ -652,6 +652,19 @@ function renderControls(ctx) {
   } }, "↓ Descargar Word");
   const actions = el("div",{class:"cal-download-block"},download,
     el("small",{},"Word editable con el periodo y los filtros seleccionados"));
+  const pdfButton=el("button",{type:"button",class:"btn btn-ghost",onclick:async()=>{
+    const cur=ensureCurrent(ctx);
+    pdfButton.disabled=true;
+    try {
+      const {calendarDocx}=await import("./calendar-export.js");
+      const {docxPdf,savePdf}=await import("./note-pdf.mjs");
+      const bytes=calendarDocx({events:visibleEvents(ctx),year:cur.getFullYear(),month:cur.getMonth()+1,
+        count:calState.months,asOf:asOfIso(ctx)||"",filters:selectionLabel()});
+      savePdf(await docxPdf(bytes),"SE_Calendario_"+monthKey(cur.getFullYear(),cur.getMonth()+1)+".pdf");
+    }catch{document.getElementById("cal-export-status").textContent="No se pudo generar el PDF. El Word sigue disponible.";}
+    finally{pdfButton.disabled=false;}
+  }},"Descargar PDF");
+  actions.append(pdfButton);
   const feed = new URL("data/calendario.ics", document.baseURI);
   subscriptionAvailable(feed).then(available => {
     if (!available) return;

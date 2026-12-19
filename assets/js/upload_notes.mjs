@@ -23,7 +23,7 @@ if(new URLSearchParams(location.search).get('embedded')==='1') {
  }).observe(workspace);
 }
 function message(text,error=false){status.textContent=text;status.classList.toggle('error',error);}
-function release(){dropZone.hidden=false;version++;$('generate-note').removeAttribute('href');$('generate-note').setAttribute('aria-disabled','true');task?.destroy();task=null;facts=null;fileInput.value='';$('selected-file').textContent='';$('facts-panel').hidden=true;$('facts-rows').replaceChildren();$('facts-meta').replaceChildren();for(const url of urls)URL.revokeObjectURL(url);urls.clear();}
+function release(){$('generate-pdf')?.remove();dropZone.hidden=false;version++;$('generate-note').removeAttribute('href');$('generate-note').setAttribute('aria-disabled','true');task?.destroy();task=null;facts=null;fileInput.value='';$('selected-file').textContent='';$('facts-panel').hidden=true;$('facts-rows').replaceChildren();$('facts-meta').replaceChildren();for(const url of urls)URL.revokeObjectURL(url);urls.clear();}
 function lines(items){
  const rows=[];
  for(const item of items){if(!('str'in item)||!item.str.trim())continue;const y=item.transform[5],x=item.transform[4];let row=rows.find(r=>Math.abs(r.y-y)<2);if(!row){row={y,items:[]};rows.push(row);}row.items.push({x,text:item.str});}
@@ -89,7 +89,18 @@ async function prepareNote(f,run){
  const pngs={};for(const field of ['mom','yoy']){const canvas=document.createElement('canvas');drawNoteChart(canvas,f,field);pngs[field]=await chartBytes(canvas);canvas.width=canvas.height=0;}
  if(run!==version)return;
  const bytes=buildDocx(f,template,pngs),blob=new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}),url=URL.createObjectURL(blob);urls.add(url);
- const link=$('generate-note');link.href=url;link.download=`${f.indicator}_nota_${f.ym}_recibida.docx`;link.setAttribute('aria-disabled','false');
+ const pdf=document.createElement('button');
+ pdf.id='generate-pdf';pdf.type='button';pdf.className='btn btn-ghost';pdf.textContent='Descargar PDF';
+ pdf.onclick=async()=>{
+   pdf.disabled=true;
+   try{
+     const {docxPdf,savePdf}=await import('./note-pdf.mjs');
+     const output=await docxPdf(bytes);
+     if(run===version)savePdf(output,'SE_'+f.indicator+'_'+f.ym+'.pdf');
+   }catch{if(run===version)message('PDF no disponible. Puedes descargar la nota en Word.',true);}
+   finally{pdf.disabled=false;}
+ };
+ const link=$('generate-note');link.after(pdf);link.href=url;link.download=`${f.indicator}_nota_${f.ym}_recibida.docx`;link.setAttribute('aria-disabled','false');
 }
 window.addEventListener('pagehide',release);
 try{
