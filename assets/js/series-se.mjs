@@ -32,9 +32,10 @@ export function identities() {
   };
 }
 
-export function plot(h,names,ids,options,read) {
+export function plot(h,names,ids,options,read,prefs={}) {
   const picker = h("select",{"aria-label":"Medida de comparación"},
     ...options.map(([v,label])=>h("option",{value:v},label)));
+  if(options.some(([k])=>k===prefs.measure)) picker.value=prefs.measure;
   const body = h("div",{});
   const box = h("section",{class:"se-series"},h("label",{},"Comparar por ",picker),body);
   function draw() {
@@ -49,11 +50,13 @@ export function plot(h,names,ids,options,read) {
     const value = v => finite(v) ? fmt.format(v) : v ?? "Sin dato";
     const selector = h("select",{"aria-label":"Periodo"},
       ...periods.map(p=>h("option",{},p)));
-    selector.selectedIndex = periods.length-1;
+    selector.selectedIndex = periods.includes(prefs.period)?periods.indexOf(prefs.period):periods.length-1;
     const legend = h("ul",{"aria-live":"polite"});
     const refresh = () => legend.replaceChildren(...rows.map((r,i)=>
       h("li",{},marker(i),names[i]," · ",h("b",{},value(r[selector.selectedIndex])))));
-    selector.onchange = refresh;
+    const notify=()=>{prefs.period=periods[selector.selectedIndex];prefs.change?.(picker.value,prefs.period);};
+    selector.onchange = ()=>{refresh();notify();};
+    if(prefs.userChange) notify();
     refresh();
     if (bar) {
       const width = v => 100*(v-low)/(high-low||1);
@@ -85,7 +88,7 @@ export function plot(h,names,ids,options,read) {
     body.replaceChildren(h("p",{},unit," · ",note),...(bar ? [periods[0]] :
       [graph,h("label",{},"Periodo ",selector)]),legend);
   }
-  picker.onchange = draw;
+  picker.onchange = ()=>{prefs.userChange=true;draw();};
   draw();
   return box;
 }

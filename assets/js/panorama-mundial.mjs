@@ -77,7 +77,7 @@ class PanoramaMundial extends HTMLElement {
           .then(response => response.json()).catch(()=>null);
         if (lite?.origen && lite.origen === edition.archivos[historyFile] &&
             lite.periodo_ultimo === edition.periodo && lite.unidad === "miles de USD" &&
-            lite.paises && Object.keys(lite.total_mexico || {}).length === 25) return lite;
+            lite.paises && Object.keys(lite.total_mexico || {}).length === 36) return lite;
         return history();
       };
       const [comercio, ied] = await Promise.all([first(), investment.catch(() => null)]);
@@ -86,8 +86,9 @@ class PanoramaMundial extends HTMLElement {
       this.api = renderMundial(this, { comercio, ied, descargas: downloadLinks(edition, this.countries) }, geo, agreements, {
         history,
         fotosUrl: new URL("mundial/fotos/creditos.json", assets),
-        onRoute: iso => {
+        onRoute: (iso,{replace=false}={}) => {
           this.country = iso;
+          if (replace) {window.history.replaceState(null,"","#mundial-"+iso);return;}
           location.hash = iso ? `mundial-${iso}` : "mundial";
         }
       });
@@ -102,7 +103,7 @@ class PanoramaMundial extends HTMLElement {
   }
 
   syncRoute = () => {
-    const match = /^#mundial(?:-([A-Z]{3}|SIE-SE[0-9]+|cmp(?:-(?:[A-Z]{3}|SIE-SE[0-9]+)){0,4}))?$/.exec(location.hash);
+    const match = /^#mundial(?:-([A-Z]{3}|SIE-SE[0-9]+|cmp(?:-(?:[A-Z]{3}|SIE-SE[0-9]+)){0,4}(?:~(?:monto|saldo|peso|anual|ied)~[0-9]{4}(?:-(?:0[1-9]|1[0-2]))?)?))?$/.exec(location.hash);
     if (match) this.show(match[1]);
     else if (this.hasAttribute("socio")) this.show(this.getAttribute("socio"));
   };

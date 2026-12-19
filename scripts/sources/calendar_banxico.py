@@ -14,11 +14,28 @@ import urllib.error
 import urllib.request
 from datetime import date, timedelta
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from .base import USER_AGENT, http_get_json
 
 BASE_URL = "https://www.banxico.org.mx/canales/canal_1_{MM}{YYYY}_es.json"
 BANXICO_PREFIX = "https://www.banxico.org.mx"
+TASA_PORTAL = BANXICO_PREFIX + "/mercados/tasas-de-referencia.html"
+_TASA_ANNOUNCEMENT_PATH = (
+    r"/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/"
+    r"(?:\{|%7B)[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}(?:\}|%7D)\.pdf"
+)
+
+
+def is_tasa_announcement(url: str | None) -> bool:
+    """Distingue un PDF individual de Banxico del índice, portal o minuta."""
+    try:
+        parsed = urlsplit(url or "")
+    except ValueError:
+        return False
+    return (parsed.scheme == "https" and parsed.netloc == "www.banxico.org.mx"
+            and re.fullmatch(_TASA_ANNOUNCEMENT_PATH, parsed.path, re.IGNORECASE) is not None)
+
 
 MESES_ES = [
     "enero", "febrero", "marzo", "abril", "mayo", "junio",
@@ -120,13 +137,14 @@ def _flatten(section, parent_id: str, category_id: str) -> list[dict]:
     return results
 
 
-def _normalize_tasa(res: dict) -> dict | None:
+def _normalize_tasa(res: dict, *, published_resource: bool) -> dict | None:
     d = _parse_ddmmyyyy(res.get("referenceDate") or res.get("firstPublishingDate"))
     if not d:
         return None
     deliverables: list[dict] = []
     dev = _deliverable_for(res)
-    if dev:
+    if (published_resource and dev and dev["type"] == "comunicado"
+            and is_tasa_announcement(dev["url"])):
         deliverables.append(dev)
     return {
         "source": "Banco de México calendario",
@@ -134,7 +152,8 @@ def _normalize_tasa(res: dict) -> dict | None:
         "program": res.get("title") or res.get("linkText") or "Anuncio de decisión de política monetaria",
         "period": _format_date(d),
         "date": d,
-        "url": deliverables[0]["url"] if deliverables else "https://www.banxico.org.mx/mercados/tasas-de-referencia.html",
+        "url": deliverables[0]["url"] if deliverables else TASA_PORTAL,
+        "publication_evidence": bool(deliverables),
         "deliverables": deliverables,
         "comentario": None,
         "is_evento": True,
@@ -230,7 +249,7 @@ def fetch(years: list[int], cache_dir: Path, offline: bool = False) -> tuple[lis
                 if data:
                     events.extend(_remesas_events(data))
                     for res in _flatten(data.get("webResources", {}), "1", "3"):
-                        ev = _normalize_tasa(res)
+                        ev = _normalize_tasa(res, published_resource=True)
                         if ev:
                             events.append(ev)
                     for res in _flatten(data.get("webResources", {}), "11", "13"):
@@ -238,7 +257,7 @@ def fetch(years: list[int], cache_dir: Path, offline: bool = False) -> tuple[lis
                         if ev:
                             events.append(ev)
                     for res in _flatten(data.get("webFutureResources", {}), "1", "3"):
-                        ev = _normalize_tasa(res)
+                        ev = _normalize_tasa(res, published_resource=False)
                         if ev:
                             events.append(ev)
                     for res in _flatten(data.get("webFutureResources", {}), "11", "13"):
@@ -261,7 +280,7 @@ def fetch(years: list[int], cache_dir: Path, offline: bool = False) -> tuple[lis
                 continue
             events.extend(_remesas_events(data))
             for res in _flatten(data.get("webResources", {}), "1", "3"):
-                ev = _normalize_tasa(res)
+                ev = _normalize_tasa(res, published_resource=True)
                 if ev:
                     events.append(ev)
             for res in _flatten(data.get("webResources", {}), "11", "13"):
@@ -269,7 +288,7 @@ def fetch(years: list[int], cache_dir: Path, offline: bool = False) -> tuple[lis
                 if ev:
                     events.append(ev)
             for res in _flatten(data.get("webFutureResources", {}), "1", "3"):
-                ev = _normalize_tasa(res)
+                ev = _normalize_tasa(res, published_resource=False)
                 if ev:
                     events.append(ev)
             for res in _flatten(data.get("webFutureResources", {}), "11", "13"):
