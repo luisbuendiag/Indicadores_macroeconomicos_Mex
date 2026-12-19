@@ -52,7 +52,16 @@ export async function docxPdf(bytes){
  for(const node of body.children){
   if(node.localName==='p'){
    if(descendants(node,'br').some(n=>attr(n,'type')==='page')&&y>top)newPage();
-   if(text(node))paragraph(node);
+   if(text(node)){
+    // Reservar espacio para el primer elemento de la sección.
+    const next=node.nextElementSibling;
+    if(next && format(node).bold && text(node).length<120){
+     const image=next.getElementsByTagNameNS('http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing','extent')[0];
+     const h=image?Number(image.getAttribute('cy'))/12700:next.localName==='tbl'?58:28;
+     ensure(30+h);
+    }
+    paragraph(node);
+   }
    await imageFor(node);
   }else if(node.localName==='tbl'){
    const grid=descendants(node,'gridCol').map(n=>Number(attr(n,'w'))),total=grid.reduce((a,b)=>a+b,0);

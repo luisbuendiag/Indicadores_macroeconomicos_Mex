@@ -67,9 +67,18 @@ def build(root):
 
     for k, ind in read("data/indicadores.json")["indicators"].items():
         v = ind["metrics"]["kpi"]
-        value = v["ultimoFmt"]
+        value = v.get("ultimoFmt") or "Sin dato"
+        concept = {
+            "PIB":"Variación trimestral desestacionalizada",
+            "IOAE":"Variación anual estimada del IGAE, desestacionalizada",
+            "INPC":"Inflación general anual", "INPP":"Variación anual con petróleo",
+            "DESOCUP":"Tasa de desocupación", "IED":"Acumulado desde enero",
+            "TASA":"Objetivo a un día", "BCMM":"Saldo mensual", "REMESAS":"Flujo mensual"
+        }.get(k)
+        period = v.get("ultimoP") or "Periodo sin confirmar"
+        label = f"{period} · {concept}" if concept else period
         units = ind["unidad"].split(" / ")[0] if re.fullmatch(r"[0-9,.$+-]+", value) else ""
-        page("indicador", k, ind["nombre"], f'{v["ultimoP"]} · {value} {units}', ind["fuente"]["nombre"], k)
+        page("indicador", k, ind["nombre"], f'{label} · {value} {units}'.strip(), ind["fuente"]["nombre"], k)
     states = read("data/estados.json")
     meta = next(m for m in states["indicadores"] if m["clave"] == "ITAEE")
     for ent in states["entidades"]:
