@@ -161,7 +161,6 @@ jobs:
         run: python scripts/build_notes.py
 
       - name: Instalar renderer y fuentes del piloto de notas
-        if: ${{ vars.NOTES_PILOT_ENABLED != 'false' }}
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends libreoffice-writer poppler-utils fonts-noto-core
@@ -278,6 +277,8 @@ jobs:
       - name: Actualizar Panorama Mundial con cotejo de Banxico
         run: python scripts/refresh_world_products.py || echo "::warning::Panorama Mundial sin actualizar; se conserva la última edición verificada"
 
+      - name: Preparar notas PDF institucionales
+        run: python scripts/notas_pdf_se.py
       - name: Cotejar la edición pública y sus descargas
         run: python scripts/release_receipt.py
 
@@ -306,6 +307,8 @@ jobs:
 
       - name: Preparar nombres de descarga institucionales
         run: python scripts/nombres_se.py || echo "::warning::Se conservan las descargas originales"
+      - name: Generar directorio y tarjetas de consulta SE
+        run: python scripts/consulta_se.py
       - name: Empaquetar sitio para GitHub Pages
         uses: actions/upload-pages-artifact@v3
         with:

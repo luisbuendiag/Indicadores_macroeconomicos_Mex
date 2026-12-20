@@ -9,7 +9,7 @@ from pathlib import Path
 RECEIPT = "data/release_receipt.json"
 REQUIRED = ("index.html", "assets/js/app.js", "data/indicadores.json", "data/update_health.json",
             "data/calendario.json", "data/estados.json", "downloads/mundial/edicion.json")
-PUBLIC = ("assets/js/*.js", "assets/js/*.mjs", "assets/css/*.css", "data/calendario.ics",
+PUBLIC = ("data/notas_se.json", "downloads/historial-se/SE_*.pdf", "assets/js/*.js", "assets/js/*.mjs", "assets/css/*.css", "data/calendario.ics",
           "data/revisiones.json", "data/enco_se.json", "data/manifest.json",
           "downloads/Indicadores_Macroeconomicos_Mexico_Actualizado.xlsx",
           "downloads/estados/ficha_??.*", "downloads/indicadores/*/*.xlsx",

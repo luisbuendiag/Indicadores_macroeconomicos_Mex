@@ -97,6 +97,39 @@ function downloadProduct(url, fallbackName) {
   a.remove();
 }
 
+let catalogRequest;
+function validNotePath(path,key) {
+  return /^downloads\/historial-se\/SE_[A-Z0-9_]+_[a-f0-9]{64}\.pdf$/.test(path)
+    && path.startsWith("downloads/historial-se/SE_"+key+"_");
+}
+function pdfCatalog() {
+  return catalogRequest ??= fetch("data/notas_se.json",{cache:"no-cache"})
+    .then(r=>r.ok?r.json():null).catch(()=>null);
+}
+function historyPanel() {
+  const host=document.getElementById("view-calendario");
+  if (!host || host.querySelector("#archivo-se")) return;
+  const details=el("details",{id:"archivo-se",class:"panel"},el("summary",{},"Archivo de notas por edición"));
+  host.append(details);
+  details.addEventListener("toggle",async()=>{
+    if(!details.open || details.querySelector("select"))return;
+    const records=(await pdfCatalog())?.ediciones;
+    if(!Array.isArray(records)){details.append("Archivo temporalmente no disponible.");return;}
+    const filter=el("select",{"aria-label":"Indicador del archivo"},el("option",{value:""},"Todos los indicadores"),
+      ...ORDER.map(k=>el("option",{value:k},LABELS[k]||k)));
+    const list=el("ul",{});
+    function show(){
+      list.replaceChildren();
+      for(const r of [...records].reverse()){
+        if((filter.value&&filter.value!==r.clave)||!validNotePath(r.pdf,r.clave))continue;
+        const at=new Date(r.edicion).toLocaleString("es-MX",{timeZone:"America/Mexico_City"});
+        list.append(el("li",{},el("a",{href:r.pdf,download:""},(SIGLA[r.clave]||r.clave)+" · "+r.periodo+" · PDF"),
+          " · Edición "+at+(r.publicacion?" · Publicación "+r.publicacion:"")));
+      }
+    }
+    filter.onchange=show;details.append(filter,list);show();
+  });
+}
 function productBtn(label, icon, enabled, title, onClick, kind) {
   const cls = enabled ? "btn btn-ghost product-ok" : "btn btn-ghost product-disabled";
   const attrs = {
@@ -251,6 +284,15 @@ function productToolbar(ind) {
     bar.append(uploadButton);
   }
   const noteButton = bar.querySelector('[data-product="nota"]');
+  if (notaReady && ind.nota?.status === "vigente") {
+    // Un catálogo ausente nunca bloquea la nota editable.
+    pdfCatalog().then(catalog => {
+      const path = catalog?.vigentes?.[ind.key];
+      if (path && validNotePath(path, ind.key) && catalog.corte === state.data.meta?.generated_at)
+        bar.append(productBtn("Nota PDF","↓",true,"Descargar nota institucional en PDF",
+          ()=> downloadProduct(path,"SE_"+ind.key+"_"+path.slice(-12)), "pdf"));
+    });
+  }
   if (noteButton) bar.prepend(noteButton);
   return bar;
 }
@@ -1044,6 +1086,16 @@ function renderIndicatorView(key) {
     }
     const ranking = buildIedRanking(state.iedStates);
     if (ranking) chartMain.append(ranking);
+    const originales = state.iedStates?.variant === "originalmente_publicadas" ? state.iedStates.periods : [];
+    const corte = originales?.at(-1);
+    const previo = originales?.find(p => p.year === corte.year - 1 && p.quarter === corte.quarter);
+    if (previo?.total > 0 && corte.period?.replace("-20","-") === ind.last_observation &&
+        Math.abs(corte.total - ind.metrics.kpi.ultimoRaw) <= 0.5 &&
+        [previo,corte].every(p => Object.keys(p.components || {}).length === 3 &&
+          Math.abs(Object.values(p.components).reduce((a,b) => a+b,0) - p.total) < 0.00001)) {
+      const mdd = n => n.toLocaleString("en-US", {minimumFractionDigits:3, maximumFractionDigits:3});
+      chartMain.append(el("p", {class:"prose"}, `Cifras originalmente publicadas (TI_OR) · ${corte.label} · ${mdd(corte.total)} mdd frente a ${mdd(previo.total)} mdd en el mismo periodo de ${previo.year}. Variación anual de ${((corte.total / previo.total - 1)*100).toFixed(2)}%.`));
+    }
     const ac = el("div", { class: "pibsec-section" });
     ac.append(el("h3", { class: "block-sub" }, `IED acumulada al mismo corte de cada año (${ind.metrics?.acumulado?.corte?.toLowerCase() || "ene-jun"})`));
     ac.append(buildWinToggleForObservations(ind, winId, "acumulado"));
@@ -2313,6 +2365,7 @@ function renderAll() {
   VIEWS.filter((v) => v.type === "indicator").forEach((v) => renderIndicatorView(v.key));
   renderSources();
   renderCalendar();
+  historyPanel();
   renderMethodology();
   renderDownloads();
 
@@ -2387,6 +2440,9 @@ async function init() {
     resizeFrame = requestAnimationFrame(reacomodarAlCambiarAncho);
   });
   $("#btn-panorama").addEventListener("click", async ()=>{const btn=$("#btn-panorama");btn.disabled=true;try{await completeViews();await downloadPanorama(state.data,SOURCE_GROUPS.some(g=>g.id===state.active)?state.active:"panorama");}catch(e){openModal("No se pudo preparar la nota",el("p",{},e.message));}finally{btn.disabled=false;}});
+  const pdfButton=el("button",{class:"btn btn-ghost",type:"button",id:"btn-panorama-pdf"},"Panorama PDF");
+  $("#btn-panorama").after(pdfButton);
+  pdfButton.addEventListener("click", async ()=>{const btn=pdfButton;btn.disabled=true;try{await completeViews();await downloadPanorama(state.data,SOURCE_GROUPS.some(g=>g.id===state.active)?state.active:"panorama",true);}catch(e){openModal("No se pudo preparar la nota",el("p",{},e.message));}finally{btn.disabled=false;}});
   $("#btn-excel").addEventListener("click", downloadExcel);
 }
 

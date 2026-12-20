@@ -27,7 +27,7 @@ def period(label):
     return ""
 
 
-def version(path):
+def version(path, *, full=False):
     # Excluir las fechas de Office y los metadatos del contenedor ZIP.
     if path.suffix not in (".xlsx", ".docx"):
         return hashlib.sha256(path.read_bytes()).hexdigest()[:8]
@@ -42,7 +42,7 @@ def version(path):
                         item.text = ""
                 data = ET.tostring(root)
             digest.update(name.encode() + b"\0" + hashlib.sha256(data).digest())
-    return digest.hexdigest()[:8]
+    return digest.hexdigest() if full else digest.hexdigest()[:8]
 
 
 def products(root):
