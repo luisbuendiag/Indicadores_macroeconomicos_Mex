@@ -1,6 +1,6 @@
 import {FINAL_PRODUCTS,finalPreview} from './bulletin_final.mjs';
 import {cyclePreview} from './bulletin_cycles.mjs';
-import {priceCore} from './bulletin_prices.mjs';
+import {priceCore,pricePageCounts} from './bulletin_prices.mjs';
 import {demandCore} from './bulletin_demand.mjs';
 import {pdfFromFiles} from './bulletin_files.mjs';
 import {getDocument,GlobalWorkerOptions} from '../vendor/pdfjs/pdf.min.mjs';
@@ -12,7 +12,8 @@ const $=id=>document.getElementById(id),fileInput=$('bulletin-file'),status=$('u
 let template,facts=null,task=null,version=0;const urls=new Set();
 const dropZone=$('drop-zone');
 const key=new URLSearchParams(location.search).get('indicator')||'IMAI',product=Object.hasOwn(PRODUCTS,key)?PRODUCTS[key]:null;
-if(product){document.title='Crear nota desde PDF · '+(product.alias||key);$('product-name').textContent=(product.alias||key)+' · '+product.name;$('upload-hint').textContent=`PDF con texto seleccionable · ${product.pages} páginas · máximo 20 MB`;document.querySelector('.back').href='./#'+key;document.querySelector('.back').textContent='← Volver a '+key;}
+const pageCounts=product?(pricePageCounts(key)??[product.pages]):[];
+if(product){document.title='Crear nota desde PDF · '+(product.alias||key);$('product-name').textContent=(product.alias||key)+' · '+product.name;$('upload-hint').textContent=`PDF con texto seleccionable · ${pageCounts.join(' o ')} páginas · máximo 20 MB`;document.querySelector('.back').href='./#'+key;document.querySelector('.back').textContent='← Volver a '+key;}
 
 if(new URLSearchParams(location.search).get('embedded')==='1') {
  document.body.classList.add('embedded');
@@ -64,7 +65,7 @@ async function receiveFiles(files){
   if(run!==version)return;
   task=getDocument({data:bytes,isEvalSupported:false,disableFontFace:true,useSystemFonts:false,disableAutoFetch:true,disableStream:true,useWorkerFetch:false});
   const parsingTask=task;const timer=setTimeout(()=>parsingTask.destroy(),30000);let pages,layout;
-  try{const pdf=await task.promise;if(pdf.numPages!==product.pages)throw new Error(`El boletín ${key} requiere ${product.pages} páginas.`);pages=[];for(let i=1;i<=product.pages;i++){const page=await pdf.getPage(i);const content=await page.getTextContent();if(content.items.length>50000)throw new Error('El documento es demasiado complejo.');pages.push(lines(content.items));if((key==='INPC'&&i===4)||(key==='INPP'&&i===5)||(key==='BCMM'&&i===2)){const v=page.getViewport({scale:1});layout={width:v.width,items:content.items.filter(i=>i.str?.trim()).map(i=>({text:i.str,x0:i.transform[4],x1:i.transform[4]+i.width,top:v.height-i.transform[5]}))};}}}finally{clearTimeout(timer);}
+  try{const pdf=await task.promise;if(!pageCounts.includes(pdf.numPages))throw new Error(`El boletín ${key} requiere ${pageCounts.join(" o ")} páginas.`);pages=[];for(let i=1;i<=pdf.numPages;i++){const page=await pdf.getPage(i);const content=await page.getTextContent();if(content.items.length>50000)throw new Error('El documento es demasiado complejo.');pages.push(lines(content.items));if((key==='INPC'&&i===4)||(key==='INPP'&&i===5)||(key==='BCMM'&&i===2)){const v=page.getViewport({scale:1});layout={width:v.width,items:content.items.filter(i=>i.str?.trim()).map(i=>({text:i.str,x0:i.transform[4],x1:i.transform[4]+i.width,top:v.height-i.transform[5]}))};}}}finally{clearTimeout(timer);}
   if(run!==version)return;facts=parseBulletin(key,pages,layout);show(facts);message('Preparando tablas y gráficas del Word…');await prepareNote(facts,run);if(run===version){dropZone.hidden=true;message('Nota preparada. Revisa el periodo y las cifras antes de descargarla.');const title=$('facts-title');title.tabIndex=-1;title.focus();}
  }catch(error){if(run===version){facts=null;$('facts-panel').hidden=true;message(error.name==='PasswordException'?'El PDF está protegido. Utiliza una copia sin contraseña.':error.message||'No se pudo leer el PDF. No se generó la nota.',true);}}
  finally{if(run===version){await task?.destroy();task=null;}}

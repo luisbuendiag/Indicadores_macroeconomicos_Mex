@@ -2,7 +2,7 @@
 import math
 from urllib.parse import urlsplit
 
-from sources import inegi
+from sources import banxico_sie, inegi
 
 BASIS = 'annual_seasonally_adjusted'
 
@@ -27,6 +27,10 @@ def align_igae_observed(ioae, igae):
                     and '/boletines/' in url.path):
                 comparable[ym] = {'value': value, 'url': source['url'],
                                   'publication_date': source.get('publication_date')}
+            elif value is not None and value == igae.get('anual_desest_sie', {}).get(ym):
+                comparable[ym] = {'value': value, 'url': banxico_sie.IGAE_TABLE_URL,
+                                  'series': banxico_sie.IGAE_ADJUSTED_ID,
+                                  'method': 'Variación anual del índice desestacionalizado'}
     sources = {}
     for row in ioae.get('observations', []):
         values = list(row.get('values', []))

@@ -31,6 +31,8 @@ import lib_metrics
 import lib_notas
 import shared_pibt
 import shared_banxico
+import activity_history
+import imcp_history
 from ioae_comparison import align_igae_observed
 from pilot_queries import PILOT_KEYS, pilot_selection
 from sources import (banxico, banxico_policy, banxico_sie, ied, inegi,
@@ -1446,15 +1448,26 @@ def run(
     if pibt_consultas:
         log["changes"].append("PIBSEC: se conservan las tasas del último boletín PIBT")
     log["changes"].extend(compute_pibsec_variations(payload))
+    if selected is None:
+        activity_history.revise_eopibt(payload["indicators"])
+        consumo = payload["indicators"].get("CONSUMO")
+        if consumo and not offline:
+            imcp_history.refresh(consumo, log["warnings"])
 
     # Variaciones anuales originales de IGAE (a partir de los índices BIE).
     log["changes"].extend(compute_igae_variations(payload))
+    if not offline and selected is None:
+        activity_history.fill_igae_history(payload["indicators"].get("IGAE", {}), log["warnings"])
 
     # IMAI V3: esquema de 14 columnas y acumulado original.
     log["changes"].extend(compute_imai_metrics(payload))
+    if selected is None:
+        activity_history.fill_imai_history(payload["indicators"].get("IMAI", {}))
 
     # EMIM V2: esquema de 18 columnas con separación original/desestacionalizado.
     log["changes"].extend(compute_emim_metrics(payload))
+    if selected is None:
+        activity_history.apply_emim_earnings(payload["indicators"].get("EMIM"))
 
     # BCMM: esquema de 29 columnas (totales, componentes, variaciones y acumulados).
     log["changes"].extend(compute_bcmm_metrics(payload))
@@ -1667,6 +1680,7 @@ def apply_freshness_and_meta(payload: dict, log: dict, as_of: date | None = None
             log["warnings"].append(f"{key}: REZAGADO – {info['motivo']}")
         if info["estado"] == lib_freshness.ESTADOS["ERROR_FUENTE"]:
             log["warnings"].append(f"{key}: ERROR DE FUENTE – {info['motivo']}")
+
 
     # ENOE original y desestacionalizada del mismo boletín, fuera de las columnas trimestrales.
     if not offline and any(row.get("indicador") == "DESOCUP" for row in log.get("consultas", [])):

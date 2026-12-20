@@ -1293,3 +1293,7 @@ th.sortable:hover { background: var(--line); }
 :is(.pe-root,.pm-root) :focus-visible {outline:3px solid #781c3c;outline-offset:2px}
 .pe-root .se-shape {float:right;width:clamp(66px,14vw,116px);height:84px;margin:0 6px 4px 10px}
 .pe-root .pe-f-head {display:flow-root;overflow-wrap:anywhere}
+
+.search-result[aria-selected="true"] {background:#eff5f2;box-shadow:inset 3px 0 #006341}
+.search-result small {color:#43564f}
+.search-result[role="option"] {cursor:pointer}

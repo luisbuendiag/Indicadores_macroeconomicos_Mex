@@ -832,7 +832,7 @@
       "clasificacion": "principal",
       "nombre": "Índice Nacional de Precios Productor",
       "sigla": "INPP",
-      "descripcion": "Mide la evolución de los precios de los bienes y servicios producidos en México. Incluye el índice total con y sin petróleo, bienes intermedios, actividades primarias y las variaciones anuales de subsectores representativos (agricultura, minería con petróleo, construcción, manufacturas y transportes).",
+      "descripcion": "Mide la evolución de los precios de los bienes y servicios producidos en México. Incluye el índice total con y sin petróleo, mercancías y servicios de uso intermedio sin petróleo, actividades primarias y las variaciones anuales de subsectores representativos (agricultura, minería con petróleo, construcción, manufacturas y transportes).",
       "frecuencia": "Mensual",
       "unidad": "Índice base 2019=100 / Porcentaje",
       "ajuste_estacional": "Cifras originales",
@@ -880,7 +880,7 @@
           "fmt": "pct-raw"
         },
         {
-          "label": "Bienes intermedios var. anual (%)",
+          "label": "Mercancías y servicios de uso intermedio sin petróleo var. anual (%)",
           "index": 8,
           "fmt": "pct-raw"
         },

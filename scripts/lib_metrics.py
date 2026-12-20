@@ -2112,7 +2112,7 @@ def _reservas_metrics(ind: dict, kpicfg: dict, offline: bool = False) -> dict[st
     Enriquece las observaciones con 4 columnas:
       0: Reserva internacional (mdd)
       1: Cambio semanal (mdd)
-      2: Cambio YTD desde el cierre del año previo (mdd)
+      2: Cambio YTD respecto a la última observación semanal del año anterior (mdd)
       3: Variación anual (%)
     """
     obs = ind.get("observations", [])
@@ -2176,12 +2176,12 @@ def _reservas_metrics(ind: dict, kpicfg: dict, offline: bool = False) -> dict[st
     ytd_mdd = obs[last_i]["values"][2]
     yoy = obs[last_i]["values"][3]
 
-    # Variación porcentual YTD para referencia secundaria.
+    # La fecha base pertenece a la serie semanal; no es necesariamente el cierre oficial.
+    base_i = last_by_year.get(last_dt.year - 1) if last_dt else None
+    ytd_base = periods[base_i] if base_i is not None else None
     ytd_pct = None
-    if last_dt and last_dt.year - 1 in last_by_year:
-        j = last_by_year[last_dt.year - 1]
-        if vals[j] is not None and vals[j] != 0:
-            ytd_pct = round((last - vals[j]) / abs(vals[j]), 6)
+    if base_i is not None and vals[base_i] != 0:
+        ytd_pct = round((last - vals[base_i]) / abs(vals[base_i]), 6)
 
     def _mdd(v: float | None) -> str:
         if v is None:
@@ -2211,6 +2211,8 @@ def _reservas_metrics(ind: dict, kpicfg: dict, offline: bool = False) -> dict[st
         "yoyColor": colors.get("GREEN") if (yoy is not None and yoy >= 0) else colors.get("CRIMSON"),
         "acumText": _mdd(ytd_mdd) if ytd_mdd is not None else "—",
         "acumPctText": _pct(ytd_pct) if ytd_pct is not None else None,
+        "acumMag": ytd_mdd,
+        "acumBasePeriod": ytd_base,
         "acumLabel": "Cambio YTD",
         "lastI": last_i,
         "series": vals,
@@ -2227,11 +2229,11 @@ def _reservas_metrics(ind: dict, kpicfg: dict, offline: bool = False) -> dict[st
         bullets.append(f"La variación semanal fue de {kpi['varText']} respecto a la semana previa.")
     if yoy is not None:
         bullets.append(f"A tasa anual, la reserva varió {kpi['yoyText']}.")
-    if ytd_mdd is not None:
+    if ytd_mdd is not None and ytd_base:
         ytd_bullet = f"En lo que va del año, el cambio acumulado fue de {kpi['acumText']}"
         if kpi["acumPctText"]:
             ytd_bullet += f" ({kpi['acumPctText']})"
-        ytd_bullet += " respecto al cierre del año previo."
+        ytd_bullet += f" respecto a la última observación semanal del año anterior ({F.per_long(ytd_base)})."
         bullets.append(ytd_bullet)
 
     # Botón de producto: usar la página estable del estado de cuenta semanal de

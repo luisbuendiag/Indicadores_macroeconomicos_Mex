@@ -29,6 +29,8 @@ EXPORT_URL = (
     "https://www.banxico.org.mx/SieInternet/consultarDirectorioInternetAction.do"
     "?accion=consultarSeries"
 )
+IGAE_TABLE_URL = CUADRO_URL.replace("CR363", "CR376")
+IGAE_ADJUSTED_ID = "SR17693"
 
 # Series del SIE-Banxico (CR363) en el orden del exportador CSV.
 # El primer bloque son series originales; el segundo, desestacionalizadas.
@@ -110,12 +112,13 @@ COLUMNS_SPEC = [
 ]
 
 
-def _fetch_csv(warnings: list[str]) -> str | None:
-    """Inicia sesión en el SIE y descarga el CSV del cuadro CR363."""
+def _fetch_csv(warnings: list[str], *, cuadro="CR363", series=None) -> str | None:
+    """Inicia sesión en el SIE y descarga las series solicitadas del cuadro."""
+    cuadro_url = CUADRO_URL.replace("CR363", cuadro)
     opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor())
     try:
         with opener.open(
-            urllib.request.Request(CUADRO_URL, headers={"User-Agent": USER_AGENT}),
+            urllib.request.Request(cuadro_url, headers={"User-Agent": USER_AGENT}),
             timeout=20,
         ) as r:
             _ = r.read()
@@ -124,15 +127,15 @@ def _fetch_csv(warnings: list[str]) -> str | None:
         return None
 
     data = {
-        "idCuadro": "CR363",
+        "idCuadro": cuadro,
         "sector": "2",
         "version": "3",
         "locale": "es",
         "formatoHorizontal": "false",
         "metadatosWeb": "false",
-        "series": SR_ORDER,
+        "series": SR_ORDER if series is None else series,
         "anoInicial": "Todo",
-        "anoFinal": "2026",
+        "anoFinal": str(datetime.now().year),
         "tipoInformacion": "4,1",
         "formatoCSV.x": "0",
         "formatoCSV.y": "0",
@@ -144,7 +147,7 @@ def _fetch_csv(warnings: list[str]) -> str | None:
         headers={
             "User-Agent": USER_AGENT,
             "Content-Type": "application/x-www-form-urlencoded",
-            "Referer": CUADRO_URL,
+            "Referer": cuadro_url,
         },
         method="POST",
     )
@@ -225,6 +228,17 @@ def _yoy_acum(ym: str, by_ym: dict[str, float]) -> float | None:
     if prev_sum == 0:
         return None
     return round(cur_sum / prev_sum - 1.0, 6)
+
+
+def igae_adjusted_levels(warnings: list[str]) -> dict[str, float]:
+    """IGAE total desestacionalizado, base 2018, de INEGI vía SIE CR376."""
+    raw = _fetch_csv(warnings, cuadro="CR376", series=(IGAE_ADJUSTED_ID,))
+    parsed = _parse_csv(raw, warnings) if raw else None
+    rows = (parsed or {}).get(IGAE_ADJUSTED_ID, [])
+    if not rows or rows[0]["ym"] != "1993-01":
+        warnings.append("IGAE: histórico ajustado CR376 no identificado")
+        return {}
+    return {row["ym"]: row["value"] for row in rows if row["value"] > 0}
 
 
 def _build_items(series: dict[str, list[dict]]) -> list[dict]:

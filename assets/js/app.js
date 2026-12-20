@@ -617,8 +617,8 @@ function fichaHeader(ind) {
   const pub=fechaPubDato(ind);
   if(pub) dates.append(el("div",{},el("span",{class:"fh-date-label"},"Publicado"),el("span",{},pub)));
   const np=ind.proxima_publicacion || nextPublication(ind.key);
-  if(np) dates.append(el("div",{},el("span",{class:"fh-date-label"},ind.key==="TASA" ? "Próxima decisión" : "Próxima publicación"),
-    el("span",{},np.fecha_publicacion || "Por anunciar")));
+  if(np || ind.key==="IMOAM") dates.append(el("div",{},el("span",{class:"fh-date-label"},ind.key==="TASA" ? "Próxima decisión" : "Próxima publicación"),
+    el("span",{},np?.fecha_publicacion || (ind.key==="IMOAM" ? "Sin fecha oficial" : "Por anunciar"))));
   if(calendarioDisponible(ind)) dates.append(productBtn("Ver calendario","",true,"Consultar calendario del indicador",()=>openCalendarioFiltro(ind),"calendario"));
   const revision=revisionReciente(ind);
   if(revision) dates.append(revision);
@@ -852,6 +852,13 @@ function renderIndicatorView(key) {
   const cfg = KPICFG[ind.key];
   const yoy = metrics.yoy || annualVar(ind, k);
   const resumen = metrics.resumen || [];
+  // Compatibilidad con recibos anteriores sin fecha base en métricas precalculadas.
+  const reservasObs = ind.key === "RESERVAS" ? ind.observations : null;
+  const reservasActual = reservasObs?.at(-1);
+  const reservasBase = reservasActual?.values?.[2] != null
+    ? k.acumBasePeriod || reservasObs.findLast(o => o.period.slice(0, 4) === String(Number(reservasActual.period.slice(0, 4)) - 1) && Number.isFinite(o.values?.[0]))?.period
+    : null;
+  const reservasRef = "la última observación semanal del año anterior";
   const wins = ind.windows || WINDOWS;
   const winId = state.windows[ind.key] || wins[wins.length - 1]?.id || "max";
 
@@ -939,13 +946,13 @@ function renderIndicatorView(key) {
   } else if (ind.key === "RESERVAS") {
     const semColor = (k.varMag ?? 0) >= 0 ? COLORS.GREEN : COLORS.CRIMSON;
     const anualColor = (k.yoyMag ?? 0) >= 0 ? COLORS.GREEN : COLORS.CRIMSON;
-    const ytdColor = (k.acumMag ?? 0) >= 0 ? COLORS.GREEN : COLORS.CRIMSON;
+    const ytdColor = (k.acumMag ?? reservasActual?.values?.[2] ?? 0) >= 0 ? COLORS.GREEN : COLORS.CRIMSON;
     const periodo = ind.periodo_referencia || k.ultimoP || "—";
     mini = el("div", { class: "mini-kpis" },
       el("div", { class: "mini dark" }, el("div", { class: "lbl" }, "Saldo de reservas"), el("div", { class: "num" }, k.ultimoFmt), el("div", { class: "sub" }, periodo)),
       el("div", { class: "mini" }, el("div", { class: "lbl" }, "Cambio semanal"), el("div", { class: "num", style: `color:${semColor}` }, k.varText || "—"), el("div", { class: "sub" }, "Respecto a la semana previa")),
       k.yoy ? el("div", { class: "mini" }, el("div", { class: "lbl" }, k.yoyLabel || "Variación anual"), el("div", { class: "num", style: `color:${anualColor}` }, k.yoy.text), el("div", { class: "sub" }, "Frente a la misma semana del año previo")) : null,
-      k.acumText ? el("div", { class: "mini" }, el("div", { class: "lbl" }, k.acumLabel || "Cambio YTD"), el("div", { class: "num", style: `color:${ytdColor}` }, k.acumText), el("div", { class: "sub" }, "Respecto al cierre del año previo")) : null,
+      k.acumText ? el("div", { class: "mini" }, el("div", { class: "lbl" }, "Cambio acumulado"), el("div", { class: "num", style: `color:${ytdColor}` }, k.acumText), el("div", { class: "sub" }, reservasBase ? `Base semanal: ${perLong(reservasBase)}` : `Respecto a ${reservasRef}`)) : null,
     );
   } else if (ind.key === "SIC") {
     const c = k.coincidente || {};
@@ -979,7 +986,7 @@ function renderIndicatorView(key) {
     );
   } else {
     mini = el("div", { class: "mini-kpis" },
-      el("div", { class: "mini dark" }, el("div", { class: "lbl" }, cfg.mainLabel || "Cifra actual"), el("div", { class: "num" }, k.ultimoFmt), el("div", { class: "sub" }, `Periodo: ${k.ultimoP}`)),
+      el("div", { class: "mini dark" }, el("div", { class: "lbl" }, ind.key === "IGAE" ? "Índice (cifras originales)" : (cfg.mainLabel || "Cifra actual")), el("div", { class: "num" }, k.ultimoFmt), el("div", { class: "sub" }, `Periodo: ${k.ultimoP}`)),
       el("div", { class: "mini" }, el("div", { class: "lbl" }, cfg.varLabel), el("div", { class: "num", style: `color:${k.varColor}` }, k.varText), el("div", { class: "sub" }, cfg.comp)),
       yoy ? el("div", { class: "mini" }, el("div", { class: "lbl" }, yoy.label || "Variación anual"), el("div", { class: "num", style: `color:${yoy.pos ? COLORS.GREEN : COLORS.CRIMSON}` }, yoy.text), el("div", { class: "sub" }, "Frente al periodo de referencia")) : null,
       k.acumText ? el("div", { class: "mini" }, el("div", { class: "lbl" }, k.acumLabel || "Acumulado"), el("div", { class: "num", style: `color:${k.acumPos ? COLORS.GREEN : COLORS.CRIMSON}` }, k.acumText), el("div", { class: "sub" }, "Acumulado ene-mes, cifras originales")) : null,
@@ -1003,10 +1010,15 @@ function renderIndicatorView(key) {
     const levels = el("div", { class: "pibsec-section" });
     levels.append(el("h3", { class: "block-sub" }, ind.key === "IGAE" ? "Niveles del IGAE y actividades económicas" : ind.key === "IMAI" ? "Niveles del IMAI y sectores industriales" : ind.key === "EMIM" ? "Niveles de la EMIM" : ind.key === "BCMM" ? "Niveles del comercio exterior" : ind.key === "IMFBCF" ? "Niveles del IMFBCF y componentes" : "Evolución del PIB y grandes actividades económicas"));
     levels.append(buildWinToggle(ind, winId));
+    if (emimMulti && ind.historico_remuneraciones) {
+      const history = ind.historico_remuneraciones;
+      levels.append(el("p", { class: "muted" }, history.nota),
+        el("a", { href: history.fuente }, "Datos abiertos de la EMIM"));
+    }
     levels.append(el("div", { class: `chart-box ${ind.key === "IMAI" ? "imai-levels" : ind.key === "EMIM" ? "emim-levels" : ind.key === "BCMM" ? "bcmm-levels" : ind.key === "IMFBCF" ? "imfbcf-levels" : "pibsec-levels"}`, id: `chart-${ind.key}-levels`, role: "img", "aria-label": "Niveles del indicador y actividades económicas" }));
     chartMain.append(levels);
     const vars = el("div", { class: "pibsec-section" });
-    vars.append(el("h3", { class: "block-sub" }, ind.key === "IGAE" ? "Variación anual del IGAE y actividades económicas" : ind.key === "IMAI" ? "Variaciones mensuales y anuales del IMAI y sectores industriales" : ind.key === "EMIM" ? "Variaciones anuales originales" : ind.key === "BCMM" ? "Variaciones anuales del comercio exterior" : ind.key === "IMFBCF" ? "Variaciones mensuales y anuales desestacionalizadas" : "Variaciones del PIB y actividades económicas"));
+    vars.append(el("h3", { class: "block-sub" }, ind.key === "IGAE" ? "Variación anual del IGAE y actividades económicas" : ind.key === "IMAI" ? "Variaciones mensuales y anuales del IMAI y sectores industriales" : ind.key === "EMIM" ? "Variaciones anuales originales y desestacionalizadas" : ind.key === "BCMM" ? "Variaciones anuales del comercio exterior" : ind.key === "IMFBCF" ? "Variaciones mensuales y anuales desestacionalizadas" : "Variaciones del PIB y actividades económicas"));
     vars.append(buildWinToggle(ind, winId));
     vars.append(el("div", { class: `chart-box pibsec-variation ${ind.key === "EMIM" ? "emim-variation" : ""} ${ind.key === "BCMM" ? "bcmm-variation" : ""} ${ind.key === "IMFBCF" ? "imfbcf-variation" : ""}`, id: `chart-${ind.key}-variation`, role: "img", "aria-label": "Variaciones del indicador y actividades económicas" }));
     chartMain.append(vars);
@@ -1104,7 +1116,10 @@ function renderIndicatorView(key) {
   // Una lectura única; omitir frases automáticas que no añaden información.
   const readings = [...new Set(resumen)].filter(text=>
     !/^La variación (se clasifica|no tiene)|^En la serie mostrada,/.test(text))
-    .map(text=>text.replace(/contra [a-záéíóú]+ de \d{4} del año previo/g,"contra el mismo mes del año previo"));
+    .map(text=>text.replace(/contra [a-záéíóú]+ de \d{4} del año previo/g,"contra el mismo mes del año previo"))
+    .map(text=>reservasObs
+      ? text.replace(/respecto al cierre del año previo\.$/, `respecto a ${reservasRef}${reservasBase ? ` (${perLong(reservasBase)})` : ""}.`)
+      : text);
   // PIBT ya presenta estas mismas cifras en las tarjetas y el desglose.
   const page2 = el("div", { class: "ficha-page2" });
   if(ind.key === "PIBSEC" && k.cards?.length > 1) {
@@ -1143,6 +1158,7 @@ function renderIndicatorView(key) {
   const tbl = el("div", { class: "ficha-block" });
   tbl.append(el("h3", { class: "block-sub" }, ind.key === "IED" && state.iedStates?.variant === "originalmente_publicadas" ? "Tabla de datos · cifras originalmente publicadas" : "Tabla de datos"));
   if(ind.key === "IED" && state.iedStates?.variant === "originalmente_publicadas") tbl.append(el("p",{class:"ied-ranking-period"},"Acumulados desde enero de cada año. Cada corte conserva la cifra de su publicación inicial; no son flujos exclusivos del trimestre."));
+  if (reservasObs) tbl.append(el("p", { class: "notes" }, `«Cambio YTD» en la tabla y las descargas mide la diferencia respecto a ${reservasRef}, no al cierre oficial de Banxico.`));
   tbl.append(renderTable(ind, k));
   page2.append(tbl);
 
@@ -1280,20 +1296,21 @@ function breakdown(ind, k) {
     const box = el("div", { class: "ficha-block pibsec-activity" });
     box.append(el("h3", { class: "block-sub" }, "Desempeño por variable"));
     const grid = el("div", { class: "breakdown" });
-    const comps = k.cards || [
+    const comps = [
       { name: "Producción", idxCol: 0, yoyCol: 2 },
       { name: "Personal ocupado", idxCol: 5, yoyCol: 7 },
       { name: "Horas trabajadas", idxCol: 10, yoyCol: 12 },
       { name: "Remuneraciones medias reales", idxCol: 15, yoyCol: 17 },
     ];
     comps.forEach((c) => {
-      const idxRaw = c.idxRaw != null ? c.idxRaw : last.values[c.idxCol];
-      const yoyRaw = c.origYoyRaw != null ? c.origYoyRaw : (c.desestYoyRaw != null ? c.desestYoyRaw : last.values[c.yoyCol]);
+      const idxRaw = last.values[c.idxCol];
+      const yoyRaw = last.values[c.yoyCol];
+      const rateLabel = c.yoyCol === 17 ? "Anual desestacionalizada" : "Anual original";
       const yoyColor = (yoyRaw != null ? (yoyRaw >= 0 ? COLORS.GREEN : COLORS.CRIMSON) : COLORS.GRAY);
       grid.append(el("div", { class: "bd-item" },
         el("div", { class: "bd-lbl" }, c.name),
         el("div", { class: "bd-val" }, fmtVal(idxRaw, "idx")),
-        el("div", { class: "bd-sub" }, `Anual: `, el("span", { style: `color:${yoyColor}` }, signedPct(yoyRaw)))
+        el("div", { class: "bd-sub" }, `${rateLabel}: `, el("span", { style: `color:${yoyColor}` }, signedPct(yoyRaw)))
       ));
     });
     box.append(grid);
@@ -1381,7 +1398,7 @@ function breakdown(ind, k) {
       ];
     }
     if (ind.key === "INPC") return [["General", last.values[2], "pct-rate"], ["Subyacente", last.values[5], "pct-rate"], ["No subyacente", last.values[11], "pct-rate"]];
-    if (ind.key === "INPP") return [["INPP con petróleo", last.values[2], "pct-raw"], ["INPP sin petróleo", last.values[6], "pct-raw"], ["Bienes intermedios", last.values[8], "pct-raw"]];
+    if (ind.key === "INPP") return [["INPP con petróleo", last.values[2], "pct-raw"], ["INPP sin petróleo", last.values[6], "pct-raw"], ["Uso intermedio sin petróleo", last.values[8], "pct-raw"]];
     if (ind.key === "BALANZA") return [["Exportaciones", last.values[0], "usd"], ["Importaciones", last.values[1], "usd"], ["Saldo (X − M)", (last.values[0] != null && last.values[1] != null) ? last.values[0] - last.values[1] : null, "usd"]];
     return null;
   };
@@ -1702,21 +1719,54 @@ function renderSources() {
 }
 function renderSearch() {
  const host=document.getElementById("indicator-search");
- const input=el("input",{type:"search",placeholder:"Buscar indicador o tema…","aria-label":"Buscar indicador o tema",autocomplete:"off","aria-controls":"search-results"});
- const results=el("div",{id:"search-results",class:"search-results"});results.hidden=true;
- const close=()=>{results.hidden=true;input.setAttribute("aria-expanded","false");};
- let searchTimer;
- const update=()=>{clearTimeout(searchTimer);results.replaceChildren();const query=input.value.trim();
-   if(!query){close();return;}
-   const found=searchIndicators(query,ORDER.map(getInd).filter(Boolean));
-   
-   found.forEach(ind=>results.append(el("button",{type:"button",class:"search-result",onclick:()=>{setView(ind.key);close();input.value="";const target=document.getElementById("view-"+ind.key);target?.classList.add("search-found");setTimeout(()=>target?.classList.remove("search-found"),1600);const heading=target?.querySelector("h1,h2,h3");if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}}},
+ const input=el("input",{type:"search",role:"combobox","aria-autocomplete":"list","aria-expanded":"false",placeholder:"Buscar indicador o tema…","aria-label":"Buscar indicador o tema",autocomplete:"off","aria-controls":"search-options"});
+ const results=el("div",{class:"search-results"});results.hidden=true;
+ const options=el("div",{id:"search-options",role:"listbox","aria-label":"Indicadores encontrados"});
+ const status=el("p",{class:"search-empty",role:"status"});
+ results.append(options,status);
+ let active=-1, found=[];
+ const setActive=(i)=>{
+   active=i;
+   [...options.children].forEach((row,j)=>row.setAttribute("aria-selected",String(j===i)));
+   if(i<0)input.removeAttribute("aria-activedescendant");
+   else { input.setAttribute("aria-activedescendant",options.children[i].id); options.children[i].scrollIntoView({block:"nearest"}); }
+ };
+ const close=()=>{results.hidden=true;input.setAttribute("aria-expanded","false");setActive(-1);};
+ const choose=(ind)=>{
+   if(!ind)return;
+   setView(ind.key);close();input.value="";
+   const target=document.getElementById("view-"+ind.key);
+   target?.classList.add("search-found");
+   setTimeout(()=>target?.classList.remove("search-found"),1600);
+   const heading=target?.querySelector("h1,h2,h3");
+   if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}
+ };
+ const update=()=>{
+   options.replaceChildren();setActive(-1);
+   const query=input.value.trim();
+   if(!query){found=[];close();return;}
+   found=searchIndicators(query,ORDER.map(getInd).filter(Boolean));
+   found.forEach((ind,i)=>options.append(el("div",{id:"search-option-"+i,role:"option","aria-selected":"false",
+     class:"search-result",onmousedown:e=>e.preventDefault(),onclick:()=>choose(ind)},
      el("span",{},SIGLA[ind.key]+" · "+LABELS[ind.key]),el("small",{},SOURCE_GROUPS.find(g=>g.id===sourceView(ind.key))?.label))));
-   if(!found.length)results.append(el("p",{class:"search-empty"},"Sin coincidencias"));
-   results.hidden=false;input.setAttribute("aria-expanded","true");
+   options.hidden=found.length===0;
+   status.hidden=found.length>0;
+   status.textContent=found.length?"":"Sin coincidencias";
+   results.hidden=false;input.setAttribute("aria-expanded",String(found.length>0));
  };
  input.addEventListener("input",update);
- host.addEventListener("keydown",e=>{if(e.key==="Escape"){close();input.focus();} if(e.key==="ArrowDown"){e.preventDefault();const buttons=[...results.querySelectorAll("button")];buttons[(buttons.indexOf(document.activeElement)+1)%buttons.length]?.focus();} if(e.key==="ArrowUp"){e.preventDefault();const buttons=[...results.querySelectorAll("button")];buttons[(buttons.indexOf(document.activeElement)-1+buttons.length)%buttons.length]?.focus();} if(e.key==="Enter"&&document.activeElement===input){results.querySelector("button")?.click();}});
+ input.addEventListener("keydown",e=>{
+   if(e.key==="Escape"&&!results.hidden){e.preventDefault();close();return;}
+   if((e.key==="ArrowDown"||e.key==="ArrowUp")&&input.value.trim()){
+     if(results.hidden)update();
+     if(!found.length)return;
+     e.preventDefault();
+     setActive(active<0?(e.key==="ArrowDown"?0:found.length-1):(active+(e.key==="ArrowDown"?1:-1)+found.length)%found.length);
+   } else if(e.key==="Enter"&&!results.hidden&&found.length){
+     e.preventDefault();choose(found[active<0?0:active]);
+   }
+ });
+ host.addEventListener("focusout",e=>{if(!host.contains(e.relatedTarget))close();});
  document.addEventListener("click",e=>{if(!host.contains(e.target))close();});
  host.replaceChildren(input,results);
 }
@@ -2186,7 +2236,7 @@ function mountChart(ind) {
   if (!chart) { chart = echarts.init(dom, null, { renderer: "canvas" }); state.charts[ind.key] = chart; }
   const winId = state.windows[ind.key] || state.data.meta?.default_window || "5a";
   const history = ind.key === "CONSUMO" ? ind.imcp_history : null;
-  const chartInd = history?.observations?.length
+  const chartInd = history && history.ultimo_periodo === ind.last_observation && history.observations?.length
     ? { ...ind, observations: history.observations, _useOriginal: false }
     : ind;
   chart.setOption(buildOption(chartInd, winId), true);
@@ -2204,7 +2254,7 @@ function mountChart(ind) {
   if (cap) {
     const obs = applyWindow(chartInd, winId);
     const last = obs.length ? obs[obs.length - 1].period : (ind.last_observation || "—");
-    cap.textContent = history?.observations?.length
+    cap.textContent = history && history.ultimo_periodo === ind.last_observation && history.observations?.length
       ? `Serie revisada del IMCP · al ${perLong(last)} · INEGI vía Banxico (SIE CR362)`
       : indicatorCaption(ind, last);
   }
@@ -2215,12 +2265,16 @@ function loadCharts() {
     const tag = document.createElement("script");
     tag.src = src;
     tag.onload = ok;
-    tag.onerror = fail;
+    tag.onerror = () => { tag.remove(); fail(new Error("No se pudo cargar la gráfica")); };
     document.head.append(tag);
   });
-  return chartRequest ??= script("https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js")
-    .then(() => script("assets/js/chart-standard.js?v=port-20261126-enoe"))
-    .then(() => window.echarts)
+  const engine = "https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js";
+  return chartRequest ??= (window.echarts ? Promise.resolve() : script(engine).catch(() => script(engine)))
+    .then(() => script("assets/js/chart-standard.js?v=se-20261219"))
+    .then(() => {
+      document.querySelectorAll(".chart-warning").forEach(el => el.remove());
+      return window.echarts;
+    })
     .catch(() => {
       chartRequest = null;
       const view = document.querySelector(".view.active");
@@ -2230,6 +2284,18 @@ function loadCharts() {
     });
 }
 window.loadInstitutionalCharts = loadCharts;
+function reacomodarAlCambiarAncho() {
+  const necesita = window.echarts?.__seNecesitaReacomodo;
+  if (!necesita || !window.echarts) return resizeVisibleCharts();
+  const cruzo = Object.keys(state.charts).some((key) => {
+    const dom = document.getElementById(`chart-${key}`);
+    return dom && dom.offsetParent !== null && necesita(dom);
+  });
+  if (!cruzo) return resizeVisibleCharts();
+  const ind = getInd(state.active);
+  if (ind) mountChart(ind);
+  resizeVisibleCharts();
+}
 function resizeVisibleCharts() { Object.entries(state.charts).forEach(([key, c]) => { const dom = document.getElementById(`chart-${key}`); if (dom && dom.offsetParent !== null) c.resize(); }); }
 
 // ---------------- Body ----------------
@@ -2315,7 +2381,11 @@ async function init() {
   setView(validView(initial) ? initial : state.active);
   window.addEventListener("hashchange", () => { const h = (window.location.hash || "").replace(/^#/, ""); if (validView(h) && h !== state.active) setView(h); });
   window.addEventListener("beforeprint", updatePrintFooter);
-  window.addEventListener("resize", () => resizeVisibleCharts());
+  let resizeFrame;
+  window.addEventListener("resize", () => {
+    cancelAnimationFrame(resizeFrame);
+    resizeFrame = requestAnimationFrame(reacomodarAlCambiarAncho);
+  });
   $("#btn-panorama").addEventListener("click", async ()=>{const btn=$("#btn-panorama");btn.disabled=true;try{await completeViews();await downloadPanorama(state.data,SOURCE_GROUPS.some(g=>g.id===state.active)?state.active:"panorama");}catch(e){openModal("No se pudo preparar la nota",el("p",{},e.message));}finally{btn.disabled=false;}});
   $("#btn-excel").addEventListener("click", downloadExcel);
 }

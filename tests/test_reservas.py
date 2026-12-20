@@ -158,6 +158,7 @@ def test_reservas_medio_millon_redondea_hacia_arriba():
 def test_reservas_format_lib():
     """fmt_val soporta mdd y mdd-signed con signos Unicode."""
     assert F.fmt_val(258564.1, "mdd") == "258,564 mdd"
+    assert F.fmt_val(256232.5, "mdd") == "256,233 mdd"
     assert F.fmt_val(1192, "mdd-signed") == "+1,192 mdd"
     assert F.fmt_val(-45, "mdd-signed") == "−45 mdd"
     assert F.fmt_val(0.057959, "pct-frac") == "5.8%"
@@ -217,3 +218,56 @@ def test_reservas_no_inline_color_oscuro_saldo():
     block = reservas_block.group(0)
     assert 'style: `color:${saldoColor}`' not in block
     assert "COLORS.INK" not in block
+
+
+def test_reservas_distingue_base_semanal_del_cierre_oficial_y_conserva_datos():
+    from lib_metrics import _reservas_metrics
+
+    ind = {"key": "RESERVAS", "observations": [
+        {"period": "2025-12-26", "values": [252129.6]},
+        {"period": "2026-01-02", "values": [251827.6]},
+        {"period": "2026-11-27", "values": [256112.8]},
+        {"period": "2026-12-04", "values": [256232.5]},
+    ]}
+    metric = _reservas_metrics(ind, {})
+    kpi = metric["kpi"]
+    assert kpi["acumBasePeriod"] == "2025-12-26"
+    assert kpi["acumMag"] == pytest.approx(4102.9)
+    assert kpi["varMag"] == pytest.approx(119.7)
+    assert "26 de diciembre de 2025" in metric["resumen"][-1]
+    assert "cierre" not in metric["resumen"][-1]
+    assert [o["values"][0] for o in ind["observations"]] == [252129.6, 251827.6, 256112.8, 256232.5]
+    assert [c["label"] for c in ind["columns"]] == ["Reserva internacional", "Cambio semanal", "Cambio YTD", "Variación anual"]
+
+
+def test_reservas_no_inventa_base_al_faltar_el_anio_previo():
+    from lib_metrics import _reservas_metrics
+
+    ind = {"key": "RESERVAS", "observations": [
+        {"period": "2024-12-27", "values": [210000]},
+        {"period": "2026-01-02", "values": [251827.6]},
+    ]}
+    metric = _reservas_metrics(ind, {})
+    assert metric["kpi"]["acumBasePeriod"] is None
+    assert metric["kpi"]["acumMag"] is None
+    assert not any("cambio acumulado" in t for t in metric["resumen"])
+
+
+def test_excel_individual_reservas_anota_base_sin_cambiar_tabla_ni_libro_maestro(tmp_path):
+    from build_excel import build_workbook
+
+    ind = _payload()["indicators"]["RESERVAS"]
+    individual = build_workbook([ind]).wb
+    individual.save(tmp_path / "reservas.xlsx")
+    ws = openpyxl.load_workbook(tmp_path / "reservas.xlsx")["Reservas internacionales"]
+    assert "última observación semanal del año anterior" in ws["A5"].value
+    assert "no al cierre oficial" in ws["A5"].value
+    assert ws["D9"].value == "Cambio YTD"
+    table = next(t for t in ws.tables.values() if t.ref.startswith("A9:"))
+    assert table.tableColumns[3].name == "Cambio YTD"
+    last_row = int(table.ref.split(":")[1][1:])
+    assert ws.cell(last_row, 4).value == ind["observations"][-1]["values"][2]
+    assert ws.cell(last_row, 4).data_type == "n"
+    general = build_workbook([ind], general=True).wb["RESERVAS"]
+    assert not general["A5"].value
+    assert general["D9"].value == "Cambio YTD"
