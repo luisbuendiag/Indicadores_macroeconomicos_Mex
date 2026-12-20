@@ -2,6 +2,7 @@
 from datetime import date, timedelta
 from hashlib import sha256
 import json
+import re
 
 
 def escape(value):
@@ -22,11 +23,29 @@ def fold(line):
     yield part
 
 
+AGENDA_URL = "https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calendario"
+
+
+def _release_link(event):
+    """La agenda conserva su enlace general cuando falta un comunicado directo."""
+    from urllib.parse import quote
+
+    if event.get("indicator") == "TASA":
+        url = event.get("url")
+        pattern = r"https://www\.banxico\.org\.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/\{[a-f0-9-]+\}\.pdf"
+    else:
+        url = event.get("publication_evidence_url")
+        pattern = r"https://www\.inegi\.org\.mx/contenidos/saladeprensa/boletines/(?:[a-z0-9_-]+/)+[a-z0-9_.-]+\.pdf"
+    if isinstance(url, str) and re.fullmatch(pattern, url, re.I):
+        return quote(url, safe=":/")
+    return AGENDA_URL
+
+
 def calendar_bytes(payload):
     today = date.fromisoformat(payload["as_of"])
     first = today - timedelta(days=92)
     selected = {}
-    confirmed = set()
+    confirmed = {}
     for event in payload["events"]:
         try:
             day = date.fromisoformat(event.get("publication_date") or "")
@@ -41,7 +60,7 @@ def calendar_bytes(payload):
         selected[key] = day
         if (event.get("publication_confirmed") is True and day <= today
                 and not event.get("solo_agenda")):
-            confirmed.add((key,day))
+            confirmed[key, day] = _release_link(event)
     if not selected:
         return b""
     lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Secretaría de Economía//Indicadores//ES",
@@ -56,7 +75,7 @@ def calendar_bytes(payload):
                       f"DTEND;VALUE=DATE:{day + timedelta(days=1):%Y%m%d}",
                       "SUMMARY:" + escape(f"{indicator} · {period}"),
                       "DESCRIPTION:" + escape(product),
-                      "URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calendario",
+                      "URL:" + confirmed.get((key, day), AGENDA_URL),
                       "STATUS:" + ("CONFIRMED" if (key, day) in confirmed else "TENTATIVE"),
                       "TRANSP:TRANSPARENT", "END:VEVENT"])
     lines.append("END:VCALENDAR")

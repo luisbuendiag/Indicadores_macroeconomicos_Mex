@@ -135,7 +135,46 @@ def _direct_inegi_pdf(official) -> bool:
                 and re.fullmatch(r"/contenidos/saladeprensa/boletines/(?:[A-Za-z0-9_-]+/)+[A-Za-z0-9_.-]+[.]pdf", proof.path, re.I))
 
 
-def _publication_evidence(ev: dict, as_of: date, indicators: dict, prior: dict) -> dict:
+def _archive_index(root: Path) -> dict:
+    """Indexar una vez los PDF con revisión aprobada. Excluir ediciones ambiguas."""
+    from hashlib import sha256
+
+    index = {}
+    for path in root.glob("*/*/hechos.json"):
+        try:
+            info = json.loads(path.read_text(encoding="utf-8"))
+            folder = path.parent
+            indicator = folder.parent.name
+            if info["indicator"] != indicator or not _direct_inegi_pdf(info["source_url"]):
+                continue
+            review = json.loads((folder / "revision.json").read_text(encoding="utf-8"))
+            if review["passed"] is not True:
+                continue
+            stamp = date.fromisoformat(info["publication_date"])
+            period = info["period"]
+            month = period_to_ym(period)
+            if not month or month != info.get("ym", month):
+                continue
+            folio = info["bulletin"]
+            if not re.fullmatch(r"[0-9]+/" + stamp.strftime("%y"), folio):
+                continue
+            if not re.search(r"(?<!\d)" + re.escape(folio) + r"(?!\d)", info["pages"][0][:350]):
+                continue
+            pdf = (folder / "boletin.pdf").read_bytes()
+            if not pdf.startswith(b"%PDF-") or sha256(pdf).hexdigest() != info["source_sha256"]:
+                continue
+        except (OSError, ValueError, KeyError, IndexError, TypeError, AttributeError):
+            continue
+        key = (indicator, stamp, month, _quarter_period(period), info["source_url"])
+        index.setdefault(key, set()).add((folio, info["source_sha256"]))
+    return {k: next(iter(values)) for k, values in index.items() if len(values) == 1}
+
+
+def _quarter_period(label: str) -> bool:
+    return bool(re.search(r"trimestre|^[1-4]T(?:[- ]|\d)", label, re.IGNORECASE))
+
+
+def _publication_evidence(ev: dict, as_of: date, indicators: dict, prior: dict, archive=None) -> dict:
     """Conservar la verificación observada; una fecha transcurrida no confirma el archivo."""
     scheduled = ev.get("date")
     if not scheduled or scheduled > as_of or ev.get("is_evento") or ev.get("no_anunciada") or ev.get("es_regla"):
@@ -158,6 +197,14 @@ def _publication_evidence(ev: dict, as_of: date, indicators: dict, prior: dict) 
     old = prior.get(key)
     event_url = ev.get("url")
     explicit_pdf = event_url if _direct_inegi_pdf(event_url) else None
+    if archive and explicit_pdf and not ev.get("solo_agenda"):
+        period = ev.get("period") or ""
+        receipt = archive.get((ev.get("indicator"), scheduled, period_to_ym(period),
+                               _quarter_period(period), explicit_pdf))
+        if receipt:
+            return {"publication_confirmed": True, "publication_evidence_url": explicit_pdf,
+                    "publication_evidence_date": scheduled.isoformat(),
+                    "publication_bulletin": receipt[0], "publication_sha256": receipt[1]}
     # Evaluar el día y el siguiente incluso si se omitió una corrida. Las filas ya
     # observadas conservan su verificación sin reclasificar todo el histórico.
     if (as_of - scheduled).days > 1 and old is None:
@@ -176,11 +223,8 @@ def _publication_evidence(ev: dict, as_of: date, indicators: dict, prior: dict) 
         return result
     period = ev.get("period") or ""
     source_period = ind.get("periodo_boletin") or ""
-    def is_quarter(label: str) -> bool:
-        return bool(re.search(r"trimestre|^[1-4]T(?:[- ]|\d)", label, re.IGNORECASE))
-
     same_period = period_to_ym(period)
-    if not same_period or is_quarter(period) != is_quarter(source_period) or same_period != period_to_ym(source_period):
+    if not same_period or _quarter_period(period) != _quarter_period(source_period) or same_period != period_to_ym(source_period):
         return result
     official = ind.get("url_boletin_oficial")
     if not _direct_inegi_pdf(official) or (explicit_pdf and official != explicit_pdf):
@@ -948,8 +992,9 @@ def build(as_of: date | None = None, offline: bool | None = None, *, indicators:
             indicators = {}
     _supplement_current_imoam(events, as_of, indicators)
     prior = _prior_publication_evidence(NEW_OUT)
+    archive = _archive_index(DATA_DIR / "notas")
     for event in events:
-        event["verification"] = _publication_evidence(event, as_of, indicators, prior)
+        event["verification"] = _publication_evidence(event, as_of, indicators, prior, archive)
 
     new_payload = _build_new_payload(events, rules, sources_status, as_of)
     legacy_payload = _build_legacy_payload(events, rules, as_of, sources_status)
