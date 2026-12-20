@@ -114,8 +114,12 @@ def test_calendario_nuevo_reglas_tienen_campos_requeridos(calendario_nuevo):
 
 
 def test_estados_nuevos_son_validos(calendario_nuevo):
-    valid_statuses = {"publicado", "próximo", "retrasado", "cancelado", "regla"}
+    valid_statuses = {"por_confirmar", "publicado", "próximo", "retrasado", "cancelado", "regla"}
     for ev in calendario_nuevo["events"]:
+        if ev["status"] == "por_confirmar":
+            assert ev["institution"] == "INEGI" or ev["indicator"] == "TASA"
+            assert date.fromisoformat(ev["publication_date"]) <= date.fromisoformat(calendario_nuevo["as_of"])
+            assert not ev.get("publication_confirmed")
         assert ev["status"] in valid_statuses, (
             f"Evento {ev['indicator']} tiene estatus inválido: {ev['status']}"
         )
