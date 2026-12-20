@@ -1,0 +1,550 @@
+{
+  "indicator": "INPC",
+  "ym": "2026-11",
+  "period": "Nov 26",
+  "publication_date": "2026-12-09",
+  "bulletin": "788/26",
+  "base": "Segunda quincena de julio de 2018=100",
+  "index": 148.176,
+  "rows": [
+    {
+      "id": "total",
+      "label": "General",
+      "mom": 0.78,
+      "yoy": 3.88,
+      "prior_yoy": 3.8,
+      "incidence": 0.782,
+      "annual_incidence": 3.878,
+      "values": [
+        0.44,
+        0.66,
+        0.78,
+        4.55,
+        3.8,
+        3.88,
+        0.436,
+        0.661,
+        0.782,
+        3.799,
+        3.878
+      ],
+      "location": "p. 2, cuadro 1",
+      "evidence": "Variación e incidencia del Índice Nacional de Precios al Consumidor (INPC) y sus componentes noviembre de los años que se indican (variación y puntos porcentuales) Variación porcentual Incidencia1/ Concepto mensual anual mensual anual 2024 2025 2026 2024 2025 2026 2024 2025 2026 2025 2026 INPC 0.44 0.66 0.78 4.55 3.80 3.88 0.436 0.661 0.782 3.799 3.878"
+    },
+    {
+      "id": "subyacente",
+      "label": "Subyacente",
+      "mom": 0.04,
+      "yoy": 3.65,
+      "prior_yoy": 4.43,
+      "incidence": 0.031,
+      "annual_incidence": 2.811,
+      "values": [
+        0.05,
+        0.19,
+        0.04,
+        3.58,
+        4.43,
+        3.65,
+        0.036,
+        0.145,
+        0.031,
+        3.393,
+        2.811
+      ],
+      "location": "p. 2, cuadro 1",
+      "evidence": "Subyacente 0.05 0.19 0.04 3.58 4.43 3.65 0.036 0.145 0.031 3.393 2.811"
+    },
+    {
+      "id": "mercancias",
+      "label": "Mercancías",
+      "mom": -0.15,
+      "yoy": 3.13,
+      "prior_yoy": 4.37,
+      "incidence": -0.057,
+      "annual_incidence": 1.173,
+      "values": [
+        -0.27,
+        -0.03,
+        -0.15,
+        2.39,
+        4.37,
+        3.13,
+        -0.101,
+        -0.011,
+        -0.057,
+        1.629,
+        1.173
+      ],
+      "location": "p. 2, cuadro 1",
+      "evidence": "Mercancías -0.27 -0.03 -0.15 2.39 4.37 3.13 -0.101 -0.011 -0.057 1.629 1.173"
+    },
+    {
+      "id": "alimentos",
+      "label": "Alimentos procesados",
+      "mom": 0.15,
+      "yoy": 4.63,
+      "prior_yoy": 5.07,
+      "incidence": 0.027,
+      "annual_incidence": 0.806,
+      "values": [
+        0.24,
+        0.06,
+        0.15,
+        3.56,
+        5.07,
+        4.63,
+        0.041,
+        0.01,
+        0.027,
+        0.872,
+        0.806
+      ],
+      "location": "p. 2, cuadro 1",
+      "evidence": "Alimentos, bebidas y tabaco2/ 0.24 0.06 0.15 3.56 5.07 4.63 0.041 0.010 0.027 0.872 0.806"
+    },
+    {
+      "id": "no_alimentos",
+      "label": "Mercancías no alimenticias",
+      "mom": -0.42,
+      "yoy": 1.83,
+      "prior_yoy": 3.77,
+      "incidence": -0.083,
+      "annual_incidence": 0.368,
+      "values": [
+        -0.7,
+        -0.11,
+        -0.42,
+        1.19,
+        3.77,
+        1.83,
+        -0.143,
+        -0.022,
+        -0.083,
+        0.757,
+        0.368
+      ],
+      "location": "p. 2, cuadro 1",
+      "evidence": "Mercancías no alimenticias -0.70 -0.11 -0.42 1.19 3.77 1.83 -0.143 -0.022 -0.083 0.757 0.368"
+    },
+    {
+      "id": "servicios",
+      "label": "Servicios",
+      "mom": 0.22,
+      "yoy": 4.14,
+      "prior_yoy": 4.49,
+      "incidence": 0.087,
+      "annual_incidence": 1.637,
+      "values": [
+        0.35,
+        0.39,
+        0.22,
+        4.9,
+        4.49,
+        4.14,
+        0.137,
+        0.156,
+        0.087,
+        1.764,
+        1.637
+      ],
+      "location": "p. 2, cuadro 1",
+      "evidence": "Servicios 0.35 0.39 0.22 4.90 4.49 4.14 0.137 0.156 0.087 1.764 1.637"
+    },
+    {
+      "id": "vivienda",
+      "label": "Vivienda",
+      "mom": 0.24,
+      "yoy": 3.53,
+      "prior_yoy": 3.4,
+      "incidence": 0.043,
+      "annual_incidence": 0.634,
+      "values": [
+        0.25,
+        0.24,
+        0.24,
+        3.96,
+        3.4,
+        3.53,
+        0.046,
+        0.043,
+        0.043,
+        0.614,
+        0.634
+      ],
+      "location": "p. 2, cuadro 1",
+      "evidence": "Vivienda3/ 0.25 0.24 0.24 3.96 3.40 3.53 0.046 0.043 0.043 0.614 0.634"
+    },
+    {
+      "id": "educacion",
+      "label": "Educación",
+      "mom": 0.0,
+      "yoy": 5.84,
+      "prior_yoy": 5.82,
+      "incidence": 0.0,
+      "annual_incidence": 0.155,
+      "values": [
+        0.0,
+        0.0,
+        0.0,
+        5.79,
+        5.82,
+        5.84,
+        0.0,
+        0.0,
+        0.0,
+        0.152,
+        0.155
+      ],
+      "location": "p. 2, cuadro 1",
+      "evidence": "Educación (colegiaturas) 0.00 0.00 0.00 5.79 5.82 5.84 0.000 0.000 0.000 0.152 0.155"
+    },
+    {
+      "id": "otros_servicios",
+      "label": "Otros servicios",
+      "mom": 0.23,
+      "yoy": 4.48,
+      "prior_yoy": 5.35,
+      "incidence": 0.044,
+      "annual_incidence": 0.848,
+      "values": [
+        0.49,
+        0.6,
+        0.23,
+        5.73,
+        5.35,
+        4.48,
+        0.092,
+        0.114,
+        0.044,
+        0.998,
+        0.848
+      ],
+      "location": "p. 2, cuadro 1",
+      "evidence": "Otros servicios4/ 0.49 0.60 0.23 5.73 5.35 4.48 0.092 0.114 0.044 0.998 0.848"
+    },
+    {
+      "id": "no_subyacente",
+      "label": "No subyacente",
+      "mom": 3.33,
+      "yoy": 4.65,
+      "prior_yoy": 1.73,
+      "incidence": 0.752,
+      "annual_incidence": 1.067,
+      "values": [
+        1.73,
+        2.28,
+        3.33,
+        7.6,
+        1.73,
+        4.65,
+        0.4,
+        0.516,
+        0.752,
+        0.406,
+        1.067
+      ],
+      "location": "p. 2, cuadro 1",
+      "evidence": "No subyacente 1.73 2.28 3.33 7.60 1.73 4.65 0.400 0.516 0.752 0.406 1.067"
+    },
+    {
+      "id": "agro",
+      "label": "Agropecuarios",
+      "mom": 4.38,
+      "yoy": 5.99,
+      "prior_yoy": 0.9,
+      "incidence": 0.437,
+      "annual_incidence": 0.606,
+      "values": [
+        0.62,
+        1.43,
+        4.38,
+        10.74,
+        0.9,
+        5.99,
+        0.065,
+        0.143,
+        0.437,
+        0.093,
+        0.606
+      ],
+      "location": "p. 2, cuadro 1",
+      "evidence": "Agropecuarios 0.62 1.43 4.38 10.74 0.90 5.99 0.065 0.143 0.437 0.093 0.606"
+    },
+    {
+      "id": "frutas",
+      "label": "Frutas y verduras",
+      "mom": 7.78,
+      "yoy": 17.88,
+      "prior_yoy": -7.79,
+      "incidence": 0.335,
+      "annual_incidence": 0.726,
+      "values": [
+        0.71,
+        3.49,
+        7.78,
+        16.81,
+        -7.79,
+        17.88,
+        0.032,
+        0.138,
+        0.335,
+        -0.356,
+        0.726
+      ],
+      "location": "p. 2, cuadro 1",
+      "evidence": "Frutas y verduras 0.71 3.49 7.78 16.81 -7.79 17.88 0.032 0.138 0.335 -0.356 0.726"
+    },
+    {
+      "id": "pecuarios",
+      "label": "Pecuarios",
+      "mom": 1.79,
+      "yoy": -1.97,
+      "prior_yoy": 7.69,
+      "incidence": 0.102,
+      "annual_incidence": -0.119,
+      "values": [
+        0.56,
+        0.09,
+        1.79,
+        5.14,
+        7.69,
+        -1.97,
+        0.032,
+        0.005,
+        0.102,
+        0.449,
+        -0.119
+      ],
+      "location": "p. 2, cuadro 1",
+      "evidence": "Pecuarios 0.56 0.09 1.79 5.14 7.69 -1.97 0.032 0.005 0.102 0.449 -0.119"
+    },
+    {
+      "id": "energia_tarifas",
+      "label": "Energéticos y tarifas",
+      "mom": 2.5,
+      "yoy": 3.59,
+      "prior_yoy": 2.4,
+      "incidence": 0.315,
+      "annual_incidence": 0.461,
+      "values": [
+        2.64,
+        2.97,
+        2.5,
+        4.55,
+        2.4,
+        3.59,
+        0.336,
+        0.372,
+        0.315,
+        0.312,
+        0.461
+      ],
+      "location": "p. 2, cuadro 1",
+      "evidence": "Energéticos y tarifas autorizadas por 2.64 2.97 2.50 4.55 2.40 3.59 0.336 0.372 0.315 0.312 0.461"
+    },
+    {
+      "id": "energia",
+      "label": "Energéticos",
+      "mom": 3.9,
+      "yoy": 2.68,
+      "prior_yoy": 0.54,
+      "incidence": 0.306,
+      "annual_incidence": 0.22,
+      "values": [
+        4.04,
+        3.5,
+        3.9,
+        5.25,
+        0.54,
+        2.68,
+        0.33,
+        0.279,
+        0.306,
+        0.046,
+        0.22
+      ],
+      "location": "p. 2, cuadro 1",
+      "evidence": "el gobierno Energéticos 4.04 3.50 3.90 5.25 0.54 2.68 0.330 0.279 0.306 0.046 0.220"
+    },
+    {
+      "id": "tarifas",
+      "label": "Tarifas autorizadas",
+      "mom": 0.18,
+      "yoy": 5.19,
+      "prior_yoy": 5.86,
+      "incidence": 0.009,
+      "annual_incidence": 0.241,
+      "values": [
+        0.12,
+        2.04,
+        0.18,
+        3.83,
+        5.86,
+        5.19,
+        0.005,
+        0.093,
+        0.009,
+        0.267,
+        0.241
+      ],
+      "location": "p. 2, cuadro 1",
+      "evidence": "Tarifas autorizadas por el gobierno 0.12 2.04 0.18 3.83 5.86 5.19 0.005 0.093 0.009 0.267 0.241"
+    }
+  ],
+  "groups": [],
+  "destinations": [],
+  "generics": [
+    {
+      "id": "generico_0_0",
+      "label": "Electricidad2/",
+      "mom": 20.74,
+      "incidence": 0.283,
+      "location": "p. 4, cuadro 2"
+    },
+    {
+      "id": "generico_0_1",
+      "label": "Jitomate",
+      "mom": 41.39,
+      "incidence": 0.258,
+      "location": "p. 4, cuadro 2"
+    },
+    {
+      "id": "generico_0_2",
+      "label": "Tomate verde",
+      "mom": 58.66,
+      "incidence": 0.088,
+      "location": "p. 4, cuadro 2"
+    },
+    {
+      "id": "generico_0_3",
+      "label": "Huevo",
+      "mom": 8.94,
+      "incidence": 0.071,
+      "location": "p. 4, cuadro 2"
+    },
+    {
+      "id": "generico_0_4",
+      "label": "Pollo",
+      "mom": 2.34,
+      "incidence": 0.038,
+      "location": "p. 4, cuadro 2"
+    },
+    {
+      "id": "generico_0_5",
+      "label": "Vivienda propia",
+      "mom": 0.24,
+      "incidence": 0.033,
+      "location": "p. 4, cuadro 2"
+    },
+    {
+      "id": "generico_0_6",
+      "label": "Gas doméstico LP",
+      "mom": 1.73,
+      "incidence": 0.024,
+      "location": "p. 4, cuadro 2"
+    },
+    {
+      "id": "generico_0_7",
+      "label": "Chile serrano",
+      "mom": 24.6,
+      "incidence": 0.023,
+      "location": "p. 4, cuadro 2"
+    },
+    {
+      "id": "generico_0_8",
+      "label": "Loncherías, fondas, torterías y taquerías",
+      "mom": 0.37,
+      "incidence": 0.021,
+      "location": "p. 4, cuadro 2"
+    },
+    {
+      "id": "generico_0_9",
+      "label": "Servicios profesionales",
+      "mom": 7.36,
+      "incidence": 0.017,
+      "location": "p. 4, cuadro 2"
+    },
+    {
+      "id": "generico_1_0",
+      "label": "Cebolla",
+      "mom": -23.01,
+      "incidence": -0.088,
+      "location": "p. 4, cuadro 2"
+    },
+    {
+      "id": "generico_1_1",
+      "label": "Transporte aéreo",
+      "mom": -5.11,
+      "incidence": -0.017,
+      "location": "p. 4, cuadro 2"
+    },
+    {
+      "id": "generico_1_2",
+      "label": "Naranja",
+      "mom": -9.03,
+      "incidence": -0.011,
+      "location": "p. 4, cuadro 2"
+    },
+    {
+      "id": "generico_1_3",
+      "label": "Calabacita",
+      "mom": -8.2,
+      "incidence": -0.01,
+      "location": "p. 4, cuadro 2"
+    },
+    {
+      "id": "generico_1_4",
+      "label": "Vino de mesa",
+      "mom": -2.56,
+      "incidence": -0.007,
+      "location": "p. 4, cuadro 2"
+    },
+    {
+      "id": "generico_1_5",
+      "label": "Servicio de televisión de paga",
+      "mom": -2.21,
+      "incidence": -0.006,
+      "location": "p. 4, cuadro 2"
+    },
+    {
+      "id": "generico_1_6",
+      "label": "Papel higiénico y pañuelos desechables",
+      "mom": -0.88,
+      "incidence": -0.006,
+      "location": "p. 4, cuadro 2"
+    },
+    {
+      "id": "generico_1_7",
+      "label": "Colchones",
+      "mom": -3.77,
+      "incidence": -0.006,
+      "location": "p. 4, cuadro 2"
+    },
+    {
+      "id": "generico_1_8",
+      "label": "Ropa de abrigo",
+      "mom": -1.95,
+      "incidence": -0.006,
+      "location": "p. 4, cuadro 2"
+    },
+    {
+      "id": "generico_1_9",
+      "label": "Pantalones para hombre",
+      "mom": -1.55,
+      "incidence": -0.006,
+      "location": "p. 4, cuadro 2"
+    }
+  ],
+  "pages": [
+    "BOLETÍN DE INDICADOR 788/26\nÍNDICE NACIONAL DE PRECIOS\nAL CONSUMIDOR (INPC)\n9 de diciembre de 2026\nPágina 1/7\nPróxima publicación mensual: 7 de enero de 2027\nInflación general Subyacente No subyacente\nnoviembre noviembre noviembre\nmensual anual mensual anual mensual anual\n▲ 0.78 % ▲ 3.88 % ▲ 0.04 % ▲ 3.65 % ▲ 3.33 % ▲ 4.65 %\nLa inflación anual fue de 3.88 % en noviembre de 2026\nEl Índice Nacional de Precios al Consumidor (INPC) es una medida del cambio promedio en los\nprecios de los productos que integran una canasta de bienes y servicios. Esta es representativa\ndel consumo de los hogares del país a lo largo del tiempo.\nEn noviembre de 2026, el INPC presentó un nivel de 148.176 puntos: aumentó 0.78 % respecto\nal mes anterior. Con este resultado, la inflación general anual se ubicó en 3.88 por ciento.\nEn el mismo mes de 2025, la inflación mensual fue de 0.66 % y la anual, de 3.80 %\n(ver gráfica 1).\nEl índice de precios subyacente, que excluye bienes y servicios con alta volatilidad o cuyos\nprecios no responden a condiciones de mercado, incrementó 0.04 % a tasa mensual.\nA su interior, los precios de las mercancías disminuyeron 0.15 %, mientras que los de servicios\nsubieron 0.22 por ciento.\nA tasa mensual, el índice de precios no subyacente creció 3.33 por ciento. Dentro de este,\nlos precios de frutas y verduras ascendieron 7.78 % y los de energéticos y tarifas autorizadas\npor el gobierno, 2.50 por ciento. Lo anterior, en mayor medida, por la conclusión del subsidio\nal programa de tarifas eléctricas de temporada de cálida en 11 ciudades del país\n(ver cuadros 1 y 2).",
+    "BOLETÍN DE INDICADOR 788/26\nÍNDICE NACIONAL DE PRECIOS\nAL CONSUMIDOR (INPC)\n9 de diciembre de 2026\nPágina 2/7\nGráfica 1\nVariación del Índice Nacional de Precios al Consumidor\nnoviembre de los años que se indican\n(variación porcentual mensual)\n1.14\n1.03\n0.85\n0.81 0.78\n0.64 0.66\n0.58\n0.44\n0.08\n2017 2018 2019 2020 2021 2022 2023 2024 2025 2026\nFuente: INEGI. Índice Nacional de Precios al Consumidor (INPC), 2026.\nEn el siguiente cuadro se presentan las variaciones e incidencias del INPC y sus componentes.\nCuadro 1\nVariación e incidencia del Índice Nacional de Precios al Consumidor (INPC) y sus componentes\nnoviembre de los años que se indican\n(variación y puntos porcentuales)\nVariación porcentual Incidencia1/\nConcepto mensual anual mensual anual\n2024 2025 2026 2024 2025 2026 2024 2025 2026 2025 2026\nINPC 0.44 0.66 0.78 4.55 3.80 3.88 0.436 0.661 0.782 3.799 3.878\nSubyacente 0.05 0.19 0.04 3.58 4.43 3.65 0.036 0.145 0.031 3.393 2.811\nMercancías -0.27 -0.03 -0.15 2.39 4.37 3.13 -0.101 -0.011 -0.057 1.629 1.173\nAlimentos, bebidas y tabaco2/ 0.24 0.06 0.15 3.56 5.07 4.63 0.041 0.010 0.027 0.872 0.806\nMercancías no alimenticias -0.70 -0.11 -0.42 1.19 3.77 1.83 -0.143 -0.022 -0.083 0.757 0.368\nServicios 0.35 0.39 0.22 4.90 4.49 4.14 0.137 0.156 0.087 1.764 1.637\nVivienda3/ 0.25 0.24 0.24 3.96 3.40 3.53 0.046 0.043 0.043 0.614 0.634\nEducación (colegiaturas) 0.00 0.00 0.00 5.79 5.82 5.84 0.000 0.000 0.000 0.152 0.155\nOtros servicios4/ 0.49 0.60 0.23 5.73 5.35 4.48 0.092 0.114 0.044 0.998 0.848\nNo subyacente 1.73 2.28 3.33 7.60 1.73 4.65 0.400 0.516 0.752 0.406 1.067\nAgropecuarios 0.62 1.43 4.38 10.74 0.90 5.99 0.065 0.143 0.437 0.093 0.606\nFrutas y verduras 0.71 3.49 7.78 16.81 -7.79 17.88 0.032 0.138 0.335 -0.356 0.726\nPecuarios 0.56 0.09 1.79 5.14 7.69 -1.97 0.032 0.005 0.102 0.449 -0.119\nEnergéticos y tarifas autorizadas por\n2.64 2.97 2.50 4.55 2.40 3.59 0.336 0.372 0.315 0.312 0.461\nel gobierno\nEnergéticos 4.04 3.50 3.90 5.25 0.54 2.68 0.330 0.279 0.306 0.046 0.220\nTarifas autorizadas por el gobierno 0.12 2.04 0.18 3.83 5.86 5.19 0.005 0.093 0.009 0.267 0.241\n1/ La incidencia se refiere a la contribución, en puntos porcentuales, de cada componente del INPC a la inflación general.\nEsta se calcula utilizando los ponderadores de cada subíndice, así como los precios relativos y sus respectivas variaciones.\nEn ciertos casos, la suma de los componentes de algún grupo de subíndices puede presentar discrepancias por efectos de redondeo.\n2/ Incluye alimentos procesados, bebidas y tabaco. No incluye productos agropecuarios.\n3/ Incluye vivienda propia, renta de vivienda, servicio doméstico y otros servicios para el hogar.\n4/ Incluye loncherías, fondas y taquerías, restaurantes y similares, servicio de telefonía móvil, mantenimiento de automóvil, consulta\nmédica, servicios turísticos en paquete, entre otros.\nFuente:INEGI. Índice Nacional de Precios al Consumidor (INPC), 2026.",
+    "BOLETÍN DE INDICADOR 788/26\nÍNDICE NACIONAL DE PRECIOS\nAL CONSUMIDOR (INPC)\n9 de diciembre de 2026\nPágina 3/7\nEn la primera y segunda quincena de noviembre de 2026, el INPC registró niveles de 148.110\ny 148.242, respectivamente. Esto implicó un aumento quincenal de 0.09 por ciento.\nComponentes del INPC\nEn el penúltimo mes de 2026, las variaciones mensuales de los índices subyacente y\nno subyacente fueron de 0.04 y 3.33 %, en ese orden. En el mismo mes de 2025, fueron de\n0.19 y 2.28 % (ver gráfica 2).\nGráfica 2\nVariación de los índices de precios subyacente y no subyacente\nnoviembre de los años que se indican\n(variación porcentual mensual)\n3.45 3.33\n3.06\n2.66 2.62\n2.28\n1.81 1.73\n0.94\n0.34 0.25 0.22 0.56 0.37 0.45 0.26 0.19\n0.05 0.04\n-0.08\n2017 2018 2019 2020 2021 2022 2023 2024 2025 2026\nSubyacente No subyacente\nFuente: INEGI. Índice Nacional de Precios al Consumidor (INPC), 2026.\nA tasa anual, en noviembre pasado, los índices subyacente y no subyacente crecieron 3.65 y\n4.65 %, respectivamente. En el mismo mes de 2025, las variaciones anuales fueron de 4.43 y\nde 1.73 %, en ese orden (ver gráfica 3).\nGráfica 3\nVariación del Índice Nacional de Precios al Consumidor (INPC) y sus componentes\nnoviembre de 2017–noviembre de 2026\n(variación porcentual anual)\n12.00\n9.00\n6.00\n4.65\n3.88\n3.00 3.65\n0.00\n-3.00\nNOV NOV NOV NOV NOV NOV NOV NOV NOV NOV\n2017 2018 2019 2020 2021 2022 2023 2024 2025 2026\nINPC Subyacente No subyacente\nFuente: INEGI. Índice Nacional de Precios al Consumidor (INPC), 2026.",
+    "BOLETÍN DE INDICADOR 788/26\nÍNDICE NACIONAL DE PRECIOS\nAL CONSUMIDOR (INPC)\n9 de diciembre de 2026\nPágina 4/7\nProductos con mayor incidencia en el INPC\nEn noviembre de 2026, los productos genéricos cuyas variaciones de precios, al alza y a la\nbaja, destacaron por su incidencia sobre la inflación general fueron los siguientes:\nla electricidad, el jitomate, el tomate verde y el huevo, con incrementos en sus precios.\nEn contraste, la cebolla, el transporte aéreo, la naranja y la calabacita disminuyeron sus\nprecios (ver cuadro 2).\nCuadro 2\nVariación de productos genéricos con mayor incidencia\nen el Índice Nacional de Precios al Consumidor\nnoviembre de 2026\n(variación y puntos porcentuales)\nProductos genéricos Variación % Incidencia Productos genéricos Variación % Incidencia\ncon precios al alza mensual mensual1/ con precios a la baja mensual mensual1/\nElectricidad2/ 20.74 0.283 Cebolla -23.01 -0.088\nJitomate 41.39 0.258 Transporte aéreo -5.11 -0.017\nTomate verde 58.66 0.088 Naranja -9.03 -0.011\nHuevo 8.94 0.071 Calabacita -8.20 -0.010\nPollo 2.34 0.038 Vino de mesa -2.56 -0.007\nVivienda propia 0.24 0.033 Servicio de televisión de paga -2.21 -0.006\nPapel higiénico y pañuelos\nGas doméstico LP 1.73 0.024 -0.88 -0.006\ndesechables\nChile serrano 24.60 0.023 Colchones -3.77 -0.006\nLoncherías, fondas, torterías y\n0.37 0.021 Ropa de abrigo -1.95 -0.006\ntaquerías\nServicios profesionales 7.36 0.017 Pantalones para hombre -1.55 -0.006\n1/ La incidencia se refiere a la contribución, en puntos porcentuales, de cada componente del INPC a la inflación general.\nEsta se calcula utilizando los ponderadores de cada subíndice, así como los precios relativos y sus respectivas variaciones.\n2/ El programa de tarifas eléctricas de temporada cálida terminó su periodo de vigencia durante noviembre en las siguientes\nciudades: Mexicali, Cd. Juárez, Culiacán, Chihuahua, Hermosillo, Matamoros, Colima, La Paz, Huatabampo, Jiménez y\nEsperanza.\nFuente: INEGI. Índice Nacional de Precios al Consumidor (INPC), 2026.",
+    "BOLETÍN DE INDICADOR 788/26\nÍNDICE NACIONAL DE PRECIOS\nAL CONSUMIDOR (INPC)\n9 de diciembre de 2026\nPágina 5/7\nINPC según entidad y ciudad\nEn el siguiente cuadro, se presentan las entidades federativas y ciudades en las que el INPC\nalcanzó las mayores variaciones durante noviembre de 2026.\nCuadro 3\nVariaciones más significativas del Índice Nacional de Precios al Consumidor,\nsegún entidad federativa y ciudad1/\nnoviembre de 2026\n(variación porcentual)\nEntidad / Ciudad con variación Variación % Entidad / Ciudad con variación Variación %\npor arriba del promedio nacional mensual por debajo del promedio nacional mensual\nEntidades federativas\nSonora 3.68 Aguascalientes -0.06\nSinaloa 3.38 Quintana Roo 0.09\nBaja California Sur 2.14 Durango 0.24\nBaja California 1.51 Yucatán 0.24\nMorelos 1.15 Coahuila 0.27\nCiudades\nEsperanza, Son. 4.04 Cancún, Q. Roo -0.16\nHuatabampo, Son. 3.92 Aguascalientes, Ags. -0.06\nHermosillo, Son. 3.53 Coatzacoalcos, Ver. 0.13\nCuliacán, Sin. 3.38 Monclova, Coah. 0.17\nMexicali, B.C. 3.05 Toluca, Méx. 0.18\nLa Paz, B.C.S. 2.14 Tapachula, Chis. 0.21\nMatamoros, Tamps. 1.73 Durango, Dgo. 0.24\nCd. Juárez, Chih. 1.21 Mérida, Yuc. 0.24\nIguala, Gro. 1.21 Tijuana, B.C. 0.25\nCuernavaca, Mor. 1.15 Saltillo, Coah. 0.28\n1/ Las desagregaciones del INPC solo tienen valor informativo.\nFuente:INEGI. Índice Nacional de Precios al Consumidor (INPC), 2026.",
+    "BOLETÍN DE INDICADOR 788/26\nÍNDICE NACIONAL DE PRECIOS\nAL CONSUMIDOR (INPC)\n9 de diciembre de 2026\nPágina 6/7\nINPC según finalidades del consumo\nA continuación, se muestra el comportamiento de los subíndices que integran el INPC,\npara noviembre de 2026, según la Clasificación del Consumo Individual por Finalidades.1\nLa anterior se utiliza a nivel internacional para los índices de precios al consumidor.\nCuadro 4\nVariación del Índice Nacional de Precios al Consumidor (INPC)\nclasificación del consumo individual por finalidades\nnoviembre de 2026\n(variación porcentual quincenal, mensual y anual)\nSegunda quincena Noviembre de 2026 en relación con:\nde noviembre de 2026\nConcepto en relación con la octubre noviembre\nquincena anterior de 2026 de 2025\nINPC 0.09 0.78 3.88\nAlimentos y bebidas no alcohólicas 0.09 2.20 4.99\nBebidas alcohólicas, tabaco y estupefacientes 0.96 -0.65 7.64\nRopa y calzado 0.28 -0.86 2.46\nVivienda, agua, electricidad, gas y otros combustibles 0.14 1.65 3.73\nMobiliario, equipo doméstico y mantenimiento rutinario del hogar 0.24 -0.24 2.47\nSalud 0.07 0.13 4.40\nTransporte -0.11 -0.02 2.70\nInformación y comunicación -0.41 -0.38 -1.87\nRecreación, deporte y cultura -0.16 -0.25 3.04\nServicios educativos 0.00 0.00 5.85\nRestaurantes y servicios de alojamiento 0.18 0.32 5.88\nSeguros y servicios financieros 0.91 1.70 9.34\nCuidado personal, protección social y bienes diversos1/ 0.03 0.00 3.00\n1/ Incluye aparatos eléctricos para el cuidado personal, artículos de maquillaje, cremas y productos para higiene dental, cremas para\nla piel, entre otros.\nFuente:INEGI. Índice Nacional de Precios al Consumidor (INPC), 2026.\nCanasta de consumo mínimo\nEn noviembre de 2026, el Índice de Precios al Consumidor de la Canasta de Consumo Mínimo\n(IPCCCM)2 tuvo un ascenso mensual de 1.05 y de 3.80 % a tasa anual. En el mismo periodo de\n2025, subió 0.85 y 3.93 %, en ese orden.\n1 Organización Internacional del Trabajo, Fondo Monetario Internacional, Organización de Cooperación y Desarrollo Económicos, Oficina Estadística\nde las Comunidades Europeas, Naciones Unidas, Banco Mundial. Manual del Índice de Precios al Consumidor: Teoría y Práctica, p. 26.\n2 El propósito de la Canasta de Consumo Mínimo (CCM) es dar seguimiento a las variaciones de los precios de 170 bienes y servicios que la\nconforman, contenidos en las canastas alimentarias y no alimentarias definidas por el Consejo Nacional de Evaluación de la Política de\nDesarrollo Social (Coneval). El diseño de la CCM se elaboró entre el Coneval y el INEGI. La metodología puede consultarse en:\nhttps://www.inegi.org.mx/app/biblioteca/ficha.html?upc=702825196929",
+    "BOLETÍN DE INDICADOR 788/26\nÍNDICE NACIONAL DE PRECIOS\nAL CONSUMIDOR (INPC)\n9 de diciembre de 2026\nPágina 7/7\nI. FICHA METODOLÓGICA\nEl Índice Nacional de Precios al Consumidor (INPC) es una medida del cambio promedio\nen los precios de los productos que integran una canasta de bienes y servicios\nrepresentativa del consumo de los hogares en el país, a lo largo del tiempo.\nAntecedentes\nEstos cambios de precios repercuten en el poder adquisitivo y en el bienestar de las y\nlos consumidores. Por esta razón, el INPC es un indicador de interés general para la\nsociedad.\nPeriodo base de\nSegunda quincena de julio de 2018=100\ncomparación\nSe integra por una muestra de alrededor de 123 mil artículos y servicios específicos,\nCanasta de bienes y agrupados en 292 productos genéricos (conjunto de bienes o servicios de la canasta del\nservicios INPC relativamente homogéneos, con un uso final común). Se compone de productos\nespecíficos o variedades con características similares.\nDefine la participación del gasto de un bien o servicio en la canasta representativa del\nEstructura de consumo de los hogares del país. La estructura de las ponderaciones se construyó con\nponderación información de la Encuesta Nacional de Ingresos y Gastos de los Hogares Estacional\n2022 (ENIGH Estacional 2022).\nLos puntos de venta son las unidades económicas o establecimientos donde las y los\ninvestigadores de precios cotizan cuánto cuestan los productos específicos que están\nMuestreo de puntos\nentre los 292 productos genéricos que contiene la canasta que los hogares adquieren en\nde venta\nel país. De estos, se seleccionaron 235 mediante un muestreo probabilístico y los\n57 restantes, con un muestreo no probabilístico.\nCobertura geográfica Las cotizaciones de productos se realizan en una muestra de establecimientos ubicados\nde las cotizaciones en 55 áreas geográficas de las 32 entidades federativas del país.\nEl INPC se calcula utilizando la fórmula de Laspeyres en dos etapas. En la primera,\nse calculan los índices elementales por genérico y área geográfica mediante el índice de\nCálculo del INPC\nJevons. En la segunda, se calculan los índices de precios de nivel superior con el índice\nde Laspeyres.\nEl cálculo y divulgación del INPC es tanto quincenal como mensual. Se publica los días\nPublicación de 10 y 25 de cada mes en el Diario Oficial de la Federación, o el día hábil anterior, en caso\nresultados de que estas fechas sean sábado, domingo o día festivo. El día previo se publica en el\nportal del INEGI.\nEl INEGI invita a conocer y usar las herramientas para el análisis y entendimiento de los\nNota al\níndices nacionales de precios, disponibles en la sección «Herramientas»:\npúblico usuario\nhttps://www.inegi.org.mx/programas/inpc/2018a/default.html#Herramientas\nLa certificación de los índices nacionales de precios se ha mantenido\ndesde 2011 mediante su Sistema de Gestión de la Calidad, el cual cumple\nCertificación\nsatisfactoriamente con el estándar internacional\nISO 9001:2015\nISO 9001:2015/NMX-CC-9001-IMNC-2015. El certificado se identifica con\nnúmero MBC/01484/SGC con vigencia a diciembre de 2026, otorgado por\nel organismo MB Certification México.\nLa información estadística y geográfica que genera el INEGI es un bien público y nos permite\na todas y a todos tomar mejores decisiones. ¡Conócela, úsala y compártela!"
+  ],
+  "source_sha256": "2c24ada121e934914603df52c22aa496725f4c8c140ca44693164eb9f72070d6",
+  "source_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/inpc/inpc_2q2026_12.pdf"
+}

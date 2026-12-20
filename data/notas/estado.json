@@ -117,14 +117,14 @@
     "target_period": "Nov 26",
     "published": {
       "periodo": "Nov 26",
-      "generated_at": "2026-12-09T22:45:04+00:00",
+      "generated_at": "2026-12-20T03:33:34+00:00",
       "source_sha256": "2c24ada121e934914603df52c22aa496725f4c8c140ca44693164eb9f72070d6",
-      "fingerprint": "ecd79b4a80ae485eb140a36ef949f7621982d285117a736be1208cb726ffc78e",
-      "docx_sha256": "e9b4c0ac9a5d10c2137782f8eaf7a3f76867de1abafcbc0f802f2b73c8f6966b",
+      "fingerprint": "13dbcb96de84ae738466068f37ac074d728cf4ddb55bbe63b55e24c00c895213",
+      "docx_sha256": "6e1bb12388fd4c13f7139b187de54835332d3be74dd7fbf7545b6af05af0d5b9",
       "source_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/inpc/inpc_2q2026_12.pdf",
       "review_model": "precios-python-1",
       "review_kind": "reglas_python",
-      "archive": "data/notas/INPC/ecd79b4a80ae485eb140a36ef949f7621982d285117a736be1208cb726ffc78e-e9b4c0ac9a5d"
+      "archive": "data/notas/INPC/13dbcb96de84ae738466068f37ac074d728cf4ddb55bbe63b55e24c00c895213-6e1bb12388fd"
     }
   },
   "INPP": {
@@ -133,14 +133,14 @@
     "target_period": "Nov 26",
     "published": {
       "periodo": "Nov 26",
-      "generated_at": "2026-12-09T22:45:11+00:00",
+      "generated_at": "2026-12-20T03:33:39+00:00",
       "source_sha256": "ee1bca730004a2442160cd9aba65f4a1dfe130ad0bb785720b78ee090f0c1d7a",
-      "fingerprint": "a9f9bf10db7f72fe0ac348da311e9ec6df1fbe752d448ba1f9e26fc0c277e16b",
-      "docx_sha256": "61a29f7f8f38a1d90d3b7a2826f894d9e4ce8994edbf0b09278d9b6c97f071f7",
+      "fingerprint": "d58dd0194f330d1df4c9c33cea0edc5cf445a3c648a5015d938c9dd6e4f632e0",
+      "docx_sha256": "bf28aafddc52cac2aac66d2c87a872839f45e4f2dcf9f9b4e6c0281d9746b544",
       "source_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/inpp/inpp2026_12.pdf",
       "review_model": "precios-python-1",
       "review_kind": "reglas_python",
-      "archive": "data/notas/INPP/a9f9bf10db7f72fe0ac348da311e9ec6df1fbe752d448ba1f9e26fc0c277e16b-61a29f7f8f38"
+      "archive": "data/notas/INPP/d58dd0194f330d1df4c9c33cea0edc5cf445a3c648a5015d938c9dd6e4f632e0-bf28aafddc52"
     }
   },
   "PIB": {

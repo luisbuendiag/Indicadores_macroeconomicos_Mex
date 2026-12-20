@@ -1,7 +1,99 @@
 {
-  "actualizado": "2026-12-18T19:59:38+00:00",
+  "actualizado": "2026-12-20T03:30:22+00:00",
   "ventana_dias": 45,
   "ultimas": {
+    "EMIM": {
+      "edicion": "2026-12-20T03:30:22+00:00",
+      "fecha": "2026-12-19T21:30:22-06:00",
+      "n": 18,
+      "recalculo": false,
+      "cambios": [
+        {
+          "periodo": "Jul 26",
+          "columna": "Remuneraciones medias reales (índice)",
+          "formato": "idx",
+          "antes": 121.8,
+          "despues": 121.9
+        },
+        {
+          "periodo": "Jun 26",
+          "columna": "Remuneraciones medias reales (índice)",
+          "formato": "idx",
+          "antes": 119.7,
+          "despues": 120.0
+        },
+        {
+          "periodo": "May 26",
+          "columna": "Remuneraciones medias reales (índice)",
+          "formato": "idx",
+          "antes": 149.9,
+          "despues": 150.4
+        },
+        {
+          "periodo": "Abr 26",
+          "columna": "Remuneraciones medias reales (índice)",
+          "formato": "idx",
+          "antes": 123.5,
+          "despues": 124.3
+        },
+        {
+          "periodo": "Mar 26",
+          "columna": "Remuneraciones medias reales (índice)",
+          "formato": "idx",
+          "antes": 117.6,
+          "despues": 118.1
+        },
+        {
+          "periodo": "Feb 26",
+          "columna": "Remuneraciones medias reales (índice)",
+          "formato": "idx",
+          "antes": 114.2,
+          "despues": 114.7
+        },
+        {
+          "periodo": "Ene 26",
+          "columna": "Remuneraciones medias reales (índice)",
+          "formato": "idx",
+          "antes": 114.9,
+          "despues": 115.2
+        },
+        {
+          "periodo": "Dic 25",
+          "columna": "Remuneraciones medias reales (índice)",
+          "formato": "idx",
+          "antes": 150.7,
+          "despues": 151.1
+        },
+        {
+          "periodo": "Nov 25",
+          "columna": "Remuneraciones medias reales (índice)",
+          "formato": "idx",
+          "antes": 112.4,
+          "despues": 112.7
+        },
+        {
+          "periodo": "Oct 25",
+          "columna": "Remuneraciones medias reales (índice)",
+          "formato": "idx",
+          "antes": 119.5,
+          "despues": 119.7
+        },
+        {
+          "periodo": "Sep 25",
+          "columna": "Remuneraciones medias reales (índice)",
+          "formato": "idx",
+          "antes": 112.3,
+          "despues": 112.4
+        },
+        {
+          "periodo": "Ago 25",
+          "columna": "Remuneraciones medias reales (índice)",
+          "formato": "idx",
+          "antes": 116.2,
+          "despues": 116.6
+        }
+      ]
+    },
     "IOAE": {
       "edicion": "2026-12-18T17:45:03+00:00",
       "fecha": "2026-12-18T11:45:03-06:00",
@@ -65,6 +157,13 @@
           "despues": 0.033
         }
       ]
+    },
+    "PIB": {
+      "edicion": "2026-12-20T03:30:22+00:00",
+      "fecha": "2026-12-19T21:30:22-06:00",
+      "n": 136,
+      "recalculo": true,
+      "cambios": []
     },
     "SIC": {
       "edicion": "2026-12-17T14:38:08+00:00",
@@ -160,6 +259,14 @@
     }
   },
   "historial": [
+    {
+      "edicion": "2026-12-20T03:30:22+00:00",
+      "fecha": "2026-12-19T21:30:22-06:00",
+      "indicadores": {
+        "EMIM": 18,
+        "PIB": 136
+      }
+    },
     {
       "edicion": "2026-12-18T17:45:03+00:00",
       "fecha": "2026-12-18T11:45:03-06:00",

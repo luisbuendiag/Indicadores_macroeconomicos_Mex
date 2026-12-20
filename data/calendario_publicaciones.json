@@ -1,8 +1,8 @@
 {
   "_comment": "Generado por scripts/build_calendar.py a partir de fuentes oficiales y respaldos. No editar a mano.",
   "fuente": "INEGI Sala de Prensa | Banco de México calendario | Secretaría de Economía (manual)",
-  "actualizado": "2026-12-18",
-  "as_of": "2026-12-18",
+  "actualizado": "2026-12-20",
+  "as_of": "2026-12-19",
   "anios": [
     2025,
     2026,
@@ -517,6 +517,7 @@
       "mes": 2,
       "periodo_referencia": "6 de febrero de 2025",
       "estatus": "evento",
+      "publication_confirmed": true,
       "url_boletin": "https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/{8F4D3113-637F-2920-42DE-6A5866416A4F}.pdf"
     },
     {
@@ -1139,6 +1140,7 @@
       "mes": 3,
       "periodo_referencia": "27 de marzo de 2025",
       "estatus": "evento",
+      "publication_confirmed": true,
       "url_boletin": "https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/{9842071D-B7B0-B46C-D052-117072FFFC84}.pdf"
     },
     {
@@ -1756,6 +1758,7 @@
       "mes": 5,
       "periodo_referencia": "15 de mayo de 2025",
       "estatus": "evento",
+      "publication_confirmed": true,
       "url_boletin": "https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/{FE43A06F-5ECA-8C1D-3E51-DCD1C8657282}.pdf"
     },
     {
@@ -2256,6 +2259,7 @@
       "mes": 6,
       "periodo_referencia": "26 de junio de 2025",
       "estatus": "evento",
+      "publication_confirmed": true,
       "url_boletin": "https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/{7774AEE4-AF2E-9A74-A34C-EDB53F483361}.pdf"
     },
     {
@@ -2751,6 +2755,7 @@
       "mes": 8,
       "periodo_referencia": "7 de agosto de 2025",
       "estatus": "evento",
+      "publication_confirmed": true,
       "url_boletin": "https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/{2C71C5A0-BAB3-8C65-D666-AB9B5D82557E}.pdf"
     },
     {
@@ -3356,6 +3361,7 @@
       "mes": 9,
       "periodo_referencia": "25 de septiembre de 2025",
       "estatus": "evento",
+      "publication_confirmed": true,
       "url_boletin": "https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/{013E2D79-2677-5E71-FA22-DD8825AA7C45}.pdf"
     },
     {
@@ -3868,6 +3874,7 @@
       "mes": 11,
       "periodo_referencia": "6 de noviembre de 2025",
       "estatus": "evento",
+      "publication_confirmed": true,
       "url_boletin": "https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/{EBE40A87-D410-9D84-25A1-935964853DED}.pdf"
     },
     {
@@ -4458,6 +4465,7 @@
       "mes": 12,
       "periodo_referencia": "18 de diciembre de 2025",
       "estatus": "evento",
+      "publication_confirmed": true,
       "url_boletin": "https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/{7EC38EB9-5F4D-5857-805D-2471209BFEBA}.pdf"
     },
     {
@@ -5003,6 +5011,7 @@
       "mes": 2,
       "periodo_referencia": "5 de febrero de 2026",
       "estatus": "evento",
+      "publication_confirmed": true,
       "url_boletin": "https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/{318D71D0-F37D-869C-E8B4-8E58FD9D3648}.pdf"
     },
     {
@@ -5674,6 +5683,7 @@
       "mes": 3,
       "periodo_referencia": "26 de marzo de 2026",
       "estatus": "evento",
+      "publication_confirmed": true,
       "url_boletin": "https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/{44EB2DF8-E71A-1553-7322-F60A34382EBA}.pdf"
     },
     {
@@ -6202,6 +6212,7 @@
       "mes": 5,
       "periodo_referencia": "7 de mayo de 2026",
       "estatus": "evento",
+      "publication_confirmed": true,
       "url_boletin": "https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/{8A05C722-0A97-4527-2166-0CE802CE6838}.pdf"
     },
     {
@@ -6873,6 +6884,7 @@
       "mes": 6,
       "periodo_referencia": "25 de junio de 2026",
       "estatus": "evento",
+      "publication_confirmed": true,
       "url_boletin": "https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/{F6667DDE-E87D-68A3-0EBB-A4DF9048E403}.pdf"
     },
     {
@@ -7384,6 +7396,7 @@
       "mes": 8,
       "periodo_referencia": "6 de agosto de 2026",
       "estatus": "evento",
+      "publication_confirmed": true,
       "url_boletin": "https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/{8DA3F519-341F-480E-1D4E-1AEE71DD08DA}.pdf"
     },
     {
@@ -8038,6 +8051,7 @@
       "mes": 9,
       "periodo_referencia": "24 de septiembre de 2026",
       "estatus": "evento",
+      "publication_confirmed": true,
       "url_boletin": "https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/{7D0BDB6E-E519-9C69-04AA-ABD4D31E4850}.pdf"
     },
     {
@@ -8464,6 +8478,9 @@
       "mes": 10,
       "periodo_referencia": "Tercer trimestre de 2026",
       "estatus": "publicado",
+      "publication_confirmed": true,
+      "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/pibo/pib_eo2026_10.pdf",
+      "publication_evidence_date": "2026-10-30",
       "url_boletin": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/pibo/pib_eo2026_10.pdf",
       "comentario": "Información de Interés Nacional. Incluye boletín de indicador."
     },
@@ -8583,6 +8600,7 @@
       "mes": 11,
       "periodo_referencia": "5 de noviembre de 2026",
       "estatus": "evento",
+      "publication_confirmed": true,
       "url_boletin": "https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/{43236252-D06E-5231-27E8-058810A86A52}.pdf"
     },
     {
@@ -8755,6 +8773,9 @@
       "mes": 11,
       "periodo_referencia": "Septiembre de 2026",
       "estatus": "publicado",
+      "publication_confirmed": true,
+      "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/igae/igae2026_11.pdf",
+      "publication_evidence_date": "2026-11-23",
       "url_boletin": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/igae/igae2026_11.pdf",
       "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador."
     },
@@ -8772,6 +8793,9 @@
       "mes": 11,
       "periodo_referencia": "Tercer trimestre de 2026",
       "estatus": "publicado",
+      "publication_confirmed": true,
+      "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/pibt/pib_Pconst2026_11.pdf",
+      "publication_evidence_date": "2026-11-23",
       "url_boletin": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/pibt/pib_Pconst2026_11.pdf",
       "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador."
     },
@@ -8862,6 +8886,9 @@
       "mes": 11,
       "periodo_referencia": "Octubre de 2026",
       "estatus": "publicado",
+      "publication_confirmed": true,
+      "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/iooe/IOE2026_11.pdf",
+      "publication_evidence_date": "2026-11-26",
       "url_boletin": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/iooe/IOE2026_11.pdf",
       "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador."
     },
@@ -8879,6 +8906,9 @@
       "mes": 11,
       "periodo_referencia": "Octubre de 2026",
       "estatus": "publicado",
+      "publication_confirmed": true,
+      "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/comext_o/balcom_o2026_11.pdf",
+      "publication_evidence_date": "2026-11-27",
       "url_boletin": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/comext_o/balcom_o2026_11.pdf",
       "comentario": "Información de Interés Nacional. Las fechas de publicación son preliminares, por lo que pueden presentar modificaciones. Incluye boletín de indicador."
     },
@@ -8896,6 +8926,9 @@
       "mes": 12,
       "periodo_referencia": "Noviembre de 2026",
       "estatus": "publicado",
+      "publication_confirmed": true,
+      "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ice/ice2026_12.pdf",
+      "publication_evidence_date": "2026-12-01",
       "url_boletin": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ice/ice2026_12.pdf",
       "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador."
     },
@@ -9040,6 +9073,9 @@
       "mes": 12,
       "periodo_referencia": "Septiembre de 2026",
       "estatus": "publicado",
+      "publication_confirmed": true,
+      "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ifb/imfbcf2026_12.pdf",
+      "publication_evidence_date": "2026-12-04",
       "url_boletin": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ifb/imfbcf2026_12.pdf",
       "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador."
     },
@@ -9057,6 +9093,9 @@
       "mes": 12,
       "periodo_referencia": "Septiembre de 2026",
       "estatus": "publicado",
+      "publication_confirmed": true,
+      "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imcp/imcpmi2026_12.pdf",
+      "publication_evidence_date": "2026-12-04",
       "url_boletin": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imcp/imcpmi2026_12.pdf",
       "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador."
     },
@@ -9145,6 +9184,9 @@
       "mes": 12,
       "periodo_referencia": "Noviembre de 2026",
       "estatus": "publicado",
+      "publication_confirmed": true,
+      "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/inpc/inpc_2q2026_12.pdf",
+      "publication_evidence_date": "2026-12-09",
       "url_boletin": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/inpc/inpc_2q2026_12.pdf",
       "comentario": "Información de Interés Nacional. Incluye boletín de indicador."
     },
@@ -9162,6 +9204,9 @@
       "mes": 12,
       "periodo_referencia": "Octubre de 2026",
       "estatus": "publicado",
+      "publication_confirmed": true,
+      "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imai/imai2026_12.pdf",
+      "publication_evidence_date": "2026-12-11",
       "url_boletin": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imai/imai2026_12.pdf",
       "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador."
     },
@@ -9196,6 +9241,9 @@
       "mes": 12,
       "periodo_referencia": "Octubre de 2026",
       "estatus": "publicado",
+      "publication_confirmed": true,
+      "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/emim/emim2026_12.pdf",
+      "publication_evidence_date": "2026-12-16",
       "url_boletin": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/emim/emim2026_12.pdf",
       "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador."
     },
@@ -9213,6 +9261,7 @@
       "mes": 12,
       "periodo_referencia": "17 de diciembre de 2026",
       "estatus": "evento",
+      "publication_confirmed": true,
       "url_boletin": "https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/{14AC4FB4-390E-3B0C-BA3D-C035E78959FF}.pdf"
     },
     {
@@ -9904,6 +9953,7 @@
       "mes": 2,
       "periodo_referencia": "11 de febrero de 2027",
       "estatus": "evento",
+      "publication_confirmed": false,
       "url_boletin": "https://www.banxico.org.mx/mercados/tasas-de-referencia.html"
     },
     {
@@ -10395,6 +10445,7 @@
       "mes": 3,
       "periodo_referencia": "18 de marzo de 2027",
       "estatus": "evento",
+      "publication_confirmed": false,
       "url_boletin": "https://www.banxico.org.mx/mercados/tasas-de-referencia.html"
     },
     {
@@ -10964,6 +11015,7 @@
       "mes": 5,
       "periodo_referencia": "6 de mayo de 2027",
       "estatus": "evento",
+      "publication_confirmed": false,
       "url_boletin": "https://www.banxico.org.mx/mercados/tasas-de-referencia.html"
     },
     {
@@ -11588,6 +11640,7 @@
       "mes": 6,
       "periodo_referencia": "24 de junio de 2027",
       "estatus": "evento",
+      "publication_confirmed": false,
       "url_boletin": "https://www.banxico.org.mx/mercados/tasas-de-referencia.html"
     },
     {
@@ -12226,6 +12279,7 @@
       "mes": 8,
       "periodo_referencia": "12 de agosto de 2027",
       "estatus": "evento",
+      "publication_confirmed": false,
       "url_boletin": "https://www.banxico.org.mx/mercados/tasas-de-referencia.html"
     },
     {
@@ -12714,6 +12768,7 @@
       "mes": 9,
       "periodo_referencia": "23 de septiembre de 2027",
       "estatus": "evento",
+      "publication_confirmed": false,
       "url_boletin": "https://www.banxico.org.mx/mercados/tasas-de-referencia.html"
     },
     {
@@ -13199,6 +13254,7 @@
       "mes": 11,
       "periodo_referencia": "4 de noviembre de 2027",
       "estatus": "evento",
+      "publication_confirmed": false,
       "url_boletin": "https://www.banxico.org.mx/mercados/tasas-de-referencia.html"
     },
     {
@@ -13807,6 +13863,7 @@
       "mes": 12,
       "periodo_referencia": "16 de diciembre de 2027",
       "estatus": "evento",
+      "publication_confirmed": false,
       "url_boletin": "https://www.banxico.org.mx/mercados/tasas-de-referencia.html"
     },
     {

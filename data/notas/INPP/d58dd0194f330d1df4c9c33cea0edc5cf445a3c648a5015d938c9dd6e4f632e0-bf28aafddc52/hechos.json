@@ -1,0 +1,862 @@
+{
+  "indicator": "INPP",
+  "ym": "2026-11",
+  "period": "Nov 26",
+  "publication_date": "2026-12-09",
+  "bulletin": "789/26",
+  "base": "Julio de 2019=100",
+  "index": null,
+  "rows": [
+    {
+      "id": "total",
+      "label": "Total",
+      "mom": -0.07,
+      "yoy": 5.07,
+      "prior_yoy": 2.37,
+      "values": [
+        0.94,
+        0.38,
+        -0.07,
+        6.34,
+        2.37,
+        5.07
+      ],
+      "location": "p. 2, cuadro 1",
+      "evidence": "Variación del Índice Nacional de Precios Productor producción total, incluido petróleo noviembre de los años que se indican (variación porcentual) Variación porcentual mensual Variación porcentual anual Actividad económica 2024 2025 2026 2024 2025 2026 Índice Nacional de Precios Productor 0.94 0.38 -0.07 6.34 2.37 5.07"
+    },
+    {
+      "id": "primarias",
+      "label": "Primarias",
+      "mom": 5.3,
+      "yoy": 5.7,
+      "prior_yoy": -1.11,
+      "values": [
+        2.45,
+        0.66,
+        5.3,
+        7.41,
+        -1.11,
+        5.7
+      ],
+      "location": "p. 2, cuadro 1",
+      "evidence": "Actividades primarias 2.45 0.66 5.30 7.41 -1.11 5.70"
+    },
+    {
+      "id": "secundarias",
+      "label": "Secundarias",
+      "mom": -0.49,
+      "yoy": 5.09,
+      "prior_yoy": 1.61,
+      "values": [
+        1.01,
+        0.36,
+        -0.49,
+        6.4,
+        1.61,
+        5.09
+      ],
+      "location": "p. 2, cuadro 1",
+      "evidence": "Actividades secundarias 1.01 0.36 -0.49 6.40 1.61 5.09"
+    },
+    {
+      "id": "mineria",
+      "label": "Minería",
+      "mom": -7.35,
+      "yoy": 18.78,
+      "prior_yoy": -1.37,
+      "values": [
+        0.75,
+        1.57,
+        -7.35,
+        11.51,
+        -1.37,
+        18.78
+      ],
+      "location": "p. 2, cuadro 1",
+      "evidence": "Minería 0.75 1.57 -7.35 11.51 -1.37 18.78"
+    },
+    {
+      "id": "energia",
+      "label": "Energía, agua y gas",
+      "mom": 3.63,
+      "yoy": -3.95,
+      "prior_yoy": 2.51,
+      "values": [
+        2.84,
+        1.7,
+        3.63,
+        4.4,
+        2.51,
+        -3.95
+      ],
+      "location": "p. 2, cuadro 1",
+      "evidence": "Generación, transmisión, distribución y comercialización de energía eléctrica, suministro de agua y de gas natural por 2.84 1.70 3.63 4.40 2.51 -3.95"
+    },
+    {
+      "id": "construccion",
+      "label": "Construcción",
+      "mom": 0.35,
+      "yoy": 6.71,
+      "prior_yoy": 3.87,
+      "values": [
+        0.03,
+        -0.11,
+        0.35,
+        3.68,
+        3.87,
+        6.71
+      ],
+      "location": "p. 2, cuadro 1",
+      "evidence": "ductos al consumidor final Construcción 0.03 -0.11 0.35 3.68 3.87 6.71"
+    },
+    {
+      "id": "manufacturas",
+      "label": "Manufacturas",
+      "mom": -0.09,
+      "yoy": 4.09,
+      "prior_yoy": 1.4,
+      "values": [
+        1.15,
+        0.27,
+        -0.09,
+        6.59,
+        1.4,
+        4.09
+      ],
+      "location": "p. 2, cuadro 1",
+      "evidence": "Industrias manufactureras 1.15 0.27 -0.09 6.59 1.40 4.09"
+    },
+    {
+      "id": "terciarias",
+      "label": "Terciarias",
+      "mom": 0.12,
+      "yoy": 4.96,
+      "prior_yoy": 4.14,
+      "values": [
+        0.56,
+        0.39,
+        0.12,
+        6.04,
+        4.14,
+        4.96
+      ],
+      "location": "p. 2, cuadro 1",
+      "evidence": "Actividades terciarias 0.56 0.39 0.12 6.04 4.14 4.96"
+    }
+  ],
+  "groups": [
+    [
+      {
+        "id": "total",
+        "label": "Total",
+        "mom": -0.07,
+        "yoy": 5.07,
+        "prior_yoy": 2.37,
+        "values": [
+          0.94,
+          0.38,
+          -0.07,
+          6.34,
+          2.37,
+          5.07
+        ],
+        "location": "p. 2, cuadro 1",
+        "evidence": "Variación del Índice Nacional de Precios Productor producción total, incluido petróleo noviembre de los años que se indican (variación porcentual) Variación porcentual mensual Variación porcentual anual Actividad económica 2024 2025 2026 2024 2025 2026 Índice Nacional de Precios Productor 0.94 0.38 -0.07 6.34 2.37 5.07"
+      },
+      {
+        "id": "primarias",
+        "label": "Primarias",
+        "mom": 5.3,
+        "yoy": 5.7,
+        "prior_yoy": -1.11,
+        "values": [
+          2.45,
+          0.66,
+          5.3,
+          7.41,
+          -1.11,
+          5.7
+        ],
+        "location": "p. 2, cuadro 1",
+        "evidence": "Actividades primarias 2.45 0.66 5.30 7.41 -1.11 5.70"
+      },
+      {
+        "id": "secundarias",
+        "label": "Secundarias",
+        "mom": -0.49,
+        "yoy": 5.09,
+        "prior_yoy": 1.61,
+        "values": [
+          1.01,
+          0.36,
+          -0.49,
+          6.4,
+          1.61,
+          5.09
+        ],
+        "location": "p. 2, cuadro 1",
+        "evidence": "Actividades secundarias 1.01 0.36 -0.49 6.40 1.61 5.09"
+      },
+      {
+        "id": "mineria",
+        "label": "Minería",
+        "mom": -7.35,
+        "yoy": 18.78,
+        "prior_yoy": -1.37,
+        "values": [
+          0.75,
+          1.57,
+          -7.35,
+          11.51,
+          -1.37,
+          18.78
+        ],
+        "location": "p. 2, cuadro 1",
+        "evidence": "Minería 0.75 1.57 -7.35 11.51 -1.37 18.78"
+      },
+      {
+        "id": "energia",
+        "label": "Energía, agua y gas",
+        "mom": 3.63,
+        "yoy": -3.95,
+        "prior_yoy": 2.51,
+        "values": [
+          2.84,
+          1.7,
+          3.63,
+          4.4,
+          2.51,
+          -3.95
+        ],
+        "location": "p. 2, cuadro 1",
+        "evidence": "Generación, transmisión, distribución y comercialización de energía eléctrica, suministro de agua y de gas natural por 2.84 1.70 3.63 4.40 2.51 -3.95"
+      },
+      {
+        "id": "construccion",
+        "label": "Construcción",
+        "mom": 0.35,
+        "yoy": 6.71,
+        "prior_yoy": 3.87,
+        "values": [
+          0.03,
+          -0.11,
+          0.35,
+          3.68,
+          3.87,
+          6.71
+        ],
+        "location": "p. 2, cuadro 1",
+        "evidence": "ductos al consumidor final Construcción 0.03 -0.11 0.35 3.68 3.87 6.71"
+      },
+      {
+        "id": "manufacturas",
+        "label": "Manufacturas",
+        "mom": -0.09,
+        "yoy": 4.09,
+        "prior_yoy": 1.4,
+        "values": [
+          1.15,
+          0.27,
+          -0.09,
+          6.59,
+          1.4,
+          4.09
+        ],
+        "location": "p. 2, cuadro 1",
+        "evidence": "Industrias manufactureras 1.15 0.27 -0.09 6.59 1.40 4.09"
+      },
+      {
+        "id": "terciarias",
+        "label": "Terciarias",
+        "mom": 0.12,
+        "yoy": 4.96,
+        "prior_yoy": 4.14,
+        "values": [
+          0.56,
+          0.39,
+          0.12,
+          6.04,
+          4.14,
+          4.96
+        ],
+        "location": "p. 2, cuadro 1",
+        "evidence": "Actividades terciarias 0.56 0.39 0.12 6.04 4.14 4.96"
+      }
+    ],
+    [
+      {
+        "id": "total",
+        "label": "Uso intermedio",
+        "mom": -0.65,
+        "yoy": 4.93,
+        "prior_yoy": 2.22,
+        "values": [
+          0.96,
+          0.12,
+          -0.65,
+          6.17,
+          2.22,
+          4.93
+        ],
+        "location": "p. 5, cuadro 4",
+        "evidence": "Variación del Índice Nacional de Precios Productor mercancías y servicios de uso intermedio, incluido petróleo noviembre de los años que se indican (variación porcentual) Variación porcentual mensual Variación porcentual anual Actividad económica 2024 2025 2026 2024 2025 2026 Mercancías y servicios de uso intermedio 0.96 0.12 -0.65 6.17 2.22 4.93"
+      },
+      {
+        "id": "primarias",
+        "label": "Primarias",
+        "mom": 3.62,
+        "yoy": 1.86,
+        "prior_yoy": -2.01,
+        "values": [
+          2.73,
+          -0.79,
+          3.62,
+          5.1,
+          -2.01,
+          1.86
+        ],
+        "location": "p. 5, cuadro 4",
+        "evidence": "Actividades primarias 2.73 -0.79 3.62 5.10 -2.01 1.86"
+      },
+      {
+        "id": "secundarias",
+        "label": "Secundarias",
+        "mom": -1.59,
+        "yoy": 5.52,
+        "prior_yoy": 2.29,
+        "values": [
+          0.9,
+          0.27,
+          -1.59,
+          6.38,
+          2.29,
+          5.52
+        ],
+        "location": "p. 5, cuadro 4",
+        "evidence": "Actividades secundarias 0.90 0.27 -1.59 6.38 2.29 5.52"
+      },
+      {
+        "id": "mineria",
+        "label": "Minería",
+        "mom": -8.22,
+        "yoy": 11.84,
+        "prior_yoy": 5.67,
+        "values": [
+          -0.02,
+          2.71,
+          -8.22,
+          14.93,
+          5.67,
+          11.84
+        ],
+        "location": "p. 5, cuadro 4",
+        "evidence": "Minería -0.02 2.71 -8.22 14.93 5.67 11.84"
+      },
+      {
+        "id": "energia",
+        "label": "Energía, agua y gas",
+        "mom": 0.04,
+        "yoy": -6.33,
+        "prior_yoy": 0.87,
+        "values": [
+          0.04,
+          -1.88,
+          0.04,
+          4.51,
+          0.87,
+          -6.33
+        ],
+        "location": "p. 5, cuadro 4",
+        "evidence": "Generación, transmisión, distribución y comercialización de energía eléctrica, suministro de agua y de gas natural por 0.04 -1.88 0.04 4.51 0.87 -6.33"
+      },
+      {
+        "id": "manufacturas",
+        "label": "Manufacturas",
+        "mom": -0.47,
+        "yoy": 6.15,
+        "prior_yoy": 1.92,
+        "values": [
+          1.27,
+          0.17,
+          -0.47,
+          4.88,
+          1.92,
+          6.15
+        ],
+        "location": "p. 5, cuadro 4",
+        "evidence": "ductos al consumidor final Industrias manufactureras 1.27 0.17 -0.47 4.88 1.92 6.15"
+      },
+      {
+        "id": "terciarias",
+        "label": "Terciarias",
+        "mom": 0.21,
+        "yoy": 4.57,
+        "prior_yoy": 3.11,
+        "values": [
+          0.5,
+          0.09,
+          0.21,
+          6.17,
+          3.11,
+          4.57
+        ],
+        "location": "p. 5, cuadro 4",
+        "evidence": "Actividades terciarias 0.50 0.09 0.21 6.17 3.11 4.57"
+      }
+    ],
+    [
+      {
+        "id": "total",
+        "label": "Finales",
+        "mom": 0.17,
+        "yoy": 5.13,
+        "prior_yoy": 2.45,
+        "values": [
+          0.94,
+          0.48,
+          0.17,
+          6.41,
+          2.45,
+          5.13
+        ],
+        "location": "p. 6, cuadro 5",
+        "evidence": "Variación del Índice Nacional de Precios Productor mercancías y servicios finales, incluido petróleo clasificación según origen noviembre de los años que se indican (variación porcentual) Variación porcentual mensual Variación porcentual anual Actividad económica 2024 2025 2026 2024 2025 2026 Mercancías y servicios finales 0.94 0.48 0.17 6.41 2.45 5.13"
+      },
+      {
+        "id": "primarias",
+        "label": "Primarias",
+        "mom": 7.69,
+        "yoy": 11.43,
+        "prior_yoy": 0.59,
+        "values": [
+          2.15,
+          2.92,
+          7.69,
+          10.02,
+          0.59,
+          11.43
+        ],
+        "location": "p. 6, cuadro 5",
+        "evidence": "Actividades primarias 2.15 2.92 7.69 10.02 0.59 11.43"
+      },
+      {
+        "id": "secundarias",
+        "label": "Secundarias",
+        "mom": -0.05,
+        "yoy": 4.92,
+        "prior_yoy": 1.4,
+        "values": [
+          1.04,
+          0.4,
+          -0.05,
+          6.41,
+          1.4,
+          4.92
+        ],
+        "location": "p. 6, cuadro 5",
+        "evidence": "Actividades secundarias 1.04 0.40 -0.05 6.41 1.40 4.92"
+      },
+      {
+        "id": "mineria",
+        "label": "Minería",
+        "mom": -6.37,
+        "yoy": 27.55,
+        "prior_yoy": -9.55,
+        "values": [
+          1.71,
+          0.17,
+          -6.37,
+          7.58,
+          -9.55,
+          27.55
+        ],
+        "location": "p. 6, cuadro 5",
+        "evidence": "Minería 1.71 0.17 -6.37 7.58 -9.55 27.55"
+      },
+      {
+        "id": "energia",
+        "label": "Energía, agua y gas",
+        "mom": 17.16,
+        "yoy": 4.6,
+        "prior_yoy": 6.11,
+        "values": [
+          17.07,
+          17.04,
+          17.16,
+          3.93,
+          6.11,
+          4.6
+        ],
+        "location": "p. 6, cuadro 5",
+        "evidence": "Generación, transmisión, distribución y comercialización de energía eléctrica, suministro de agua y de gas natural por 17.07 17.04 17.16 3.93 6.11 4.60"
+      },
+      {
+        "id": "construccion",
+        "label": "Construcción",
+        "mom": 0.35,
+        "yoy": 6.71,
+        "prior_yoy": 3.87,
+        "values": [
+          0.03,
+          -0.11,
+          0.35,
+          3.68,
+          3.87,
+          6.71
+        ],
+        "location": "p. 6, cuadro 5",
+        "evidence": "ductos al consumidor final Construcción 0.03 -0.11 0.35 3.68 3.87 6.71"
+      },
+      {
+        "id": "manufacturas",
+        "label": "Manufacturas",
+        "mom": 0.07,
+        "yoy": 3.29,
+        "prior_yoy": 1.26,
+        "values": [
+          1.11,
+          0.3,
+          0.07,
+          7.16,
+          1.26,
+          3.29
+        ],
+        "location": "p. 6, cuadro 5",
+        "evidence": "Industrias manufactureras 1.11 0.30 0.07 7.16 1.26 3.29"
+      },
+      {
+        "id": "terciarias",
+        "label": "Terciarias",
+        "mom": 0.09,
+        "yoy": 5.1,
+        "prior_yoy": 4.52,
+        "values": [
+          0.59,
+          0.49,
+          0.09,
+          5.99,
+          4.52,
+          5.1
+        ],
+        "location": "p. 6, cuadro 5",
+        "evidence": "Actividades terciarias 0.59 0.49 0.09 5.99 4.52 5.10"
+      }
+    ]
+  ],
+  "destinations": [
+    {
+      "id": "finales",
+      "label": "Finales",
+      "mom": 0.17,
+      "incidence": 0.171,
+      "yoy": 5.13,
+      "values": [
+        0.16,
+        0.18,
+        0.17,
+        0.171,
+        5.05,
+        5.27,
+        5.13
+      ],
+      "location": "p. 7, cuadro 6",
+      "evidence": "Variación e incidencia del Índice Nacional de Precios Productor mercancías y servicios finales, incluido petróleo clasificación según destino noviembre de 2026 (variación y puntos porcentuales) Variación porcentual mensual Incidencia Variación porcentual anual Destino de la producción mensual Mercancías Servicios Total total1/ Mercancías Servicios Total Mercancías y servicios finales 0.16 0.18 0.17 0.171 5.05 5.27 5.13"
+    },
+    {
+      "id": "interna",
+      "label": "Demanda interna",
+      "mom": 0.21,
+      "incidence": 0.154,
+      "yoy": 4.85,
+      "values": [
+        0.22,
+        0.2,
+        0.21,
+        0.154,
+        4.45,
+        5.28,
+        4.85
+      ],
+      "location": "p. 7, cuadro 6",
+      "evidence": "Demanda interna 0.22 0.20 0.21 0.154 4.45 5.28 4.85"
+    },
+    {
+      "id": "consumo",
+      "label": "Consumo",
+      "mom": 0.26,
+      "incidence": 0.139,
+      "yoy": 4.84,
+      "values": [
+        0.49,
+        0.1,
+        0.26,
+        0.139,
+        4.42,
+        5.13,
+        4.84
+      ],
+      "location": "p. 7, cuadro 6",
+      "evidence": "Consumo2/ 0.49 0.10 0.26 0.139 4.42 5.13 4.84"
+    },
+    {
+      "id": "capital",
+      "label": "Formación de capital",
+      "mom": 0.08,
+      "incidence": 0.015,
+      "yoy": 4.89,
+      "values": [
+        -0.14,
+        1.04,
+        0.08,
+        0.015,
+        4.5,
+        6.63,
+        4.89
+      ],
+      "location": "p. 7, cuadro 6",
+      "evidence": "Formación de capital -0.14 1.04 0.08 0.015 4.50 6.63 4.89"
+    },
+    {
+      "id": "exportacion",
+      "label": "Exportaciones",
+      "mom": 0.06,
+      "incidence": 0.017,
+      "yoy": 5.89,
+      "values": [
+        0.08,
+        -0.22,
+        0.06,
+        0.017,
+        5.95,
+        4.9,
+        5.89
+      ],
+      "location": "p. 7, cuadro 6",
+      "evidence": "Exportaciones 0.08 -0.22 0.06 0.017 5.95 4.90 5.89"
+    }
+  ],
+  "generics": [
+    {
+      "id": "generico_0_0",
+      "label": "Electricidad residencial",
+      "mom": 20.74,
+      "incidence": 0.079,
+      "location": "p. 5, cuadro 3"
+    },
+    {
+      "id": "generico_0_1",
+      "label": "Jitomate (incluye jitomate de invernadero)",
+      "mom": 44.64,
+      "incidence": 0.076,
+      "location": "p. 5, cuadro 3"
+    },
+    {
+      "id": "generico_0_2",
+      "label": "Aves",
+      "mom": 15.51,
+      "incidence": 0.07,
+      "location": "p. 5, cuadro 3"
+    },
+    {
+      "id": "generico_0_3",
+      "label": "Huevo",
+      "mom": 30.11,
+      "incidence": 0.036,
+      "location": "p. 5, cuadro 3"
+    },
+    {
+      "id": "generico_0_4",
+      "label": "Carne de ave en canal",
+      "mom": 4.52,
+      "incidence": 0.033,
+      "location": "p. 5, cuadro 3"
+    },
+    {
+      "id": "generico_0_5",
+      "label": "Hoteles",
+      "mom": 2.42,
+      "incidence": 0.03,
+      "location": "p. 5, cuadro 3"
+    },
+    {
+      "id": "generico_0_6",
+      "label": "Equipos de comunicación",
+      "mom": 2.49,
+      "incidence": 0.022,
+      "location": "p. 5, cuadro 3"
+    },
+    {
+      "id": "generico_0_7",
+      "label": "Otros servicios relacionados con la minería",
+      "mom": 3.16,
+      "incidence": 0.021,
+      "location": "p. 5, cuadro 3"
+    },
+    {
+      "id": "generico_0_8",
+      "label": "Chiles frescos",
+      "mom": 27.7,
+      "incidence": 0.019,
+      "location": "p. 5, cuadro 3"
+    },
+    {
+      "id": "generico_0_9",
+      "label": "Automóviles",
+      "mom": 0.79,
+      "incidence": 0.019,
+      "location": "p. 5, cuadro 3"
+    },
+    {
+      "id": "generico_0_10",
+      "label": "Autobús foráneo",
+      "mom": 2.16,
+      "incidence": 0.017,
+      "location": "p. 5, cuadro 3"
+    },
+    {
+      "id": "generico_0_11",
+      "label": "Lámina de acero",
+      "mom": 4.14,
+      "incidence": 0.017,
+      "location": "p. 5, cuadro 3"
+    },
+    {
+      "id": "generico_0_12",
+      "label": "Otras partes y refacciones automotrices",
+      "mom": 2.24,
+      "incidence": 0.015,
+      "location": "p. 5, cuadro 3"
+    },
+    {
+      "id": "generico_0_13",
+      "label": "Vivienda propia y rentada",
+      "mom": 0.26,
+      "incidence": 0.015,
+      "location": "p. 5, cuadro 3"
+    },
+    {
+      "id": "generico_0_14",
+      "label": "Edificación residencial",
+      "mom": 0.29,
+      "incidence": 0.013,
+      "location": "p. 5, cuadro 3"
+    },
+    {
+      "id": "generico_1_0",
+      "label": "Gasolina",
+      "mom": -14.76,
+      "incidence": -0.308,
+      "location": "p. 5, cuadro 3"
+    },
+    {
+      "id": "generico_1_1",
+      "label": "Petróleo crudo",
+      "mom": -12.26,
+      "incidence": -0.287,
+      "location": "p. 5, cuadro 3"
+    },
+    {
+      "id": "generico_1_2",
+      "label": "Plata",
+      "mom": -15.52,
+      "incidence": -0.135,
+      "location": "p. 5, cuadro 3"
+    },
+    {
+      "id": "generico_1_3",
+      "label": "Transporte aéreo de pasajeros",
+      "mom": -6.11,
+      "incidence": -0.066,
+      "location": "p. 5, cuadro 3"
+    },
+    {
+      "id": "generico_1_4",
+      "label": "Oro",
+      "mom": -4.49,
+      "incidence": -0.051,
+      "location": "p. 5, cuadro 3"
+    },
+    {
+      "id": "generico_1_5",
+      "label": "Gas natural",
+      "mom": -7.36,
+      "incidence": -0.044,
+      "location": "p. 5, cuadro 3"
+    },
+    {
+      "id": "generico_1_6",
+      "label": "Cobre",
+      "mom": -6.68,
+      "incidence": -0.027,
+      "location": "p. 5, cuadro 3"
+    },
+    {
+      "id": "generico_1_7",
+      "label": "Combustóleo",
+      "mom": -4.7,
+      "incidence": -0.017,
+      "location": "p. 5, cuadro 3"
+    },
+    {
+      "id": "generico_1_8",
+      "label": "Cebolla",
+      "mom": -23.22,
+      "incidence": -0.017,
+      "location": "p. 5, cuadro 3"
+    },
+    {
+      "id": "generico_1_9",
+      "label": "Carne de porcino en canal",
+      "mom": -5.03,
+      "incidence": -0.014,
+      "location": "p. 5, cuadro 3"
+    },
+    {
+      "id": "generico_1_10",
+      "label": "Cobre afinado",
+      "mom": -6.68,
+      "incidence": -0.014,
+      "location": "p. 5, cuadro 3"
+    },
+    {
+      "id": "generico_1_11",
+      "label": "Ganado porcino",
+      "mom": -6.16,
+      "incidence": -0.01,
+      "location": "p. 5, cuadro 3"
+    },
+    {
+      "id": "generico_1_12",
+      "label": "Turbosina",
+      "mom": -4.51,
+      "incidence": -0.006,
+      "location": "p. 5, cuadro 3"
+    },
+    {
+      "id": "generico_1_13",
+      "label": "Naranja",
+      "mom": -7.15,
+      "incidence": -0.006,
+      "location": "p. 5, cuadro 3"
+    },
+    {
+      "id": "generico_1_14",
+      "label": "Limón",
+      "mom": -9.29,
+      "incidence": -0.005,
+      "location": "p. 5, cuadro 3"
+    }
+  ],
+  "pages": [
+    "BOLETÍN DE INDICADOR 789/26\nÍNDICE NACIONAL DE PRECIOS\nPRODUCTOR (INPP)\n9 de diciembre de 2026\nPágina 1/8\nPróxima publicación: 7 de enero de 2027\nINPP total INPP de uso intermedio INPP finales\nnoviembre noviembre noviembre\nvariación variación variación\nmensual anual mensual anual mensual anual\n▼-0.07 % ▲ 5.07 % ▼-0.65 % ▲ 4.93 % ▲ 0.17 % ▲ 5.13 %\nAumentó 5.07 % el INPP total en noviembre de 2026, a tasa anual\nEl Índice Nacional de Precios Productor (INPP) mide la evolución de los precios de una canasta\nfija de bienes y servicios. La anterior es representativa de la producción nacional para el\nconsumo interno y para la exportación.\nEn noviembre de 2026, el INPP total, incluido petróleo, disminuyó 0.07 % a tasa mensual e\nincrementó 5.07 % a tasa anual. En el mismo mes de 2025, creció 0.38 % a tasa mensual y\n2.37 % a tasa anual.\nEl Índice de Mercancías y Servicios de Uso Intermedio, incluido petróleo, cayó 0.65 % a tasa\nmensual y subió 4.93 % a tasa anual. En el penúltimo mes de 2025, ascendió 0.12 y 2.22 %,\nrespectivamente.\nEl Índice de Mercancías y Servicios Finales, incluido petróleo, tuvo un alza de 0.17 % mensual\ny de 5.13 % anual. En noviembre de 2025, aumentó 0.48 % a tasa mensual y 2.45 %\na tasa anual (ver gráfica 1).\nGráfica 1\nVariación del Índice Nacional de Precios Productor\nmercancías y servicios de uso intermedio, finales y producción total, incluido petróleo\nclasificación según origen\nnoviembre de 2017–noviembre de 2026\n(variación porcentual anual)\n15.00\n10.00\n5.13\n5.00 5.07\n4.93\n0.00\n-5.00\nNOV NOV NOV NOV NOV NOV NOV NOV NOV NOV\n2017 2018 2019 2020 2021 2022 2023 2024 2025 2026\nProducción total Bienes intermedios Bienes finales\nFuente: INEGI. Índice Nacional de Precios Productor (INPP), 2026.",
+    "BOLETÍN DE INDICADOR 789/26\nÍNDICE NACIONAL DE PRECIOS\nPRODUCTOR (INPP)\n9 de diciembre de 2026\nPágina 2/8\nCuadro 1\nVariación del Índice Nacional de Precios Productor\nproducción total, incluido petróleo\nnoviembre de los años que se indican\n(variación porcentual)\nVariación porcentual mensual Variación porcentual anual\nActividad económica\n2024 2025 2026 2024 2025 2026\nÍndice Nacional de Precios Productor 0.94 0.38 -0.07 6.34 2.37 5.07\nActividades primarias 2.45 0.66 5.30 7.41 -1.11 5.70\nActividades secundarias 1.01 0.36 -0.49 6.40 1.61 5.09\nMinería 0.75 1.57 -7.35 11.51 -1.37 18.78\nGeneración, transmisión, distribución y comercialización de\nenergía eléctrica, suministro de agua y de gas natural por 2.84 1.70 3.63 4.40 2.51 -3.95\nductos al consumidor final\nConstrucción 0.03 -0.11 0.35 3.68 3.87 6.71\nIndustrias manufactureras 1.15 0.27 -0.09 6.59 1.40 4.09\nActividades terciarias 0.56 0.39 0.12 6.04 4.14 4.96\nFuente: INEGI. Índice Nacional de Precios Productor (INPP), 2026.\nINPP total según grupos de actividades\nEn noviembre de 2026, los precios de las actividades primarias ascendieron 5.30 % a tasa\nmensual. El producto genérico con la contribución más significativa en el índice total de dichas\nactividades fue jitomate (incluye jitomate de invernadero), con un incremento mensual de\n44.64 por ciento.\nLos precios de las actividades secundarias, incluido petróleo, bajaron 0.49 % a tasa mensual.\nLo anterior resultó de descensos en los precios de los sectores Minería (7.35 %) e Industrias\nmanufactureras (0.09 %). En Generación, transmisión, distribución y comercialización de\nenergía eléctrica, suministro de agua y de gas natural por ductos al consumidor final crecieron\n3.63 % y en Construcción, 0.35 por ciento.\nLos subsectores de Industrias manufactureras con las mayores disminuciones mensuales en\nsus precios fueron Fabricación de productos derivados del petróleo y del carbón, con 10.10 %\ne Industrias metálicas básicas, con 2.70 por ciento.\nEn noviembre pasado, los precios de las actividades terciarias subieron 0.12 % a tasa mensual.\nEl sector Servicios de alojamiento temporal y de preparación de alimentos y bebidas presentó\nla mayor alza en sus precios, con 1.09 % (ver cuadro 2).",
+    "BOLETÍN DE INDICADOR 789/26\nÍNDICE NACIONAL DE PRECIOS\nPRODUCTOR (INPP)\n9 de diciembre de 2026\nPágina 3/8\nCuadro 2\nVariación e incidencia del Índice Nacional de Precios Productor\nmercancías y servicios de uso intermedio, finales y producción total, incluido petróleo\nclasificación según origen\nnoviembre de 2026\n(variación y puntos porcentuales)\nVariación porcentual Variación porcentual\nIncidencia mensual1/\nmensual anual\nActividad económica\nInter- Inter- Inter-\nFinales Total Finales Total Finales Total\nmedios medios medios\nÍndice Nacional de Precios Productor -0.65 0.17 -0.07 4.93 5.13 5.07 -0.651 0.171 -0.067\nActividades primarias 3.62 7.69 5.30 1.86 11.43 5.70 0.279 0.170 0.202\nAgricultura, cría y explotación de animales, aprovechamiento\n3.62 7.69 5.30 1.86 11.43 5.70 0.279 0.170 0.202\nforestal, pesca y caza\nActividades secundarias -1.59 -0.05 -0.49 5.52 4.92 5.09 -0.993 -0.031 -0.309\nMinería -8.22 -6.37 -7.35 11.84 27.55 18.78 -0.772 -0.215 -0.376\nGeneración, transmisión, distribución y comercialización de energía\neléctrica, suministro de agua y de gas natural por ductos al 0.04 17.16 3.63 -6.33 4.60 -3.95 0.003 0.112 0.080\nconsumidor final\nConstrucción2/ --- 0.35 0.35 --- 6.71 6.71 --- 0.041 0.029\nIndustrias manufactureras -0.47 0.07 -0.09 6.15 3.29 4.09 -0.224 0.032 -0.042\nIndustria alimentaria 1.08 0.97 0.99 3.17 3.10 3.11 0.062 0.090 0.082\nIndustria de las bebidas y del tabaco 0.22 0.33 0.32 5.14 5.46 5.41 0.002 0.006 0.005\nFabricación de insumos textiles y acabado de textiles 0.36 0.32 0.35 2.22 2.89 2.46 0.002 0.000 0.001\nFabricación de productos textiles, excepto prendas de vestir 0.24 0.32 0.29 3.50 2.87 3.15 0.000 0.000 0.000\nFabricación de prendas de vestir 0.68 0.65 0.66 5.29 3.65 4.04 0.002 0.003 0.003\nCurtido y acabado de cuero y piel, y fabricación de productos de\n0.46 0.54 0.52 1.93 4.41 3.68 0.001 0.001 0.001\ncuero, piel y materiales sucedáneos\nIndustria de la madera 0.43 0.57 0.44 3.11 4.20 3.18 0.003 0.000 0.001\nIndustria del papel 0.37 -0.04 0.23 2.43 3.27 2.72 0.008 0.000 0.002\nImpresión e industrias conexas -0.07 -0.07 -0.07 4.20 4.20 4.20 0.000 0.000 0.000\nFabricación de productos derivados del petróleo y del carbón -9.91 -10.31 -10.10 13.03 12.41 12.74 -0.578 -0.226 -0.328\nIndustria química 0.26 -0.62 -0.11 3.07 2.10 2.65 0.015 -0.011 -0.003\nIndustria del plástico y del hule 0.66 0.63 0.65 4.75 4.84 4.79 0.020 0.006 0.010\nFabricación de productos a base de minerales no metálicos 0.07 -0.04 0.05 5.39 6.29 5.57 0.002 0.000 0.001\nIndustrias metálicas básicas 1.40 -6.56 -2.70 13.85 -1.55 5.67 0.078 -0.158 -0.090\nFabricación de productos metálicos 0.97 1.26 1.15 5.70 5.27 5.43 0.019 0.017 0.017\nFabricación de maquinaria y equipo 1.06 1.36 1.34 3.87 4.78 4.72 0.006 0.042 0.031\nFabricación de equipo de computación, comunicación, medición y\n1.35 1.33 1.33 5.90 1.20 1.82 0.032 0.081 0.067\nde otros equipos, componentes y accesorios electrónicos\nFabricación de accesorios, aparatos eléctricos y equipo de\n0.56 0.56 0.56 7.04 4.68 5.04 0.008 0.017 0.014\ngeneración de energía eléctrica\nFabricación de equipo de transporte 1.65 1.22 1.29 3.94 2.70 2.88 0.090 0.155 0.137\nFabricación de muebles, colchones y persianas 0.28 0.27 0.27 4.01 4.18 4.16 0.000 0.001 0.001\nOtras industrias manufactureras 0.32 0.74 0.59 4.82 4.27 4.46 0.004 0.007 0.006\nActividades terciarias 0.21 0.09 0.12 4.57 5.10 4.96 0.063 0.031 0.040\nTransportes, correos y almacenamiento 0.19 -0.43 -0.31 5.38 7.07 6.73 0.012 -0.044 -0.028\nInformación en medios masivos -0.02 -0.03 -0.03 2.02 1.96 1.98 0.000 0.000 0.000\nServicios inmobiliarios y de alquiler de bienes muebles e intangibles 0.23 0.26 0.26 2.29 3.30 3.12 0.010 0.022 0.018\nServicios profesionales, científicos y técnicos 0.26 0.38 0.28 4.71 4.04 4.56 0.013 0.002 0.005\nServicios de apoyo a los negocios y manejo de residuos, y servicios\n0.24 -0.89 0.18 5.48 4.55 5.43 0.018 -0.002 0.004\nde remediación\nServicios educativos 0.07 0.00 0.00 5.16 6.11 6.08 0.000 0.000 0.000\nServicios de salud y de asistencia social -0.02 0.11 0.09 5.07 4.80 4.85 0.000 0.004 0.003\nServicios de esparcimiento culturales y deportivos, y otros servicios\n0.13 0.42 0.42 13.55 9.28 9.33 0.000 0.001 0.001\nrecreativos\nServicios de alojamiento temporal y de preparación de alimentos y\n0.76 1.12 1.09 4.93 4.15 4.21 0.006 0.046 0.034\nbebidas\nOtros servicios excepto actividades gubernamentales 0.33 0.20 0.24 5.34 5.48 5.44 0.005 0.002 0.003\n1/ La incidencia se refiere a la contribución, en puntos porcentuales, de cada componente del INPP en la variación porcentual del índice general.\nEsta se calcula utilizando los ponderadores de cada subíndice, así como los precios relativos y sus respectivas variaciones. En ciertos casos, la suma\nde los componentes de algún grupo de subíndices puede presentar discrepancias por efectos del redondeo.\n2/ Esta actividad no registra información, pues no genera bienes de uso intermedio.\nFuente: INEGI. Índice Nacional de Precios Productor (INPP), 2026.",
+    "BOLETÍN DE INDICADOR 789/26\nÍNDICE NACIONAL DE PRECIOS\nPRODUCTOR (INPP)\n9 de diciembre de 2026\nPágina 4/8\nA tasa anual, en noviembre de 2026, los precios de las actividades primarias ascendieron\n5.70 %; los de las secundarias, 5.09 %; y los de las terciarias, 4.96 % (ver gráfica 2).\nGráfica 2\nVariación del Índice Nacional de Precios Productor\nproducción total, actividades primarias, secundarias y terciarias, incluido petróleo\nnoviembre de los años que se indican\n(variación porcentual anual)\n7.41\n6.34 6.40 6.04\n5.70\n5.07 5.09 4.96\n4.14\n2.37\n1.61\n-1.11\n2024 2025 2026\nProducción total Actividades primarias Actividades secundarias Actividades terciarias\nFuente: INEGI. Índice Nacional de Precios Productor (INPP), 2026.\nGenéricos que más influyeron en el resultado del INPP\nEl siguiente cuadro presenta las variaciones en los precios de los productos genéricos que,\npor su contribución, destacaron en el comportamiento mensual del INPP total, incluido petróleo,\ndurante el penúltimo mes de 2026.",
+    "BOLETÍN DE INDICADOR 789/26\nÍNDICE NACIONAL DE PRECIOS\nPRODUCTOR (INPP)\n9 de diciembre de 2026\nPágina 5/8\nCuadro 3\nVariación e incidencia del Índice Nacional de Precios Productor, incluido petróleo\ngenéricos con mayor incidencia\nnoviembre de 2026\n(variación y puntos porcentuales)\nVariación % Incidencia Variación % Incidencia\nProductos con precios al alza Productos con precios a la baja\nmensual mensual1/ mensual mensual1/\nElectricidad residencial 20.74 0.079 Gasolina -14.76 -0.308\nJitomate (incluye jitomate de\n44.64 0.076 Petróleo crudo -12.26 -0.287\ninvernadero)\nAves 15.51 0.070 Plata -15.52 -0.135\nHuevo 30.11 0.036 Transporte aéreo de pasajeros -6.11 -0.066\nCarne de ave en canal 4.52 0.033 Oro -4.49 -0.051\nHoteles 2.42 0.030 Gas natural -7.36 -0.044\nEquipos de comunicación 2.49 0.022 Cobre -6.68 -0.027\nOtros servicios relacionados con la\n3.16 0.021 Combustóleo -4.70 -0.017\nminería\nChiles frescos 27.70 0.019 Cebolla -23.22 -0.017\nAutomóviles 0.79 0.019 Carne de porcino en canal -5.03 -0.014\nAutobús foráneo 2.16 0.017 Cobre afinado -6.68 -0.014\nLámina de acero 4.14 0.017 Ganado porcino -6.16 -0.010\nOtras partes y refacciones automotrices 2.24 0.015 Turbosina -4.51 -0.006\nVivienda propia y rentada 0.26 0.015 Naranja -7.15 -0.006\nEdificación residencial 0.29 0.013 Limón -9.29 -0.005\n1/ La incidencia se refiere a la contribución, en puntos porcentuales, de cada componente del INPP en la variación porcentual del índice\ngeneral. Esta se calcula utilizando los ponderadores de cada subíndice, así como los precios relativos y sus respectivas variaciones.\nFuente: INEGI. Índice Nacional de Precios Productor (INPP), 2026.\nÍndice de mercancías y servicios de uso intermedio\nEn noviembre de 2026, según los grandes grupos de actividades económicas, los precios de\nlas primarias aumentaron 3.62 % a tasa mensual y 1.86 % a tasa anual. Los de las secundarias\ndescendieron 1.59 % a tasa mensual e incrementaron 5.52 % a tasa anual. Los precios de las\nactividades terciarias crecieron 0.21 % a tasa mensual y 4.57 % a tasa anual (ver cuadro 4).\nCuadro 4\nVariación del Índice Nacional de Precios Productor\nmercancías y servicios de uso intermedio, incluido petróleo\nnoviembre de los años que se indican\n(variación porcentual)\nVariación porcentual mensual Variación porcentual anual\nActividad económica\n2024 2025 2026 2024 2025 2026\nMercancías y servicios de uso intermedio 0.96 0.12 -0.65 6.17 2.22 4.93\nActividades primarias 2.73 -0.79 3.62 5.10 -2.01 1.86\nActividades secundarias 0.90 0.27 -1.59 6.38 2.29 5.52\nMinería -0.02 2.71 -8.22 14.93 5.67 11.84\nGeneración, transmisión, distribución y comercialización de\nenergía eléctrica, suministro de agua y de gas natural por 0.04 -1.88 0.04 4.51 0.87 -6.33\nductos al consumidor final\nIndustrias manufactureras 1.27 0.17 -0.47 4.88 1.92 6.15\nActividades terciarias 0.50 0.09 0.21 6.17 3.11 4.57\nFuente: INEGI. Índice Nacional de Precios Productor (INPP), 2026.",
+    "BOLETÍN DE INDICADOR 789/26\nÍNDICE NACIONAL DE PRECIOS\nPRODUCTOR (INPP)\n9 de diciembre de 2026\nPágina 6/8\nÍndice de mercancías y servicios finales\nSegún origen de la producción\nA partir de los grandes grupos de actividades económicas, los precios de las primarias subieron\n7.69 % y los de las terciarias, 0.09 %, a tasa mensual. Los de las secundarias cayeron\n0.05 por ciento. En su comparación anual, los de las actividades primarias ascendieron\n11.43 %; los de las secundarias, 4.92 %; y los de las terciarias, 5.10 % (ver cuadro 5).\nCuadro 5\nVariación del Índice Nacional de Precios Productor\nmercancías y servicios finales, incluido petróleo\nclasificación según origen\nnoviembre de los años que se indican\n(variación porcentual)\nVariación porcentual mensual Variación porcentual anual\nActividad económica\n2024 2025 2026 2024 2025 2026\nMercancías y servicios finales 0.94 0.48 0.17 6.41 2.45 5.13\nActividades primarias 2.15 2.92 7.69 10.02 0.59 11.43\nActividades secundarias 1.04 0.40 -0.05 6.41 1.40 4.92\nMinería 1.71 0.17 -6.37 7.58 -9.55 27.55\nGeneración, transmisión, distribución y comercialización de\nenergía eléctrica, suministro de agua y de gas natural por 17.07 17.04 17.16 3.93 6.11 4.60\nductos al consumidor final\nConstrucción 0.03 -0.11 0.35 3.68 3.87 6.71\nIndustrias manufactureras 1.11 0.30 0.07 7.16 1.26 3.29\nActividades terciarias 0.59 0.49 0.09 5.99 4.52 5.10\nFuente: INEGI. Índice Nacional de Precios Productor (INPP), 2026.",
+    "BOLETÍN DE INDICADOR 789/26\nÍNDICE NACIONAL DE PRECIOS\nPRODUCTOR (INPP)\n9 de diciembre de 2026\nPágina 7/8\nSegún destino de la producción\nEn noviembre pasado, los precios de los bienes finales de demanda interna aumentaron\n0.21 % a tasa mensual y 4.85 % a tasa anual. A su interior, los precios de los bienes de\nconsumo crecieron 0.26 % a tasa mensual y 4.84 % a tasa anual. Los que se destinaron a la\nformación de capital incrementaron 0.08 % a tasa mensual y 4.89 % a tasa anual. Por su parte,\nlos precios de los bienes para exportación registraron un alza de 0.06 % a tasa mensual y de\n5.89 % a tasa anual (ver cuadro 6).\nCuadro 6\nVariación e incidencia del Índice Nacional de Precios Productor\nmercancías y servicios finales, incluido petróleo\nclasificación según destino\nnoviembre de 2026\n(variación y puntos porcentuales)\nVariación porcentual mensual Incidencia Variación porcentual anual\nDestino de la producción mensual\nMercancías Servicios Total total1/ Mercancías Servicios Total\nMercancías y servicios finales 0.16 0.18 0.17 0.171 5.05 5.27 5.13\nDemanda interna 0.22 0.20 0.21 0.154 4.45 5.28 4.85\nConsumo2/ 0.49 0.10 0.26 0.139 4.42 5.13 4.84\nFormación de capital -0.14 1.04 0.08 0.015 4.50 6.63 4.89\nExportaciones 0.08 -0.22 0.06 0.017 5.95 4.90 5.89\n1/ La incidencia se refiere a la contribución, en puntos porcentuales, de cada componente del INPP en la variación porcentual del\níndice general. Esta se calcula utilizando los ponderadores de cada subíndice, así como los precios relativos y sus respectivas\nvariaciones. En ciertos casos, la suma de los componentes de algún grupo de subíndices puede presentar discrepancias por\nefectos del redondeo.\n2/ Consumo privado más consumo de gobierno individualizado, es decir, gastos incurridos en beneficio de los hogares (atención de\nla salud, vivienda, educación, entre otros).\nFuente: INEGI. Índice Nacional de Precios Productor (INPP), 2026.",
+    "BOLETÍN DE INDICADOR 789/26\nÍNDICE NACIONAL DE PRECIOS\nPRODUCTOR (INPP)\n9 de diciembre de 2026\nPágina 8/8\nI. FICHA METODOLÓGICA\nEl Índice Nacional de Precios Productor (INPP) es un indicador económico que mide la evolución de los precios de una canasta\nfija de bienes y servicios representativa de la producción nacional.\nAntecedentes El INPP integra un conjunto de índices que permiten medir la variación de los precios en bienes y servicios, por origen sectorial de\nla producción, y de acuerdo con su destino, en cuanto a bienes intermedios y finales. Estos últimos para el consumo, la formación\nde capital y las exportaciones.\nPeriodo base de comparación Julio de 2019=100\nLa canasta del INPP 2025 está integrada por 570 bienes y servicios genéricos: 64 correspondientes al sector primario; 399, al\nsecundario, y 107, al terciario, de acuerdo con las participaciones de los bienes y servicios en los valores de la producción nacional\nde los sectores económicos que considera el índice. Para que un producto genérico (bien o servicio) se integre a la canasta, su\nparticipación debe ser igual o mayor a 0.005 por ciento. En la nueva canasta del INPP 2025, 21 genéricos del INPP 2019 se fusionaron\nen 18 (por ejemplo: Pantalón para mujer y Faldas; Peaje de autobuses y Peaje de camiones; Libros de texto y Libros electrónicos,\netc.) debido a que disminuyeron sus valores de producción, por lo que no alcanzaron el nivel de participación mínima necesaria\nCanasta de bienes y servicios\nde 0.005 por ciento. Adicionalmente, 10 genéricos que ya se cotizaban como parte de otro genérico, se desagregaron para crear\ngenéricos independientes con ponderación propia (Etiquetas y autoadhesivos, Yeso, Telas no tejidas, etc.) debido al incremento\nen sus valores de producción; y se crearon 12 genéricos nuevos (Alarmas, Fibra de vidrio, Anuncios, etc.) debido a los incrementos\nen sus participaciones en la producción nacional (no cuentan con series históricas).\nPara más información de los cambios en la canasta, favor de consultar el documento metodológico del INPP 2025 en:\nhttps://www.inegi.org.mx/programas/inpp/2019a/\nSe determinó a partir de los valores de producción de los Censos Económicos (CE) 2019, la Matriz de Insumo-Producto (MIP)\n2018, y los Cuadros de Oferta y Utilización (COU) 2023 del Sistema de Cuentas Nacionales de México (SCNM). También se incluyó\ninformación de registros administrativos proporcionados por Petróleos Mexicanos (PEMEX), la Comisión Federal de Electricidad\nEstructura de ponderación (CFE), el Servicio de Información Agroalimentaria y Pesquera (SIAP) 2023, además de la Balanza Comercial de Mercancías de\nMéxico (BCMM) 2023, la Encuesta Mensual de la Industria Manufacturera (EMIM) 2023, entre otros. Con la actualización de las\nponderaciones se garantiza mantener la representatividad de la canasta y se evitan los eventuales sesgos por antigüedad del\níndice, conforme a las recomendaciones internacionales de buenas prácticas.\nTiene cobertura para 15 de 20 sectores de actividad económica del Sistema de Clasificación Industrial de América del Norte\nCobertura sectorial (SCIAN) 2018, 170 ramas, 278 subramas y 358 clases de actividad económica. Esto representa alrededor de 78.8 % del valor de\nla producción nacional registrada en los COU 2023.\nDe los 570 genéricos de la canasta del INPP 2025, 440 se cotizan de manera directa en las unidades económicas donde se\nproducen; 42 genéricos agropecuarios y pesqueros, que anteriormente se cotizaban a través del Sistema Nacional de Información\ne Integración de Mercados (SNIIM), se cotizan ahora en centros de distribución al mayoreo (centrales de abasto, rastros y centros\nde distribución pesqueros); para 39 genéricos que son ofertados por pequeños productores (panaderías, tortillerías, salones de\nDiseño estadístico para la belleza, etc.) se captan los precios de las fuentes de información del Índice Nacional de Precios al Consumidor (INPC); siete\nselección de unidades genéricos se obtienen del Índice de Costo de la Construcción (ICC), mientras que para los 42 genéricos restantes, los precios se\neconómicas a cotizar obtienen de registros administrativos de PEMEX, CFE, asociaciones de productores, entre otros. En el caso de los 440 genéricos\nde cotización directa en campo, se hace un muestreo probabilístico para seleccionar los establecimientos de 78 genéricos, y un\nmuestreo estadístico de corte, para la selección de las unidades económicas de los 362 genéricos restantes. Los precios de los\ngenéricos agropecuarios y pesqueros se obtienen de una muestra probabilística para 37 genéricos y no probabilística para cinco\ngenéricos.\nSe construye en tres etapas. La primera considera el cálculo de los índices elementales o índices de genéricos, los cuales están\nintegrados por bienes o servicios relativamente homogéneos denominados productos específicos. Los índices de los genéricos\nconstituyen los agregados de menor nivel para los que se dispone de ponderadores. En la segunda etapa, los índices de los\nproductos genéricos se promedian de forma ponderada, mediante el índice de Laspeyres, para construir los índices agregados\nCálculo del INPP d loe s n pi ove nl d s eu rap de ori ro er s. E an c te ul a c liá zalc du olo s d pe ol r IN uP nP f, a d ce to a r g do es t eo n d cae d 2 e0 n2 a5 m, s iee n a tog r pe ag ró a u en na la t ze ar rc loe r aa l e INta Pp Pa a q nu tee r ic oo r n (asi cs tt uió a le izn a m dou l eti np l aic ga or s e tol í n dd ei c 2e 0 1c 9o )n ,\na fin de dar continuidad a la serie. El INPP se empalmó, en julio de 2025, con la serie del INPP anterior, sin modificar el periodo de\nreferencia del indicador (julio de 2019=100), con lo cual los dos índices formaron un índice en cadena. Esta actualización atiende\na las buenas prácticas internacionales y a los lineamientos institucionales, y facilitará futuras actualizaciones de la canasta y los\nponderadores.\nEl cálculo y divulgación del INPP es mensual. Se publica en el portal de internet del INEGI, en la misma fecha que el INPC, según el\nCalendario de Difusión de Información Estadística y Geográfica y de Interés Nacional.\nYa que algunas fuentes de información pueden actualizar sus cifras después de haberse publicado el índice, los resultados del\nPublicación de resultados\nINPP son preliminares y susceptibles de actualización hasta cinco meses después de su publicación (por ejemplo, el petróleo).\nAsimismo, se publican por el lado de la oferta (por origen o por quién los produce) y por el lado de la demanda (por destino o por\nquién los consume), tanto para bienes finales como para bienes intermedios.\nNota al público usuario\nPara más detalle del diseño conceptual y metodológico del INPP, consúltese el portal del INEGI:\nhttps://www.inegi.org.mx/programas/inpp/2019a/\nLos índices nacionales de precios están certificados en el estándar internacional ISO 9001:2015/NMX-CC-\n9001-IMNC-2015 por MB Certification México, S. C., con número de certificado MBC/01484/SGC y vigencia\na diciembre de 2026. Mediante el Sistema de Gestión de la Calidad ISO 9001, la elaboración del INPP se\nCertificación ISO 9001:2015 enmarca en un modelo de mejora continua mediante la estandarización, documentación y administración\nde riesgos de sus procesos.\nLa información estadística y geográfica que genera el INEGI es un bien público y nos permite\na todas y a todos tomar mejores decisiones. ¡Conócela, úsala y compártela!"
+  ],
+  "source_sha256": "ee1bca730004a2442160cd9aba65f4a1dfe130ad0bb785720b78ee090f0c1d7a",
+  "source_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/inpp/inpp2026_12.pdf"
+}
