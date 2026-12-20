@@ -235,3 +235,34 @@ def test_calendar_requires_matching_explicit_pdf_and_discards_incompatible_old_p
              {"DESOCUP":{**metadata, "url_boletin_oficial":correct}}, prior)
     assert result == {"publication_confirmed":True, "publication_evidence_url":correct,
                       "publication_evidence_date":"2026-11-26"}
+
+
+def test_archived_release_requires_exact_event_and_intact_pdf(tmp_path):
+    import json
+    from hashlib import sha256
+
+    folder = tmp_path / "IGAE" / "edicion"
+    folder.mkdir(parents=True)
+    pdf = b"%PDF-1.7 boletin"
+    url = "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/igae/igae2026_10.pdf"
+    info = dict(indicator="IGAE", period="Ago 26", ym="2026-08", publication_date="2026-10-23",
+                source_url=url, bulletin="640/26", pages=["Boletín 640/26"], source_sha256=sha256(pdf).hexdigest())
+    (folder / "revision.json").write_text(json.dumps({"passed": True}))
+    (folder / "boletin.pdf").write_bytes(pdf)
+    path = folder / "hechos.json"
+    path.write_text(json.dumps(info))
+    index = b._archive_index(tmp_path)
+    ev = dict(indicator="IGAE", institution="INEGI", date=date(2026, 10, 23),
+              period="Agosto de 2026", url=url)
+    def proof(**override):
+        return b._publication_evidence({**ev, **override}, date(2026, 12, 19), {}, {}, index)
+    assert proof()["publication_bulletin"] == "640/26"
+    for change in (dict(period="Julio de 2026"), dict(indicator="IMAI"), dict(solo_agenda=True),
+                   dict(url=url.replace("10.pdf","11.pdf")), dict(date=date(2026, 10, 24)),
+                   dict(usar_para_frescura=False)):
+        assert not proof(**change).get("publication_confirmed")
+    path.write_text(json.dumps(dict(info, bulletin="641/26")))
+    assert not b._archive_index(tmp_path)
+    path.write_text(json.dumps(info))
+    (folder / "boletin.pdf").write_bytes(pdf+b"cambio")
+    assert not b._archive_index(tmp_path)
