@@ -74,12 +74,34 @@ def test_original_imai_history_restored_and_rates_not_overwritten(payload):
     assert m.wb.sheetnames==['Niveles','Variaciones','Originales']
     first=X._period_date(ind['observations'][0]['period'])
     assert ('IMAI',3,first) in m.coords
-    assert any(c.data_type=='f' for ws in m.wb for row in ws for c in row)
     for o in ind['observations']:
         for col in [1,2]:
             if o['values'][col] is not None:
                 s,c=m.coords['IMAI',col,X._period_date(o['period'])]
                 assert m.wb[s][c].value==o['values'][col]
+
+
+def test_imai_formula_only_for_missing_monthly_rate(payload):
+    # Un corte completo ya incluye las tasas. Crear un hueco controlado
+    # para comprobar la fórmula sin exigir vacíos en los datos publicados.
+    ind=deepcopy(payload['indicators']['IMAI'])
+    ind['observations']=ind['observations'][:2]
+    for row,period,level,rate in zip(ind['observations'],['Ene 25','Feb 25'],[100,110],[0.012,None]):
+        row['period']=period
+        row['values']=[None]*len(row['values'])
+        row['values'][0:2]=[level,rate]
+    m=X.build_workbook([ind])
+    jan,feb=date(2025,1,1),date(2025,2,1)
+    s,c=m.coords['IMAI',1,jan]
+    assert m.wb[s][c].value==0.012
+    s,c=m.coords['IMAI',1,feb]
+    cell=m.wb[s][c]
+    assert cell.data_type=='f'
+    def level_ref(d):
+        sheet,addr=m.coords['IMAI',0,d]
+        return f"'{sheet}'!{addr}"
+    assert f"({level_ref(feb)}/{level_ref(jan)}-1)" in cell.value
+    assert f"{level_ref(jan)}>0" in cell.value
 
 
 def test_never_calculates_adjusted_igae_from_original_index(payload):
