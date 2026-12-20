@@ -41,6 +41,11 @@ def revisar(html: str, publicado: tuple[int, int]) -> dict | None:
     return {"corte": f"{quarter}T-{year}", "periodo": f"{TRIMESTRES[quarter]} de {year}", "url": url}
 
 
+class SinRedireccion(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise ValueError("La ruta del archivo de IED cambió")
+
+
 def main() -> int:
     req = urllib.request.Request(PAGE, headers={"User-Agent": "Mozilla/5.0 (SE seguimiento IED)"})
     with urllib.request.urlopen(req, timeout=30) as r:
@@ -52,6 +57,15 @@ def main() -> int:
         print(f"IED sin cambios: el sitio ya tiene {publicado[1]}T-{publicado[0]}")
         lineas = ["nuevo=false"]
     else:
+        # Confirmar disponibilidad sin descargar el libro ni seguir una redirección a HTML.
+        head = urllib.request.Request(nuevo["url"], method="HEAD", headers={"User-Agent": "Mozilla/5.0 (SE seguimiento IED)"})
+        with urllib.request.build_opener(SinRedireccion()).open(head, timeout=30) as response:
+            if (response.status != 200 or response.geturl() != nuevo["url"]
+                    or response.headers.get_content_type() not in {
+                        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                        "application/octet-stream", "application/vnd.ms-excel"}
+                    or response.headers.get("Content-Length") == "0"):
+                raise ValueError("Archivo trimestral de IED sin confirmar")
         print(f"IED nueva en la SE: {nuevo['corte']} ({nuevo['periodo']}) {nuevo['url']}")
         lineas = ["nuevo=true", f"corte={nuevo['corte']}", f"periodo={nuevo['periodo']}", f"url={nuevo['url']}"]
     if salida:

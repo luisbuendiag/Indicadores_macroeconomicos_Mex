@@ -36,9 +36,10 @@ export function dailyRows(state, now = new Date()) {
       continue;
     }
     const note = ind.nota;
-    const folio = event.numero_boletin || event.folio;
+    const folios = [event.numero_boletin, event.folio, event.publication_bulletin].filter(Boolean);
     const evidence = event.publication_evidence_url;
-    if ((folio && folio !== ind.numero_boletin) ||
+    if (folios.some(folio => folio !== ind.numero_boletin) ||
+        (event.publication_sha256 && event.publication_sha256 !== note?.source_sha256) ||
         (evidence && ind.url_boletin_oficial && evidence !== ind.url_boletin_oficial) ||
         (event.source_sha256 && event.source_sha256 !== note?.source_sha256) ||
         (event.note_sha256 && event.note_sha256 !== note?.sha256)) {

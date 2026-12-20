@@ -68,7 +68,9 @@ def build(root):
             relative = target.relative_to(root).as_posix()
             if relative in known and digest(target)!=known[relative]:
                 raise ValueError("La huella del archivo histórico no coincide")
-            record = dict(clave=key,periodo=note["periodo"],publicacion=ind.get("fecha_publicacion_oficial"),
+            # La serie puede incluir fechas futuras que el Word aún no muestra.
+            period = note.get("observed_through") if key == "TASA" else None
+            record = dict(clave=key,periodo=period or note["periodo"],publicacion=ind.get("fecha_publicacion_oficial"),
                           edicion=payload["meta"]["generated_at"],pdf=relative,huella_pdf=digest(target),
                           fuente=ind.get("url_boletin_oficial"),huella_fuente=note.get("source_sha256"))
             previous = latest.get(key,{})

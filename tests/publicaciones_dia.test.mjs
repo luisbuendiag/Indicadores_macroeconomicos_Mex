@@ -52,7 +52,7 @@ test("El respaldo mensual admite el mismo mes sin de y exige fecha y confirmaciÃ
 });
 
 test("Una ediciÃ³n distinta no acredita la cifra aunque el periodo coincida",()=>{
-  for(const field of ["folio","source_sha256","note_sha256","publication_evidence_url"]){
+  for(const field of ["folio","publication_bulletin","publication_sha256","source_sha256","note_sha256","publication_evidence_url"]){
     const state=fixture(), ind=state.data.indicators.IMAI;
     ind.numero_boletin="123/26";
     ind.url_boletin_oficial="https://www.inegi.org.mx/actual.pdf";

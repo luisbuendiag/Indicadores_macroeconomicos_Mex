@@ -129,6 +129,10 @@ def decorate(ind,root=ROOT):
     selected=pdfpath if pdfok else path
     ind.update(nota_disponible=ok,nota_causa=None if ok else 'Nota pendiente de actualizar',url_nota_individual=selected if ok else None,nota=dict(available=ok,format='pdf' if pdfok else 'docx',automatic=False,generated_from='snapshot_oficial',periodo=s.get('period'),path=selected,status='vigente' if ok else 'pendiente'))
 
+    if ok and ind['key']=='TASA' and s.get('observed_through'):
+        ind['nota']['observed_through']=s['observed_through']
+
+
 def run(root=ROOT, keys=None):
     _generate(root, keys, selective=False)
 
@@ -171,6 +175,8 @@ def _generate(root, keys, *, selective):
         documents[dest] = out.read_bytes()
         states[key] = dict(period=f['period'], docx_sha256=hashlib.sha256(documents[dest]).hexdigest(),
                            source=f['source'], generated_at=datetime.now(timezone.utc).isoformat())
+        if key == 'TASA':
+            states[key]['observed_through'] = f['series'][-1]['period']
         if selective:
             states[key]['input_sha256'] = signature
 

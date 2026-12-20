@@ -1,5 +1,7 @@
 """Páginas estáticas de consulta para Pages. Sin rastreadores ni datos personales."""
 import json
+import math
+import tempfile
 import re
 import subprocess
 from html import escape
@@ -42,6 +44,32 @@ def build(root):
     global FONT
     FONT = subprocess.check_output(["fc-match", "-f", "%{file}", "Noto Sans:bold"], text=True)
     folder = root/"consulta"
+    # Reconstruir antes de sustituir el directorio derivado. No arrastrar fichas retiradas.
+    if folder.is_symlink():
+        raise ValueError("Directorio de consulta inválido")
+    with tempfile.TemporaryDirectory(dir=root) as tmp:
+        staged = Path(tmp) / "consulta"
+        staged.mkdir()
+        _render(root, staged)
+        previous = Path(tmp) / "anterior"
+        if folder.exists():
+            if not folder.is_dir() or any(p.name not in {"index.html", "socio", "estado", "indicador"} for p in folder.iterdir()):
+                raise ValueError("Contenido ajeno al directorio de consulta")
+            for file in folder.rglob("*"):
+                path = file.relative_to(folder).as_posix()
+                if file.is_symlink() or (not file.is_dir() and not re.fullmatch(
+                        r"index\.html|(?:indicador|estado|socio)/[A-Z0-9_-]+/index\.html|socio/[A-Z0-9_-]+/tarjeta\.png", path)):
+                    raise ValueError("Archivo ajeno a la consulta")
+            folder.rename(previous)
+        try:
+            staged.rename(folder)
+        except OSError:
+            if previous.exists():
+                previous.rename(folder)
+            raise
+
+
+def _render(root, folder):
     links = []
     read = lambda path: json.loads((root/path).read_bytes())
 
@@ -93,7 +121,8 @@ def build(root):
     period = world["inicio"]+" a "+world["fin"]
     for row in world["socios"]:
         iso = row["iso"]
-        if iso+"/tarjeta.png" in edition["archivos"]:
+        if (iso+"/tarjeta.png" in edition["archivos"]
+                and all(type(row.get(k)) in (float, int) and math.isfinite(row[k]) for k in ("X","M"))):
             dest = page("socio", iso, "Comercio de México con "+row["nombre"],
                         f'{period} · Exportaciones {row["X"]:,.1f} e importaciones {row["M"]:,.1f} millones de dólares',
                         "Banco de México, SIE", "mundial-"+iso)
