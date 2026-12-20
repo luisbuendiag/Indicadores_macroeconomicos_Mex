@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-20T03:30:22+00:00",
+    "generated_at": "2026-12-20T03:50:55+00:00",
     "base_year": 2018,
     "default_window": "since_2018",
     "windows": [
@@ -10,7 +10,7 @@
       "max"
     ],
     "note": "Datos inicializados desde el dashboard legado; el pipeline los actualiza.",
-    "last_update_ct": "2026-12-19T21:30:22-06:00",
+    "last_update_ct": "2026-12-19T21:50:55-06:00",
     "periodo_referencia_reciente": {
       "period": "Nov 26",
       "period_long": "Nov 26"
@@ -1630,7 +1630,6 @@
         "fecha_iso": "2027-01-29",
         "periodo_base": "3T-26 P"
       },
-      "boletin_validado": true,
       "estimaciones_previas": {
         "2015-01": {
           "period": "1T-15 P",
@@ -2092,7 +2091,8 @@
             0.012
           ]
         }
-      }
+      },
+      "boletin_validado": true
     },
     "PIBSEC": {
       "key": "PIBSEC",
@@ -12944,7 +12944,6 @@
           }
         }
       },
-      "boletin_validado": true,
       "anual_desest_sie": {
         "1994-01": 0.043284,
         "1994-02": 0.018036,
@@ -14831,7 +14830,8 @@
           "1": -0.008781,
           "9": -0.001531
         }
-      }
+      },
+      "boletin_validado": true
     },
     "IMAI": {
       "key": "IMAI",
@@ -28846,7 +28846,6 @@
         "target_period": "Sep 26",
         "message": "Nota generada y validada por reglas Python"
       },
-      "boletin_validado": true,
       "imcp_history": {
         "fuente": "https://www.banxico.org.mx/SieInternet/consultarDirectorioInternetAction.do?accion=consultarCuadro&idCuadro=CR362",
         "base": "2018=100",
@@ -33309,7 +33308,8 @@
             ]
           }
         ]
-      }
+      },
+      "boletin_validado": true
     },
     "IED": {
       "key": "IED",
@@ -68137,7 +68137,6 @@
         "target_period": "Oct 26",
         "message": "Nota generada y validada por reglas Python"
       },
-      "boletin_validado": true,
       "remuneraciones_previas": {
         "2024-11": 110.0,
         "2025-01": 112.6,
@@ -68166,7 +68165,8 @@
         "actividad": "31-33",
         "edicion": "Septiembre de 2026",
         "nota": "Remuneraciones medias reales por persona: INEGI, EMIM serie 2018, I_J001A_RP, total nacional 31-33. Edición de septiembre de 2026, enero de 2007 a septiembre de 2026. Cifras definitivas hasta diciembre de 2025, revisadas de enero a julio de 2026 y preliminares en agosto y septiembre. Tasas ajustadas disponibles desde noviembre de 2024. Para Oct 26, el índice proviene del boletín y es preliminar. Los datos abiertos de remuneraciones llegan a septiembre de 2026."
-      }
+      },
+      "boletin_validado": true
     },
     "TIPOCAMBIO": {
       "key": "TIPOCAMBIO",

@@ -1,37 +1,37 @@
 {
   "TIPOCAMBIO": {
     "period": "2026-12-18",
-    "docx_sha256": "d737fb34fd9b1ca499ea2670af8a174d97a41842c974eaaf85a53dbb4337422d",
+    "docx_sha256": "be4ac5fdf3096620bcf2f3d1ae559532abad49d4ad1d43a271763d7815989d3f",
     "source": "https://www.banxico.org.mx/tipcamb/tipCamMIAction.do",
-    "generated_at": "2026-12-18T18:27:59.551970+00:00",
-    "input_sha256": "fbf596551d0d56f6eae745e8d0d6cc58fee6d9e7bf17eb6481f64ebe6a504827"
+    "generated_at": "2026-12-20T03:54:53.591758+00:00",
+    "input_sha256": "9b8b0e142a7746bcf5e069e8a5242d8ba5e5f0bffeeefbc9163ce23033e872a7"
   },
   "TASA": {
     "period": "2026-12-20",
-    "docx_sha256": "cf12b63ec32b0b43486e950ae0e7c6af8a54c64f814d6e4260800710e7db895b",
+    "docx_sha256": "fd3ef0ec4ef3b50e8fdd2ea490fb6d6fcb4437a439aff11982dc7058ab871201",
     "source": "https://www.banxico.org.mx/mercados/tasas-de-referencia.html",
-    "generated_at": "2026-12-20T03:33:51.131933+00:00",
-    "input_sha256": "95a6826e89ff282a8b2e13c0e03977f9e15b97d1abc1822b888a6425e18c056a"
+    "generated_at": "2026-12-20T03:54:54.619573+00:00",
+    "input_sha256": "b2292277536d8ddc6f10ed6b3027d33efc174fcf7e162ca817b039732e95a262"
   },
   "RESERVAS": {
     "period": "2026-12-11",
-    "docx_sha256": "07f10bb40330e70b2b2484ee4e0157cd3705b49d7ca7d8bf421323e0ad68dd7b",
+    "docx_sha256": "f63b7fac6d5a85df77b8f30a01f5393cc1564f6e80b68aff6e276e26f38497f6",
     "source": "https://www.banxico.org.mx/publicaciones-y-prensa/estado-de-cuenta-semanal/estado-cuenta-semanal-reserva.html",
-    "generated_at": "2026-12-15T16:44:03.195508+00:00",
-    "input_sha256": "3afe492a30b03059f3f2b829c701058888315bafed2d62ec5c569b6b3be30136"
+    "generated_at": "2026-12-20T03:54:55.699724+00:00",
+    "input_sha256": "bf68fa8f9b5195a84ad4441ad733ede365e29f16b9acfd0518114bd8d5a47ab4"
   },
   "IED": {
     "period": "3T-26",
-    "docx_sha256": "c8a78c38a1bb0f5087ff8e5e7a398641f9f7a5a6b1ac3c91ab2a426b0d12939b",
+    "docx_sha256": "cf6ffc22c92291931f1f2a924464b5cae22470273b9ce089ef303a4ab1d3844f",
     "source": "https://www.gob.mx/se/prensa/mexico-alcanza-un-maximo-historico-de-inversion-extranjera-directa-ied-entre-enero-y-septiembre-de-2026-43-mil-090-millones-de-dolares?idiom=es",
-    "generated_at": "2026-12-07T16:57:44.527122+00:00",
-    "input_sha256": "9f5a8956d77a49e82c92baa5f1594682f581a0d97f6b3a08bdc56c4411438168"
+    "generated_at": "2026-12-20T03:54:56.833442+00:00",
+    "input_sha256": "4483acc0c95255eb7261e5610a8de761476c3cc5bc43fe0cda5d770085fef493"
   },
   "REMESAS": {
     "period": "Oct 26",
-    "docx_sha256": "962bb3c0c97ad999f1def4911652fee23d29a8996fbcba09bda194c80a6fd389",
+    "docx_sha256": "d393b58c764eff364429f7219c64413f049a152cd291c5fb04ffba1cb533c7b9",
     "source": "https://www.banxico.org.mx/SieInternet/consultarDirectorioInternetAction.do?accion=consultarCuadro&idCuadro=CE81",
-    "generated_at": "2026-12-07T16:57:45.263818+00:00",
-    "input_sha256": "6c1a32b2aeffbea584baf70523b266d11487bc71c27ad0680483ed1fda1eefee"
+    "generated_at": "2026-12-20T03:54:57.903313+00:00",
+    "input_sha256": "38f9ee5791c315cd6bb31d8d00809771139fc2fa9243deafce2d05c4056ad055"
   }
 }
