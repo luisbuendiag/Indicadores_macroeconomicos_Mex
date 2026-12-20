@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-20T05:07:04+00:00",
-  "as_of": "2026-12-19",
+  "generated_at": "2026-12-20T15:20:07+00:00",
+  "as_of": "2026-12-20",
   "fuente": "Calendario oficial de difusión",
   "sources": {
     "INEGI Sala de Prensa": {
@@ -16580,7 +16580,7 @@
       "publication_date_display": "24 de agosto de 2026",
       "reference_period": "Segundo trimestre de 2026",
       "frequency": "Trimestral",
-      "status": "por_confirmar",
+      "status": "publicado",
       "source": "INEGI Sala de Prensa",
       "institution": "INEGI",
       "category": "Actividad económica",
@@ -16613,7 +16613,12 @@
       "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
       "anio": 2026,
       "mes": 8,
-      "fecha_iso": "2026-08-24"
+      "fecha_iso": "2026-08-24",
+      "publication_confirmed": true,
+      "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/pibt/pib_Pconst2026_08.pdf",
+      "publication_evidence_date": "2026-08-24",
+      "publication_bulletin": "500/26",
+      "publication_sha256": "c0ae1673e9347a4e31d4cd2fde974b19e6293560c15b419c3656fbe85e987337"
     },
     {
       "indicator": "DESOCUP",
@@ -17664,7 +17669,7 @@
       "publication_date_display": "1 de octubre de 2026",
       "reference_period": "Septiembre de 2026",
       "frequency": "Mensual",
-      "status": "por_confirmar",
+      "status": "publicado",
       "source": "INEGI Sala de Prensa",
       "institution": "INEGI",
       "category": "Confianza empresarial",
@@ -17697,7 +17702,12 @@
       "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
       "anio": 2026,
       "mes": 10,
-      "fecha_iso": "2026-10-01"
+      "fecha_iso": "2026-10-01",
+      "publication_confirmed": true,
+      "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ice/ice2026_10.pdf",
+      "publication_evidence_date": "2026-10-01",
+      "publication_bulletin": "611/26",
+      "publication_sha256": "74eb4d326c4aac1556ff2b4eeaa6a673fb4b21f603bb018e5a334076fdd9000c"
     },
     {
       "indicator": "REMESAS",
@@ -17780,7 +17790,7 @@
       "publication_date_display": "5 de octubre de 2026",
       "reference_period": "Julio de 2026",
       "frequency": "Mensual",
-      "status": "por_confirmar",
+      "status": "publicado",
       "source": "INEGI Sala de Prensa",
       "institution": "INEGI",
       "category": "Consumo e inversión",
@@ -17813,7 +17823,12 @@
       "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
       "anio": 2026,
       "mes": 10,
-      "fecha_iso": "2026-10-05"
+      "fecha_iso": "2026-10-05",
+      "publication_confirmed": true,
+      "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imcp/imcpmi2026_10.pdf",
+      "publication_evidence_date": "2026-10-05",
+      "publication_bulletin": "616/26",
+      "publication_sha256": "585befdb839d40ed8015e1f7a0415cc984e12255a9c378583ee10d8fca8a0da3"
     },
     {
       "indicator": "IMFBCF",
@@ -17823,7 +17838,7 @@
       "publication_date_display": "5 de octubre de 2026",
       "reference_period": "Julio de 2026",
       "frequency": "Mensual",
-      "status": "por_confirmar",
+      "status": "publicado",
       "source": "INEGI Sala de Prensa",
       "institution": "INEGI",
       "category": "Consumo e inversión",
@@ -17856,7 +17871,12 @@
       "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
       "anio": 2026,
       "mes": 10,
-      "fecha_iso": "2026-10-05"
+      "fecha_iso": "2026-10-05",
+      "publication_confirmed": true,
+      "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ifb/imfbcf2026_10.pdf",
+      "publication_evidence_date": "2026-10-05",
+      "publication_bulletin": "615/26",
+      "publication_sha256": "2268722e42d9629392bdeb2ad64fee45595e426447256c622288a35b44a34fb6"
     },
     {
       "indicator": "RESERVAS",
@@ -17935,7 +17955,7 @@
       "publication_date_display": "8 de octubre de 2026",
       "reference_period": "Septiembre de 2026",
       "frequency": "Mensual",
-      "status": "por_confirmar",
+      "status": "publicado",
       "source": "INEGI Sala de Prensa",
       "institution": "INEGI",
       "category": "Precios",
@@ -17968,7 +17988,12 @@
       "comentario": "Información de Interés Nacional. Incluye boletín de indicador.",
       "anio": 2026,
       "mes": 10,
-      "fecha_iso": "2026-10-08"
+      "fecha_iso": "2026-10-08",
+      "publication_confirmed": true,
+      "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/inpc/inpc_2q2026_10.pdf",
+      "publication_evidence_date": "2026-10-08",
+      "publication_bulletin": "619/26",
+      "publication_sha256": "9c72b5e957b9f68f49a05c3efb4cffd1b40eca9f0647d27c61529c7e8ead6e84"
     },
     {
       "indicator": "INPP",
@@ -17978,7 +18003,7 @@
       "publication_date_display": "8 de octubre de 2026",
       "reference_period": "Septiembre de 2026",
       "frequency": "Mensual",
-      "status": "por_confirmar",
+      "status": "publicado",
       "source": "INEGI Sala de Prensa",
       "institution": "INEGI",
       "category": "Precios",
@@ -18011,7 +18036,12 @@
       "comentario": "Información de Interés Nacional. Incluye boletín de indicador. Incluye cuadro de estadísticas generales.",
       "anio": 2026,
       "mes": 10,
-      "fecha_iso": "2026-10-08"
+      "fecha_iso": "2026-10-08",
+      "publication_confirmed": true,
+      "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/inpp/inpp2026_10.pdf",
+      "publication_evidence_date": "2026-10-08",
+      "publication_bulletin": "620/26",
+      "publication_sha256": "2f4df1eee4583c1d8c62eb2419dd81b8d46c1f31a2266c24c67dcf4afb38c4d7"
     },
     {
       "indicator": "BCMM",
@@ -18051,7 +18081,7 @@
       "publication_date_display": "12 de octubre de 2026",
       "reference_period": "Agosto de 2026",
       "frequency": "Mensual",
-      "status": "por_confirmar",
+      "status": "publicado",
       "source": "INEGI Sala de Prensa",
       "institution": "INEGI",
       "category": "Actividad económica",
@@ -18084,7 +18114,12 @@
       "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
       "anio": 2026,
       "mes": 10,
-      "fecha_iso": "2026-10-12"
+      "fecha_iso": "2026-10-12",
+      "publication_confirmed": true,
+      "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imai/imai2026_10.pdf",
+      "publication_evidence_date": "2026-10-12",
+      "publication_bulletin": "623/26",
+      "publication_sha256": "218b52f8b323957f1e9fa9a641bdcb03700c34d692367953e6e758acf5b50d57"
     },
     {
       "indicator": "RESERVAS",
@@ -18124,7 +18159,7 @@
       "publication_date_display": "16 de octubre de 2026",
       "reference_period": "Agosto de 2026",
       "frequency": "Mensual",
-      "status": "por_confirmar",
+      "status": "publicado",
       "source": "INEGI Sala de Prensa",
       "institution": "INEGI",
       "category": "Actividad económica",
@@ -18157,7 +18192,12 @@
       "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
       "anio": 2026,
       "mes": 10,
-      "fecha_iso": "2026-10-16"
+      "fecha_iso": "2026-10-16",
+      "publication_confirmed": true,
+      "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/emim/emim2026_10.pdf",
+      "publication_evidence_date": "2026-10-16",
+      "publication_bulletin": "627/26",
+      "publication_sha256": "86d30223c1e309b04e3af442fa978bea3747299d008433c5e930a3d0614e8241"
     },
     {
       "indicator": "IOAE",
@@ -18167,7 +18207,7 @@
       "publication_date_display": "20 de octubre de 2026",
       "reference_period": "Septiembre de 2026",
       "frequency": "Mensual",
-      "status": "por_confirmar",
+      "status": "publicado",
       "source": "INEGI Sala de Prensa",
       "institution": "INEGI",
       "category": "Actividad económica",
@@ -18193,7 +18233,12 @@
       "comentario": "Incluye boletín de indicador. Estas fechas son preliminares, están sujetas al indicador de la actividad industrial de los Estados Unidos cuyo calendario de publicación para 2026 aún no está disponible.",
       "anio": 2026,
       "mes": 10,
-      "fecha_iso": "2026-10-20"
+      "fecha_iso": "2026-10-20",
+      "publication_confirmed": true,
+      "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ioae/ioae2026_10.pdf",
+      "publication_evidence_date": "2026-10-20",
+      "publication_bulletin": "629/26",
+      "publication_sha256": "923e6de1a9af5d03eb871b99801f2fd989b84ce1e90383ef6c6f129be40be863"
     },
     {
       "indicator": "RESERVAS",
@@ -18233,7 +18278,7 @@
       "publication_date_display": "22 de octubre de 2026",
       "reference_period": "Septiembre de 2026",
       "frequency": "Mensual",
-      "status": "por_confirmar",
+      "status": "publicado",
       "source": "INEGI Sala de Prensa",
       "institution": "INEGI",
       "category": "Mercado laboral",
@@ -18266,7 +18311,12 @@
       "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
       "anio": 2026,
       "mes": 10,
-      "fecha_iso": "2026-10-22"
+      "fecha_iso": "2026-10-22",
+      "publication_confirmed": true,
+      "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/iooe/IOE2026_10.pdf",
+      "publication_evidence_date": "2026-10-22",
+      "publication_bulletin": "634/26",
+      "publication_sha256": "44727848a17ce04c95395b00f3634889a9129805d854dc5aee240aa7f9605b21"
     },
     {
       "indicator": "IGAE",
@@ -18276,7 +18326,7 @@
       "publication_date_display": "23 de octubre de 2026",
       "reference_period": "Agosto de 2026",
       "frequency": "Mensual",
-      "status": "por_confirmar",
+      "status": "publicado",
       "source": "INEGI Sala de Prensa",
       "institution": "INEGI",
       "category": "Actividad económica",
@@ -18309,7 +18359,12 @@
       "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
       "anio": 2026,
       "mes": 10,
-      "fecha_iso": "2026-10-23"
+      "fecha_iso": "2026-10-23",
+      "publication_confirmed": true,
+      "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/igae/igae2026_10.pdf",
+      "publication_evidence_date": "2026-10-23",
+      "publication_bulletin": "635/26",
+      "publication_sha256": "3632ec20e073674e8f854b434428ad79a135528a6741c23acb007ed04908c416"
     },
     {
       "indicator": "BCMM",
@@ -18319,7 +18374,7 @@
       "publication_date_display": "27 de octubre de 2026",
       "reference_period": "Septiembre de 2026",
       "frequency": "Mensual",
-      "status": "por_confirmar",
+      "status": "publicado",
       "source": "INEGI Sala de Prensa",
       "institution": "INEGI",
       "category": "Sector externo",
@@ -18345,7 +18400,12 @@
       "comentario": "Información de Interés Nacional. Las fechas de publicación son preliminares, por lo que pueden presentar modificaciones. Incluye boletín de indicador.",
       "anio": 2026,
       "mes": 10,
-      "fecha_iso": "2026-10-27"
+      "fecha_iso": "2026-10-27",
+      "publication_confirmed": true,
+      "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/comext_o/balcom_o2026_10.pdf",
+      "publication_evidence_date": "2026-10-27",
+      "publication_bulletin": "638/26",
+      "publication_sha256": "2ae792cff7e9c0dfe45e3f70f06b9bc37ffb237d27539c2a3b89d29c4847df51"
     },
     {
       "indicator": "IOAE",
@@ -18472,7 +18532,9 @@
       "fecha_iso": "2026-10-30",
       "publication_confirmed": true,
       "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/pibo/pib_eo2026_10.pdf",
-      "publication_evidence_date": "2026-10-30"
+      "publication_evidence_date": "2026-10-30",
+      "publication_bulletin": "673/26",
+      "publication_sha256": "331bcfbadefa753281cd4705a76809c7fc2a20c0e8267e00236329e10bc0036a"
     },
     {
       "indicator": "EMOE",
@@ -18482,7 +18544,7 @@
       "publication_date_display": "3 de noviembre de 2026",
       "reference_period": "Octubre de 2026",
       "frequency": "Mensual",
-      "status": "por_confirmar",
+      "status": "publicado",
       "source": "INEGI Sala de Prensa",
       "institution": "INEGI",
       "category": "Confianza empresarial",
@@ -18515,7 +18577,12 @@
       "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
       "anio": 2026,
       "mes": 11,
-      "fecha_iso": "2026-11-03"
+      "fecha_iso": "2026-11-03",
+      "publication_confirmed": true,
+      "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ice/ice2026_11.pdf",
+      "publication_evidence_date": "2026-11-03",
+      "publication_bulletin": "676/26",
+      "publication_sha256": "2cc2af253f7023ddcf0ab6b25b006a56cf128c0444dd9543c35eb44cd34722f0"
     },
     {
       "indicator": "REMESAS",
@@ -18585,7 +18652,7 @@
       "publication_date_display": "4 de noviembre de 2026",
       "reference_period": "Agosto de 2026",
       "frequency": "Mensual",
-      "status": "por_confirmar",
+      "status": "publicado",
       "source": "INEGI Sala de Prensa",
       "institution": "INEGI",
       "category": "Actividad económica",
@@ -18618,7 +18685,12 @@
       "comentario": "Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
       "anio": 2026,
       "mes": 11,
-      "fecha_iso": "2026-11-04"
+      "fecha_iso": "2026-11-04",
+      "publication_confirmed": true,
+      "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/sic_cya/sic2026_11.pdf",
+      "publication_evidence_date": "2026-11-04",
+      "publication_bulletin": "679/26",
+      "publication_sha256": "9cd66d06f78d8255e4f6bb3de4740b6adcacb6b8d927c5c108156bde7f6b3241"
     },
     {
       "indicator": "CONSUMO",
@@ -18628,7 +18700,7 @@
       "publication_date_display": "5 de noviembre de 2026",
       "reference_period": "Agosto de 2026",
       "frequency": "Mensual",
-      "status": "por_confirmar",
+      "status": "publicado",
       "source": "INEGI Sala de Prensa",
       "institution": "INEGI",
       "category": "Consumo e inversión",
@@ -18661,7 +18733,12 @@
       "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
       "anio": 2026,
       "mes": 11,
-      "fecha_iso": "2026-11-05"
+      "fecha_iso": "2026-11-05",
+      "publication_confirmed": true,
+      "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imcp/imcpmi2026_11.pdf",
+      "publication_evidence_date": "2026-11-05",
+      "publication_bulletin": "683/26",
+      "publication_sha256": "e85e1f3d7533f9786702bad2ee0054b992653289ef5c3158a71cd4a1453c8be5"
     },
     {
       "indicator": "IMFBCF",
@@ -18671,7 +18748,7 @@
       "publication_date_display": "5 de noviembre de 2026",
       "reference_period": "Agosto de 2026",
       "frequency": "Mensual",
-      "status": "por_confirmar",
+      "status": "publicado",
       "source": "INEGI Sala de Prensa",
       "institution": "INEGI",
       "category": "Consumo e inversión",
@@ -18704,7 +18781,12 @@
       "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
       "anio": 2026,
       "mes": 11,
-      "fecha_iso": "2026-11-05"
+      "fecha_iso": "2026-11-05",
+      "publication_confirmed": true,
+      "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ifb/imfbcf2026_11.pdf",
+      "publication_evidence_date": "2026-11-05",
+      "publication_bulletin": "682/26",
+      "publication_sha256": "e654e8a3c392a35434fb7d34e8d0f568b3add24a314d010a6ee04d3935b6acb7"
     },
     {
       "indicator": "TASA",
@@ -18774,7 +18856,7 @@
       "publication_date_display": "9 de noviembre de 2026",
       "reference_period": "Octubre de 2026",
       "frequency": "Mensual",
-      "status": "por_confirmar",
+      "status": "publicado",
       "source": "INEGI Sala de Prensa",
       "institution": "INEGI",
       "category": "Precios",
@@ -18807,7 +18889,12 @@
       "comentario": "Información de Interés Nacional. Incluye boletín de indicador.",
       "anio": 2026,
       "mes": 11,
-      "fecha_iso": "2026-11-09"
+      "fecha_iso": "2026-11-09",
+      "publication_confirmed": true,
+      "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/inpc/inpc_2q2026_11.pdf",
+      "publication_evidence_date": "2026-11-09",
+      "publication_bulletin": "684/26",
+      "publication_sha256": "7e7991be791fb3c78c1df5ad29ffe02379f2a5dca8a0b6913d4429715e9e8c50"
     },
     {
       "indicator": "INPP",
@@ -18817,7 +18904,7 @@
       "publication_date_display": "9 de noviembre de 2026",
       "reference_period": "Octubre de 2026",
       "frequency": "Mensual",
-      "status": "por_confirmar",
+      "status": "publicado",
       "source": "INEGI Sala de Prensa",
       "institution": "INEGI",
       "category": "Precios",
@@ -18850,7 +18937,12 @@
       "comentario": "Información de Interés Nacional. Incluye boletín de indicador. Incluye cuadro de estadísticas generales.",
       "anio": 2026,
       "mes": 11,
-      "fecha_iso": "2026-11-09"
+      "fecha_iso": "2026-11-09",
+      "publication_confirmed": true,
+      "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/inpp/inpp2026_11.pdf",
+      "publication_evidence_date": "2026-11-09",
+      "publication_bulletin": "685/26",
+      "publication_sha256": "68366413ebfc12da992cb89ce472a2cfab6196667974d52fd394af685b7a55b4"
     },
     {
       "indicator": "RAIAVL",
@@ -18929,7 +19021,7 @@
       "publication_date_display": "11 de noviembre de 2026",
       "reference_period": "Septiembre de 2026",
       "frequency": "Mensual",
-      "status": "por_confirmar",
+      "status": "publicado",
       "source": "INEGI Sala de Prensa",
       "institution": "INEGI",
       "category": "Actividad económica",
@@ -18962,7 +19054,12 @@
       "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
       "anio": 2026,
       "mes": 11,
-      "fecha_iso": "2026-11-11"
+      "fecha_iso": "2026-11-11",
+      "publication_confirmed": true,
+      "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imai/imai2026_11.pdf",
+      "publication_evidence_date": "2026-11-11",
+      "publication_bulletin": "688/26",
+      "publication_sha256": "752a376f185b405fa393dcd359c8375c38098f8681a593a5768787b8bc40efe4"
     },
     {
       "indicator": "EMIM",
@@ -18972,7 +19069,7 @@
       "publication_date_display": "17 de noviembre de 2026",
       "reference_period": "Septiembre de 2026",
       "frequency": "Mensual",
-      "status": "por_confirmar",
+      "status": "publicado",
       "source": "INEGI Sala de Prensa",
       "institution": "INEGI",
       "category": "Actividad económica",
@@ -19005,7 +19102,12 @@
       "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
       "anio": 2026,
       "mes": 11,
-      "fecha_iso": "2026-11-17"
+      "fecha_iso": "2026-11-17",
+      "publication_confirmed": true,
+      "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/emim/emim2026_11.pdf",
+      "publication_evidence_date": "2026-11-17",
+      "publication_bulletin": "693/26",
+      "publication_sha256": "139d2c819be4c71b573885f05438f753ff4365cf39dd1761a4a7ac1409adafd8"
     },
     {
       "indicator": "RESERVAS",
@@ -19045,7 +19147,7 @@
       "publication_date_display": "19 de noviembre de 2026",
       "reference_period": "Octubre de 2026",
       "frequency": "Mensual",
-      "status": "por_confirmar",
+      "status": "publicado",
       "source": "INEGI Sala de Prensa",
       "institution": "INEGI",
       "category": "Actividad económica",
@@ -19071,7 +19173,12 @@
       "comentario": "Incluye boletín de indicador. Estas fechas son preliminares, están sujetas al indicador de la actividad industrial de los Estados Unidos cuyo calendario de publicación para 2026 aún no está disponible.",
       "anio": 2026,
       "mes": 11,
-      "fecha_iso": "2026-11-19"
+      "fecha_iso": "2026-11-19",
+      "publication_confirmed": true,
+      "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ioae/ioae2026_11.pdf",
+      "publication_evidence_date": "2026-11-19",
+      "publication_bulletin": "695/26",
+      "publication_sha256": "9e6dd7896be4c705008e680c359c31b5f8288e809bbc57cbb0721e3d900d1cad"
     },
     {
       "indicator": "IGAE",
@@ -19117,7 +19224,9 @@
       "fecha_iso": "2026-11-23",
       "publication_confirmed": true,
       "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/igae/igae2026_11.pdf",
-      "publication_evidence_date": "2026-11-23"
+      "publication_evidence_date": "2026-11-23",
+      "publication_bulletin": "698/26",
+      "publication_sha256": "6671e3597476ce0b31f74bae97d98f896e8941d571f1d7c50d6b3fad3b7dcf7a"
     },
     {
       "indicator": "PIBSEC",
@@ -19163,7 +19272,9 @@
       "fecha_iso": "2026-11-23",
       "publication_confirmed": true,
       "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/pibt/pib_Pconst2026_11.pdf",
-      "publication_evidence_date": "2026-11-23"
+      "publication_evidence_date": "2026-11-23",
+      "publication_bulletin": "699/26",
+      "publication_sha256": "8ba02b658dd8ef132d0c0da7d4a62a13eba421514861402986012bf4a107b4f9"
     },
     {
       "indicator": "IED",
@@ -19313,7 +19424,9 @@
       "fecha_iso": "2026-11-26",
       "publication_confirmed": true,
       "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/iooe/IOE2026_11.pdf",
-      "publication_evidence_date": "2026-11-26"
+      "publication_evidence_date": "2026-11-26",
+      "publication_bulletin": "738/26",
+      "publication_sha256": "998a8835622fda6f22d7fdc75d6ffb3ca138f9776200a87f1b676b285c6db688"
     },
     {
       "indicator": "IMOAM",
@@ -19345,7 +19458,9 @@
       "fecha_iso": "2026-11-26",
       "publication_confirmed": true,
       "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imoam/imoam2026_11.pdf",
-      "publication_evidence_date": "2026-11-26"
+      "publication_evidence_date": "2026-11-26",
+      "publication_bulletin": "739/26",
+      "publication_sha256": "eac28e595de45625b831e839e0b722aca380a4df9078513e37297d2d8175a78c"
     },
     {
       "indicator": "BCMM",
@@ -19384,7 +19499,9 @@
       "fecha_iso": "2026-11-27",
       "publication_confirmed": true,
       "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/comext_o/balcom_o2026_11.pdf",
-      "publication_evidence_date": "2026-11-27"
+      "publication_evidence_date": "2026-11-27",
+      "publication_bulletin": "773/26",
+      "publication_sha256": "a2176a50843df638944122c5da0029e0e1f05f680e045d527d272a35a6d5110e"
     },
     {
       "indicator": "EMOE",
@@ -19430,7 +19547,9 @@
       "fecha_iso": "2026-12-01",
       "publication_confirmed": true,
       "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ice/ice2026_12.pdf",
-      "publication_evidence_date": "2026-12-01"
+      "publication_evidence_date": "2026-12-01",
+      "publication_bulletin": "778/26",
+      "publication_sha256": "00490bc4948dc71828180aff70c8c7e6cc49c05289abbb0addeb9d840ca46453"
     },
     {
       "indicator": "REMESAS",
@@ -19684,7 +19803,7 @@
       "publication_date_display": "3 de diciembre de 2026",
       "reference_period": "Septiembre de 2026",
       "frequency": "Mensual",
-      "status": "por_confirmar",
+      "status": "publicado",
       "source": "INEGI Sala de Prensa",
       "institution": "INEGI",
       "category": "Actividad económica",
@@ -19717,7 +19836,12 @@
       "comentario": "Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
       "anio": 2026,
       "mes": 12,
-      "fecha_iso": "2026-12-03"
+      "fecha_iso": "2026-12-03",
+      "publication_confirmed": true,
+      "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/sic_cya/sic2026_12.pdf",
+      "publication_evidence_date": "2026-12-03",
+      "publication_bulletin": "781/26",
+      "publication_sha256": "c6a872432d613c1f3612fccfc75433627881e141f0cfd33606fec149d40af08f"
     },
     {
       "indicator": "CONSUMO",
@@ -19763,7 +19887,9 @@
       "fecha_iso": "2026-12-04",
       "publication_confirmed": true,
       "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imcp/imcpmi2026_12.pdf",
-      "publication_evidence_date": "2026-12-04"
+      "publication_evidence_date": "2026-12-04",
+      "publication_bulletin": "785/26",
+      "publication_sha256": "86fa1025688e698b9e5c62a0acbf9b0e140059192a87c5681decd80815f532c2"
     },
     {
       "indicator": "IMFBCF",
@@ -19809,7 +19935,9 @@
       "fecha_iso": "2026-12-04",
       "publication_confirmed": true,
       "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ifb/imfbcf2026_12.pdf",
-      "publication_evidence_date": "2026-12-04"
+      "publication_evidence_date": "2026-12-04",
+      "publication_bulletin": "784/26",
+      "publication_sha256": "b4c9825d5b331a531ca570ab44e23c3502b65c0a376708fc421eab01f5f0a567"
     },
     {
       "indicator": "RAIAVL",
@@ -19954,7 +20082,9 @@
       "fecha_iso": "2026-12-09",
       "publication_confirmed": true,
       "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/inpc/inpc_2q2026_12.pdf",
-      "publication_evidence_date": "2026-12-09"
+      "publication_evidence_date": "2026-12-09",
+      "publication_bulletin": "788/26",
+      "publication_sha256": "2c24ada121e934914603df52c22aa496725f4c8c140ca44693164eb9f72070d6"
     },
     {
       "indicator": "INPP",
@@ -19964,7 +20094,7 @@
       "publication_date_display": "9 de diciembre de 2026",
       "reference_period": "Noviembre de 2026",
       "frequency": "Mensual",
-      "status": "por_confirmar",
+      "status": "publicado",
       "source": "INEGI Sala de Prensa",
       "institution": "INEGI",
       "category": "Precios",
@@ -19997,7 +20127,12 @@
       "comentario": "Información de Interés Nacional. Incluye boletín de indicador. Incluye cuadro de estadísticas generales.",
       "anio": 2026,
       "mes": 12,
-      "fecha_iso": "2026-12-09"
+      "fecha_iso": "2026-12-09",
+      "publication_confirmed": true,
+      "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/inpp/inpp2026_12.pdf",
+      "publication_evidence_date": "2026-12-09",
+      "publication_bulletin": "789/26",
+      "publication_sha256": "ee1bca730004a2442160cd9aba65f4a1dfe130ad0bb785720b78ee090f0c1d7a"
     },
     {
       "indicator": "IMAI",
@@ -20043,7 +20178,9 @@
       "fecha_iso": "2026-12-11",
       "publication_confirmed": true,
       "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imai/imai2026_12.pdf",
-      "publication_evidence_date": "2026-12-11"
+      "publication_evidence_date": "2026-12-11",
+      "publication_bulletin": "793/26",
+      "publication_sha256": "33a31f3f64919f3e20786e1e622104ab32a1a2fcb96e2efb1a1272185dba5778"
     },
     {
       "indicator": "RESERVAS",
@@ -20119,7 +20256,9 @@
       "fecha_iso": "2026-12-16",
       "publication_confirmed": true,
       "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/emim/emim2026_12.pdf",
-      "publication_evidence_date": "2026-12-16"
+      "publication_evidence_date": "2026-12-16",
+      "publication_bulletin": "797/26",
+      "publication_sha256": "997f42abcce966bea69b9f692f3d80063c21c1e734f0f65cc19f8c065be0d941"
     },
     {
       "indicator": "TASA",
@@ -20188,7 +20327,9 @@
       "fecha_iso": "2026-12-18",
       "publication_confirmed": true,
       "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ioae/ioae2026_12.pdf",
-      "publication_evidence_date": "2026-12-18"
+      "publication_evidence_date": "2026-12-18",
+      "publication_bulletin": "801/26",
+      "publication_sha256": "06bb6f4224925abd42026d286748e4e6dc4ebab8561edd06726a209001fe005d"
     },
     {
       "indicator": "RESERVAS",
@@ -28920,7 +29061,9 @@
       "fecha_iso": "2026-12-18",
       "publication_confirmed": true,
       "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ioae/ioae2026_12.pdf",
-      "publication_evidence_date": "2026-12-18"
+      "publication_evidence_date": "2026-12-18",
+      "publication_bulletin": "801/26",
+      "publication_sha256": "06bb6f4224925abd42026d286748e4e6dc4ebab8561edd06726a209001fe005d"
     },
     {
       "indicator": "TASA",
@@ -28996,7 +29139,9 @@
       "fecha_iso": "2026-12-16",
       "publication_confirmed": true,
       "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/emim/emim2026_12.pdf",
-      "publication_evidence_date": "2026-12-16"
+      "publication_evidence_date": "2026-12-16",
+      "publication_bulletin": "797/26",
+      "publication_sha256": "997f42abcce966bea69b9f692f3d80063c21c1e734f0f65cc19f8c065be0d941"
     },
     {
       "indicator": "RESERVAS",
@@ -29072,7 +29217,57 @@
       "fecha_iso": "2026-12-11",
       "publication_confirmed": true,
       "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imai/imai2026_12.pdf",
-      "publication_evidence_date": "2026-12-11"
+      "publication_evidence_date": "2026-12-11",
+      "publication_bulletin": "793/26",
+      "publication_sha256": "33a31f3f64919f3e20786e1e622104ab32a1a2fcb96e2efb1a1272185dba5778"
+    },
+    {
+      "indicator": "INPP",
+      "program": "Índice Nacional de Precios Productor (INPP). Año base julio 2019. Actualización 2025. Cifras definitivas",
+      "product": "Índice Nacional de Precios Productor",
+      "publication_date": "2026-12-09",
+      "publication_date_display": "9 de diciembre de 2026",
+      "reference_period": "Noviembre de 2026",
+      "frequency": "Mensual",
+      "status": "publicado",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Precios",
+      "sigla": "INPP",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/inpp/inpp2026_12.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/inpp/inpp2026_12.pdf",
+          "label": "Boletín PDF",
+          "size": "0.33 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/inpp/inpp2026_12.docx",
+          "label": "Boletín Word",
+          "size": "0.33 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "excel",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/inpp/inpp2026_12.xlsx",
+          "label": "Boletín Excel",
+          "size": "0.03 MB"
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye boletín de indicador. Incluye cuadro de estadísticas generales.",
+      "anio": 2026,
+      "mes": 12,
+      "fecha_iso": "2026-12-09",
+      "publication_confirmed": true,
+      "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/inpp/inpp2026_12.pdf",
+      "publication_evidence_date": "2026-12-09",
+      "publication_bulletin": "789/26",
+      "publication_sha256": "ee1bca730004a2442160cd9aba65f4a1dfe130ad0bb785720b78ee090f0c1d7a"
     },
     {
       "indicator": "INPC",
@@ -29118,7 +29313,9 @@
       "fecha_iso": "2026-12-09",
       "publication_confirmed": true,
       "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/inpc/inpc_2q2026_12.pdf",
-      "publication_evidence_date": "2026-12-09"
+      "publication_evidence_date": "2026-12-09",
+      "publication_bulletin": "788/26",
+      "publication_sha256": "2c24ada121e934914603df52c22aa496725f4c8c140ca44693164eb9f72070d6"
     },
     {
       "indicator": "BCMM",
@@ -29263,7 +29460,9 @@
       "fecha_iso": "2026-12-04",
       "publication_confirmed": true,
       "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ifb/imfbcf2026_12.pdf",
-      "publication_evidence_date": "2026-12-04"
+      "publication_evidence_date": "2026-12-04",
+      "publication_bulletin": "784/26",
+      "publication_sha256": "b4c9825d5b331a531ca570ab44e23c3502b65c0a376708fc421eab01f5f0a567"
     },
     {
       "indicator": "CONSUMO",
@@ -29309,7 +29508,57 @@
       "fecha_iso": "2026-12-04",
       "publication_confirmed": true,
       "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imcp/imcpmi2026_12.pdf",
-      "publication_evidence_date": "2026-12-04"
+      "publication_evidence_date": "2026-12-04",
+      "publication_bulletin": "785/26",
+      "publication_sha256": "86fa1025688e698b9e5c62a0acbf9b0e140059192a87c5681decd80815f532c2"
+    },
+    {
+      "indicator": "SIC",
+      "program": "Sistema de Indicadores Cíclicos. Cifras preliminares",
+      "product": "Sistema de Indicadores Cíclicos",
+      "publication_date": "2026-12-03",
+      "publication_date_display": "3 de diciembre de 2026",
+      "reference_period": "Septiembre de 2026",
+      "frequency": "Mensual",
+      "status": "publicado",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "SIC",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/sic_cya/sic2026_12.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/sic_cya/sic2026_12.pdf",
+          "label": "Boletín PDF",
+          "size": "0.46 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/sic_cya/sic2026_12.docx",
+          "label": "Boletín Word",
+          "size": "0.46 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "excel",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/sic_cya/sic2026_12.xlsx",
+          "label": "Boletín Excel",
+          "size": "0.02 MB"
+        }
+      ],
+      "comentario": "Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2026,
+      "mes": 12,
+      "fecha_iso": "2026-12-03",
+      "publication_confirmed": true,
+      "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/sic_cya/sic2026_12.pdf",
+      "publication_evidence_date": "2026-12-03",
+      "publication_bulletin": "781/26",
+      "publication_sha256": "c6a872432d613c1f3612fccfc75433627881e141f0cfd33606fec149d40af08f"
     },
     {
       "indicator": "MTPTREF",
@@ -29599,78 +29848,9 @@
       "fecha_iso": "2026-12-01",
       "publication_confirmed": true,
       "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ice/ice2026_12.pdf",
-      "publication_evidence_date": "2026-12-01"
-    },
-    {
-      "indicator": "BCMM",
-      "program": "Balanza Comercial de Mercancías de México. Información oportuna. Cifras preliminares",
-      "product": "Balanza Comercial de Mercancías de México",
-      "publication_date": "2026-11-27",
-      "publication_date_display": "27 de noviembre de 2026",
-      "reference_period": "Octubre de 2026",
-      "frequency": "Mensual",
-      "status": "publicado",
-      "source": "INEGI Sala de Prensa",
-      "institution": "INEGI",
-      "category": "Sector externo",
-      "sigla": "BCMM",
-      "type": "event",
-      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/comext_o/balcom_o2026_11.pdf",
-      "deliverables": [
-        {
-          "type": "comunicado",
-          "format": "pdf",
-          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/comext_o/balcom_o2026_11.pdf",
-          "label": "Boletín PDF",
-          "size": "0.37 MB"
-        },
-        {
-          "type": "comunicado",
-          "format": "word",
-          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/comext_o/balcom_o2026_11.docx",
-          "label": "Boletín Word",
-          "size": "0.29 MB"
-        }
-      ],
-      "comentario": "Información de Interés Nacional. Las fechas de publicación son preliminares, por lo que pueden presentar modificaciones. Incluye boletín de indicador.",
-      "anio": 2026,
-      "mes": 11,
-      "fecha_iso": "2026-11-27",
-      "publication_confirmed": true,
-      "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/comext_o/balcom_o2026_11.pdf",
-      "publication_evidence_date": "2026-11-27"
-    },
-    {
-      "indicator": "IMOAM",
-      "program": "Indicador Mensual Oportuno de la Actividad Manufacturera",
-      "product": "Indicador Mensual Oportuno de la Actividad Manufacturera",
-      "publication_date": "2026-11-26",
-      "publication_date_display": "26 de noviembre de 2026",
-      "reference_period": "Oct 26",
-      "frequency": "Mensual",
-      "status": "publicado",
-      "source": "INEGI · Boletín de indicador validado",
-      "institution": "INEGI",
-      "category": "Actividad económica",
-      "sigla": "IMOAM",
-      "type": "event",
-      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imoam/imoam2026_11.pdf",
-      "deliverables": [
-        {
-          "type": "comunicado",
-          "format": "pdf",
-          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imoam/imoam2026_11.pdf",
-          "label": "Boletín de indicador",
-          "size": null
-        }
-      ],
-      "comentario": null,
-      "anio": 2026,
-      "mes": 11,
-      "fecha_iso": "2026-11-26",
-      "publication_confirmed": true,
-      "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imoam/imoam2026_11.pdf",
-      "publication_evidence_date": "2026-11-26"
+      "publication_evidence_date": "2026-12-01",
+      "publication_bulletin": "778/26",
+      "publication_sha256": "00490bc4948dc71828180aff70c8c7e6cc49c05289abbb0addeb9d840ca46453"
     }
   ],
   "categories": {

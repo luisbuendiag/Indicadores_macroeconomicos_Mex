@@ -1,5 +1,5 @@
 {
-  "started_at": "2026-12-20T04:52:07+00:00",
+  "started_at": "2026-12-20T15:06:39+00:00",
   "mode": "online",
   "network_calls": true,
   "warnings": [
@@ -519,7 +519,7 @@
     "TASA: calendario de publicaciones con 24 eventos",
     "TASA: 16 decisiones de politica monetaria construidas",
     "TASA: 73 regímenes detectados",
-    "calendario: regenerado con as_of=2026-12-19",
+    "calendario: regenerado con as_of=2026-12-20",
     "frescura: PIB -> ACTUALIZADO",
     "frescura: PIBSEC -> ACTUALIZADO",
     "frescura: IGAE -> ACTUALIZADO",
@@ -545,7 +545,7 @@
     "frescura: IMOAM -> ACTUALIZADO",
     "frescura: REMESAS -> ACTUALIZADO",
     "métricas: data/metrics.json regenerado",
-    "meta: last_update_ct=2026-12-19T23:06:41-06:00",
+    "meta: last_update_ct=2026-12-20T09:19:44-06:00",
     "notas: 15 vigentes (0 provisionadas desde machote)"
   ],
   "consultas": [
@@ -4165,7 +4165,7 @@
   "critical": [],
   "shared_pibt": {
     "used": false,
-    "provenance": "INEGI directo: la edición compartida no acredita equivalencia y vigencia"
+    "provenance": "INEGI directo: el piloto de PIBT requiere una captura del mediodía"
   },
   "shared_banxico": {
     "decisiones": {
@@ -4195,5 +4195,5 @@
     "pendientes": []
   },
   "result": "OK",
-  "finished_at": "2026-12-20T05:06:48+00:00"
+  "finished_at": "2026-12-20T15:19:53+00:00"
 }
