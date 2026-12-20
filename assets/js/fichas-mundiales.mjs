@@ -190,6 +190,11 @@ export function modeloIed(ied, iso) {
 // Comparador de socios (2 a 4): un renglón por medida, una columna por socio. Solo socios con los
 // 12 meses completos (los mismos del ranking). Barras solo en montos, relativas a los elegidos.
 export const MAX_SOCIOS = 4;
+export function comparisonRoute(isos,measure,period) {
+  const base = isos.length ? "cmp-"+isos.join("-") : "cmp";
+  return isos.length>=2 && /^(monto|saldo|peso|anual|ied)$/.test(measure) &&
+    /^\d{4}(-(0[1-9]|1[0-2]))?$/.test(period) ? base+"~"+measure+"~"+period : base;
+}
 export function clavesCmpMundial(route, R) {
   const m = /^cmp((?:-(?:SIE-SE[0-9]+|[A-Z]{3})){0,4})$/.exec(route || "");
   if (!m) return null;
@@ -696,14 +701,15 @@ export function renderMundial(root, data, geo, acuerdos, opts = {}) {
   }
 
   let ro = null, iedObserver = null;
-  function abrirCmp(isos, push = true) {
+  function abrirCmp(isos, push = true, measure, period) {
+    st.measure=measure; st.period=period;
     st.abierta = null; st.comparar = isos.slice(0, MAX_SOCIOS); tip.hidden = true;
     if (push && opts.onRoute) opts.onRoute(st.comparar.length ? `cmp-${st.comparar.join("-")}` : "cmp");
     draw(); root.scrollIntoView({ behavior: "smooth", block: "start" });
   }
   function cambiarCmp(isos, i) {
     st.comparar = isos;
-    if (opts.onRoute) opts.onRoute(isos.length ? `cmp-${isos.join("-")}` : "cmp");
+    if (opts.onRoute) opts.onRoute(comparisonRoute(isos,st.measure,st.period));
     draw();
     body.querySelectorAll(".pm-cmp-pick select")[i]?.focus({preventScroll: true});
   }
@@ -730,8 +736,9 @@ export function renderMundial(root, data, geo, acuerdos, opts = {}) {
       blocks.push(h("p", { class: "pm-src" }, "Agrega al menos dos socios para ver la comparación."));
       body.replaceChildren(...blocks); return;
     }
+    const months = ventana(R.fin,24);
     const filas = filasCmpMundial(R, sel, { acuerdos, ied: data.ied });
-    blocks.push(botonExcel(h, "pm-btn ghost", () => workbook(excelSocios(R, sel, filas, sel.map(k => modeloIed(data.ied, k)), periodo, fuenteTxt), data.comercio, data.ied, sel, R.meses)));
+    blocks.push(botonExcel(h, "pm-btn ghost", () => workbook(excelSocios(R, sel, filas, sel.map(k => modeloIed(data.ied, k)), periodo, fuenteTxt), data.comercio, data.ied, sel, months)));
     const measures = [["monto","Comercio total"],["saldo","Saldo de México"],
       ["peso","Participación en el comercio"],["anual","Cambio anual del comercio"]];
     if (data.ied?.revisada?.anios?.length) measures.push(["ied","IED anual por origen"]);
@@ -741,11 +748,14 @@ export function renderMundial(root, data, geo, acuerdos, opts = {}) {
         return {periods,unit:"Millones de dólares",note:"SE, RNIE · años completos revisados al corte "+data.ied.revisada.corte,
           rows:sel.map(k=>periods.map(y=>annualInvestment(data.ied,k,y))) };
       }
-      return {periods:R.meses,unit:["peso","anual"].includes(key) ? "%" : "Millones de dólares",
+      return {periods:months,unit:["peso","anual"].includes(key) ? "%" : "Millones de dólares",
         note:key==="saldo" ? "Exportaciones menos importaciones" : key==="anual" ? "Frente al mismo mes del año anterior" :
           key==="peso" ? "Proporción del comercio total de México" : "Exportaciones más importaciones",
-        rows:sel.map(k=>R.meses.map(m=>monthly(data.comercio,k,m,key)))};
-    }));
+        rows:sel.map(k=>months.map(m=>monthly(data.comercio,k,m,key)))};
+    },{measure:st.measure,period:st.period,change:(measure,period)=>{
+      st.measure=measure;st.period=period;
+      opts.onRoute?.(comparisonRoute(sel,measure,period),{replace:true});
+    }}));
     const celda = (c, clave) => h("td", { class: c.lista ? "pm-cmp-lista" : "" },
       h("div", { class: `pm-cmp-v${clave === "B" && c.valor < 0 ? " neg" : ""}` }, c.texto),
       c.barra != null ? h("div", { class: "pm-cmp-bar", "aria-hidden": "true" }, h("i", { style: `width:${(c.barra * 100).toFixed(1)}%` })) : null,
@@ -780,5 +790,8 @@ export function renderMundial(root, data, geo, acuerdos, opts = {}) {
     else { st.abierta = null; drawMapa(); }
   }
   draw();
-  return { compare: route => abrirCmp(clavesCmpMundial(route, R) || [], false), open: (iso) => abrir(iso, false), close: () => { st.comparar = null; st.abierta = null; draw(); }, resumen: R, destroy: () => { ro?.disconnect(); iedObserver?.disconnect(); tip.remove(); } };
+  return { compare: route => {
+    const [base,measure,period]=route.split("~");
+    abrirCmp(clavesCmpMundial(base,R)||[],false,measure,period);
+  }, open: (iso) => abrir(iso, false), close: () => { st.comparar = null; st.abierta = null; draw(); }, resumen: R, destroy: () => { ro?.disconnect(); iedObserver?.disconnect(); tip.remove(); } };
 }

@@ -354,7 +354,7 @@ function setView(id) {
   $("#status").style.display = "none";
   if(id === "entorno") id="banxico";
   state.active = id;
-  const mundial = /^mundial(?:-([A-Z]{3}|SIE-SE[0-9]+|cmp(?:-(?:[A-Z]{3}|SIE-SE[0-9]+)){0,4}))?$/.exec(id);
+  const mundial = /^mundial(?:-([A-Z]{3}|SIE-SE[0-9]+|cmp(?:-(?:[A-Z]{3}|SIE-SE[0-9]+)){0,4}(?:~(?:monto|saldo|peso|anual|ied)~[0-9]{4}(?:-(?:0[1-9]|1[0-2]))?)?))?$/.exec(id);
   if (mundial) {
     const host = document.getElementById("world-map-host");
     if (!host.firstChild) {
@@ -385,7 +385,7 @@ function setView(id) {
   });
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
-const validView = (id) => /^mundial(?:-(?:[A-Z]{3}|SIE-SE[0-9]+|cmp(?:-(?:[A-Z]{3}|SIE-SE[0-9]+)){0,4}))?$/.test(id) || VIEWS.some((v) => v.id === id) || /^estatal(?:-(?:\d\d|cmp(?:-\d\d){0,4}))?$/.test(id);
+const validView = (id) => /^mundial(?:-(?:[A-Z]{3}|SIE-SE[0-9]+|cmp(?:-(?:[A-Z]{3}|SIE-SE[0-9]+)){0,4}(?:~(?:monto|saldo|peso|anual|ied)~[0-9]{4}(?:-(?:0[1-9]|1[0-2]))?)?))?$/.test(id) || VIEWS.some((v) => v.id === id) || /^estatal(?:-(?:\d\d|cmp(?:-\d\d){0,4}))?$/.test(id);
 
 // ---------------- Panorama Estatal (N-040) ----------------
 // Se carga solo al abrir la vista: módulo, datos de los 32 estados y geometría.

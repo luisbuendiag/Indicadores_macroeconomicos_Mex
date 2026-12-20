@@ -608,6 +608,20 @@ function renderControls(ctx) {
   });
   filters.prepend(filterGroup("Indicador", indSel));
 
+  const query = el("input",{type:"search",placeholder:"Nombre o sigla",value:calState.query || "",
+    oninput:e=>{calState.query=e.target.value;drawCalBody(ctx);}});
+  const only = el("input",{type:"checkbox",onchange:e=>{calState.only=e.target.checked;drawCalBody(ctx);}});
+  only.checked=Boolean(calState.only);
+  filters.append(filterGroup("Buscar",query),el("label",{class:"cal-filter-group"},only,"Con nota SE"));
+  const week = el("button",{type:"button",class:"win-btn",onclick:()=>{
+    const [start,end]=weekCDMX();
+    calState.week=true;
+    calState.mode="agenda";
+    calState.current=new Date(start+"T12:00:00");
+    calState.months=start.slice(0,7)===end.slice(0,7)?1:2;
+    drawCalBody(ctx);
+  }},"Esta semana");
+
   // Vista mensual / tabular
   const viewToggle = el("div", { class: "cal-view-toggle", role: "group", "aria-label": "Vista del calendario" });
   [["mensual", "Calendario"], ["agenda", "Agenda"], ["tabla", "Tabla"]].forEach(([m, lbl]) => {
@@ -622,20 +636,20 @@ function renderControls(ctx) {
   [[1, "1 mes"], [3, "3 meses"]].forEach(([n, lbl]) => {
     rangeToggle.append(el("button", {
       class: "win-btn", type: "button", "aria-pressed": String(calState.months === n),
-      onclick: () => { calState.months = n; drawCalBody(ctx); },
+      onclick: () => { calState.week=false;calState.months = n; drawCalBody(ctx); },
     }, lbl));
   });
 
   // Navegacion
   const nav = el("div", { class: "cal-period-nav", role:"group", "aria-label":"Navegar por meses" });
-  nav.append(
+  nav.append(week,
     el("button", { class: "win-btn cal-nav-arrow", type: "button", "aria-label":"Mes anterior", title:"Mes anterior", onclick: () => shiftCurrent(ctx, -1) }, "←"),
     el("button", { class: "win-btn", type: "button", onclick: () => resetCurrent(ctx) }, "Hoy"),
     el("button", { class: "win-btn cal-nav-arrow", type: "button", "aria-label":"Mes siguiente", title:"Mes siguiente", onclick: () => shiftCurrent(ctx, 1) }, "→")
   );
 
   const reset = el("button", { id:"cal-reset", class: "cal-reset", type: "button", onclick: () => {
-    Object.assign(calState, { category: "", source: "", frequency: "", indicator: "" });
+    Object.assign(calState, { category: "", source: "", frequency: "", indicator: "", week:false, query:"", only:false });
     renderCalendar(ctx);
   } }, "Limpiar filtros");
   const download = el("button", { id: "cal-word", class: "btn btn-primary", type: "button", onclick: () => {
@@ -693,12 +707,14 @@ function ensureCurrent(ctx) {
 }
 
 function resetCurrent(ctx) {
+  calState.week=false;
   const asOf = asOfDate(ctx);
   calState.current = new Date(asOf.getFullYear(), asOf.getMonth(), 1);
   drawCalBody(ctx);
 }
 
 function shiftCurrent(ctx, delta) {
+  calState.week=false;
   const cur = ensureCurrent(ctx);
   calState.current = new Date(cur.getFullYear(), cur.getMonth() + delta, 1);
   drawCalBody(ctx);
@@ -710,7 +726,7 @@ function drawCalBody(ctx) {
   host.innerHTML = "";
   const items = visibleEvents(ctx);
   const cur = ensureCurrent(ctx), last = addMonths(cur.getFullYear(), cur.getMonth()+1, calState.months-1);
-  const range = `${MES_NOMBRES[cur.getMonth()]} ${cur.getFullYear()}${calState.months>1 ? ` – ${MES_NOMBRES[last.month-1]} ${last.year}` : ""}`;
+  const range = calState.week ? weekCDMX().map(displayDate).join(" – ") : `${MES_NOMBRES[cur.getMonth()]} ${cur.getFullYear()}${calState.months>1 ? ` – ${MES_NOMBRES[last.month-1]} ${last.year}` : ""}`;
   const selection = document.getElementById("cal-selection");
   if (selection) selection.textContent = `${items.length} ${items.length===1 ? "publicación" : "publicaciones"}${selectionLabel()==="Todos los indicadores" ? " · Todos los indicadores" : " · Selección filtrada"}`;
   const periodTitle=document.getElementById("cal-period-title");
@@ -731,7 +747,7 @@ function drawCalBody(ctx) {
     active.hidden=!active.children.length;
   }
   const reset=document.getElementById("cal-reset");
-  if(reset) reset.hidden=!Object.values({category:calState.category,source:calState.source,frequency:calState.frequency,indicator:calState.indicator}).some(Boolean);
+  if(reset) reset.hidden=!Object.values({week:calState.week,query:calState.query,only:calState.only,category:calState.category,source:calState.source,frequency:calState.frequency,indicator:calState.indicator}).some(Boolean);
   const message = document.getElementById("cal-export-status"); if (message) message.textContent = "";
   const next = document.getElementById("cal-next");
   if (next) {
@@ -751,6 +767,21 @@ function drawCalBody(ctx) {
   else drawCalMonths(ctx, host);
 }
 
+export function weekCDMX(now=new Date()) {
+  const day = new Date(now.toLocaleDateString("en-CA",{timeZone:"America/Mexico_City"})+"T12:00:00Z");
+  day.setUTCDate(day.getUTCDate()-(day.getUTCDay()+6)%7);
+  return [0,6].map(n=>new Date(day.getTime()+86400000*n).toISOString().slice(0,10));
+}
+const normalized = value=>String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+export function sameNote(ev,ind) {
+  return Boolean(!ev.raw?.solo_agenda && ind?.nota?.available && ind.nota.status==="vigente" &&
+    ind.url_nota_individual && ind.nota.path===ind.url_nota_individual &&
+    ev.fecha_publicacion===(ind.fecha_publicacion_oficial||ind.fecha_publicacion) &&
+    (ev.periodo_referencia_fuente||ev.periodo_referencia) && (ev.periodo_referencia_fuente||ev.periodo_referencia)===ind.periodo_referencia_oficial);
+}
+function matchQuery(e,query){
+  return !query || normalized([e.clave,e.indicador,e.producto,SIGLA[e.clave],LABELS[e.clave]].join(" ")).includes(normalized(query));
+}
 function filterEvents(events) {
   return events.filter((e) => {
     if (calState.category && e.categoria !== calState.category) return false;
@@ -762,7 +793,7 @@ function filterEvents(events) {
 }
 
 function selectionLabel() {
-  return [calState.category, calState.source, calState.frequency,
+  return [calState.query,calState.only?"Con nota SE":"",calState.week?"Semana actual":"",calState.category, calState.source, calState.frequency,
     calState.indicator ? (SIGLA[calState.indicator] || calState.indicator) : ""].filter(Boolean).join(" · ") || "Todos los indicadores";
 }
 
@@ -780,7 +811,10 @@ export function selectRange(events, year, month, count, filters = {}) {
 
 function visibleEvents(ctx) {
   const cur=ensureCurrent(ctx);
-  return selectRange(getEvents(ctx),cur.getFullYear(),cur.getMonth()+1,calState.months,calState);
+  const [start,end]=weekCDMX();
+  return selectRange(getEvents(ctx),cur.getFullYear(),cur.getMonth()+1,calState.months,calState)
+    .filter(e=>(!calState.week || (e.fecha_iso>=start && e.fecha_iso<=end)) &&
+      matchQuery(e,calState.query) && (!calState.only || sameNote(e,ctx.getInd(e.clave))));
 }
 
 function drawAgenda(ctx, host, items) {
@@ -1046,9 +1080,7 @@ function openCalEvent(ctx, ev) {
   }, "Consultar fuente oficial"));
   const ind = ev.raw?.solo_agenda ? null : ctx.getInd(ev.clave);
   // Only link a current institutional note when its edition matches this event.
-  const sameEdition = ind && ev.fecha_publicacion === (ind.fecha_publicacion_oficial || ind.fecha_publicacion)
-    && ev.periodo_referencia === ind.periodo_referencia_oficial;
-  if (sameEdition && ind.nota?.available && ind.nota?.status === "vigente" && ind.url_nota_individual) {
+  if (sameNote(ev,ind)) {
     wrap.append(el("a", {class:"btn btn-ghost", href:ind.url_nota_individual, download:""}, "Nota Análisis Indicador"));
   }
   if (ind) {

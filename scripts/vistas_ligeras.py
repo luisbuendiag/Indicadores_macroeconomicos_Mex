@@ -74,7 +74,7 @@ def build(root):
     if digest != edition['archivos']['historial.json.gz']:
         raise ValueError('Histórico de otra edición')
     trade = json.loads(gzip.decompress(raw))
-    months = sorted(trade['total_mexico'])[-25:]
+    months = sorted(trade['total_mexico'])[-36:]
     for series in [trade['total_mexico'], *(x['mensual'] for x in trade['paises'].values())]:
         for month in set(series).difference(months):
             del series[month]

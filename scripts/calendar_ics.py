@@ -26,6 +26,7 @@ def calendar_bytes(payload):
     today = date.fromisoformat(payload["as_of"])
     first = today - timedelta(days=92)
     selected = {}
+    confirmed = set()
     for event in payload["events"]:
         try:
             day = date.fromisoformat(event.get("publication_date") or "")
@@ -38,6 +39,9 @@ def calendar_bytes(payload):
         if not all(key):
             continue
         selected[key] = day
+        if (event.get("publication_confirmed") is True and day <= today
+                and not event.get("solo_agenda")):
+            confirmed.add((key,day))
     if not selected:
         return b""
     lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Secretaría de Economía//Indicadores//ES",
@@ -53,6 +57,7 @@ def calendar_bytes(payload):
                       "SUMMARY:" + escape(f"{indicator} · {period}"),
                       "DESCRIPTION:" + escape(product),
                       "URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calendario",
+                      "STATUS:" + ("CONFIRMED" if (key, day) in confirmed else "TENTATIVE"),
                       "TRANSP:TRANSPARENT", "END:VEVENT"])
     lines.append("END:VCALENDAR")
     return "".join(part + "\r\n" for line in lines for part in fold(line)).encode("utf-8")

@@ -1201,8 +1201,14 @@ def compute_tasa_metrics(payload: dict) -> list[str]:
     obs = ind["observations"]
     cal = banxico_policy._load_calendar()
     events = banxico_policy._tasa_events(cal)
-    decisions = banxico_policy.build_decisions(obs, events)
+    fresh = banxico_policy.build_decisions(obs, events)
+    decisions = banxico_policy.reconcile_decisions(ind.get("policy_decisions") or [], fresh, events)
     if not decisions:
+        # Tampoco conservar una falsa última decisión heredada de una liga genérica.
+        ind["policy_decisions"] = []
+        for key in ("tasa_vigente", "vigente_desde", "ultima_decision", "ultimo_ajuste", "boletin_label"):
+            ind.pop(key, None)
+        ind["url_boletin_oficial"] = ind.get("fuente", {}).get("link") or ""
         return changes
     ind["policy_decisions"] = decisions
     ind["regimen"] = banxico_policy.regimen_from_observations(obs)
@@ -1214,8 +1220,7 @@ def compute_tasa_metrics(payload: dict) -> list[str]:
         "para las operaciones de fondeo interbancario a un día. No confundir con la TIIE."
     )
     ind["nombre_corto"] = "Tasa objetivo de Banco de México"
-    cal_tasa = [e for e in (cal.get("events", []) if isinstance(cal, dict) else cal)
-                if e.get("indicator") == "TASA" or e.get("sigla") == "TASA"]
+    cal_tasa = banxico_policy.tasa_calendar_events(cal)
     if cal_tasa:
         ind["calendario_publicaciones"] = cal_tasa
         changes.append(f"TASA: calendario de publicaciones con {len(cal_tasa)} eventos")
@@ -1481,9 +1486,6 @@ def run(
     # EMOE: IGOEC, cambios mensual/anual en puntos y metadatos de confianza.
     log["changes"].extend(compute_emoe_metrics(payload))
 
-    # TASA: decisiones de política monetaria y metadatos de régimen.
-    log["changes"].extend(compute_tasa_metrics(payload))
-
     # SIC: el periodo de referencia es el de los indicadores compuestos
     # (Coincidente y Adelantado), no el de las componentes con más cobertura.
     log["changes"].extend(compute_sic_metrics(payload))
@@ -1576,6 +1578,12 @@ def _periodo_referencia_reciente(payload: dict) -> dict:
     return {"period": candidates[-1][1], "period_long": inegi.ym_to_label(candidates[-1][0])}
 
 
+def _calendar_and_tasa(payload: dict, as_of: date, offline: bool) -> tuple[dict, list[str]]:
+    """build escribe la agenda enriquecida que consume TASA y devuelve la vista legacy."""
+    cal = build_calendar.build(as_of=as_of, offline=offline, indicators=payload["indicators"])
+    return cal, compute_tasa_metrics(payload)
+
+
 def apply_freshness_and_meta(payload: dict, log: dict, as_of: date | None = None, offline: bool = False) -> list[str]:
     """Aplica frescura (estados ACTUALIZADO/PENDIENTE/REZAGADO/ERROR), escribe el
     calendario, calcula métricas y actualiza metadatos temporales."""
@@ -1584,7 +1592,8 @@ def apply_freshness_and_meta(payload: dict, log: dict, as_of: date | None = None
         as_of = build_calendar.mexico_calendar_date()
 
     # Calendario oficial con la fecha de referencia del pipeline.
-    cal = build_calendar.build(as_of=as_of, offline=offline, indicators=payload["indicators"])
+    cal, tasa_changes = _calendar_and_tasa(payload, as_of, offline)
+    changes.extend(tasa_changes)
     (L.DATA_DIR / "calendario_publicaciones.json").write_text(
         json.dumps(cal, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )

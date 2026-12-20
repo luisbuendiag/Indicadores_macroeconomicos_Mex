@@ -1,0 +1,39 @@
+name: Aviso de IED institucional
+# Inactivo salvo habilitación explícita. No ejecuta el actualizador.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: se-watch-ied
+  cancel-in-progress: false
+jobs:
+  vigia:
+    if: vars.SE_AVISO_IED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/watch_ied.py
+            data/ied_estatal.json
+          sparse-checkout-cone-mode: false
+      - id: revisar
+        run: python3 scripts/watch_ied.py
+      - name: Abrir aviso
+        if: steps.revisar.outputs.nuevo == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CORTE: ${{ steps.revisar.outputs.corte }}
+          PERIODO: ${{ steps.revisar.outputs.periodo }}
+          URL_SE: ${{ steps.revisar.outputs.url }}
+        run: |
+          titulo="IED ${CORTE} disponible en la Secretaría de Economía"
+          avisos=$(gh issue list --repo "$GITHUB_REPOSITORY" --state all --search "$titulo in:title" --json title --jq '.[].title')
+          if grep -Fxq "$titulo" <<< "$avisos"; then
+            echo "El aviso ya existe"; exit 0
+          fi
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "$titulo" --body "Archivo de cifras originalmente publicadas de $PERIODO disponible en $URL_SE. Verificar su incorporación en el siguiente corte institucional."

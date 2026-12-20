@@ -161,7 +161,10 @@ def _publication_evidence(ev: dict, as_of: date, indicators: dict, prior: dict) 
     # Evaluar el día y el siguiente incluso si se omitió una corrida. Las filas ya
     # observadas conservan su verificación sin reclasificar todo el histórico.
     if (as_of - scheduled).days > 1 and old is None:
-        return {}
+        current = indicators.get(ev.get("indicator")) or {}
+        if (not current.get("boletin_validado") or
+                current.get("fecha_publicacion") not in (scheduled.isoformat(), _display_date(scheduled))):
+            return {}
     result = old or {"publication_confirmed": False}
     if result["publication_confirmed"] and (
         date.fromisoformat(result["publication_evidence_date"]) > as_of
@@ -600,7 +603,10 @@ def _dedup_events(events: list[dict]) -> list[dict]:
         if tup in seen:
             # Conservar el que tenga URL / entregables; si no, el primero.
             old = seen[tup]
-            if ev.get("url") and not old.get("url"):
+            if key == "TASA":
+                if ev.get("publication_evidence") and not old.get("publication_evidence"):
+                    seen[tup] = ev
+            elif ev.get("url") and not old.get("url"):
                 seen[tup] = ev
             elif ev.get("deliverables") and not old.get("deliverables"):
                 seen[tup] = ev
@@ -723,6 +729,11 @@ def _new_status(ev: dict, as_of: date) -> str:
     if d is None:
         return "próximo"
     if d <= as_of:
+        if ev.get("indicator") == "TASA" and not ev.get("publication_evidence"):
+            return "por_confirmar"
+        if (ev.get("institution") == "INEGI" and ev.get("usar_para_frescura", True)
+                and not ev.get("verification", {}).get("publication_confirmed")):
+            return "por_confirmar"
         return "publicado"
     return "próximo"
 
@@ -747,7 +758,7 @@ def _to_new_event(ev: dict, as_of: date) -> dict:
     status = _new_status(ev, as_of)
     url = ev.get("url") or _sala_prensa_url(ev.get("indicator"))
     deliverables = ev.get("deliverables", [])
-    if not deliverables:
+    if not deliverables and ev.get("indicator") != "TASA":
         deliverables = [{
             "type": "comunicado",
             "format": "html",
@@ -777,6 +788,8 @@ def _to_new_event(ev: dict, as_of: date) -> dict:
         "fecha_iso": d.isoformat() if d else None,
         **({"solo_agenda": True, "usar_para_frescura": False} if ev.get("solo_agenda") else {}),
         **ev.get("verification", {}),
+        **({"publication_confirmed": bool(ev.get("publication_evidence") and d and d <= as_of)}
+           if ev.get("indicator") == "TASA" else {}),
     }
 
 
@@ -820,6 +833,8 @@ def _to_legacy_item(ev: dict, as_of: date) -> dict:
         "estatus": status,
         **({"solo_agenda": True, "usar_para_frescura": False} if ev.get("solo_agenda") else {}),
         **ev.get("verification", {}),
+        **({"publication_confirmed": bool(ev.get("publication_evidence") and d and d <= as_of)}
+           if ev.get("indicator") == "TASA" else {}),
         "url_boletin": ev.get("url") or _sala_prensa_url(ev.get("indicator")),
     }
     if ev.get("alcance"):
