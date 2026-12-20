@@ -214,7 +214,7 @@ def test_pib_historial_ampliado(payload):
     assert len(obs)>=46
     dates=[(int(o["period"][3:5]),int(o["period"][0])) for o in obs]
     assert dates==sorted(set(dates))
-    assert obs[0]["period"] == "1T-15 P"
+    assert obs[0]["period"] == "1T-15"
     assert obs[-1]["period"]==pib["last_observation"]
 
     # Las ventanas deben estar definidas por número exacto de observaciones.
@@ -233,12 +233,15 @@ def test_pib_historial_ampliado(payload):
     for wid, exp in expected.items():
         assert len(actual[wid]) == exp, f"{wid} debería tener {exp} observaciones"
 
-    # qoq es None solo donde la fuente oficial no lo publica (1T-15 a 3T-15).
-    for o in obs[:3]:
-        assert o["values"][0] is None, f"{o['period']}: qoq no debería estar inventado"
-    # A partir de 4T-15 qoq debe existir.
-    for o in obs[3:]:
-        assert o["values"][0] is not None, f"{o['period']}: qoq no debería ser null"
+    # Cada fila revisada debe coincidir con el PIB trimestral del mismo corte.
+    source = {o["period"][:5]: o["values"] for o in payload["indicators"]["PIBSEC"]["observations"]}
+    for row in obs[:-1]:
+        period = row["period"]
+        values = source[period]
+        expected = [values[i] for i in (6, 7, 12)]
+        assert None not in expected
+        assert row["values"][:3] == expected, period
+    assert obs[-1]["period"].endswith(" P")
 
 
 def test_pibt_nivel_tradicional_separado(payload):
@@ -271,11 +274,18 @@ def test_pib_no_interpolated_gaps(payload):
     """Los gaps históricos en qoq no se interpolan ni rellenan con ceros."""
     pib = payload["indicators"]["PIB"]
     obs = pib["observations"]
-    # 1T-15 a 3T-15 tienen qoq null por fuente, no cero.
-    for o in obs[:3]:
-        assert o["values"][0] is None, f"{o['period']} qoq debe ser null"
-        assert o["values"][0] != 0
-    # No hay valores qoq = 0.0 inventados en observaciones recientes.
-    for o in obs:
-        if o["values"][0] == 0:
-            assert o["period"] in ("4T-19 P",), f"{o['period']} tiene qoq 0 sospechoso"
+    # Los huecos pertenecen a la estimación previa, no a la serie revisada.
+    previous = pib["estimaciones_previas"]
+    for row in obs[:46]:
+        period = row["period"]
+        ym = f"20{period[3:5]}-{3 * int(period[0]) - 2:02d}"
+        original = previous[ym]
+        assert original["period"] == period + " P"
+        qoq = original["values"][0]
+        if ym in ("2015-01", "2015-04", "2015-07"):
+            assert qoq is None
+            assert row["values"][0] not in (None, 0)
+        else:
+            assert qoq is not None
+            if qoq == 0:
+                assert original["period"] == "4T-19 P"
