@@ -37,8 +37,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - name: Instalar tipografía y herramientas para las tarjetas SE
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-noto-core fontconfig python3-pil
+      - name: Generar portada, publicaciones del día y socios
+        run: /usr/bin/python3 scripts/vistas_ligeras.py
       - name: Preparar nombres de descarga institucionales
         run: python scripts/nombres_se.py || echo "::warning::Se conservan las descargas originales"
+      - name: Generar y verificar directorio y vistas antes de publicar
+        run: |
+          /usr/bin/python3 scripts/consulta_se.py
+          for file in data/portada.json data/publicaciones_se.json data/socios.json consulta/index.html; do
+            test -s "$file" || { echo "::error::Falta $file en el paquete de Pages"; exit 1; }
+          done
       - name: Empaquetar sitio
         uses: actions/upload-pages-artifact@v3
         with:
