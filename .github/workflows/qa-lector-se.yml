@@ -1,0 +1,77 @@
+name: INST-084 Orca
+on:
+  pull_request:
+    branches: [main]
+    paths: ['.github/workflows/qa-lector-se.yml']
+permissions:
+  contents: read
+jobs:
+  lector:
+    if: github.head_ref == 'codex/se-orca-084'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Preparar lector
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends orca xvfb xauth at-spi2-core dbus-x11 openbox xdotool speech-dispatcher speech-dispatcher-espeak-ng pulseaudio libatk-adaptor
+          pip install playwright
+      - name: Comprobar locución del buscador
+        run: |
+          xvfb-run -a -s '-screen 0 1600x1000x24' dbus-run-session -- bash -eu <<'BASH'
+          export NO_AT_BRIDGE=0 GTK_MODULES=gail:atk-bridge ACCESSIBILITY_ENABLED=1
+          gsettings set org.gnome.desktop.interface toolkit-accessibility true
+          gsettings set org.gnome.desktop.a11y.applications screen-reader-enabled true
+          openbox >/dev/null 2>&1 &
+          pulseaudio --start --exit-idle-time=-1 --load=module-null-sink
+          speech-dispatcher -d || true
+          orca --version
+          google-chrome --version
+          orca --replace --enable=speech --disable=braille --debug-file="$RUNNER_TEMP/orca.log" &
+          sleep 5
+          python -m http.server 8911 --bind 127.0.0.1 >/dev/null 2>&1 &
+          trap 'grep -iE "speech.*(output|consumidor|productor|INPC|INPP|inflaci)" "$RUNNER_TEMP/orca.log" | tail -30 | cut -c1-200 || true' EXIT
+          python -u - <<'PY'
+          import os, time, pathlib, subprocess, shutil, re
+          from playwright.sync_api import sync_playwright
+          log=pathlib.Path(os.environ['RUNNER_TEMP'])/'orca.log'
+          def key(k):
+              subprocess.run(['xdotool','key',k],check=True)
+              time.sleep(1.7)
+          with sync_playwright() as pw:
+              b=pw.chromium.launch(headless=False,executable_path=shutil.which('google-chrome'),args=['--force-renderer-accessibility'])
+              p=b.new_page(viewport={'width':1440,'height':850})
+              p.route('**/*',lambda r:r.continue_() if r.request.url.startswith('http://127.0.0.1:8911/') else r.abort())
+              p.on('pageerror',lambda e:print(str(e)[:150]))
+              p.goto('http://127.0.0.1:8911/index.html#panorama')
+              p.bring_to_front()
+              time.sleep(3)
+              s=p.locator('#indicator-search input')
+              s.click()
+              time.sleep(1)
+              s.fill('inflacion')
+              time.sleep(2)
+              print(p.locator('#search-options').inner_text())
+              verdict=[]
+              for k in ['Down','Down','Up']:
+                  pos=log.stat().st_size
+                  key(k)
+                  option=s.get_attribute('aria-activedescendant')
+                  print(k,option)
+                  assert option and s.evaluate('n=>n===document.activeElement')
+                  row=p.locator('#'+option)
+                  assert row.get_attribute('aria-selected')=='true'
+                  label=row.inner_text().split()[0]
+                  lines=log.read_bytes()[pos:].decode(errors='replace').splitlines()
+                  speech=[l[:220] for l in lines if 'SPEECH OUTPUT' in l.upper()]
+                  print(label,speech[-6:])
+                  verdict.append(any(label in l for l in speech))
+              key('Escape')
+              assert s.get_attribute('aria-expanded')=='false'
+              print('Orca',verdict)
+              assert all(verdict)
+          PY
+          BASH
