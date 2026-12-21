@@ -1,14 +1,14 @@
 {
   "version": 1,
-  "run_url": "https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/actions/runs/50905646198",
-  "generated_at": "2026-12-21T21:54:30+00:00",
+  "run_url": "https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/actions/runs/50919269095",
+  "generated_at": "2026-12-21T23:07:36+00:00",
   "sha256": {
     "assets/css/bulletin_upload.css": "18c0718dff148dbe8a078e9598ac37e43d6f9005285260acf0ee132c6ba72811",
     "assets/css/estatal.css": "3869efdf5f6d26922be6d43912d38d190057ed52a78dc1847892e9fd3d4826cb",
     "assets/css/fichas-mundiales.css": "42c2738b2be70ef9ed6a2bad1288d23adfaa67e736f0721f913ba0d47dbca8f3",
     "assets/css/mapa-mundial.css": "94339746c019423c3f6b29896618a1168955cef1e81095fa1d39caecd28cde22",
     "assets/css/styles.css": "063655fa5de56f027adff7244af8763e62bb8a2409c36a6cfc31ab50977e54a2",
-    "assets/js/app.js": "24ac0644f7ae86f85d717d164705885a035c157b0894da21dcac55bbd150c384",
+    "assets/js/app.js": "d73e75aa8be0a9f14884d6e5ce3c86394bb798afe88e9955838390498511f20b",
     "assets/js/bulletin_charts.mjs": "c1a51c2d61bf8e4449b65165134aeac407ed5f858d7f01e389791942b69e7ca3",
     "assets/js/bulletin_cycle_charts.mjs": "26eff15816e67d5041d6a4af93282b3b8195012c4dd500aa7ac9639e7cc7a7b1",
     "assets/js/bulletin_cycle_content.mjs": "6f2ec473519b3e910e16f907d329f8bef60596abf112013a12d8b3b106a47b89",
@@ -48,15 +48,15 @@
     "assets/js/series-se.mjs": "78e1442b7f981131feb3be6bd2f399e059bba0163a0f0439b34fe9d27d88e086",
     "assets/js/update_health.mjs": "b35d1cf23b5aa41c0e0204fd79319d9a5c7c386ffe68d5ded47454c296e2c8ad",
     "assets/js/upload_notes.mjs": "328be232241698082efe517ef3ac1fcef2db568b425c0b90c83ceda8f882d9e5",
-    "data/calendario.ics": "5a78026a9d3964f5a8e0b63bdd79a31c2b7f9d3d6abfe6225fef49ad5fa598e7",
-    "data/calendario.json": "f739761293a6b633addc2d5c00698a79116cfe9d790a228e6256da707610bf6c",
+    "data/calendario.ics": "293d1a26ce277925154b7acb8f4ba3cfaa53ebe66f0cb67fcbdf3cb038dc8902",
+    "data/calendario.json": "4c37dfaecf41d59e62058a5ef7b2a0921a6bcca0cfed4838e6f443593f405988",
     "data/enco_se.json": "5bce913d74e4763c9b92c9f2dcc1ea3d0e1b58248d7d5ad82e84b203e82e279a",
     "data/estados.json": "1497aceabef8bececdcb9b7fdf00b34251f0d57bd9c4e5277e62fb2eecd30128",
-    "data/indicadores.json": "adc5f7e0e13de35cef39041979fd875195ee5e4dd4d3efbcdd2c9af2c3f01cd4",
-    "data/manifest.json": "1267507c2d3b110bb90eab99f431dec58d1a0011a5ee5ab207ccd854c30c340c",
-    "data/notas_se.json": "afc149f5d3cb8d72c3fb26f5809c40607a7de52385cdcff146415cf8d38076a2",
-    "data/revisiones.json": "2ecddcc7e56e13af2d17682c17205da0f04f02631dcd13c77d555268a810fe17",
-    "data/update_health.json": "fdc1519da5ef15bf0f1beba5d8496b4f239bf50edba5eb86e2f311718d10806a",
+    "data/indicadores.json": "a0a63a974f1488ea109e278b6afaeb44660ae28a02da5373fac47253657b0d5a",
+    "data/manifest.json": "fc9269f6acd2b289ffa6b4cafa5ca73820e6311b73f44d3dcb13c609e37be12b",
+    "data/notas_se.json": "bc48b11ee55131987d144af67b1499841085b943a32f95edabe72cbd1eef6b16",
+    "data/revisiones.json": "d53783e487a87d5f44cc9e961397dbbfb036b1511dcdcc3632fe5fcb58fb650e",
+    "data/update_health.json": "8e5dff315e81db35a09ffe13a880189ad7d70d71f17ce3b9db7fe34c212cc3e8",
     "downloads/Indicadores_Macroeconomicos_Mexico_Actualizado.xlsx": "adf1b205e486c29e62e77cd3c953910c965d5d64ae3509dc2ed1678d6554bd74",
     "downloads/estados/ficha_01.pdf": "91c78cc0105284f949015a350fd293aff73ca70cb35f0d9dbc85ca2c8421f08a",
     "downloads/estados/ficha_01.png": "68543564780db22c9407dcd2a81f15aa17ca3a314d90b4cce18bbd460279e10d",
@@ -632,6 +632,6 @@
     "downloads/mundial/ied.json": "a24b40c152e5101c630acaa4af6d5b265f15440f397eefbae457ffb1c43eddf3",
     "downloads/mundial/index.html": "2c861105990f80aabfd6ffda2bd25be81f4a84f2e57b4a22557c990c02e2bc25",
     "downloads/mundial/mapa.json": "444ec95ea07103dea5dca14d960b514c1dbc565ecefaf076b4a90382d0c23d53",
-    "index.html": "31bdb1da316bb2055c8fedce3d05c6d41a3ff3d949e056d20772b494e40f18c9"
+    "index.html": "5d43e665d7627bec603c6d705bac9c4cee82861f572db98f028c27c014b5618d"
   }
 }

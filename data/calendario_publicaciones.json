@@ -13652,6 +13652,23 @@
       "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador."
     },
     {
+      "clave": "PIBSEC",
+      "indicador": "PIB trimestral a precios constantes",
+      "producto": "PIB trimestral por actividad económica, precios constantes",
+      "institucion": "INEGI",
+      "frecuencia": "Trimestral",
+      "regla_publicacion": null,
+      "usar_para_frescura": true,
+      "fecha_publicacion": "24 de noviembre de 2027",
+      "fecha_iso": "2027-11-24",
+      "anio": 2027,
+      "mes": 11,
+      "periodo_referencia": "Tercer trimestre de 2027",
+      "estatus": "próximo",
+      "url_boletin": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "comentario": "PIBT a precios constantes. Cifras preliminares. Calendario INEGI 2027, página 6."
+    },
+    {
       "clave": "BCMM",
       "indicador": "Balanza Comercial de Mercancías de México",
       "producto": "Balanza Comercial de Mercancías de México",

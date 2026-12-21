@@ -4213,6 +4213,19 @@ STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:258ad3df8603b27febcf9c5e7b7a1ccaa18a09b23dd9066f55955ca8f63bc1da@luisbu
+ endiag.github.io
+DTSTAMP:20261221T060000Z
+DTSTART;VALUE=DATE:20271124
+DTEND;VALUE=DATE:20271125
+SUMMARY:PIBSEC · Tercer trimestre de 2027
+DESCRIPTION:PIB trimestral por actividad económica\, precios constantes
+URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
+ rio
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cc37c342e1516e0f50ae41830cda10d4499b59cf65678c3dc4846ef25adda8be@luisbu
  endiag.github.io
 DTSTAMP:20261221T060000Z

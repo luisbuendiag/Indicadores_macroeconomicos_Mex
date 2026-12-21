@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T21:54:52+00:00",
+  "generated_at": "2026-12-21T23:07:53+00:00",
   "as_of": "2026-12-21",
   "fuente": "Calendario oficial de difusión",
   "sources": {
@@ -27595,6 +27595,35 @@
         }
       ],
       "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 11,
+      "fecha_iso": "2027-11-24"
+    },
+    {
+      "indicator": "PIBSEC",
+      "program": "PIB trimestral por actividad económica, precios constantes",
+      "product": "PIB trimestral por actividad económica, precios constantes",
+      "publication_date": "2027-11-24",
+      "publication_date_display": "24 de noviembre de 2027",
+      "reference_period": "Tercer trimestre de 2027",
+      "frequency": "Trimestral",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "PIBSEC",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "PIBT a precios constantes. Cifras preliminares. Calendario INEGI 2027, página 6.",
       "anio": 2027,
       "mes": 11,
       "fecha_iso": "2027-11-24"
