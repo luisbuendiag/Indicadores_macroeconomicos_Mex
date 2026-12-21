@@ -2134,7 +2134,10 @@ def _reservas_metrics(ind: dict, kpicfg: dict, offline: bool = False) -> dict[st
     enriched = []
     for i, (o, d, v) in enumerate(zip(obs, dates, vals)):
         cambio_semanal = None
-        if i > 0 and v is not None and vals[i - 1] is not None:
+        # Los días de publicación varían por festivos. Comparar semanas consecutivas.
+        prev = dates[i - 1] if i else None
+        if (d and prev and v is not None and vals[i - 1] is not None
+                and (d - prev).days + prev.weekday() - d.weekday() == 7):
             cambio_semanal = round(v - vals[i - 1], 6)
 
         cambio_ytd = None

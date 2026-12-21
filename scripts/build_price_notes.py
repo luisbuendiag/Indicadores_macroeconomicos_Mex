@@ -35,7 +35,7 @@ def download(url,key):
 
 def publish(root,work,f,fp,url,result,previous,old_url):
     """Actualizar el vínculo INPP junto con su nota, con control de carrera y rollback."""
-    if f['indicator']!='INPP' or url==old_url:return A.publish(root,work,f,fp,url,result,previous)
+    if f['indicator']!='INPP':return A.publish(root,work,f,fp,url,result,previous)
     path=root/'data/indicadores.json';before=path.read_bytes();payload=json.loads(before)
     ind=payload['indicators']['INPP']
     if ind.get('url_boletin_oficial')!=old_url or ind['last_observation']!=f['period']:raise ValueError('La ficha cambió durante la revisión')
@@ -68,7 +68,8 @@ def run(key,root=ROOT,publish_requested=False,pdf_path=None):
         for name in ('build_price_notes.py','notas_precios.py','notas_precios_word.py','notas_layout.py','notas_word.py','build_auto_notes.py','sources/inegi_inpp.py'):h.update((root/'scripts'/name).read_bytes())
         fp=h.hexdigest();state['candidate_fingerprint']=fp
         dest=root/f'downloads/indicadores/{key}/nota/{key}_nota.docx';pub=previous.get('published',{})
-        if pub.get('fingerprint')==fp and dest.exists() and S.digest(dest)==pub.get('docx_sha256'):return {**previous,'unchanged':True}
+        if (pub.get('fingerprint')==fp and dest.exists() and S.digest(dest)==pub.get('docx_sha256')
+                and (key!='INPP' or (url==old_url and ind.get('numero_boletin')==f['bulletin']))):return {**previous,'unchanged':True}
         work=Path(os.environ.get('NOTES_WORK_DIR',str(root/'.notes-work')))/key/fp
         work.mkdir(parents=True,exist_ok=True)
         (work/'boletin.pdf').write_bytes(pdf);(work/'boletin.txt').write_text('\n\n'.join(f['pages']))

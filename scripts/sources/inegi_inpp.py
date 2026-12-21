@@ -127,6 +127,7 @@ def fetch(config: dict | None = None, start_year: int = 2018) -> SourceResult:
                 "link": bulletin["url"],
                 "periodo_boletin": bulletin["periodo_boletin"],
                 "tipo_documento": bulletin["tipo_documento"],
+                "numero_boletin": bulletin.get("numero_boletin"),
                 "fecha_publicacion": bulletin["fecha_publicacion"],
                 "producto_boletin": bulletin["producto_boletin"],
             })
