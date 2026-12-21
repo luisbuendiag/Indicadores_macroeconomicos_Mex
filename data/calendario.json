@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T08:37:29+00:00",
+  "generated_at": "2026-12-21T13:46:25+00:00",
   "as_of": "2026-12-21",
   "fuente": "Calendario oficial de difusión",
   "sources": {
@@ -19429,40 +19429,6 @@
       "publication_sha256": "998a8835622fda6f22d7fdc75d6ffb3ca138f9776200a87f1b676b285c6db688"
     },
     {
-      "indicator": "IMOAM",
-      "program": "Indicador Mensual Oportuno de la Actividad Manufacturera",
-      "product": "Indicador Mensual Oportuno de la Actividad Manufacturera",
-      "publication_date": "2026-11-26",
-      "publication_date_display": "26 de noviembre de 2026",
-      "reference_period": "Oct 26",
-      "frequency": "Mensual",
-      "status": "publicado",
-      "source": "INEGI · Boletín de indicador validado",
-      "institution": "INEGI",
-      "category": "Actividad económica",
-      "sigla": "IMOAM",
-      "type": "event",
-      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imoam/imoam2026_11.pdf",
-      "deliverables": [
-        {
-          "type": "comunicado",
-          "format": "pdf",
-          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imoam/imoam2026_11.pdf",
-          "label": "Boletín de indicador",
-          "size": null
-        }
-      ],
-      "comentario": null,
-      "anio": 2026,
-      "mes": 11,
-      "fecha_iso": "2026-11-26",
-      "publication_confirmed": true,
-      "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imoam/imoam2026_11.pdf",
-      "publication_evidence_date": "2026-11-26",
-      "publication_bulletin": "739/26",
-      "publication_sha256": "eac28e595de45625b831e839e0b722aca380a4df9078513e37297d2d8175a78c"
-    },
-    {
       "indicator": "BCMM",
       "program": "Balanza Comercial de Mercancías de México. Información oportuna. Cifras preliminares",
       "product": "Balanza Comercial de Mercancías de México",
@@ -20330,6 +20296,38 @@
       "publication_evidence_date": "2026-12-18",
       "publication_bulletin": "801/26",
       "publication_sha256": "06bb6f4224925abd42026d286748e4e6dc4ebab8561edd06726a209001fe005d"
+    },
+    {
+      "indicator": "IMOAM",
+      "program": "Indicador Mensual Oportuno de la Actividad Manufacturera",
+      "product": "Indicador Mensual Oportuno de la Actividad Manufacturera",
+      "publication_date": "2026-12-21",
+      "publication_date_display": "21 de diciembre de 2026",
+      "reference_period": "Nov 26",
+      "frequency": "Mensual",
+      "status": "publicado",
+      "source": "INEGI · Boletín de indicador validado",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "IMOAM",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imoam/imoam2026_12.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imoam/imoam2026_12.pdf",
+          "label": "Boletín de indicador",
+          "size": null
+        }
+      ],
+      "comentario": null,
+      "anio": 2026,
+      "mes": 12,
+      "fecha_iso": "2026-12-21",
+      "publication_confirmed": true,
+      "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imoam/imoam2026_12.pdf",
+      "publication_evidence_date": "2026-12-21"
     },
     {
       "indicator": "RESERVAS",
@@ -29025,6 +29023,38 @@
   ],
   "recent": [
     {
+      "indicator": "IMOAM",
+      "program": "Indicador Mensual Oportuno de la Actividad Manufacturera",
+      "product": "Indicador Mensual Oportuno de la Actividad Manufacturera",
+      "publication_date": "2026-12-21",
+      "publication_date_display": "21 de diciembre de 2026",
+      "reference_period": "Nov 26",
+      "frequency": "Mensual",
+      "status": "publicado",
+      "source": "INEGI · Boletín de indicador validado",
+      "institution": "INEGI",
+      "category": "Actividad económica",
+      "sigla": "IMOAM",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imoam/imoam2026_12.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imoam/imoam2026_12.pdf",
+          "label": "Boletín de indicador",
+          "size": null
+        }
+      ],
+      "comentario": null,
+      "anio": 2026,
+      "mes": 12,
+      "fecha_iso": "2026-12-21",
+      "publication_confirmed": true,
+      "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imoam/imoam2026_12.pdf",
+      "publication_evidence_date": "2026-12-21"
+    },
+    {
       "indicator": "IOAE",
       "program": "Indicador Oportuno de la Actividad Económica. Cifras preliminares",
       "product": "Indicador Oportuno de la Actividad Económica",
@@ -29803,54 +29833,6 @@
       "mes": 12,
       "fecha_iso": "2026-12-01",
       "publication_verification": "fuera_de_alcance"
-    },
-    {
-      "indicator": "EMOE",
-      "program": "Encuesta Mensual de Opinión Empresarial (EMOE). Serie 2018. Indicadores de Confianza Empresarial",
-      "product": "Encuesta Mensual de Opinión Empresarial / Indicadores de Confianza Empresarial",
-      "publication_date": "2026-12-01",
-      "publication_date_display": "1 de diciembre de 2026",
-      "reference_period": "Noviembre de 2026",
-      "frequency": "Mensual",
-      "status": "publicado",
-      "source": "INEGI Sala de Prensa",
-      "institution": "INEGI",
-      "category": "Confianza empresarial",
-      "sigla": "EMOE",
-      "type": "event",
-      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ice/ice2026_12.pdf",
-      "deliverables": [
-        {
-          "type": "comunicado",
-          "format": "pdf",
-          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ice/ice2026_12.pdf",
-          "label": "Boletín PDF",
-          "size": "0.27 MB"
-        },
-        {
-          "type": "comunicado",
-          "format": "word",
-          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ice/ice2026_12.docx",
-          "label": "Boletín Word",
-          "size": "0.27 MB"
-        },
-        {
-          "type": "comunicado",
-          "format": "excel",
-          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ice/ice2026_12.xlsx",
-          "label": "Boletín Excel",
-          "size": "0.03 MB"
-        }
-      ],
-      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
-      "anio": 2026,
-      "mes": 12,
-      "fecha_iso": "2026-12-01",
-      "publication_confirmed": true,
-      "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ice/ice2026_12.pdf",
-      "publication_evidence_date": "2026-12-01",
-      "publication_bulletin": "778/26",
-      "publication_sha256": "00490bc4948dc71828180aff70c8c7e6cc49c05289abbb0addeb9d840ca46453"
     }
   ],
   "categories": {

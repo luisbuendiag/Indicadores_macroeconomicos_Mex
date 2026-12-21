@@ -1,5 +1,5 @@
 {
-  "corte": "2026-12-21T08:37:10+00:00",
+  "corte": "2026-12-21T13:46:00+00:00",
   "vigentes": {
     "PIB": "downloads/historial-se/SE_PIB_df6a8f508968135c798f0c710713c9ce77cf80dc0fe0403cc6b80a9942a11d07.pdf",
     "PIBSEC": "downloads/historial-se/SE_PIBSEC_ec3e1d9898688687543b7fac18813f11d3aa85b6eb819860e699204c5a7c4cc8.pdf",
@@ -19,7 +19,7 @@
     "BCMM": "downloads/historial-se/SE_BCMM_20614d030df41d6f9f25d79cb0875b8276f6ae174b0117cf230d52678dbe4693.pdf",
     "INPP": "downloads/historial-se/SE_INPP_4042d72ad29f9d535b7750950565a4d975b5fbfb5755147be6c24f081abe3b4f.pdf",
     "SIC": "downloads/historial-se/SE_SIC_00684d19fd24b1d427b86637c635bc3acdb77877ace1be22bdd11bcff9d95480.pdf",
-    "IMOAM": "downloads/historial-se/SE_IMOAM_a5d9c5fdc7c8806a5310d347e2860373f13ce4f3648df63327facdd9a87af076.pdf",
+    "IMOAM": "downloads/historial-se/SE_IMOAM_50dbaf3c166fb25461d5f419f3457d64b952d04ed1eb936468e138937b3625ca.pdf",
     "REMESAS": "downloads/historial-se/SE_REMESAS_2f4d36ec3032a057ebcc4e0179e9f5e010fe724b01168e20d03d122751653e54.pdf"
   },
   "ediciones": [
@@ -242,6 +242,16 @@
       "huella_pdf": "1601c079f850a9f4daa9a21667734cc6dddcb173d79798d54ca506a046a3db02",
       "fuente": "https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/{14AC4FB4-390E-3B0C-BA3D-C035E78959FF}.pdf",
       "huella_fuente": null
+    },
+    {
+      "clave": "IMOAM",
+      "periodo": "Nov 26",
+      "publicacion": "21 de diciembre de 2026",
+      "edicion": "2026-12-21T13:46:00+00:00",
+      "pdf": "downloads/historial-se/SE_IMOAM_50dbaf3c166fb25461d5f419f3457d64b952d04ed1eb936468e138937b3625ca.pdf",
+      "huella_pdf": "1486e7023a44d964ba81a16a801ebafca6743473dfa4ac83f2e141a33d67d5e3",
+      "fuente": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imoam/imoam2026_12.pdf",
+      "huella_fuente": "ddebe4b2c679b07cc23d7ac8c0542a6f0c5cba91d821442c73d9e9f3bdeaddc3"
     }
   ]
 }

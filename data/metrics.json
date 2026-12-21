@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-21T08:37:10+00:00",
-  "last_update_ct": "2026-12-20T09:19:44-06:00",
+  "generated_at": "2026-12-21T13:46:00+00:00",
+  "last_update_ct": "2026-12-21T02:37:10-06:00",
   "indicators": {
     "PIB": {
       "kpi": {
@@ -29120,11 +29120,11 @@
       "kpi": {
         "assessment": "favorable",
         "dir": "up",
-        "ultimoFmt": "110.6",
-        "ultimoRaw": 110.6,
-        "ultimoP": "Oct 26",
-        "varText": "+0.7%",
-        "varMag": 0.7000000000000001,
+        "ultimoFmt": "105.3",
+        "ultimoRaw": 105.3,
+        "ultimoP": "Nov 26",
+        "varText": "+0.3%",
+        "varMag": 0.3,
         "pos": true,
         "varColor": "#1e5b4f",
         "varLabel": "Var. anual estimada",
@@ -29134,7 +29134,7 @@
         "minFmt": "97.2",
         "minRaw": 97.2,
         "minP": "Dic 25",
-        "lastI": 39,
+        "lastI": 40,
         "series": [
           105.2,
           110.5,
@@ -29175,7 +29175,8 @@
           108.2,
           108.0,
           108.0,
-          110.6
+          110.6,
+          105.3
         ],
         "periods": [
           "Jul 23",
@@ -29217,19 +29218,20 @@
           "Jul 26",
           "Ago 26",
           "Sep 26",
-          "Oct 26"
+          "Oct 26",
+          "Nov 26"
         ],
         "semaforo": "bueno",
         "yoyText": "—",
         "yoyLabel": "—"
       },
       "analysis": [
-        "En octubre de 2026, el IMOAM estima un índice de 110.6 puntos y una variación anual de 0.7%.",
-        "El intervalo de confianza al 95% de la variación anual va de -2.1% a 3.6%.",
+        "En noviembre de 2026, el IMOAM estima un índice de 105.3 puntos y una variación anual de 0.3%.",
+        "El intervalo de confianza al 95% de la variación anual va de -2.5% a 3.2%.",
         "Estimación experimental con cifras originales; anticipa el IMAI manufacturero y está sujeta a incertidumbre. No representa crecimiento mensual desestacionalizado."
       ],
       "resumen": [
-        "En octubre de 2026, el IMOAM se ubicó en 110.6 puntos (índice base 2018=100, estimación experimental, cifras originales). El valor de var. anual estimada fue de +0.7% frente al mismo mes del año anterior.",
+        "En noviembre de 2026, el IMOAM se ubicó en 105.3 puntos (índice base 2018=100, estimación experimental, cifras originales). El valor de var. anual estimada fue de +0.3% frente al mismo mes del año anterior.",
         "En la serie mostrada, el indicador oscila entre un máximo de 112.0 puntos (marzo de 2026) y un mínimo de 97.2 puntos (diciembre de 2025). El último dato se ubica dentro del rango observado en el periodo mostrado.",
         "La variación se clasifica como favorable según la lectura económica del indicador."
       ],

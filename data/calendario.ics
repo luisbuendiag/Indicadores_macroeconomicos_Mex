@@ -670,19 +670,6 @@ STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:1704e10d55f588cf4826de5c7ac56ceabf8163f7fcfa668cc67feb3bbc4534c5@luisbu
- endiag.github.io
-DTSTAMP:20261221T060000Z
-DTSTART;VALUE=DATE:20261126
-DTEND;VALUE=DATE:20261127
-SUMMARY:IMOAM · Oct 26
-DESCRIPTION:Indicador Mensual Oportuno de la Actividad Manufacturera
-URL:https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imoam/i
- moam2026_11.pdf
-STATUS:CONFIRMED
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:6cc77770c9c8926f5cfc7c8c8790360ac58561b8aa161f1ed0f0c6d4aafe57b1@luisbu
  endiag.github.io
 DTSTAMP:20261221T060000Z
@@ -929,6 +916,19 @@ SUMMARY:IOAE · Noviembre de 2026
 DESCRIPTION:Indicador Oportuno de la Actividad Económica
 URL:https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ioae/io
  ae2026_12.pdf
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:90091c4b824168d182e892861a7e73fa3e420ff615b8b18f8f2f8566a19e5825@luisbu
+ endiag.github.io
+DTSTAMP:20261221T060000Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
+SUMMARY:IMOAM · Nov 26
+DESCRIPTION:Indicador Mensual Oportuno de la Actividad Manufacturera
+URL:https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imoam/i
+ moam2026_12.pdf
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT

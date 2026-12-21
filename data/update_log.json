@@ -1,5 +1,5 @@
 {
-  "started_at": "2026-12-21T08:23:57+00:00",
+  "started_at": "2026-12-21T13:31:40+00:00",
   "mode": "online",
   "network_calls": true,
   "warnings": [
@@ -316,16 +316,16 @@
     "inegi_bulletin: actualizado PIB (última obs 3T-26 P, sin cambio de periodo)",
     "inegi_bulletin: actualizado PIB (última obs 3T-26 P, sin cambio de periodo)",
     "inegi_bulletin: actualizado PIB (última obs 3T-26 P, sin cambio de periodo)",
-    "imoam: actualizado IMOAM (última obs Oct 26, sin cambio de periodo)",
-    "imoam: actualizado IMOAM (última obs Oct 26, sin cambio de periodo)",
-    "imoam: actualizado IMOAM (última obs Oct 26, sin cambio de periodo)",
-    "imoam: actualizado IMOAM (última obs Oct 26, sin cambio de periodo)",
-    "imoam: actualizado IMOAM (última obs Oct 26, sin cambio de periodo)",
-    "imoam: actualizado IMOAM (última obs Oct 26, sin cambio de periodo)",
+    "imoam: actualizado IMOAM (última obs Nov 26, dato nuevo)",
+    "imoam: actualizado IMOAM (última obs Nov 26, dato nuevo)",
+    "imoam: actualizado IMOAM (última obs Nov 26, dato nuevo)",
+    "imoam: actualizado IMOAM (última obs Nov 26, dato nuevo)",
+    "imoam: actualizado IMOAM (última obs Nov 26, dato nuevo)",
+    "imoam: actualizado IMOAM (última obs Nov 26, dato nuevo)",
     "banxico: actualizado TIPOCAMBIO (última obs 2026-12-18, sin cambio de periodo)",
-    "banxico: actualizado TASA (última obs 2026-12-21, dato nuevo)",
-    "banxico: actualizado RESERVAS (última obs 2026-12-11, sin cambio de periodo)",
     "banxico: actualizado REMESAS (última obs Oct 26, sin cambio de periodo)",
+    "banxico: actualizado TASA (última obs 2026-12-21, sin cambio de periodo)",
+    "banxico: actualizado RESERVAS (última obs 2026-12-11, sin cambio de periodo)",
     "inegi: actualizado PIB (última obs 3T-26, dato nuevo)",
     "inegi: actualizado PIBSEC (última obs 3T-26, sin cambio de periodo)",
     "inegi: actualizado PIBSEC (última obs 3T-26, sin cambio de periodo)",
@@ -461,7 +461,6 @@
     "inegi_inpp: actualizado INPP (última obs Nov 26, sin cambio de periodo)",
     "ied: actualizado IED (última obs 3T-26, sin cambio de periodo)",
     "columnas override REMESAS: 4 columnas",
-    "columnas padding REMESAS: 3 columnas nuevas",
     "columnas override PIB: 5 columnas",
     "columnas override PIBSEC: 16 columnas",
     "columnas override SIC: 18 columnas",
@@ -503,7 +502,6 @@
     "columna label IOAE col8: IC95 inferior terciarias (%) -> IC95 inferior terciarias (%)",
     "columna label IOAE col9: IC95 superior terciarias (%) -> IC95 superior terciarias (%)",
     "columna label IOAE col12: IGAE observado anual (%) -> IGAE observado anual (%)",
-    "columna label TIPOCAMBIO col0: Tipo de cambio FIX -> Tipo de cambio FIX",
     "columna label TASA col0: Tasa objetivo (%) -> Tasa objetivo (%)",
     "PIBSEC: se conservan las tasas del último boletín PIBT",
     "IGAE: variaciones anuales calculadas para 1572 celdas",
@@ -545,7 +543,7 @@
     "frescura: IMOAM -> ACTUALIZADO",
     "frescura: REMESAS -> ACTUALIZADO",
     "métricas: data/metrics.json regenerado",
-    "meta: last_update_ct=2026-12-21T02:37:10-06:00",
+    "meta: last_update_ct=2026-12-21T07:46:00-06:00",
     "notas: 15 vigentes (0 provisionadas desde machote)"
   ],
   "consultas": [
@@ -2341,72 +2339,72 @@
       "fuente": "inegi",
       "indicador": "IMOAM",
       "serie": "IMOAM_pdf",
-      "observaciones": 40,
-      "ultima_observacion": "Oct 26",
-      "ultimo_valor": 110.6,
+      "observaciones": 41,
+      "ultima_observacion": "Nov 26",
+      "ultimo_valor": 105.3,
       "observacion_previa": "Oct 26",
       "actualizacion_fuente": null,
-      "dato_nuevo": false,
+      "dato_nuevo": true,
       "resultado": "consulta válida"
     },
     {
       "fuente": "inegi",
       "indicador": "IMOAM",
       "serie": "IMOAM_pdf",
-      "observaciones": 40,
-      "ultima_observacion": "Oct 26",
-      "ultimo_valor": 107.5,
+      "observaciones": 41,
+      "ultima_observacion": "Nov 26",
+      "ultimo_valor": 102.4,
       "observacion_previa": "Oct 26",
       "actualizacion_fuente": null,
-      "dato_nuevo": false,
+      "dato_nuevo": true,
       "resultado": "consulta válida"
     },
     {
       "fuente": "inegi",
       "indicador": "IMOAM",
       "serie": "IMOAM_pdf",
-      "observaciones": 40,
-      "ultima_observacion": "Oct 26",
-      "ultimo_valor": 113.8,
+      "observaciones": 41,
+      "ultima_observacion": "Nov 26",
+      "ultimo_valor": 108.4,
       "observacion_previa": "Oct 26",
       "actualizacion_fuente": null,
-      "dato_nuevo": false,
+      "dato_nuevo": true,
       "resultado": "consulta válida"
     },
     {
       "fuente": "inegi",
       "indicador": "IMOAM",
       "serie": "IMOAM_pdf",
-      "observaciones": 40,
-      "ultima_observacion": "Oct 26",
-      "ultimo_valor": 0.007,
+      "observaciones": 41,
+      "ultima_observacion": "Nov 26",
+      "ultimo_valor": 0.003,
       "observacion_previa": "Oct 26",
       "actualizacion_fuente": null,
-      "dato_nuevo": false,
+      "dato_nuevo": true,
       "resultado": "consulta válida"
     },
     {
       "fuente": "inegi",
       "indicador": "IMOAM",
       "serie": "IMOAM_pdf",
-      "observaciones": 40,
-      "ultima_observacion": "Oct 26",
-      "ultimo_valor": -0.021,
+      "observaciones": 41,
+      "ultima_observacion": "Nov 26",
+      "ultimo_valor": -0.025,
       "observacion_previa": "Oct 26",
       "actualizacion_fuente": null,
-      "dato_nuevo": false,
+      "dato_nuevo": true,
       "resultado": "consulta válida"
     },
     {
       "fuente": "inegi",
       "indicador": "IMOAM",
       "serie": "IMOAM_pdf",
-      "observaciones": 40,
-      "ultima_observacion": "Oct 26",
-      "ultimo_valor": 0.036,
+      "observaciones": 41,
+      "ultima_observacion": "Nov 26",
+      "ultimo_valor": 0.032,
       "observacion_previa": "Oct 26",
       "actualizacion_fuente": null,
-      "dato_nuevo": false,
+      "dato_nuevo": true,
       "resultado": "consulta válida"
     },
     {
@@ -2419,7 +2417,23 @@
       "observacion_previa": "2026-12-18",
       "actualizacion_fuente": null,
       "dato_nuevo": false,
-      "resultado": "consulta válida"
+      "resultado": "consulta válida",
+      "procedencia": "captura compartida",
+      "release_id": "d26466870a857f5be71845c62dd4c3277bfeeb179093ea7b4cad6419a296c970"
+    },
+    {
+      "fuente": "banxico",
+      "indicador": "REMESAS",
+      "serie": "SE27803",
+      "observaciones": 382,
+      "ultima_observacion": "Oct 26",
+      "ultimo_valor": 6068.6605,
+      "observacion_previa": "Oct 26",
+      "actualizacion_fuente": null,
+      "dato_nuevo": false,
+      "resultado": "consulta válida",
+      "procedencia": "captura compartida",
+      "release_id": "d26466870a857f5be71845c62dd4c3277bfeeb179093ea7b4cad6419a296c970"
     },
     {
       "fuente": "banxico",
@@ -2428,9 +2442,9 @@
       "observaciones": 6814,
       "ultima_observacion": "2026-12-21",
       "ultimo_valor": 6.25,
-      "observacion_previa": "2026-12-20",
+      "observacion_previa": "2026-12-21",
       "actualizacion_fuente": null,
-      "dato_nuevo": true,
+      "dato_nuevo": false,
       "resultado": "consulta válida"
     },
     {
@@ -2441,18 +2455,6 @@
       "ultima_observacion": "2026-12-11",
       "ultimo_valor": 256644.2,
       "observacion_previa": "2026-12-11",
-      "actualizacion_fuente": null,
-      "dato_nuevo": false,
-      "resultado": "consulta válida"
-    },
-    {
-      "fuente": "banxico",
-      "indicador": "REMESAS",
-      "serie": "SE27803",
-      "observaciones": 382,
-      "ultima_observacion": "Oct 26",
-      "ultimo_valor": 6068.6605,
-      "observacion_previa": "Oct 26",
       "actualizacion_fuente": null,
       "dato_nuevo": false,
       "resultado": "consulta válida"
@@ -4168,32 +4170,50 @@
     "provenance": "INEGI directo: el piloto de PIBT requiere una captura del mediodía"
   },
   "shared_banxico": {
+    "release_id": "d26466870a857f5be71845c62dd4c3277bfeeb179093ea7b4cad6419a296c970",
+    "captura_consultada": "2026-12-21T12:25:51+00:00",
     "decisiones": {
       "TIPOCAMBIO": {
-        "decision": "conservar",
-        "motivo": "captura no acreditada"
+        "decision": "equivalente",
+        "corte": "2026-12-18",
+        "series": {
+          "observations": {
+            "nuevos": 0,
+            "revisados": 0
+          },
+          "observations_mensual": {
+            "nuevos": 0,
+            "revisados": 0
+          }
+        }
       },
       "REMESAS": {
-        "decision": "conservar",
-        "motivo": "captura no acreditada"
+        "decision": "equivalente",
+        "corte": "Oct 26",
+        "series": {
+          "observations": {
+            "nuevos": 0,
+            "revisados": 0
+          }
+        }
       },
-      "TASA": {
+      "RESERVAS": {
         "decision": "directo",
         "motivo": "fuente oficial configurada"
       },
-      "RESERVAS": {
+      "TASA": {
         "decision": "directo",
         "motivo": "fuente oficial configurada"
       }
     },
     "rutas": {
-      "TIPOCAMBIO": "Banxico directo",
+      "TIPOCAMBIO": "captura compartida",
+      "REMESAS": "captura compartida",
       "TASA": "Banxico directo",
-      "RESERVAS": "Banxico directo",
-      "REMESAS": "Banxico directo"
+      "RESERVAS": "Banxico directo"
     },
     "pendientes": []
   },
   "result": "OK",
-  "finished_at": "2026-12-21T08:37:18+00:00"
+  "finished_at": "2026-12-21T13:46:09+00:00"
 }

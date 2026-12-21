@@ -8965,27 +8965,6 @@
       "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador."
     },
     {
-      "clave": "IMOAM",
-      "indicador": "Indicador Mensual Oportuno de la Actividad Manufacturera",
-      "producto": "Indicador Mensual Oportuno de la Actividad Manufacturera",
-      "institucion": "INEGI",
-      "frecuencia": "Mensual",
-      "regla_publicacion": null,
-      "usar_para_frescura": true,
-      "fecha_publicacion": "26 de noviembre de 2026",
-      "fecha_iso": "2026-11-26",
-      "anio": 2026,
-      "mes": 11,
-      "periodo_referencia": "Oct 26",
-      "estatus": "publicado",
-      "publication_confirmed": true,
-      "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imoam/imoam2026_11.pdf",
-      "publication_evidence_date": "2026-11-26",
-      "publication_bulletin": "739/26",
-      "publication_sha256": "eac28e595de45625b831e839e0b722aca380a4df9078513e37297d2d8175a78c",
-      "url_boletin": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imoam/imoam2026_11.pdf"
-    },
-    {
       "clave": "DESOCUP",
       "indicador": "Indicadores de ocupación y empleo",
       "producto": "ENOE · Indicadores mensuales de ocupación y empleo",
@@ -9424,6 +9403,25 @@
       "publication_sha256": "06bb6f4224925abd42026d286748e4e6dc4ebab8561edd06726a209001fe005d",
       "url_boletin": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ioae/ioae2026_12.pdf",
       "comentario": "Incluye boletín de indicador. Estas fechas son preliminares, están sujetas al indicador de la actividad industrial de los Estados Unidos cuyo calendario de publicación para 2026 aún no está disponible."
+    },
+    {
+      "clave": "IMOAM",
+      "indicador": "Indicador Mensual Oportuno de la Actividad Manufacturera",
+      "producto": "Indicador Mensual Oportuno de la Actividad Manufacturera",
+      "institucion": "INEGI",
+      "frecuencia": "Mensual",
+      "regla_publicacion": null,
+      "usar_para_frescura": true,
+      "fecha_publicacion": "21 de diciembre de 2026",
+      "fecha_iso": "2026-12-21",
+      "anio": 2026,
+      "mes": 12,
+      "periodo_referencia": "Nov 26",
+      "estatus": "publicado",
+      "publication_confirmed": true,
+      "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imoam/imoam2026_12.pdf",
+      "publication_evidence_date": "2026-12-21",
+      "url_boletin": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imoam/imoam2026_12.pdf"
     },
     {
       "clave": "RESERVAS",

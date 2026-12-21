@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-21T08:37:10+00:00",
+    "generated_at": "2026-12-21T13:46:00+00:00",
     "base_year": 2018,
     "default_window": "since_2018",
     "windows": [
@@ -10,7 +10,7 @@
       "max"
     ],
     "note": "Datos inicializados desde el dashboard legado; el pipeline los actualiza.",
-    "last_update_ct": "2026-12-21T02:37:10-06:00",
+    "last_update_ct": "2026-12-21T07:46:00-06:00",
     "periodo_referencia_reciente": {
       "period": "Nov 26",
       "period_long": "Nov 26"
@@ -39895,9 +39895,9 @@
         "periodo": "Nov 26",
         "generated_from": "boletin_validado",
         "automatic": true,
-        "generated_at": "2026-12-20T03:33:34+00:00",
+        "generated_at": "2026-12-21T13:49:56+00:00",
         "source_sha256": "2c24ada121e934914603df52c22aa496725f4c8c140ca44693164eb9f72070d6",
-        "fingerprint": "13dbcb96de84ae738466068f37ac074d728cf4ddb55bbe63b55e24c00c895213",
+        "fingerprint": "8635d9f9185faa4d1c2d251f0541be0cee0d4f5af6dfa9fdb124dc0bc6a38949",
         "status": "vigente",
         "target_period": "Nov 26",
         "message": "Nota generada y validada por reglas Python"
@@ -68170,7 +68170,7 @@
     },
     "TIPOCAMBIO": {
       "key": "TIPOCAMBIO",
-      "nombre": "Tipo de cambio FIX (pesos por dólar)",
+      "nombre": "Tipo de cambio FIX",
       "descripcion": "Tipo de cambio de referencia (peso por dólar) determinado por el Banco de México, utilizado para solventar obligaciones denominadas en dólares.",
       "frecuencia": "Diaria",
       "unidad": "Pesos por dólar",
@@ -185140,7 +185140,8 @@
         "generated_from": "snapshot_oficial",
         "periodo": "2026-12-21",
         "path": "downloads/indicadores/TASA/nota/TASA_nota.docx",
-        "status": "vigente"
+        "status": "vigente",
+        "observed_through": "2026-12-21"
       }
     },
     "RESERVAS": {
@@ -230058,14 +230059,15 @@
         "periodo": "Nov 26",
         "generated_from": "boletin_validado",
         "automatic": true,
-        "generated_at": "2026-12-20T03:33:39+00:00",
+        "generated_at": "2026-12-21T13:50:02+00:00",
         "source_sha256": "ee1bca730004a2442160cd9aba65f4a1dfe130ad0bb785720b78ee090f0c1d7a",
-        "fingerprint": "d58dd0194f330d1df4c9c33cea0edc5cf445a3c648a5015d938c9dd6e4f632e0",
+        "fingerprint": "6e3f6965750b5569aca8a32752951d79cd2e6058f9604ebf8290da39fc03d886",
         "status": "vigente",
         "target_period": "Nov 26",
         "message": "Nota generada y validada por reglas Python"
       },
-      "numero_boletin": "620/26"
+      "numero_boletin": "789/26",
+      "boletin_validado": true
     },
     "SIC": {
       "key": "SIC",
@@ -244926,9 +244928,22 @@
           ],
           "pub_date": "2026-11-26",
           "caracter": "estimado"
+        },
+        {
+          "period": "Nov 26",
+          "values": [
+            105.3,
+            102.4,
+            108.4,
+            0.003,
+            -0.025,
+            0.032
+          ],
+          "pub_date": "2026-12-21",
+          "caracter": "estimado"
         }
       ],
-      "last_observation": "Oct 26",
+      "last_observation": "Nov 26",
       "last_updated": "2026-12-21",
       "last_checked": "2026-12-21",
       "requiere_token": null,
@@ -244937,24 +244952,24 @@
       "sigla": "IMOAM",
       "estado": "ACTUALIZADO",
       "origen_dato": "api",
-      "fecha_publicacion": "26 de noviembre de 2026",
-      "periodo_referencia": "Oct 26",
+      "fecha_publicacion": "21 de diciembre de 2026",
+      "periodo_referencia": "Nov 26",
       "fecha_consulta": "2026-12-21",
       "source_origin": "api",
-      "url_boletin_oficial": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imoam/imoam2026_11.pdf",
-      "periodo_boletin": "Oct 26",
-      "numero_boletin": "739/26",
+      "url_boletin_oficial": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imoam/imoam2026_12.pdf",
+      "periodo_boletin": "Nov 26",
+      "numero_boletin": "805/26",
       "tipo_documento": "PDF",
       "producto_boletin": "Indicador Mensual Oportuno de la Actividad Manufacturera",
       "metrics": {
         "kpi": {
           "assessment": "favorable",
           "dir": "up",
-          "ultimoFmt": "110.6",
-          "ultimoRaw": 110.6,
-          "ultimoP": "Oct 26",
-          "varText": "+0.7%",
-          "varMag": 0.7000000000000001,
+          "ultimoFmt": "105.3",
+          "ultimoRaw": 105.3,
+          "ultimoP": "Nov 26",
+          "varText": "+0.3%",
+          "varMag": 0.3,
           "pos": true,
           "varColor": "#1e5b4f",
           "varLabel": "Var. anual estimada",
@@ -244964,7 +244979,7 @@
           "minFmt": "97.2",
           "minRaw": 97.2,
           "minP": "Dic 25",
-          "lastI": 39,
+          "lastI": 40,
           "series": [
             105.2,
             110.5,
@@ -245005,7 +245020,8 @@
             108.2,
             108.0,
             108.0,
-            110.6
+            110.6,
+            105.3
           ],
           "periods": [
             "Jul 23",
@@ -245047,7 +245063,8 @@
             "Jul 26",
             "Ago 26",
             "Sep 26",
-            "Oct 26"
+            "Oct 26",
+            "Nov 26"
           ],
           "semaforo": "bueno",
           "yoyText": "—",
@@ -245055,30 +245072,30 @@
         },
         "yoy": null,
         "resumen": [
-          "En octubre de 2026, el IMOAM se ubicó en 110.6 puntos (índice base 2018=100, estimación experimental, cifras originales). El valor de var. anual estimada fue de +0.7% frente al mismo mes del año anterior.",
+          "En noviembre de 2026, el IMOAM se ubicó en 105.3 puntos (índice base 2018=100, estimación experimental, cifras originales). El valor de var. anual estimada fue de +0.3% frente al mismo mes del año anterior.",
           "En la serie mostrada, el indicador oscila entre un máximo de 112.0 puntos (marzo de 2026) y un mínimo de 97.2 puntos (diciembre de 2025). El último dato se ubica dentro del rango observado en el periodo mostrado.",
           "La variación se clasifica como favorable según la lectura económica del indicador."
         ]
       },
-      "periodo_referencia_oficial": "Oct 26",
-      "fecha_publicacion_oficial": "26 de noviembre de 2026",
+      "periodo_referencia_oficial": "Nov 26",
+      "fecha_publicacion_oficial": "21 de diciembre de 2026",
       "proxima_publicacion": null,
-      "motivo_frescura": "El periodo cargado (Oct 26) coincide con el último periodo esperado (Oct 26).",
+      "motivo_frescura": "El periodo cargado (Nov 26) coincide con el último periodo esperado (Nov 26).",
       "url_fuente_oficial": "https://www.inegi.org.mx/investigacion/imoam/",
-      "fecha_ultima_publicacion": "26 de noviembre de 2026",
+      "fecha_ultima_publicacion": "21 de diciembre de 2026",
       "regla_publicacion": null,
       "nota": {
         "available": true,
         "format": "docx",
         "path": "downloads/indicadores/IMOAM/nota/IMOAM_nota.docx",
-        "periodo": "Oct 26",
+        "periodo": "Nov 26",
         "generated_from": "boletin_validado",
         "automatic": true,
-        "generated_at": "2026-11-26T16:20:46+00:00",
-        "source_sha256": "eac28e595de45625b831e839e0b722aca380a4df9078513e37297d2d8175a78c",
-        "fingerprint": "5085ff7f6c7c214d3a785c7c55facd41efcccbcfa716ff4356b3328bf78eb605",
+        "generated_at": "2026-12-21T13:49:43+00:00",
+        "source_sha256": "ddebe4b2c679b07cc23d7ac8c0542a6f0c5cba91d821442c73d9e9f3bdeaddc3",
+        "fingerprint": "d614353eab7d00e53ece7dc0daa9297b9cc2de62c97ebb59129b8a41af916026",
         "status": "vigente",
-        "target_period": "Oct 26",
+        "target_period": "Nov 26",
         "message": "Nota generada y validada por reglas Python"
       },
       "nota_disponible": true,
