@@ -1,5 +1,5 @@
 {
-  "started_at": "2026-12-20T15:06:39+00:00",
+  "started_at": "2026-12-21T08:23:57+00:00",
   "mode": "online",
   "network_calls": true,
   "warnings": [
@@ -323,7 +323,7 @@
     "imoam: actualizado IMOAM (última obs Oct 26, sin cambio de periodo)",
     "imoam: actualizado IMOAM (última obs Oct 26, sin cambio de periodo)",
     "banxico: actualizado TIPOCAMBIO (última obs 2026-12-18, sin cambio de periodo)",
-    "banxico: actualizado TASA (última obs 2026-12-20, sin cambio de periodo)",
+    "banxico: actualizado TASA (última obs 2026-12-21, dato nuevo)",
     "banxico: actualizado RESERVAS (última obs 2026-12-11, sin cambio de periodo)",
     "banxico: actualizado REMESAS (última obs Oct 26, sin cambio de periodo)",
     "inegi: actualizado PIB (última obs 3T-26, dato nuevo)",
@@ -519,7 +519,7 @@
     "TASA: calendario de publicaciones con 24 eventos",
     "TASA: 16 decisiones de politica monetaria construidas",
     "TASA: 73 regímenes detectados",
-    "calendario: regenerado con as_of=2026-12-20",
+    "calendario: regenerado con as_of=2026-12-21",
     "frescura: PIB -> ACTUALIZADO",
     "frescura: PIBSEC -> ACTUALIZADO",
     "frescura: IGAE -> ACTUALIZADO",
@@ -545,7 +545,7 @@
     "frescura: IMOAM -> ACTUALIZADO",
     "frescura: REMESAS -> ACTUALIZADO",
     "métricas: data/metrics.json regenerado",
-    "meta: last_update_ct=2026-12-20T09:19:44-06:00",
+    "meta: last_update_ct=2026-12-21T02:37:10-06:00",
     "notas: 15 vigentes (0 provisionadas desde machote)"
   ],
   "consultas": [
@@ -2425,12 +2425,12 @@
       "fuente": "banxico",
       "indicador": "TASA",
       "serie": "SF61745",
-      "observaciones": 6813,
-      "ultima_observacion": "2026-12-20",
+      "observaciones": 6814,
+      "ultima_observacion": "2026-12-21",
       "ultimo_valor": 6.25,
       "observacion_previa": "2026-12-20",
       "actualizacion_fuente": null,
-      "dato_nuevo": false,
+      "dato_nuevo": true,
       "resultado": "consulta válida"
     },
     {
@@ -4195,5 +4195,5 @@
     "pendientes": []
   },
   "result": "OK",
-  "finished_at": "2026-12-20T15:19:53+00:00"
+  "finished_at": "2026-12-21T08:37:18+00:00"
 }

@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-12-20T15:20:07+00:00",
-  "as_of": "2026-12-20",
+  "generated_at": "2026-12-21T08:37:29+00:00",
+  "as_of": "2026-12-21",
   "fuente": "Calendario oficial de difusión",
   "sources": {
     "INEGI Sala de Prensa": {
       "status": "ok",
       "count": 1856,
       "message": "1856 eventos consultados del INEGI",
-      "consulted_at": "2026-12-20",
+      "consulted_at": "2026-12-21",
       "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/"
     },
     "Banco de México calendario": {
       "status": "ok",
       "count": 216,
       "message": "216 eventos consultados de Banxico",
-      "consulted_at": "2026-12-20",
+      "consulted_at": "2026-12-21",
       "url": "https://www.banxico.org.mx/publicaciones-y-prensa/calendario-de-publicaciones-banco-de-mexico/"
     },
     "Secretaría de Economía (manual)": {
