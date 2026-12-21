@@ -68,7 +68,8 @@ jobs:
                   lines=log.read_bytes()[pos:].decode(errors='replace').splitlines()
                   speech=[l[:220] for l in lines if 'SPEECH OUTPUT' in l.upper()]
                   print(label,speech[-6:])
-                  verdict.append(any(label in l for l in speech))
+                  assert label in ('INPC','INPP')
+                  verdict.append(any(l.count(label)==1 and ('Consumidor' if label=='INPC' else 'Productor') in l for l in speech))
               key('Escape')
               assert s.get_attribute('aria-expanded')=='false'
               print('Orca',verdict)
