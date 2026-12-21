@@ -1,5 +1,5 @@
 {
-  "started_at": "2026-12-21T13:31:40+00:00",
+  "started_at": "2026-12-21T14:39:22+00:00",
   "mode": "online",
   "network_calls": true,
   "warnings": [
@@ -120,7 +120,6 @@
   ],
   "changes": [
     "IGAE: fuente normalizada a serie total 737121",
-    "TIPOCAMBIO: actualizado nombre",
     "TIPOCAMBIO: actualizado fuente",
     "TASA: actualizado descripcion",
     "TASA: actualizado fuente",
@@ -316,12 +315,12 @@
     "inegi_bulletin: actualizado PIB (última obs 3T-26 P, sin cambio de periodo)",
     "inegi_bulletin: actualizado PIB (última obs 3T-26 P, sin cambio de periodo)",
     "inegi_bulletin: actualizado PIB (última obs 3T-26 P, sin cambio de periodo)",
-    "imoam: actualizado IMOAM (última obs Nov 26, dato nuevo)",
-    "imoam: actualizado IMOAM (última obs Nov 26, dato nuevo)",
-    "imoam: actualizado IMOAM (última obs Nov 26, dato nuevo)",
-    "imoam: actualizado IMOAM (última obs Nov 26, dato nuevo)",
-    "imoam: actualizado IMOAM (última obs Nov 26, dato nuevo)",
-    "imoam: actualizado IMOAM (última obs Nov 26, dato nuevo)",
+    "imoam: actualizado IMOAM (última obs Nov 26, sin cambio de periodo)",
+    "imoam: actualizado IMOAM (última obs Nov 26, sin cambio de periodo)",
+    "imoam: actualizado IMOAM (última obs Nov 26, sin cambio de periodo)",
+    "imoam: actualizado IMOAM (última obs Nov 26, sin cambio de periodo)",
+    "imoam: actualizado IMOAM (última obs Nov 26, sin cambio de periodo)",
+    "imoam: actualizado IMOAM (última obs Nov 26, sin cambio de periodo)",
     "banxico: actualizado TIPOCAMBIO (última obs 2026-12-18, sin cambio de periodo)",
     "banxico: actualizado REMESAS (última obs Oct 26, sin cambio de periodo)",
     "banxico: actualizado TASA (última obs 2026-12-21, sin cambio de periodo)",
@@ -543,7 +542,7 @@
     "frescura: IMOAM -> ACTUALIZADO",
     "frescura: REMESAS -> ACTUALIZADO",
     "métricas: data/metrics.json regenerado",
-    "meta: last_update_ct=2026-12-21T07:46:00-06:00",
+    "meta: last_update_ct=2026-12-21T08:53:03-06:00",
     "notas: 15 vigentes (0 provisionadas desde machote)"
   ],
   "consultas": [
@@ -2342,9 +2341,9 @@
       "observaciones": 41,
       "ultima_observacion": "Nov 26",
       "ultimo_valor": 105.3,
-      "observacion_previa": "Oct 26",
+      "observacion_previa": "Nov 26",
       "actualizacion_fuente": null,
-      "dato_nuevo": true,
+      "dato_nuevo": false,
       "resultado": "consulta válida"
     },
     {
@@ -2354,9 +2353,9 @@
       "observaciones": 41,
       "ultima_observacion": "Nov 26",
       "ultimo_valor": 102.4,
-      "observacion_previa": "Oct 26",
+      "observacion_previa": "Nov 26",
       "actualizacion_fuente": null,
-      "dato_nuevo": true,
+      "dato_nuevo": false,
       "resultado": "consulta válida"
     },
     {
@@ -2366,9 +2365,9 @@
       "observaciones": 41,
       "ultima_observacion": "Nov 26",
       "ultimo_valor": 108.4,
-      "observacion_previa": "Oct 26",
+      "observacion_previa": "Nov 26",
       "actualizacion_fuente": null,
-      "dato_nuevo": true,
+      "dato_nuevo": false,
       "resultado": "consulta válida"
     },
     {
@@ -2378,9 +2377,9 @@
       "observaciones": 41,
       "ultima_observacion": "Nov 26",
       "ultimo_valor": 0.003,
-      "observacion_previa": "Oct 26",
+      "observacion_previa": "Nov 26",
       "actualizacion_fuente": null,
-      "dato_nuevo": true,
+      "dato_nuevo": false,
       "resultado": "consulta válida"
     },
     {
@@ -2390,9 +2389,9 @@
       "observaciones": 41,
       "ultima_observacion": "Nov 26",
       "ultimo_valor": -0.025,
-      "observacion_previa": "Oct 26",
+      "observacion_previa": "Nov 26",
       "actualizacion_fuente": null,
-      "dato_nuevo": true,
+      "dato_nuevo": false,
       "resultado": "consulta válida"
     },
     {
@@ -2402,9 +2401,9 @@
       "observaciones": 41,
       "ultima_observacion": "Nov 26",
       "ultimo_valor": 0.032,
-      "observacion_previa": "Oct 26",
+      "observacion_previa": "Nov 26",
       "actualizacion_fuente": null,
-      "dato_nuevo": true,
+      "dato_nuevo": false,
       "resultado": "consulta válida"
     },
     {
@@ -4197,11 +4196,11 @@
           }
         }
       },
-      "RESERVAS": {
+      "TASA": {
         "decision": "directo",
         "motivo": "fuente oficial configurada"
       },
-      "TASA": {
+      "RESERVAS": {
         "decision": "directo",
         "motivo": "fuente oficial configurada"
       }
@@ -4215,5 +4214,5 @@
     "pendientes": []
   },
   "result": "OK",
-  "finished_at": "2026-12-21T13:46:09+00:00"
+  "finished_at": "2026-12-21T14:53:11+00:00"
 }
