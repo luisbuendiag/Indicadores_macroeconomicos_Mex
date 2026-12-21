@@ -32,6 +32,21 @@ try {
     await page.goto(url);
     await page.waitForSelector(".rg-hero");
     await page.addScriptTag({path:"node_modules/axe-core/axe.min.js"});
+    const search = page.locator("#indicator-search input");
+    await search.fill("inflacion");
+    for (const [key, label] of [["ArrowDown","INPC · Índice Nacional de Precios al Consumidor"],
+                                 ["ArrowDown","INPP · Índice Nacional de Precios Productor"],
+                                 ["ArrowUp","INPC · Índice Nacional de Precios al Consumidor"]]) {
+      await search.press(key);
+      const option = page.locator('#search-options [aria-selected="true"]');
+      assert.equal(await option.locator("span").textContent(),label);
+      assert.equal(await option.getAttribute("id"),await search.getAttribute("aria-activedescendant"));
+      assert.ok(await search.evaluate(n => n === document.activeElement));
+      await check(label);
+    }
+    await search.press("Escape");
+    assert.equal(await search.getAttribute("aria-expanded"),"false");
+    await search.fill("");
     for (const e of entities) {
       await go("estatal-"+e.clave);
       await page.waitForFunction(name=>document.querySelector(".pe-f-name")?.textContent===name,e.nombre);

@@ -1769,6 +1769,14 @@ function renderSources() {
     }
   });
 }
+function searchOptionLabel(ind) {
+ const code=SIGLA[ind.key] || ind.key;
+ const label=LABELS[ind.key];
+ if(label && label!==code)return code+" · "+label;
+ const name=(ind.nombre || "").trim();
+ const title=name.endsWith(" ("+code+")") ? name.slice(0,-code.length-3) : name;
+ return !title || title===code || title.startsWith(code+" ") ? title || code : code+" · "+title;
+}
 function renderSearch() {
  const host=document.getElementById("indicator-search");
  const input=el("input",{type:"search",role:"combobox","aria-autocomplete":"list","aria-expanded":"false",placeholder:"Buscar indicador o tema…","aria-label":"Buscar indicador o tema",autocomplete:"off","aria-controls":"search-options"});
@@ -1800,7 +1808,7 @@ function renderSearch() {
    found=searchIndicators(query,ORDER.map(getInd).filter(Boolean));
    found.forEach((ind,i)=>options.append(el("div",{id:"search-option-"+i,role:"option","aria-selected":"false",
      class:"search-result",onmousedown:e=>e.preventDefault(),onclick:()=>choose(ind)},
-     el("span",{},SIGLA[ind.key]+" · "+LABELS[ind.key]),el("small",{},SOURCE_GROUPS.find(g=>g.id===sourceView(ind.key))?.label))));
+     el("span",{},searchOptionLabel(ind)),el("small",{},SOURCE_GROUPS.find(g=>g.id===sourceView(ind.key))?.label))));
    options.hidden=found.length===0;
    status.hidden=found.length>0;
    status.textContent=found.length?"":"Sin coincidencias";
