@@ -1,5 +1,4 @@
 // Ejecutar tras python scripts/vistas_ligeras.py
-import { computeKPI, annualVar, analysis } from "../assets/js/metrics.js";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
@@ -8,7 +7,7 @@ import { resumir } from "../assets/js/fichas-mundiales.mjs";
 import { filasComparador } from "../assets/js/estatal.mjs";
 import { buildResumen } from "../assets/js/resumen-general.mjs";
 import { buildMonthlyComparison } from "../assets/js/comparador-mensual.mjs";
-import { computeKPI } from "../assets/js/metrics.js";
+import { computeKPI, annualVar, analysis } from "../assets/js/metrics.js";
 
 const read = path => JSON.parse(readFileSync(path));
 const lite = read("data/portada.json").indicators, full = read("data/indicadores.json").indicators;
