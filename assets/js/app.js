@@ -3,7 +3,7 @@ installNames();
 import { mountDaily } from "./publicaciones-dia.mjs";
 // Orquestador del tablero macroeconómico V3 (navegación por indicador).
 import { SOURCE_GROUPS, sourceView, ORDER, PRINCIPAL, COMPLEMENTARIOS, LABELS, SIGLA, CAPTIONS, WINDOWS, IED_WINDOWS, IED_WINDOWS_FLUJO, COLORS, KPICFG, VIEWS, ESTADOS } from "./config.js?v=sources-20261110";
-import { computeKPI, analysis, annualVar } from "./metrics.js";
+import { computeKPI, analysis, annualVar } from "./metrics.js?v=sic-20261221";
 import { buildOption, rangeStats, applyWindow, buildPibsecLevels, buildPibsecVariations, buildIgaeLevels, buildIgaeVariations, buildImaiLevels, buildImaiVariations, buildEmimLevels, buildEmimVariations, buildBcmmLevels, buildBcmmVariations, buildImfbcfLevels, buildImfbcfVariations, buildDesocupRates, buildDesocupPoblacion, buildEmoeSectors, buildSicComponents, buildReservasLevel, buildReservasChange } from "./charts.js";
 import { fmtVal, perLong, perShort } from "./format.js";
 import * as cal from "./calendar.js?v=sources-20261110";
@@ -498,7 +498,7 @@ function panoramaCard(ind) {
   }
 
   const yoy = ind.key === "BCMM" ? null : (metrics.yoy || annualVar(ind, k));
-  const deltaCls = k.varMag > 0 ? "up" : (k.varMag < 0 ? "down" : "flat");
+  const deltaCls = ind.key === "SIC" ? k.dir : k.varMag > 0 ? "up" : (k.varMag < 0 ? "down" : "flat");
   const showYoy = ind.key !== "IED" && ind.key !== "TASA" && yoy && (yoy.mag === null || Math.abs((yoy.mag ?? 0) - (k.ultimoRaw ?? 0)) > 1e-9);
   const flowKpi = ind.key === "IED" && k.flujoRaw != null ? { text: k.flujoText, label: `Flujo ${k.flujoP}` } : null;
   const yoyKpi = ind.key === "IED" && yoy?.text ? { text: yoy.text, label: yoy.label || "Var. anual flujo" } : null;
@@ -758,6 +758,7 @@ function fichaPrintHead(ind, k) {
 function fichaVarBlocks(ind, k, cfg, yoy) {
   const wrap = el("div", { class: "print-varblocks print-only" });
   const block = (lbl, text, mag, note, assessment) => {
+    if (ind.key === "SIC" && Math.abs(mag) < 0.005) mag = null;
     const color = assessment != null ? assessColor(assessment) : (mag == null ? "#6b6f68" : (mag >= 0 ? "#1E5B4F" : "#9B2247"));
     return el("div", { class: "pvb" },
       el("div", { class: "pvb-lbl" }, lbl),
@@ -999,7 +1000,7 @@ function renderIndicatorView(key) {
   } else if (ind.key === "SIC") {
     const c = k.coincidente || {};
     const a = k.adelantado || {};
-    const dmColor = (x) => (x ?? 0) >= 0 ? COLORS.GREEN : COLORS.CRIMSON;
+    const dmColor = (x) => x >= 0.005 ? COLORS.GREEN : x <= -0.005 ? COLORS.CRIMSON : COLORS.INK;
     mini = el("div", { class: "mini-kpis" },
       el("div", { class: "mini dark" }, el("div", { class: "lbl" }, "Indicador Coincidente"), el("div", { class: "num" }, c.valorFmt || k.ultimoFmt), el("div", { class: "sub" }, `Periodo: ${c.periodo || k.ultimoP}`)),
       el("div", { class: "mini" }, el("div", { class: "lbl" }, "Dif. mensual coincidente"), el("div", { class: "num", style: `color:${dmColor(c.difMensual)}` }, c.difMensualText || "—"), el("div", { class: "sub" }, "Respecto al mes inmediato anterior")),
@@ -1691,7 +1692,7 @@ function renderTable(ind, k) {
   obsRows.forEach((o, ri) => {
     const originalI = ind.observations.length - 1 - ri;
     const cls = originalI === maxI ? "max" : (originalI === minI ? "min" : "");
-    tbody.append(el("tr", { class: cls }, el("td", {}, o.period), ...ind.columns.map((c) => el("td", {}, fmtVal(o.values[c.index], c.fmt)))));
+    tbody.append(el("tr", { class: cls }, el("td", {}, o.period), ...ind.columns.map((c) => el("td", {}, ind.key === "SIC" ? sicCell(o.values[c.index]) : fmtVal(o.values[c.index], c.fmt)))));
   });
   table.append(tbody);
   wrap.append(table);
@@ -1769,6 +1770,10 @@ function renderSources() {
     }
   });
 }
+function sicCell(value) {
+  return fmtVal(value != null && Math.abs(value) < 0.005 ? 0 : value, "emoe");
+}
+
 function searchOptionLabel(ind) {
  const code=SIGLA[ind.key] || ind.key;
  const label=LABELS[ind.key];

@@ -1,4 +1,5 @@
 // Ejecutar tras python scripts/vistas_ligeras.py
+import { computeKPI, annualVar, analysis } from "../assets/js/metrics.js";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
@@ -51,3 +52,19 @@ assert.deepEqual([1,2,3].map(y=>annualInvestment(ied,"A",y)),[0,"Confidencial",n
 const x=workbook({rows:[],notes:[]},small,null,["USA","CAN"],R.meses);
 assert.equal(x.rows.length,48);
 console.log(Object.keys(full).length,"indicadores, 32 entidades,",Object.keys(trade.paises).length,"socios.");
+
+for (const [delta, expected, dir] of [[0,"0.00","flat"],[-0.001409,"0.00","flat"],
+    [0.00499,"0.00","flat"],[-0.005,"−0.01","down"],[0.005,"+0.01","up"],[null,null,"flat"]]) {
+  const sic = {key:"SIC",observations:[
+    {period:"Sep 26",values:[100.013461,100.66,delta,delta,-0.028,0.63]},
+    {period:"Oct 26",values:[null,100.62058,null,null,-0.044286,0.46]}
+  ]};
+  const k = computeKPI(sic);
+  assert.equal(k.varMag,delta);
+  assert.equal(k.dir,dir);
+  assert.equal(k.varText,expected == null ? "—" : expected+" puntos");
+  assert.equal(k.coincidente.difMensualText,k.varText);
+  assert.equal(k.adelantado.difMensualText,"−0.04 puntos");
+  assert.equal(annualVar(sic,k)?.text ?? "—",k.varText);
+  assert.doesNotMatch(analysis(sic,k)[0],/(Aumentó|Disminuyó) 0\.00/);
+}
