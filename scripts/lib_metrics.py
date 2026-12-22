@@ -78,7 +78,7 @@ def prose_val(key: str, v: float | int | None) -> str:
         return F._to_fixed(v / 1e6, 2, 2) + " billones de pesos"
     if key == "RESERVAS":
         return F._to_fixed(F._js_round(v), 0, 0) + " mdd"
-    if key in ("IED", "BALANZA", "BCMM"):
+    if key in ("IED", "BALANZA", "BCMM", "REMESAS"):
         sign = "−" if v < 0 else ""
         return sign + "$" + F._to_fixed(abs(F._js_round(v)), 0, 0) + " millones de dólares"
     if key in ("IMOAM", "IGAE", "IMAI", "CONSUMO", "EMIM", "EMOE"):
@@ -427,10 +427,31 @@ def annual_var(ind: dict, kpi: dict, kpicfg: dict | None = None) -> dict[str, An
     }
 
 
+def _remesas_summary(ind, kpi):
+    monthly, annual, total, growth = ind["observations"][kpi["lastI"]]["values"][:4]
+
+    def comparison(value, base):
+        if value is None:
+            return "."
+        return f", con una variación de {F.fmt_val(value, 'pct-frac')} frente {base}."
+
+    money = lambda v: prose_val("REMESAS", v)
+    bullets = [f"En {per_long(kpi['ultimoP'])}, México recibió {money(monthly)} en remesas"
+               + comparison(annual, "al mismo mes del año anterior")]
+    if total is not None:
+        bullets.append(f"El acumulado del año hasta ese mes fue de {money(total)}"
+                       + comparison(growth, "a igual periodo del año anterior"))
+    bullets.append(f"En la serie mensual, el máximo fue de {money(kpi['maxRaw'])} ({per_long(kpi['maxP'])}) "
+                   f"y el mínimo de {money(kpi['minRaw'])} ({per_long(kpi['minP'])}).")
+    return bullets
+
+
 def analysis(ind: dict, kpi: dict, kpicfg: dict | None = None) -> list[str]:
     """analysis equivalente: bullets de análisis deterministas."""
     if not kpi:
         return []
+    if ind["key"] == "REMESAS":
+        return _remesas_summary(ind, kpi)
     kpicfg = _kpicfg_and_colors()[0] if kpicfg is None else kpicfg
     cfg = kpicfg.get(ind["key"])
     if not cfg:
@@ -674,6 +695,8 @@ def resumen(ind: dict, kpi: dict, yoy: dict | None, kpicfg: dict | None = None) 
     """Resumen ejecutivo de 3-4 bullets para la ficha y la nota."""
     if not kpi:
         return []
+    if ind["key"] == "REMESAS":
+        return _remesas_summary(ind, kpi)
     if kpicfg is None:
         kpicfg, _ = _kpicfg_and_colors()
     cfg = kpicfg.get(ind["key"], {})

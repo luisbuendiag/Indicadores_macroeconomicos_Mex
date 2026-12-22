@@ -1,7 +1,7 @@
 // Motor de métricas determinista: series primarias, KPIs y análisis textual.
 // Portado del dashboard legado (DCLogic) al modelo de datos abierto.
 import { KPICFG, COLORS } from "./config.js";
-import { fmtVal, perLong, perShort, enFrase, respFrase, isTrim } from "./format.js";
+import { fmtVal, perLong, perShort, enFrase, respFrase, isTrim } from "./format.js?v=se2212";
 
 function periods(ind) { return ind.observations.map((o) => o.period); }
 function valAt(ind, i, col) {
@@ -34,7 +34,7 @@ function proseVal(ind, v) {
   if (k === "PIB") return (Math.abs(v) < 1 ? (v * 100) : (v / 1e6)).toLocaleString("es-MX", { minimumFractionDigits: Math.abs(v) < 1 ? 1 : 2, maximumFractionDigits: Math.abs(v) < 1 ? 1 : 2 }) + (Math.abs(v) < 1 ? "%" : " billones de pesos de 2018");
   if (k === "PIBSEC") return (v / 1e6).toLocaleString("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " billones de pesos";
   if (k === "RESERVAS") return Math.abs(Math.round(v)).toLocaleString("es-MX") + " mdd";
-  if (k === "IED" || k === "BALANZA" || k === "BCMM") return money(v, "millones de dólares");
+  if (k === "IED" || k === "BALANZA" || k === "BCMM" || k === "REMESAS") return money(v, "millones de dólares");
   if (k === "IMOAM" || k === "IGAE" || k === "IMAI" || k === "CONSUMO" || k === "EMIM" || k === "EMOE" || k === "SIC") return v.toLocaleString("es-MX", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " puntos";
   if (k === "DESOCUP") return v.toLocaleString("es-MX", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "%";
   if (k === "INPC") return fmtVal(v, "pct-rate");
@@ -546,6 +546,15 @@ export function annualVar(ind, k) {
 
 // Genera 2-3 bullets de análisis determinista, auditables.
 export function analysis(ind, k) {
+  if (ind.key === "REMESAS") {
+    const [monthly, annual, total, growth] = ind.observations[k.lastI].values;
+    const change = (value, base) => value == null ? "." : ", con una variación de " + fmtVal(value,"pct-frac") + " frente " + base + ".";
+    const money = v => proseVal(ind, v);
+    const result = [`En ${perLong(k.ultimoP)}, México recibió ${money(monthly)} en remesas` + change(annual,"al mismo mes del año anterior")];
+    if (total != null) result.push("El acumulado del año hasta ese mes fue de " + money(total) + change(growth,"a igual periodo del año anterior"));
+    result.push(`En la serie mensual, el máximo fue de ${money(k.maxRaw)} (${perLong(k.maxP)}) y el mínimo de ${money(k.minRaw)} (${perLong(k.minP)}).`);
+    return result;
+  }
   if (ind.key === "IED" && ind.data_variant === "originalmente_publicadas") return ind.metrics?.resumen || [];
   if (ind.key === "IMOAM") {
     const v = ind.observations[k.lastI].values;

@@ -1,8 +1,8 @@
 // Construcción de gráficas con ECharts, replicando la identidad visual sobria.
 import { COLORS, WINDOWS, KPICFG } from "./config.js";
-import { periodToDate } from "./format.js";
-import { primarySeriesForObs } from "./metrics.js";
-import { fmtVal } from "./format.js";
+import { periodToDate } from "./format.js?v=se2212";
+import { primarySeriesForObs } from "./metrics.js?v=se2212";
+import { fmtVal } from "./format.js?v=se2212";
 
 // Homologación institucional: principal=verde, secundaria=guinda,
 // tercera=dorado, referencia/promedio/límites=gris, alerta negativa=guinda oscuro.

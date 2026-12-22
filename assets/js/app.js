@@ -3,15 +3,15 @@ installNames();
 import { mountDaily } from "./publicaciones-dia.mjs";
 // Orquestador del tablero macroeconómico V3 (navegación por indicador).
 import { SOURCE_GROUPS, sourceView, ORDER, PRINCIPAL, COMPLEMENTARIOS, LABELS, SIGLA, CAPTIONS, WINDOWS, IED_WINDOWS, IED_WINDOWS_FLUJO, COLORS, KPICFG, VIEWS, ESTADOS } from "./config.js?v=sources-20261110";
-import { computeKPI, analysis, annualVar } from "./metrics.js?v=sic-20261221";
-import { buildOption, rangeStats, applyWindow, buildPibsecLevels, buildPibsecVariations, buildIgaeLevels, buildIgaeVariations, buildImaiLevels, buildImaiVariations, buildEmimLevels, buildEmimVariations, buildBcmmLevels, buildBcmmVariations, buildImfbcfLevels, buildImfbcfVariations, buildDesocupRates, buildDesocupPoblacion, buildEmoeSectors, buildSicComponents, buildReservasLevel, buildReservasChange } from "./charts.js";
-import { fmtVal, perLong, perShort } from "./format.js";
+import { computeKPI, analysis, annualVar } from "./metrics.js?v=se2212";
+import { buildOption, rangeStats, applyWindow, buildPibsecLevels, buildPibsecVariations, buildIgaeLevels, buildIgaeVariations, buildImaiLevels, buildImaiVariations, buildEmimLevels, buildEmimVariations, buildBcmmLevels, buildBcmmVariations, buildImfbcfLevels, buildImfbcfVariations, buildDesocupRates, buildDesocupPoblacion, buildEmoeSectors, buildSicComponents, buildReservasLevel, buildReservasChange } from "./charts.js?v=se2212";
+import { fmtVal, perLong, perShort } from "./format.js?v=se2212";
 import * as cal from "./calendar.js?v=sources-20261110";
 
 import { downloadPanorama } from "./panorama-note.mjs";
 import { searchIndicators } from "./indicator-search.mjs";
 import { assessHealth } from "./update_health.mjs";
-import { renderResumen } from "./resumen-general.mjs";
+import { renderResumen } from "./resumen-general.mjs?v=se2212";
 
 const state = {
   iedStates: null, health: null, updatePolicy: null, data: null, manifest: null, noticias: null, calendario: null,
@@ -165,7 +165,7 @@ function buildIedRanking(data) {
     body.append(tr);if(i>=10)extra.push(tr);
   }
   table.append(body);
-  const wrap=el("div",{class:"table-wrap ied-ranking-wrap"});wrap.append(table);block.append(wrap);
+  const wrap=el("div",{class:"table-wrap ied-ranking-wrap",tabindex:"0",role:"region","aria-label":"Clasificación de IED por entidad"});wrap.append(table);block.append(wrap);
   let expanded=false;
   const more=el("button",{type:"button",class:"ied-ranking-toggle","aria-expanded":"false",onclick:()=>{
     expanded=!expanded;
@@ -440,11 +440,11 @@ async function ensureEstatal(clave) {
     const root = document.getElementById("view-estatal");
     if (!root) return;
     if (!document.querySelector('link[data-estatal]')) {
-      const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "assets/css/estatal.css?v=consulta17"; l.setAttribute("data-estatal", ""); document.head.append(l);
+      const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "assets/css/estatal.css?v=se2212"; l.setAttribute("data-estatal", ""); document.head.append(l);
     }
     try {
       const [{ renderEstatal }, data, geo] = await Promise.all([
-        import("./estatal.mjs?v=consulta17"), loadJSON("data/estados.json"), loadJSON("assets/geo/mexico_estados.json"),
+        import("./estatal.mjs?v=se2212"), loadJSON("data/estados.json"), loadJSON("assets/geo/mexico_estados.json"),
       ]);
       estatalApi = renderEstatal(root, data, geo, { clave: comparar ? null : clave, comparar, onRoute: (c) => { const h = c ? `estatal-${c}` : "estatal"; state.active = h; try { history.replaceState(null, "", `#${h}`); } catch (e) { /* file:// */ } } });
     } catch (e) {
@@ -644,9 +644,13 @@ function revisionReciente(ind) {
   return box;
 }
 
+function civilDate(value, short=false) {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return value;
+  return short ? perShort(value) : perLong(value);
+}
 function fichaHeader(ind) {
   const head = el("div", { class: "ficha-head" });
-  const period=ind.periodo_referencia || ind.last_observation || "—";
+  const period=civilDate(ind.periodo_referencia || ind.last_observation) || "—";
   const source=ind.fuente?.nombre || "Fuente oficial";
   const institution=sourceInstitution(source);
   const identity=el("div",{class:"fh-identity"},
@@ -675,7 +679,7 @@ function fichaHeader(ind) {
     np?.periodo_referencia ? ["Periodo de la próxima publicación",np.periodo_referencia] : null
   ].filter(r=>r && r[1]);
   const metadata=el("dl",{class:"fh-technical"});
-  rows.forEach(([key,value])=>metadata.append(el("div",{},el("dt",{},key),el("dd",{},value))));
+  rows.forEach(([key,value])=>metadata.append(el("div",{},el("dt",{},key),el("dd",{},civilDate(value)))));
   details.append(metadata);
   if(ind.fuente?.link) details.append(el("a",{href:ind.fuente.link,target:"_blank",rel:"noopener noreferrer"},"Consultar fuente oficial ↗"));
   head.append(top,dates);
@@ -1658,6 +1662,10 @@ function renderTable(ind, k) {
   }
   // TASA: tabla de decisiones de política monetaria.
   if (ind.key === "TASA") {
+    table.classList.add("tasa-decisiones");
+    wrap.tabIndex = 0;
+    wrap.setAttribute("role","region");
+    wrap.setAttribute("aria-label","Decisiones de política monetaria");
     const decisions = ind.policy_decisions || [];
     table.append(el("thead", {}, el("tr", {}, ...["Fecha anuncio", "Vigencia", "Decisión", "Cambio", "Tasa previa", "Nueva tasa", "Comunicado"].map((h) => el("th", {}, h)))));
     const tbody = el("tbody");
@@ -1692,7 +1700,7 @@ function renderTable(ind, k) {
   obsRows.forEach((o, ri) => {
     const originalI = ind.observations.length - 1 - ri;
     const cls = originalI === maxI ? "max" : (originalI === minI ? "min" : "");
-    tbody.append(el("tr", { class: cls }, el("td", {}, o.period), ...ind.columns.map((c) => el("td", {}, ind.key === "SIC" ? sicCell(o.values[c.index]) : fmtVal(o.values[c.index], c.fmt)))));
+    tbody.append(el("tr", { class: cls }, el("td", {}, civilDate(o.period,true)), ...ind.columns.map((c) => el("td", {}, ind.key === "SIC" ? sicCell(o.values[c.index]) : fmtVal(o.values[c.index], c.fmt)))));
   });
   table.append(tbody);
   wrap.append(table);
@@ -1850,8 +1858,8 @@ function renderMethodology() {
   ORDER.map(getInd).filter(Boolean).forEach((ind) => {
     tb.append(el("tr", {},
       el("td", {}, el("a",{href:`#${ind.key}`},ind.nombre)), el("td", {title:ind.fuente?.nombre || ""},sourceInstitution(ind.fuente?.nombre || "—")),
-      el("td", {}, ind.frecuencia || "—"), el("td", {}, ind.fecha_consulta || ind.last_updated || "—"),
-      el("td", {}, ind.last_observation || "—"), el("td", {}, estadoBadge(ind))));
+      el("td", {}, ind.frecuencia || "—"), el("td", {}, civilDate(ind.fecha_consulta || ind.last_updated) || "—"),
+      el("td", {}, civilDate(ind.last_observation,true) || "—"), el("td", {}, estadoBadge(ind))));
   });
   table.append(tb);
   sec.append(el("div", { class: "panel", style: "padding:0;overflow:hidden" }, el("div", { class: "table-wrap", style: "max-height:none;border:none" }, table)));

@@ -1297,3 +1297,9 @@ th.sortable:hover { background: var(--line); }
 .search-result[aria-selected="true"] {background:#eff5f2;box-shadow:inset 3px 0 #006341}
 .search-result small {color:#43564f}
 .search-result[role="option"] {cursor:pointer}
+
+.ied-ranking-wrap:focus-visible, .table-wrap[tabindex]:focus-visible { outline: 2px solid #10312b; outline-offset: -2px; }
+@media (max-width: 959px) {
+  .resumen-general .rg-heat td[colspan="3"] > button { text-align: right; padding-right: 8px; }
+  .tasa-decisiones th, .tasa-decisiones td { white-space: nowrap; }
+}

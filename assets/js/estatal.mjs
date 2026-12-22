@@ -27,7 +27,7 @@ const h = (tag, attrs = {}, ...kids) => {
 };
 const s = (tag, attrs = {}) => { const n = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v); return n; };
 
-const nf = (d) => new Intl.NumberFormat("es-MX", { minimumFractionDigits: d, maximumFractionDigits: d });
+const nf = d => new Intl.NumberFormat("es-MX", { minimumFractionDigits: d, maximumFractionDigits: d, signDisplay: "negative" });
 // Signo tipográfico y flecha: el color no basta para distinguir alzas y bajas (daltonismo, impresión).
 const conSigno = (v, d = 1) => {
   const r = Math.round(Math.abs(v) * 10 ** d) === 0 ? 0 : v;
@@ -55,7 +55,7 @@ export function periodoLargo(period) {
 }
 function displayPeriod(ind) {
   const period = ind.periodo || "";
-  const match = ["IMSS", "INPC"].includes(ind.clave) && /^(\d{4})-(0[1-9]|1[0-2])$/.exec(period);
+  const match = /^(\d{4})-(0[1-9]|1[0-2])$/.exec(period);
   return match ? `${months[Number(match[2]) - 1]} ${match[1]}` : periodoLargo(period);
 }
 const ord = (n) => n == null ? "—" : `${n}°`;
@@ -138,7 +138,7 @@ export function clavesComparar(route, entidades) {
 
 
 export function renderEstatal(root, data, geo, opts = {}) {
-  const st = { ind: (data.indicadores.find((i) => i.estatus !== "pendiente") || data.indicadores[0]).clave, abierta: opts.clave || null, sortAsc: false, comparar: opts.comparar ? clavesComparar(opts.comparar, data.entidades) : null };
+  const st = { ind: (data.indicadores.find((i) => i.estatus !== "pendiente") || data.indicadores[0]).clave, abierta: opts.clave || null, descending: false, comparar: opts.comparar ? clavesComparar(opts.comparar, data.entidades) : null };
   const identity = identities();
   const byClave = Object.fromEntries(data.entidades.map((e) => [e.clave, e]));
   const indOf = (k) => data.indicadores.find((i) => i.clave === k);
@@ -245,14 +245,23 @@ export function renderEstatal(root, data, geo, opts = {}) {
     // Tabla de 32
     const ranked = ind.lugar_por !== "no_aplica";
     const rows = data.entidades.map((e) => ({ e, d: e.ind[ind.clave] || {} }));
-    rows.sort((a, b) => (a.d.lugar ?? 99) - (b.d.lugar ?? 99));
-    if (ranked && st.sortAsc) rows.reverse();
+    if (ranked) rows.sort((a,b) => {
+      const x=a.d.lugar, y=b.d.lugar;
+      if (x == null || y == null) return Number(x == null) - Number(y == null);
+      return st.descending ? y-x : x-y;
+    });
     const nac = data.nacional?.[ind.clave];
     const hasShare = rows.some(({ d }) => d.part != null);
     const table = h("table", { class: "pe-table" },
       h("caption", {}, `${ind.nombre} · ${displayPeriod(ind)}`),
       h("thead", {}, h("tr", {},
-        ranked ? h("th", { scope: "col" }, h("button", { type: "button", class: "pe-sort", onclick: () => { st.sortAsc = !st.sortAsc; draw(); }, "aria-label": "Invertir orden" }, `Lugar ${st.sortAsc ? "↑" : "↓"}`)) : null,
+        ranked ? h("th", { scope: "col", "aria-sort": st.descending ? "descending" : "ascending" },
+          h("button", { type: "button", class: "pe-sort", onclick: () => {
+            st.descending = !st.descending;
+            draw();
+            root.querySelector(".pe-sort")?.focus({preventScroll:true});
+          }, "aria-label": st.descending ? "Lugar descendente, ordenar de menor a mayor" : "Lugar ascendente, ordenar de mayor a menor" },
+          st.descending ? "Lugar ↓" : "Lugar ↑")) : null,
         h("th", { scope: "col" }, "Entidad"),
         h("th", { scope: "col", class: "num" }, labelValue(ind)),
         hasShare ? h("th", { scope: "col", class: "num" }, "% nal.") : null)),

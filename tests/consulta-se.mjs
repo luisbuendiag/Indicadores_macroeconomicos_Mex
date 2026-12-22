@@ -67,3 +67,20 @@ for (const [delta, expected, dir] of [[0,"0.00","flat"],[-0.001409,"0.00","flat"
   assert.equal(annualVar(sic,k)?.text ?? "—",k.varText);
   assert.doesNotMatch(analysis(sic,k)[0],/(Aumentó|Disminuyó) 0\.00/);
 }
+
+{
+  const { fmtVal, perLong, periodToDate } = await import("../assets/js/format.js");
+  assert.equal(perLong("Ene 80"),"enero de 1980");
+  assert.equal(perLong("4T-99"),"cuarto trimestre de 1999");
+  assert.equal(periodToDate("Feb 95").getFullYear(),1995);
+  assert.equal(periodToDate("Ene 00").getFullYear(),2000);
+  assert.equal(fmtVal(-.0001,"pct-frac"),"0.0%");
+  assert.equal(fmtVal(-.001,"pct-frac"),"-0.1%");
+  const rem = {key:"REMESAS", observations:[
+    {period:"Feb 95",values:[248.0605,null,null,null]},
+    {period:"Oct 26",values:[6068.6605,.06277,53255.2866,.02623]}
+  ]};
+  const lines = analysis(rem,computeKPI(rem));
+  assert.ok(lines[0].includes("$6,069 millones de dólares") && lines[0].includes("6.3%"));
+  assert.ok(lines[1].includes("$53,255 millones de dólares") && lines[1].includes("2.6%"));
+}

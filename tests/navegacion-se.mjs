@@ -47,6 +47,21 @@ try {
     await search.press("Escape");
     assert.equal(await search.getAttribute("aria-expanded"),"false");
     await search.fill("");
+    await go("TASA");
+    await page.waitForSelector(".tasa-decisiones tbody td");
+    if (width===390) assert.equal(await page.locator(".tasa-decisiones td").first().evaluate(n=>getComputedStyle(n).whiteSpace),"nowrap");
+    await check("TASA");
+    await go("estatal");
+    const sort = page.locator(".pe-sort");
+    await sort.waitFor();
+    for (const direction of ["descending","ascending"]) {
+      await sort.press("Enter");
+      assert.equal(await sort.evaluate(n=>n.parentElement.getAttribute("aria-sort")),direction);
+      assert.ok(await sort.evaluate(n=>n===document.activeElement));
+      const places=await page.locator(".pe-table tbody tr td:first-child").allTextContents();
+      const ranks=places.map(v=>parseInt(v)).filter(Number.isFinite);
+      assert.deepEqual(ranks,[...ranks].sort((a,b)=>direction==="ascending"?a-b:b-a));
+    }
     for (const e of entities) {
       await go("estatal-"+e.clave);
       await page.waitForFunction(name=>document.querySelector(".pe-f-name")?.textContent===name,e.nombre);

@@ -6,7 +6,14 @@ export const MESES = {
 };
 const ORD = { "1": "primer", "2": "segundo", "3": "tercer", "4": "cuarto" };
 
+// Las series con años abreviados de SIC y BCMM comienzan en 1980.
+const fullYear = y => y.length === 4 ? Number(y) : Number(y) + (Number(y) >= 80 ? 1900 : 2000);
 export function fmtVal(v, fmt) {
+  const text = formattedValue(v, fmt);
+  return typeof text === "string" && fmt !== "text" ? text.replace(/^([$]?)[+−-](?=0(?:\.0+)?(?:$|[% ]))/, "$1") : text;
+}
+
+function formattedValue(v, fmt) {
   if (v === null || v === undefined || (typeof v === "number" && isNaN(v))) return "—";
   switch (fmt) {
     case "num":
@@ -62,15 +69,15 @@ export function perShort(p) {
   if (month) return `${MESES_CORTO[Number(month[2]) - 1]} ${month[1]}`;
   const iso = p.match(/^(\d{4})-(\d{2})-(\d{2})$/);
   if (iso) {
-    const d = new Date(parseInt(iso[1], 10), parseInt(iso[2], 10) - 1, parseInt(iso[3], 10));
+    const d = new Date(p+"T00:00:00Z");
     const day = d.getUTCDate();
     const month = MESES_CORTO[d.getUTCMonth()];
     const year = String(d.getUTCFullYear()).slice(-2);
     return `${day} ${month} ${year}`;
   }
-  const q = p.match(/^([1-4])T-(\d{2})/);
+  const q = p.match(/^([1-4])T-(\d{4}|\d{2})/);
   if (q) return `${q[1]}T-${q[2]}`;
-  const mo = p.match(/^([A-Za-zÁÉÍÓÚáéíóú]{3})\s*(\d{2})/);
+  const mo = p.match(/^([A-Za-zÁÉÍÓÚáéíóú]{3})\s*(\d{4}|\d{2})/);
   if (mo) return `${mo[1][0].toUpperCase() + mo[1].slice(1).toLowerCase()} ${mo[2]}`;
   return p;
 }
@@ -82,13 +89,13 @@ export function perLong(p) {
   // Fechas ISO: 2026-08-07 -> 7 de agosto de 2026
   const iso = p.match(/^(\d{4})-(\d{2})-(\d{2})$/);
   if (iso) {
-    const d = new Date(parseInt(iso[1], 10), parseInt(iso[2], 10) - 1, parseInt(iso[3], 10));
+    const d = new Date(p + "T00:00:00Z");
     return d.toLocaleDateString("es-MX", { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" });
   }
-  const q = p.match(/^([1-4])T-(\d{2})/);
-  if (q) return `${ORD[q[1]]} trimestre de 20${q[2]}`;
-  const mo = p.match(/^([A-Za-zÁÉÍÓÚáéíóú]{3})\s*(\d{2})/);
-  if (mo) { const m = MESES[mo[1].toLowerCase()]; if (m) return `${m} de 20${mo[2]}`; }
+  const q = p.match(/^([1-4])T-(\d{4}|\d{2})/);
+  if (q) return `${ORD[q[1]]} trimestre de ${fullYear(q[2])}`;
+  const mo = p.match(/^([A-Za-zÁÉÍÓÚáéíóú]{3})\s*(\d{4}|\d{2})/);
+  if (mo) { const m = MESES[mo[1].toLowerCase()]; if (m) return `${m} de ${fullYear(mo[2])}`; }
   return p;
 }
 
@@ -103,12 +110,12 @@ export function periodToDate(p) {
   // Fechas ISO (diarias/semanales) de series originales de Banxico.
   const iso = p.match(/^(\d{4})-(\d{2})-(\d{2})$/);
   if (iso) return new Date(parseInt(iso[1], 10), parseInt(iso[2], 10) - 1, parseInt(iso[3], 10));
-  const q = p.match(/^([1-4])T-(\d{2})/);
-  if (q) { const month = (parseInt(q[1], 10) - 1) * 3; return new Date(2000 + parseInt(q[2], 10), month, 1); }
-  const mo = p.match(/^([A-Za-zÁÉÍÓÚáéíóú]{3})\s*(\d{2})/);
+  const q = p.match(/^([1-4])T-(\d{4}|\d{2})/);
+  if (q) { const month = (parseInt(q[1], 10) - 1) * 3; return new Date(fullYear(q[2]), month, 1); }
+  const mo = p.match(/^([A-Za-zÁÉÍÓÚáéíóú]{3})\s*(\d{4}|\d{2})/);
   if (mo) {
     const idx = Object.keys(MESES).indexOf(mo[1].toLowerCase());
-    if (idx >= 0) return new Date(2000 + parseInt(mo[2], 10), idx, 1);
+    if (idx >= 0) return new Date(fullYear(mo[2]), idx, 1);
   }
   return null;
 }

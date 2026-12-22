@@ -1,7 +1,7 @@
 import { renderMonthlyComparison } from "./comparador-mensual.mjs";
 import { LABELS, PRINCIPAL } from "./config.js";
-import { fmtVal, isTrim, perLong, perShort, periodToDate } from "./format.js";
-import { computeKPI } from "./metrics.js";
+import { fmtVal, isTrim, perLong, perShort, periodToDate } from "./format.js?v=se2212";
+import { computeKPI } from "./metrics.js?v=se2212";
 
 const GROUPS = [
   ["Actividad", ["PIBSEC", "PIB", "IGAE", "IOAE", "SIC", "IMAI", "EMIM", "IMOAM"]],
@@ -36,7 +36,7 @@ const phase = ({ level, change }) => level >= 100
   ? (change >= 0 ? "expansion" : "slowdown")
   : (change < 0 ? "recession" : "recovery");
 const number = (n, digits) => n.toLocaleString("es-MX", { minimumFractionDigits: digits, maximumFractionDigits: digits });
-const sign = (n) => n > 0 ? "+" : n < 0 ? "−" : "";
+const sign = (n) => Math.abs(n) < 0.005 ? "" : n > 0 ? "+" : n < 0 ? "−" : "";
 const monthsText = (n) => `${n} ${n === 1 ? "mes" : "meses"}`;
 const monthIndex = (date) => date.getFullYear() * 12 + date.getMonth();
 const monthFormat = new Intl.DateTimeFormat("es-MX", { month: "short", year: "2-digit" });
