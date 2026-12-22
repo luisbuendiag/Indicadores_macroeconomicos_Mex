@@ -1,5 +1,5 @@
 {
-  "started_at": "2026-12-22T14:57:39+00:00",
+  "started_at": "2026-12-22T16:18:38+00:00",
   "mode": "online",
   "network_calls": true,
   "warnings": [
@@ -324,7 +324,7 @@
     "banxico: actualizado TIPOCAMBIO (última obs 2026-12-21, sin cambio de periodo)",
     "banxico: actualizado REMESAS (última obs Oct 26, sin cambio de periodo)",
     "banxico: actualizado TASA (última obs 2026-12-22, sin cambio de periodo)",
-    "banxico: actualizado RESERVAS (última obs 2026-12-18, dato nuevo)",
+    "banxico: actualizado RESERVAS (última obs 2026-12-18, sin cambio de periodo)",
     "inegi: actualizado PIB (última obs 3T-26, dato nuevo)",
     "inegi: actualizado PIBSEC (última obs 3T-26, sin cambio de periodo)",
     "inegi: actualizado PIBSEC (última obs 3T-26, sin cambio de periodo)",
@@ -542,7 +542,7 @@
     "frescura: IMOAM -> ACTUALIZADO",
     "frescura: REMESAS -> ACTUALIZADO",
     "métricas: data/metrics.json regenerado",
-    "meta: last_update_ct=2026-12-22T09:11:22-06:00",
+    "meta: last_update_ct=2026-12-22T10:33:17-06:00",
     "notas: 15 vigentes (0 provisionadas desde machote)"
   ],
   "consultas": [
@@ -2453,9 +2453,9 @@
       "observaciones": 1617,
       "ultima_observacion": "2026-12-18",
       "ultimo_valor": 256235.6,
-      "observacion_previa": "2026-12-11",
+      "observacion_previa": "2026-12-18",
       "actualizacion_fuente": null,
-      "dato_nuevo": true,
+      "dato_nuevo": false,
       "resultado": "consulta válida"
     },
     {
@@ -4214,5 +4214,5 @@
     "pendientes": []
   },
   "result": "OK",
-  "finished_at": "2026-12-22T15:11:29+00:00"
+  "finished_at": "2026-12-22T16:33:26+00:00"
 }
