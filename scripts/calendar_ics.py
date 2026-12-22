@@ -30,7 +30,10 @@ def _release_link(event):
     """La agenda conserva su enlace general cuando falta un comunicado directo."""
     from urllib.parse import quote
 
-    if event.get("indicator") == "TASA":
+    if event.get("indicator") == "RESERVAS":
+        url = event.get("url")
+        pattern = r"https://www\.banxico\.org\.mx/publicaciones-y-prensa/estado-de-cuenta-semanal/\{[a-f0-9-]+\}\.pdf"
+    elif event.get("indicator") == "TASA":
         url = event.get("url")
         pattern = r"https://www\.banxico\.org\.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/\{[a-f0-9-]+\}\.pdf"
     else:
