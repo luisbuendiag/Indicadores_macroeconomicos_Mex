@@ -1,7 +1,7 @@
 // Motor de métricas determinista: series primarias, KPIs y análisis textual.
 // Portado del dashboard legado (DCLogic) al modelo de datos abierto.
 import { KPICFG, COLORS } from "./config.js";
-import { fmtVal, perLong, perShort, enFrase, respFrase, isTrim } from "./format.js";
+import { fmtVal, perLong, perShort, enFrase, respFrase, isTrim } from "./format.js?v=se2212";
 
 function periods(ind) { return ind.observations.map((o) => o.period); }
 function valAt(ind, i, col) {
@@ -34,7 +34,7 @@ function proseVal(ind, v) {
   if (k === "PIB") return (Math.abs(v) < 1 ? (v * 100) : (v / 1e6)).toLocaleString("es-MX", { minimumFractionDigits: Math.abs(v) < 1 ? 1 : 2, maximumFractionDigits: Math.abs(v) < 1 ? 1 : 2 }) + (Math.abs(v) < 1 ? "%" : " billones de pesos de 2018");
   if (k === "PIBSEC") return (v / 1e6).toLocaleString("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " billones de pesos";
   if (k === "RESERVAS") return Math.abs(Math.round(v)).toLocaleString("es-MX") + " mdd";
-  if (k === "IED" || k === "BALANZA" || k === "BCMM") return money(v, "millones de dólares");
+  if (k === "IED" || k === "BALANZA" || k === "BCMM" || k === "REMESAS") return money(v, "millones de dólares");
   if (k === "IMOAM" || k === "IGAE" || k === "IMAI" || k === "CONSUMO" || k === "EMIM" || k === "EMOE" || k === "SIC") return v.toLocaleString("es-MX", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " puntos";
   if (k === "DESOCUP") return v.toLocaleString("es-MX", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "%";
   if (k === "INPC") return fmtVal(v, "pct-rate");
@@ -337,6 +337,12 @@ function computeTasaKPI(ind) {
   return kpi;
 }
 
+export function sicPoints(x) {
+  if (x == null) return "—";
+  if (Math.abs(x) < 0.005) return "0.00 puntos";
+  return (x > 0 ? "+" : "−") + fmtVal(Math.abs(x), "pts");
+}
+
 export function computeKPI(ind) {
   if (ind.key === "IED") return computeIedKPI(ind);
   if (ind.key === "TASA") return computeTasaKPI(ind);
@@ -450,7 +456,7 @@ export function computeKPI(ind) {
   // SIC: adjunta los dos indicadores compuestos con sus diferencias en puntos.
   if (ind.key === "SIC") {
     const obs = ind.observations || [];
-    const ptsText = (x) => x == null ? "—" : (x > 0 ? "+" : "−") + Math.abs(x).toLocaleString("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " puntos";
+    const ptsText = sicPoints;
     const lastOf = (col) => {
       for (let i = obs.length - 1; i >= 0; i--) {
         const v = obs[i].values;
@@ -463,13 +469,20 @@ export function computeKPI(ind) {
       const dm = valAt(ind, lv.i, difCol);
       const da = valAt(ind, lv.i, anualCol);
       return {
-        valor: lv.val, valorFmt: fmtVal(lv.val, "idx") + " puntos", periodo: lv.period,
+        valor: lv.val, valorFmt: fmtVal(lv.val, "emoe") + " puntos", periodo: lv.period,
         difMensual: dm, difMensualText: ptsText(dm),
         difAnual: da, difAnualText: ptsText(da),
       };
     };
     out.coincidente = block(lastOf(0), 2, 3);
     out.adelantado = block(lastOf(1), 4, 5);
+    const dm = out.coincidente?.difMensual;
+    out.ultimoFmt = out.coincidente?.valorFmt ?? "—";
+    out.varText = sicPoints(dm);
+    out.varMag = dm;
+    out.dir = dm >= 0.005 ? "up" : dm <= -0.005 ? "down" : "flat";
+    out.assessment = {up:"favorable", down:"adverso", flat:"neutral"}[out.dir];
+    out.varColor = {up:COLORS.GREEN, down:COLORS.CRIMSON, flat:COLORS.INK}[out.dir];
   }
 
   return out;
@@ -510,6 +523,7 @@ export function annualVar(ind, k) {
     const mag = cfg.yoyFmt === "pct-frac" ? raw * 100 : raw;
     let text = (raw > 0 ? "+" : "") + fmtVal(raw, cfg.yoyFmt);
     if (cfg.unit) text += " " + cfg.unit;
+    if (ind.key === "SIC") text = sicPoints(raw);
     return {
       mag,
       pos: raw >= 0,
@@ -532,6 +546,15 @@ export function annualVar(ind, k) {
 
 // Genera 2-3 bullets de análisis determinista, auditables.
 export function analysis(ind, k) {
+  if (ind.key === "REMESAS") {
+    const [monthly, annual, total, growth] = ind.observations[k.lastI].values;
+    const change = (value, base) => value == null ? "." : ", con una variación de " + fmtVal(value,"pct-frac") + " frente " + base + ".";
+    const money = v => proseVal(ind, v);
+    const result = [`En ${perLong(k.ultimoP)}, México recibió ${money(monthly)} en remesas` + change(annual,"al mismo mes del año anterior")];
+    if (total != null) result.push("El acumulado del año hasta ese mes fue de " + money(total) + change(growth,"a igual periodo del año anterior"));
+    result.push(`En la serie mensual, el máximo fue de ${money(k.maxRaw)} (${perLong(k.maxP)}) y el mínimo de ${money(k.minRaw)} (${perLong(k.minP)}).`);
+    return result;
+  }
   if (ind.key === "IED" && ind.data_variant === "originalmente_publicadas") return ind.metrics?.resumen || [];
   if (ind.key === "IMOAM") {
     const v = ind.observations[k.lastI].values;
@@ -544,16 +567,16 @@ export function analysis(ind, k) {
   }
   if (ind.key === "SIC") {
     const bullets = [];
-    const pts = (x) => x == null ? "—" : Math.abs(x).toLocaleString("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    const pos = (v) => v > 100 ? "por encima de" : (v < 100 ? "por debajo de" : "en");
-    const verb = (d) => d > 0 ? "un alza" : (d < 0 ? "una baja" : "un nivel sin cambio");
-    const c = k && k.coincidente;
-    const a = k && k.adelantado;
-    if (c && c.valor != null) {
-      bullets.push(`En ${enFrase(c.periodo)}, el Indicador Coincidente se ubicó en ${fmtVal(c.valor, "idx")} puntos, ${pos(c.valor)} su tendencia de largo plazo (100 puntos), y registró ${verb(c.difMensual)} de ${pts(c.difMensual)} puntos respecto al mes anterior.`);
-    }
-    if (a && a.valor != null) {
-      bullets.push(`En ${enFrase(a.periodo)}, el Indicador Adelantado se ubicó en ${fmtVal(a.valor, "idx")} puntos, ${pos(a.valor)} su tendencia de largo plazo, con ${verb(a.difMensual)} de ${pts(a.difMensual)} puntos respecto al mes previo; este indicador busca anticipar los puntos de giro del Coincidente.`);
+    for (const [name, item] of [["Coincidente", k?.coincidente], ["Adelantado", k?.adelantado]]) {
+      if (item?.valor == null) continue;
+      const d = item.difMensual;
+      const movement = d == null ? "La diferencia mensual no está disponible."
+        : d === 0 ? "Se mantuvo sin cambio respecto al mes anterior."
+        : Math.abs(d) < 0.005 ? "La diferencia mensual fue inferior a 0.005 puntos en valor absoluto."
+        : (d > 0 ? "Aumentó " : "Disminuyó ") + fmtVal(Math.abs(d), "pts") + " respecto al mes anterior.";
+      const level = fmtVal(item.valor, "emoe");
+      const pos = level === "100.00" ? "en" : item.valor > 100 ? "por encima de" : "por debajo de";
+      bullets.push(`En ${enFrase(item.periodo)}, el Indicador ${name} se ubicó en ${level} puntos, ${pos} su tendencia de largo plazo (100 puntos). ${movement}`);
     }
     return bullets;
   }

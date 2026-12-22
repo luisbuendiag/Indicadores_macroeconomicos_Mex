@@ -209,8 +209,8 @@ def is_trim(p: str | None) -> bool:
 
 def _year_from_yy(yy: str) -> int:
     y = int(yy)
-    # Heurística coherente con inegi.label_to_ym: años >= 93 son 1900s.
-    return (1900 if y >= 93 else 2000) + y
+    # SIC y BCMM comienzan en 1980.
+    return (1900 if y >= 80 else 2000) + y
 
 
 def _mes_abbr(m: int) -> str:

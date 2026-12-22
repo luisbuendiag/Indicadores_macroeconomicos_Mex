@@ -129,3 +129,6 @@
   .pe-cmp-pick, .pe-cmp-pick select { width:100%; }
   .pe-cmp th[scope=row] { min-width:105px; max-width:110px; overflow-wrap:anywhere; }
 }
+
+.pe-sort { min-height: 32px; white-space: nowrap; }
+.pe-sort:focus-visible { outline: 2px solid #10312b; outline-offset: 2px; }

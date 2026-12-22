@@ -7,7 +7,7 @@ import { resumir } from "../assets/js/fichas-mundiales.mjs";
 import { filasComparador } from "../assets/js/estatal.mjs";
 import { buildResumen } from "../assets/js/resumen-general.mjs";
 import { buildMonthlyComparison } from "../assets/js/comparador-mensual.mjs";
-import { computeKPI } from "../assets/js/metrics.js";
+import { computeKPI, annualVar, analysis } from "../assets/js/metrics.js";
 
 const read = path => JSON.parse(readFileSync(path));
 const lite = read("data/portada.json").indicators, full = read("data/indicadores.json").indicators;
@@ -51,3 +51,36 @@ assert.deepEqual([1,2,3].map(y=>annualInvestment(ied,"A",y)),[0,"Confidencial",n
 const x=workbook({rows:[],notes:[]},small,null,["USA","CAN"],R.meses);
 assert.equal(x.rows.length,48);
 console.log(Object.keys(full).length,"indicadores, 32 entidades,",Object.keys(trade.paises).length,"socios.");
+
+for (const [delta, expected, dir] of [[0,"0.00","flat"],[-0.001409,"0.00","flat"],
+    [0.00499,"0.00","flat"],[-0.005,"−0.01","down"],[0.005,"+0.01","up"],[null,null,"flat"]]) {
+  const sic = {key:"SIC",observations:[
+    {period:"Sep 26",values:[100.013461,100.66,delta,delta,-0.028,0.63]},
+    {period:"Oct 26",values:[null,100.62058,null,null,-0.044286,0.46]}
+  ]};
+  const k = computeKPI(sic);
+  assert.equal(k.varMag,delta);
+  assert.equal(k.dir,dir);
+  assert.equal(k.varText,expected == null ? "—" : expected+" puntos");
+  assert.equal(k.coincidente.difMensualText,k.varText);
+  assert.equal(k.adelantado.difMensualText,"−0.04 puntos");
+  assert.equal(annualVar(sic,k)?.text ?? "—",k.varText);
+  assert.doesNotMatch(analysis(sic,k)[0],/(Aumentó|Disminuyó) 0\.00/);
+}
+
+{
+  const { fmtVal, perLong, periodToDate } = await import("../assets/js/format.js");
+  assert.equal(perLong("Ene 80"),"enero de 1980");
+  assert.equal(perLong("4T-99"),"cuarto trimestre de 1999");
+  assert.equal(periodToDate("Feb 95").getFullYear(),1995);
+  assert.equal(periodToDate("Ene 00").getFullYear(),2000);
+  assert.equal(fmtVal(-.0001,"pct-frac"),"0.0%");
+  assert.equal(fmtVal(-.001,"pct-frac"),"-0.1%");
+  const rem = {key:"REMESAS", observations:[
+    {period:"Feb 95",values:[248.0605,null,null,null]},
+    {period:"Oct 26",values:[6068.6605,.06277,53255.2866,.02623]}
+  ]};
+  const lines = analysis(rem,computeKPI(rem));
+  assert.ok(lines[0].includes("$6,069 millones de dólares") && lines[0].includes("6.3%"));
+  assert.ok(lines[1].includes("$53,255 millones de dólares") && lines[1].includes("2.6%"));
+}

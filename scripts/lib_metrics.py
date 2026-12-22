@@ -78,7 +78,7 @@ def prose_val(key: str, v: float | int | None) -> str:
         return F._to_fixed(v / 1e6, 2, 2) + " billones de pesos"
     if key == "RESERVAS":
         return F._to_fixed(F._js_round(v), 0, 0) + " mdd"
-    if key in ("IED", "BALANZA", "BCMM"):
+    if key in ("IED", "BALANZA", "BCMM", "REMESAS"):
         sign = "−" if v < 0 else ""
         return sign + "$" + F._to_fixed(abs(F._js_round(v)), 0, 0) + " millones de dólares"
     if key in ("IMOAM", "IGAE", "IMAI", "CONSUMO", "EMIM", "EMOE"):
@@ -427,10 +427,31 @@ def annual_var(ind: dict, kpi: dict, kpicfg: dict | None = None) -> dict[str, An
     }
 
 
+def _remesas_summary(ind, kpi):
+    monthly, annual, total, growth = ind["observations"][kpi["lastI"]]["values"][:4]
+
+    def comparison(value, base):
+        if value is None:
+            return "."
+        return f", con una variación de {F.fmt_val(value, 'pct-frac')} frente {base}."
+
+    money = lambda v: prose_val("REMESAS", v)
+    bullets = [f"En {per_long(kpi['ultimoP'])}, México recibió {money(monthly)} en remesas"
+               + comparison(annual, "al mismo mes del año anterior")]
+    if total is not None:
+        bullets.append(f"El acumulado del año hasta ese mes fue de {money(total)}"
+                       + comparison(growth, "a igual periodo del año anterior"))
+    bullets.append(f"En la serie mensual, el máximo fue de {money(kpi['maxRaw'])} ({per_long(kpi['maxP'])}) "
+                   f"y el mínimo de {money(kpi['minRaw'])} ({per_long(kpi['minP'])}).")
+    return bullets
+
+
 def analysis(ind: dict, kpi: dict, kpicfg: dict | None = None) -> list[str]:
     """analysis equivalente: bullets de análisis deterministas."""
     if not kpi:
         return []
+    if ind["key"] == "REMESAS":
+        return _remesas_summary(ind, kpi)
     kpicfg = _kpicfg_and_colors()[0] if kpicfg is None else kpicfg
     cfg = kpicfg.get(ind["key"])
     if not cfg:
@@ -674,6 +695,8 @@ def resumen(ind: dict, kpi: dict, yoy: dict | None, kpicfg: dict | None = None) 
     """Resumen ejecutivo de 3-4 bullets para la ficha y la nota."""
     if not kpi:
         return []
+    if ind["key"] == "REMESAS":
+        return _remesas_summary(ind, kpi)
     if kpicfg is None:
         kpicfg, _ = _kpicfg_and_colors()
     cfg = kpicfg.get(ind["key"], {})
@@ -2438,25 +2461,31 @@ def _sic_metrics(ind: dict, kpicfg: dict) -> dict[str, Any] | None:
     def _pts(v: float | None) -> str:
         if v is None:
             return "—"
-        return ("+" if v >= 0 else "−") + F._to_fixed(abs(v), 2, 2) + " puntos"
+        if abs(v) < 0.005:
+            return "0.00 puntos"
+        return ("+" if v > 0 else "−") + F._to_fixed(abs(v), 2, 2) + " puntos"
 
     def _pos_trend(v: float | None) -> str:
         if v is None:
             return ""
+        if F._to_fixed(v, 2, 2) == "100.00":
+            return "en"
         if v > 100:
             return "por encima de"
         if v < 100:
             return "por debajo de"
         return "en"
 
-    def _verb(v: float | None) -> str:
+    def _movement(v: float | None, previous: str | None) -> str:
         if v is None:
-            return "un nivel sin cambio"
-        if v > 0:
-            return "un alza"
-        if v < 0:
-            return "una baja"
-        return "un nivel sin cambio"
+            return "La diferencia mensual no está disponible."
+        base = per_long(previous) if previous else "el mes anterior"
+        if v == 0:
+            return f"Se mantuvo sin cambio respecto a {base}."
+        if abs(v) < 0.005:
+            return f"La diferencia respecto a {base} fue inferior a 0.005 puntos en valor absoluto."
+        verb = "Aumentó" if v > 0 else "Disminuyó"
+        return f"{verb} {F._to_fixed(abs(v), 2, 2)} puntos respecto a {base}."
 
     i_c, val_c = _last(0)
     i_a, val_a = _last(1)
@@ -2475,19 +2504,14 @@ def _sic_metrics(ind: dict, kpicfg: dict) -> dict[str, Any] | None:
     if val_c is not None:
         bullets.append(
             f"En {en_frase(p_c)}, el Indicador Coincidente se ubicó en "
-            f"{F._to_fixed(val_c, 1, 1)} puntos, {_pos_trend(val_c)} su tendencia "
-            f"de largo plazo (100 puntos), y registró {_verb(dm_c)} de "
-            f"{F._to_fixed(abs(dm_c), 2, 2) if dm_c is not None else '—'} puntos "
-            f"respecto a {per_long(p_c_prev) if p_c_prev else 'el mes previo'}."
+            f"{F._to_fixed(val_c, 2, 2)} puntos, {_pos_trend(val_c)} su tendencia "
+            f"de largo plazo (100 puntos). {_movement(dm_c, p_c_prev)}"
         )
     if val_a is not None:
         bullets.append(
             f"En {en_frase(p_a)}, el Indicador Adelantado se ubicó en "
-            f"{F._to_fixed(val_a, 1, 1)} puntos, {_pos_trend(val_a)} su tendencia "
-            f"de largo plazo, con {_verb(dm_a)} de "
-            f"{F._to_fixed(abs(dm_a), 2, 2) if dm_a is not None else '—'} puntos "
-            f"respecto a {per_long(p_a_prev) if p_a_prev else 'el mes previo'}; "
-            "este indicador busca anticipar los puntos de giro del Coincidente."
+            f"{F._to_fixed(val_a, 2, 2)} puntos, {_pos_trend(val_a)} su tendencia "
+            f"de largo plazo. {_movement(dm_a, p_a_prev)}"
         )
 
     # Componentes del Coincidente con mayor alza/baja mensual (diferencia en puntos).
@@ -2511,44 +2535,44 @@ def _sic_metrics(ind: dict, kpicfg: dict) -> dict[str, Any] | None:
         alza = max(comp_diffs, key=lambda t: t[1])
         baja = min(comp_diffs, key=lambda t: t[1])
         partes = []
-        if alza[1] > 0:
-            partes.append(f"las mayores alzas mensuales correspondieron a {alza[0]} (+{F._to_fixed(alza[1], 2, 2)} puntos)")
-        if baja[1] < 0:
+        if alza[1] >= 0.005:
+            partes.append(f"el mayor aumento mensual correspondió a {alza[0]} (+{F._to_fixed(alza[1], 2, 2)} puntos)")
+        if baja[1] <= -0.005:
             nota = " (serie inversa a la actividad económica)" if baja[2] else ""
-            partes.append(f"y el mayor descenso fue el de {baja[0]} (−{F._to_fixed(abs(baja[1]), 2, 2)} puntos){nota}")
+            partes.append(f"el mayor descenso fue el de {baja[0]} (−{F._to_fixed(abs(baja[1]), 2, 2)} puntos){nota}")
         if partes:
             bullets.append(
-                "Entre los componentes del Coincidente, " + ", ".join(partes) + "."
+                "Entre los componentes del Coincidente, " + " y ".join(partes) + "."
             )
 
     # KPI: Coincidente como cifra principal.
     ref_i = i_c if i_c is not None else i_a
     ref_val = val_c if val_c is not None else val_a
     ref_p = p_c if p_c is not None else p_a
-    ref_dm = dm_c if dm_c is not None else dm_a
+    ref_dm = dm_c if i_c is not None else dm_a
     series = [o.get("values", [None])[0] if o.get("values") else None for o in obs]
     periods = [o.get("period") for o in obs]
     idxs = [i for i, v in enumerate(series) if v is not None]
     max_i = max(idxs, key=lambda i: series[i]) if idxs else 0
     min_i = min(idxs, key=lambda i: series[i]) if idxs else 0
-    dm_dir = "flat" if ref_dm is None else ("up" if ref_dm > 0.005 else ("down" if ref_dm < -0.005 else "flat"))
+    dm_dir = "flat" if ref_dm is None else ("up" if ref_dm >= 0.005 else ("down" if ref_dm <= -0.005 else "flat"))
     assess = "favorable" if dm_dir == "up" else ("adverso" if dm_dir == "down" else "neutral")
 
     kpi = {
         "assessment": assess,
         "dir": dm_dir,
-        "ultimoFmt": F.fmt_val(ref_val, "idx") + " puntos",
+        "ultimoFmt": F._to_fixed(ref_val, 2, 2) + " puntos",
         "ultimoRaw": ref_val,
         "ultimoP": ref_p,
         "varText": _pts(ref_dm),
         "varMag": ref_dm,
         "pos": (ref_dm or 0) >= 0,
-        "varColor": colors.get("GREEN") if (ref_dm or 0) >= 0 else colors.get("CRIMSON"),
+        "varColor": colors.get({"flat": "INK", "up": "GREEN", "down": "CRIMSON"}[dm_dir]),
         "varLabel": "Dif. mensual",
-        "maxFmt": (F.fmt_val(series[max_i], "idx") + " puntos") if idxs else "—",
+        "maxFmt": (F._to_fixed(series[max_i], 2, 2) + " puntos") if idxs else "—",
         "maxRaw": series[max_i] if idxs else None,
         "maxP": periods[max_i],
-        "minFmt": (F.fmt_val(series[min_i], "idx") + " puntos") if idxs else "—",
+        "minFmt": (F._to_fixed(series[min_i], 2, 2) + " puntos") if idxs else "—",
         "minRaw": series[min_i] if idxs else None,
         "minP": periods[min_i],
         "lastI": ref_i,
@@ -2556,12 +2580,12 @@ def _sic_metrics(ind: dict, kpicfg: dict) -> dict[str, Any] | None:
         "periods": periods,
         "semaforo": {"favorable": "bueno", "adverso": "malo"}.get(assess, "estable"),
         "coincidente": {
-            "valor": val_c, "valorFmt": F.fmt_val(val_c, "idx") + " puntos", "periodo": p_c,
+            "valor": val_c, "valorFmt": F._to_fixed(val_c, 2, 2) + " puntos", "periodo": p_c,
             "difMensual": dm_c, "difMensualText": _pts(dm_c),
             "difAnual": da_c, "difAnualText": _pts(da_c),
         },
         "adelantado": {
-            "valor": val_a, "valorFmt": F.fmt_val(val_a, "idx") + " puntos", "periodo": p_a,
+            "valor": val_a, "valorFmt": F._to_fixed(val_a, 2, 2) + " puntos", "periodo": p_a,
             "difMensual": dm_a, "difMensualText": _pts(dm_a),
             "difAnual": da_a, "difAnualText": _pts(da_a),
         },
