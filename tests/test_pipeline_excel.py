@@ -88,7 +88,13 @@ def test_calendar_build_and_schema():
     valid_statuses = {"publicado", "próximo", "pendiente", "no_anunciada", "evento", "regla"}
     for it in cal["items"]:
         assert required <= set(it), f"faltan campos en {it}"
-        assert it["estatus"] in valid_statuses
+        if it["clave"] == "RESERVAS" and it["estatus"] == "por_confirmar":
+            assert it["publication_confirmed"] is False
+            assert it["fecha_iso"]
+        else:
+            assert it["estatus"] in valid_statuses
+            if it["clave"] == "RESERVAS" and it["estatus"] == "publicado":
+                assert it["publication_confirmed"] is True
     # fechas exactas ordenadas; items sin fecha (reglas) se dejan al final
     isos = [it["fecha_iso"] or "" for it in cal["items"]]
     assert isos == sorted(isos, key=lambda x: (x or "", 0 if x else 1))

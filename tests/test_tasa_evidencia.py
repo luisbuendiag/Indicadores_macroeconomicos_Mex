@@ -83,11 +83,11 @@ class TasaEvidenceTest(unittest.TestCase):
         row = event({**PENDING, "url": PDF}, published_resource=True)
         self.assertEqual(banxico_policy.build_decisions(OBS, [row]), [])
 
-    def test_non_tasa_agenda_keeps_inegi_and_reservas_behavior(self):
+    def test_inegi_and_reservas_require_their_own_evidence(self):
         self.assertEqual(build_calendar._new_status(
             {"indicator": "IMAI", "date": DAY, "institution": "INEGI"}, DAY), "por_confirmar")
         self.assertEqual(build_calendar._new_status(
-            {"indicator": "RESERVAS", "date": DAY, "institution": "Banco de México"}, DAY), "publicado")
+            {"indicator": "RESERVAS", "date": DAY, "institution": "Banco de México"}, DAY), "por_confirmar")
 
     def test_monthly_sections_cannot_prematurely_supply_evidence(self):
         # Forma del JSON mensual de Banxico para política monetaria (parentId 1, categoryId 3).
