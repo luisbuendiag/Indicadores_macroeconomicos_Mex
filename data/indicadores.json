@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-22T20:10:28+00:00",
+    "generated_at": "2026-12-22T21:27:36+00:00",
     "base_year": 2018,
     "default_window": "since_2018",
     "windows": [
@@ -10,7 +10,7 @@
       "max"
     ],
     "note": "Datos inicializados desde el dashboard legado; el pipeline los actualiza.",
-    "last_update_ct": "2026-12-22T14:10:28-06:00",
+    "last_update_ct": "2026-12-22T15:27:36-06:00",
     "periodo_referencia_reciente": {
       "period": "Nov 26",
       "period_long": "Nov 26"
@@ -243187,18 +243187,18 @@
         "kpi": {
           "assessment": "neutral",
           "dir": "flat",
-          "ultimoFmt": "100.0 puntos",
+          "ultimoFmt": "100.01 puntos",
           "ultimoRaw": 100.013461,
           "ultimoP": "Sep 26",
-          "varText": "−0.00 puntos",
+          "varText": "0.00 puntos",
           "varMag": -0.001409,
           "pos": false,
-          "varColor": "#9b2247",
+          "varColor": "#161a1d",
           "varLabel": "Dif. mensual",
-          "maxFmt": "103.8 puntos",
+          "maxFmt": "103.83 puntos",
           "maxRaw": 103.827132,
           "maxP": "Nov 81",
-          "minFmt": "91.6 puntos",
+          "minFmt": "91.56 puntos",
           "minRaw": 91.5622,
           "minP": "May 20",
           "lastI": 560,
@@ -244333,16 +244333,16 @@
           "semaforo": "estable",
           "coincidente": {
             "valor": 100.013461,
-            "valorFmt": "100.0 puntos",
+            "valorFmt": "100.01 puntos",
             "periodo": "Sep 26",
             "difMensual": -0.001409,
-            "difMensualText": "−0.00 puntos",
+            "difMensualText": "0.00 puntos",
             "difAnual": 0.458526,
             "difAnualText": "+0.46 puntos"
           },
           "adelantado": {
             "valor": 100.62058,
-            "valorFmt": "100.6 puntos",
+            "valorFmt": "100.62 puntos",
             "periodo": "Oct 26",
             "difMensual": -0.044286,
             "difMensualText": "−0.04 puntos",
@@ -244357,9 +244357,9 @@
           "label": "Dif. a 12 meses"
         },
         "resumen": [
-          "En septiembre de 2026, el Indicador Coincidente se ubicó en 100.0 puntos, por encima de su tendencia de largo plazo (100 puntos), y registró una baja de 0.00 puntos respecto a agosto de 2026.",
-          "En octubre de 2026, el Indicador Adelantado se ubicó en 100.6 puntos, por encima de su tendencia de largo plazo, con una baja de 0.04 puntos respecto a septiembre de 2026; este indicador busca anticipar los puntos de giro del Coincidente.",
-          "Entre los componentes del Coincidente, las mayores alzas mensuales correspondieron a la tasa de desocupación urbana (+0.23 puntos), y el mayor descenso fue el de los ingresos por suministro al por menor (−0.01 puntos)."
+          "En septiembre de 2026, el Indicador Coincidente se ubicó en 100.01 puntos, por encima de su tendencia de largo plazo (100 puntos). La diferencia respecto a agosto de 2026 fue inferior a 0.005 puntos en valor absoluto.",
+          "En octubre de 2026, el Indicador Adelantado se ubicó en 100.62 puntos, por encima de su tendencia de largo plazo. Disminuyó 0.04 puntos respecto a septiembre de 2026.",
+          "Entre los componentes del Coincidente, el mayor aumento mensual correspondió a la tasa de desocupación urbana (+0.23 puntos) y el mayor descenso fue el de los ingresos por suministro al por menor (−0.01 puntos)."
         ]
       },
       "periodo_referencia_oficial": "Septiembre de 2026",
@@ -249447,10 +249447,9 @@
           "label": "Var. anual original"
         },
         "resumen": [
-          "En octubre de 2026, el ingreso por remesas se ubicó en 6068.6605 (millones de dólares). El valor de var. anual del acumulado fue de +2.6% frente al mismo lapso del año previo.",
-          "La var. anual original se situó en +6.3%, lo que refleja la comparación contra octubre de 2026 del año previo.",
-          "En la serie mostrada, el indicador oscila entre un máximo de 6225.8765 (junio de 2024) y un mínimo de 248.0605 (febrero de 1995). El último dato se ubica dentro del rango observado en el periodo mostrado.",
-          "La variación no tiene una clasificación clara de favorable/adversa sin contexto adicional."
+          "En octubre de 2026, México recibió $6,069 millones de dólares en remesas, con una variación de 6.3% frente al mismo mes del año anterior.",
+          "El acumulado del año hasta ese mes fue de $53,255 millones de dólares, con una variación de 2.6% frente a igual periodo del año anterior.",
+          "En la serie mensual, el máximo fue de $6,226 millones de dólares (junio de 2024) y el mínimo de $248 millones de dólares (febrero de 1995)."
         ]
       },
       "nota": {
