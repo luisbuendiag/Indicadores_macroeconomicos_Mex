@@ -690,9 +690,19 @@ def _build_events(as_of: date, offline: bool) -> tuple[list[dict], list[dict], d
         period_to_ym(ev["period"]) or ev["period"]
         for ev in events if ev.get("indicator") == "PIBSEC"
     }
+    imoam = {period_to_ym(e.get("period") or ""): e for e in events
+             if e.get("indicator") == "IMOAM" and e.get("institution") == "INEGI"}
     for ev in _load_fallback_events(target_years):
         key = ev.get("indicator")
-        if key == "PIBSEC":
+        if key == "IMOAM" and ev.get("date") and ev["date"].year == 2026:
+            period = period_to_ym(ev["period"])
+            current = imoam.get(period)
+            if period and current is None:
+                events.append(ev)
+                imoam[period] = ev
+            elif current and current.get("date") == ev["date"] and not _direct_inegi_pdf(current.get("url")):
+                current.update(url=ev["url"], deliverables=ev["deliverables"])
+        elif key == "PIBSEC":
             period = period_to_ym(ev["period"]) or ev["period"]
             if period not in pibt_periods:
                 events.append(ev)
@@ -768,12 +778,47 @@ def _precise_event(ev: dict) -> dict:
     return ev
 
 
+def _confirm_reserves(events: list[dict], indicators: dict, as_of: date) -> None:
+    """La fecha programada no acredita la difusión del saldo semanal de Banxico."""
+    import math
+    from collections import Counter
+
+    series = indicators.get("RESERVAS") or {}
+    rows = series.get("observations") or []
+    weeks = set()
+    if (series.get("fuente") or {}).get("serie") == "SF43707":
+        counts = Counter(row.get("period") for row in rows if isinstance(row, dict)
+                         and isinstance(row.get("period"), str))
+        for row in rows:
+            if not isinstance(row, dict):
+                continue
+            period = row.get("period")
+            values = row.get("values")
+            if not isinstance(period, str) or counts[period] != 1:
+                continue
+            if not isinstance(values, list) or not values:
+                continue
+            level = values[0]
+            if type(level) not in (float, int) or not math.isfinite(level) or level <= 0:
+                continue
+            try:
+                week = date.fromisoformat(period)
+            except ValueError:
+                continue
+            if week.isoformat() == period and week <= as_of:
+                weeks.add(_display_date(week))
+    for event in events:
+        if event.get("indicator") == "RESERVAS":
+            day = event.get("date")
+            event["publication_evidence"] = bool(day and day <= as_of and event.get("period") in weeks)
+
+
 def _new_status(ev: dict, as_of: date) -> str:
     d = ev.get("date")
     if d is None:
         return "próximo"
     if d <= as_of:
-        if ev.get("indicator") == "TASA" and not ev.get("publication_evidence"):
+        if ev.get("indicator") in {"TASA", "RESERVAS"} and not ev.get("publication_evidence"):
             return "por_confirmar"
         if (ev.get("institution") == "INEGI" and ev.get("usar_para_frescura", True)
                 and not ev.get("verification", {}).get("publication_confirmed")):
@@ -783,6 +828,8 @@ def _new_status(ev: dict, as_of: date) -> str:
 
 
 def _legacy_status(ev: dict, as_of: date) -> str:
+    if ev.get("indicator") == "RESERVAS":
+        return _new_status(ev, as_of)
     if ev.get("no_anunciada"):
         return "no_anunciada"
     if ev.get("es_regla"):
@@ -833,7 +880,7 @@ def _to_new_event(ev: dict, as_of: date) -> dict:
         **({"solo_agenda": True, "usar_para_frescura": False} if ev.get("solo_agenda") else {}),
         **ev.get("verification", {}),
         **({"publication_confirmed": bool(ev.get("publication_evidence") and d and d <= as_of)}
-           if ev.get("indicator") == "TASA" else {}),
+           if ev.get("indicator") in {"TASA", "RESERVAS"} else {}),
     }
 
 
@@ -878,7 +925,7 @@ def _to_legacy_item(ev: dict, as_of: date) -> dict:
         **({"solo_agenda": True, "usar_para_frescura": False} if ev.get("solo_agenda") else {}),
         **ev.get("verification", {}),
         **({"publication_confirmed": bool(ev.get("publication_evidence") and d and d <= as_of)}
-           if ev.get("indicator") == "TASA" else {}),
+           if ev.get("indicator") in {"TASA", "RESERVAS"} else {}),
         "url_boletin": ev.get("url") or _sala_prensa_url(ev.get("indicator")),
     }
     if ev.get("alcance"):
@@ -991,6 +1038,7 @@ def build(as_of: date | None = None, offline: bool | None = None, *, indicators:
         except (OSError, ValueError):
             indicators = {}
     _supplement_current_imoam(events, as_of, indicators)
+    _confirm_reserves(events, indicators, as_of)
     prior = _prior_publication_evidence(NEW_OUT)
     archive = _archive_index(DATA_DIR / "notas")
     for event in events:

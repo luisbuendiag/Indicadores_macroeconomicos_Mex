@@ -253,7 +253,7 @@ def _expected_reserves(
     tolerance = timedelta(hours=2)
     items = [
         i for i in cal_items
-        if i.get("clave") == "RESERVAS" and i.get("estatus") in ("publicado", "próximo")
+        if i.get("clave") == "RESERVAS" and i.get("estatus") in ("publicado", "próximo", "por_confirmar")
         and i.get("fecha_iso")
     ]
     items.sort(key=lambda i: i.get("fecha_iso", ""))
