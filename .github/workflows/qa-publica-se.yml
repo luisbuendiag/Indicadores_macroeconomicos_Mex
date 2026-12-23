@@ -52,3 +52,58 @@ jobs:
             }
           } finally {await browser.close()}
           JS
+      - name: Cotejar las descargas públicas
+        if: always()
+        run: |
+          python -m pip install -q pypdf
+          python -u - <<'PY'
+          import json,hashlib,os,urllib.request,zipfile,io,time,re
+          from pypdf import PdfReader
+          from pathlib import Path
+          base=os.environ['SITE']
+          def get(name):
+              assert re.fullmatch(r'[a-zA-Z0-9_./-]+',name) and '..' not in name
+              for attempt in range(3):
+                  try:
+                      with urllib.request.urlopen(base+name+'?qa='+str(time.time_ns()),timeout=30) as resp:
+                          return resp.read()
+                  except OSError:
+                      if attempt==2: raise
+                      time.sleep(3)
+          def sha(b): return hashlib.sha256(b).hexdigest()
+          receipt=json.loads(get('data/release_receipt.json'))
+          print('EDICION',receipt['run_url'],receipt['generated_at'])
+          assert receipt['run_url'].endswith('/51420665477')
+          def checked(path):
+              b=get(path)
+              assert receipt['sha256'][path]==sha(b),path
+              return b
+          for name in ['assets/js/cnge-2025.mjs','assets/js/programas-estatales.mjs','assets/js/estatal.mjs']:
+              assert checked(name)==Path(name).read_bytes()
+          catalog=json.loads(checked('data/notas_se.json'))
+          aliases=json.loads(get('downloads/SE/catalogo.json'))
+          states=json.loads(Path('data/notas/estado.json').read_text())
+          assert len(states)==15
+          for key,state in states.items():
+              pub=state['published']
+              assert state['status']=='vigente' and state['target_period']==pub['periodo'],key
+              docpath=f'downloads/indicadores/{key}/nota/{key}_nota.docx'
+              doc=checked(docpath)
+              assert sha(doc)==pub['docx_sha256']
+              assert get('downloads/SE/'+aliases[docpath])==doc
+              with zipfile.ZipFile(io.BytesIO(doc)) as z:
+                  assert 'word/document.xml' in z.namelist()
+              path=catalog['vigentes'][key]
+              record=next(x for x in reversed(catalog['ediciones']) if x['pdf']==path)
+              assert record['huella_fuente']==pub['source_sha256']
+              pdf=checked(path)
+              assert sha(pdf)==record['huella_pdf']
+              pages=PdfReader(io.BytesIO(pdf)).pages
+              assert len(pages)==2
+              plain=' '.join(p.extract_text() for p in pages)
+              assert 'macroméxico' not in plain.lower()
+              if key=='BCMM':
+                  assert pub['source_sha256']=='29b4dc7b9553dff37c1f1de9b594b68f43fe04e4f1f0af9437b490864b5ac719'
+                  assert '1257.9' in ''.join(plain.split()) and '783' in plain
+              print('NOTA',key,pub['periodo'],aliases[docpath],path)
+          PY
