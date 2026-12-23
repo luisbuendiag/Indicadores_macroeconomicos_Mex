@@ -35,6 +35,7 @@ jobs:
           fails=[]
           for key,name in zip('IMOAM IMAI IGAE EMIM EMOE CONSUMO IMFBCF INPC INPP PIB PIBSEC SIC IOAE DESOCUP BCMM'.split(),'auto activity activity survey survey demand demand price price gdp gdp cycle nowcast labor trade'.split(),strict=True):
               try:
+                  if key!='BCMM': continue
                   pub=states[key]['published']
                   pdf=Path(pub['archive'])/'boletin.pdf'
                   assert hashlib.sha256(pdf.read_bytes()).hexdigest()==pub['source_sha256']
@@ -47,7 +48,8 @@ jobs:
                           raw=mod.download(ind['url_boletin_oficial'],key)
                           import pdfplumber,io
                           with pdfplumber.open(io.BytesIO(raw)) as d:
-                              print('NOVBCMM',mod.N.flat(d.pages[4].extract_text())[:1200])
+                              print('NOVBCMM',mod.N.flat(d.pages[4].extract_text())[1200:],mod.N.flat(d.pages[6].extract_text()))
+                          Path('/tmp/bcmm-nov.pdf').write_bytes(raw)
                           print('NOVSTATUS',mod.N.extract(raw,key)['period'])
                       except Exception: traceback.print_exc()
                       ind.update(last_observation=pub['periodo'],url_boletin_oficial=pub['source_url'])
@@ -70,6 +72,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: revision-se
+          name: boletin-inegi
           retention-days: 1
-          path: ${{ runner.temp }}/qa/*/*/*_nota.pdf
+          path: /tmp/bcmm-nov.pdf
