@@ -8,11 +8,11 @@
   },
   "TASA": {
     "period": "2026-12-23",
-    "docx_sha256": "018b57020b1a28c445b2ec847c8b6f04200543da605ad152877712c6004990f4",
+    "docx_sha256": "f61ea571c143c4c631648bdf2c2683584a3ea1318350abfe90980604e3177b5f",
     "source": "https://www.banxico.org.mx/mercados/tasas-de-referencia.html",
-    "generated_at": "2026-12-22T20:14:37.991443+00:00",
-    "observed_through": "2026-12-22",
-    "input_sha256": "c938068a43678156303e9a8ddfde67f8ec9506fa523ab3a0e60ea409b453f160"
+    "generated_at": "2026-12-23T08:40:39.029718+00:00",
+    "observed_through": "2026-12-23",
+    "input_sha256": "6f66628d05dd5bc7cedc2d5c2bb4864381d5c1d4b8ab1982992a73d23d90b4eb"
   },
   "RESERVAS": {
     "period": "2026-12-18",
