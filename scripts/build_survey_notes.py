@@ -41,7 +41,7 @@ def run(key,root=ROOT,publish_requested=False,pdf_path=None):
         pdf=pdf_path.read_bytes() if pdf_path else download(url,key)
         f=N.extract(pdf,key)
         if f['period']!=ind['last_observation']:raise ValueError('Periodo distinto al de la ficha')
-        if int(f['publication_date'][:4])!=cfg['template_year']:raise ValueError('Actualizar el membrete institucional')
+        A.validate_template(root, cfg, f['publication_date'])
         h=hashlib.sha256(pdf+(root/cfg['template']).read_bytes()+VERSION.encode())
         h.update(json.dumps(cfg,sort_keys=True).encode())
         for name in ('build_survey_notes.py','notas_encuestas.py','notas_encuestas_word.py','notas_word.py','build_auto_notes.py'):h.update((root/'scripts'/name).read_bytes())
@@ -62,6 +62,16 @@ def run(key,root=ROOT,publish_requested=False,pdf_path=None):
         if key=='EMOE':
             for field in ('level','mom','yoy'):
                 evidence.append(dict(variable='IGOEC '+field,valor=f['globalrow'][field],unidad='puntos',periodo=f['ym'],serie='desestacionalizada',ubicacion='p. 1',fuente=url))
+            if 'igoec_streak' in f:
+                streak = f['igoec_streak']
+                evidence.append(dict(variable='IGOEC por ' + streak['side'] + ' de 50 puntos',
+                                     valor=streak['months'], unidad='meses consecutivos', periodo=f['ym'],
+                                     serie=streak['series'], ubicacion=streak['location'], fuente=url))
+        elif key=='EMIM':
+            for label, count in f['counts'].items():
+                evidence.append(dict(variable='Conteo anual sin ponderar · ' + label,
+                                     valor=count, unidad='subsectores', periodo=f['ym'],
+                                     serie='original', ubicacion='p. 4, cuadro 2', fuente=url))
         with (work/'trazabilidad.csv').open('w',encoding='utf-8-sig',newline='') as stream:
             writer=csv.DictWriter(stream,fieldnames=['variable','valor','unidad','periodo','serie','ubicacion','fuente']);writer.writeheader();writer.writerows(evidence)
         out=work/f'{key}_nota.docx';V.build(f,url,root/cfg['template'],out)

@@ -1,4 +1,5 @@
 """IOAE en dos páginas con intervalos explícitos y observados diferenciados."""
+from notas_word import fecha_boletin
 from docx.shared import Inches
 from notas_layout import Layout
 from notas_imoam import period_text
@@ -7,7 +8,7 @@ def current(f):return [r for r in f['rows'] if r['ym']==f['ym']]
 def interval(v):return f'[{v["low"]:.1f}, {v["high"]:.1f}]' if v['low'] is not None else 'No publicado'
 def tables(f):
     rows=current(f);t=rows[0]
-    data=[[[f'IOAE · {f["period"]}','Publicación '+f['publication_date']],[f'Anual estimada {t["yoy"]["point"]:.1f}%',f'Mensual estimada {t["mom"]["point"]:.1f}%']]]
+    data=[[[f'IOAE · {f["period"]}','INEGI · '+fecha_boletin(f['publication_date'])],[f'Anual estimada {t["yoy"]["point"]:.1f}%',f'Mensual estimada {t["mom"]["point"]:.1f}%']]]
     for field,label in [('yoy','Anual'),('mom','Mensual')]:
         data.append([['Actividad',label+' estimada (%)','IC 95% (%)']]+[[r['label'],f'{r[field]["point"]:.1f}',interval(r[field])] for r in rows])
     data.append([['Actividad','Índice estimado','IC 95% (puntos)']]+[[r['label'],f'{r["index"]["point"]:.1f}',interval(r['index'])] for r in rows])
@@ -50,7 +51,7 @@ def build(f,url,template,out):
     x.h('Alcance y fuente')
     x.p('El IOAE anticipa el comportamiento del IGAE mediante modelos econométricos y no reemplaza su cálculo tradicional. El total se estima de manera independiente de sus componentes; las tasas sectoriales no se suman ni se promedian para obtenerlo.')
     x.note('Modelo de factor dinámico, mínimos cuadrados parciales, regresiones con errores autocorrelacionados y validación cruzada, según la ficha metodológica. Los intervalos no asignan una probabilidad a cada punto ni prueban por sí solos diferencias significativas entre sectores. No se reconstruyen series desde gráficas ni se atribuyen causas.')
-    x.note(f'INEGI, boletín {f["bulletin"]}, {f["publication_date"]}. Cuadros: pp. 1–2; gráficas: pp. 3–5; metodología: p. 6. IC al 95%; cifras de la edición publicada, sujetas a actualización.');x.note(url)
+    x.note(f'INEGI, boletín {f["bulletin"]}, {fecha_boletin(f["publication_date"])}. Cuadros: pp. 1–2; gráficas: pp. 3–5; metodología: p. 6. IC al 95%; cifras de la edición publicada, sujetas a actualización.');x.note(url)
     x.save('IOAE '+f['period'])
 
 def validate(f,doc):

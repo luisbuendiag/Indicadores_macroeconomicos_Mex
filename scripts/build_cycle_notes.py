@@ -118,7 +118,7 @@ def run(key,root=ROOT,publish_requested=False,pdf_path=None):
         f=N.extract(pdf,key)
         if f['publication_date']!=source_date:raise ValueError('Fecha del boletín distinta al calendario oficial')
         if f['period']!=ind['last_observation']:raise ValueError('Periodo distinto al de la ficha')
-        if int(f['publication_date'][:4])!=cfg['template_year']:raise ValueError('Actualizar el membrete institucional')
+        A.validate_template(root, cfg, f['publication_date'])
         h=hashlib.sha256(pdf+(root/cfg['template']).read_bytes()+VERSION.encode())
         h.update(json.dumps(cfg,sort_keys=True).encode())
         for name in ('build_cycle_notes.py','notas_sic.py','notas_sic_word.py','notas_layout.py','notas_word.py','build_auto_notes.py','sources/inegi_sic.py'):h.update((root/'scripts'/name).read_bytes())

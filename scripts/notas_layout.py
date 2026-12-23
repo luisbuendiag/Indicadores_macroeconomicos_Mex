@@ -6,8 +6,31 @@ from docx.oxml.ns import qn
 from docx.enum.text import WD_ALIGN_PARAGRAPH as ALIGN
 import notas_word as W
 
+def acumulado(ym, breve=False):
+    """Meses efectivamente cubiertos, sin dar por terminado el año."""
+    from notas_imoam import period_text
+    mes = period_text(ym).split(' de ')[0]
+    if mes == 'enero':
+        return 'enero'
+    return 'ene–' + mes[:3] if breve else 'enero a ' + mes
+
+
+def cambio(tasa):
+    if round(tasa, 1) == 0:
+        return 'se mantuvo sin cambio'
+    return ('aumentó' if tasa > 0 else 'disminuyó') + f' {abs(tasa):.1f}%'
+
+
+def diferencia(valor, decimales=1):
+    """Signo explícito para diferencias distintas de cero a la precisión publicada."""
+    if round(valor, decimales) == 0:
+        return f'{0:.{decimales}f}'
+    return f'{valor:+.{decimales}f}'
+
+
 class Layout:
-    def __init__(self,template,out):
+    def __init__(self,template,out,table_size=10):
+        self.table_size=table_size
         W.fonts();self.out=out;self.doc=Document(template)
         for n in list(self.doc.element.body):
             if n.tag!=qn('w:sectPr'):self.doc.element.body.remove(n)
@@ -54,7 +77,7 @@ class Layout:
                 cell.width=Inches(w);cell.text=str(text);sh=OxmlElement('w:shd');sh.set(qn('w:fill'),'10312B' if hero or i==0 else ('F4F4F2' if i%2 else 'FFFFFF'));cell._tc.get_or_add_tcPr().append(sh)
                 for p in cell.paragraphs:
                     p.paragraph_format.space_before=Pt(0);p.paragraph_format.space_after=Pt(0);p.paragraph_format.line_spacing=1
-                    for r in p.runs:r.font.name='Noto Sans';r.font.size=Pt(10);r.bold=hero or i==0;r.font.color.rgb=RGBColor.from_string('FFFFFF' if hero or i==0 else '000000')
+                    for r in p.runs:r.font.name='Noto Sans';r.font.size=Pt(10 if hero else self.table_size);r.bold=hero or i==0;r.font.color.rgb=RGBColor.from_string('FFFFFF' if hero or i==0 else '000000')
         return t
 
     def bars(self,name,labels,values,title,unit,other=None,legend=None):

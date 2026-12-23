@@ -14,6 +14,35 @@ def numbers(text,count):
     if len(vals)!=count:raise ValueError('Cambió el número de columnas del cuadro')
     return vals
 
+def igoec_streak(page, ym, level):
+    """Aceptar sólo una duración explícita del IGOEC de portada, jamás la del ICE sectorial."""
+    text = ' '.join(page.split())
+    year, month = map(int, ym.split('-'))
+    period = f'{B.MESES_NOMBRE[month-1]} de {year}'
+    # La portada identifica indicador, mes, nivel y serie. Ante redacción distinta,
+    # contradicción o más de una duración posible, conservar sólo los datos básicos.
+    if not 0 <= level <= 100 or level == 50:
+        return None
+    if len(re.findall(r'\b\d+ meses (?:seguidos|consecutivos) por (?:arriba|debajo)\b', text)) != 1:
+        return None
+    pattern = (
+        rf'En {period} y con cifras desestacionalizadas,\d* el IGOEC '
+        r'—que es el promedio ponderado de los indicadores de los cuatro sectores que lo integran— '
+        rf'fue de {re.escape(f"{level:.1f}")} puntos '
+        r'y representó (?:un alza|una caída) de \d+\.\d+ puntos en relación con el mes anterior'
+        r'(?: y de \d+\.\d+ puntos en su comparación anual|\. En su comparación anual '
+        r'(?:disminuyó|aumentó) \d+\.\d+ puntos)\. '
+        r'Con esta última observación, el indicador suma ([1-9]\d{0,2}) meses '
+        r'(?:seguidos|consecutivos) por (arriba|debajo) del umbral de (?:los )?50 puntos'
+        r'(?: \(ver gráfica 1\))?\.'
+    )
+    match = re.search(pattern, text)
+    if not match or (match[2] == 'arriba') != (level > 50):
+        return None
+    return dict(months=int(match[1]), side=match[2], evidence=match[0],
+                series='desestacionalizada', location='p. 1, IGOEC')
+
+
 def extract(pdf,key):
     if key not in NAMES:raise ValueError('Producto no soportado')
     with pdfplumber.open(io.BytesIO(pdf)) as doc:pages=[p.extract_text() or '' for p in doc.pages]
@@ -47,6 +76,11 @@ def extract(pdf,key):
         base=re.search(r'índice\s+(\d{4})=100',pages[3])
         if not base:raise ValueError('Base ausente')
         f.update(rows=rows,sectors=sectors,base=base[1],total_evidence=total)
+        f['counts'] = {
+            'producción al alza': sum(r['production'] > 0 for r in sectors),
+            'producción y empleo al alza': sum(
+                r['production'] > 0 and r['employment'] > 0 for r in sectors),
+        }
     else:
         if 'centrado en 50' not in pages[6] or 'promedio ponderado' not in re.sub(r'\s+',' ',pages[0]):raise ValueError('Cambió la metodología de confianza')
         m=re.search('('+NUM+r')\s*puntos\s*[▲▼]?\s*('+NUM+r')\s*puntos\s*[▲▼]?\s*('+NUM+r')\s*puntos',pages[0])
@@ -70,4 +104,7 @@ def extract(pdf,key):
                 if not 0<=row['level']<=100 or (row['level']>50)!=(row['side']=='arriba'):raise ValueError('Umbral incompatible')
                 (rows if i==0 else components).append(row)
         f.update(rows=rows,components=components,globalrow=globalrow)
+        streak = igoec_streak(pages[0], ym, globalrow['level'])
+        if streak is not None:
+            f['igoec_streak'] = streak
     return f

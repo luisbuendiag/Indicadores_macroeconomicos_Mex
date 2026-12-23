@@ -17,6 +17,13 @@ from notas_imoam import number, period_text
 
 
 
+def fecha_boletin(iso):
+    """Fecha de publicación en español. La ficha conserva su valor ISO."""
+    from datetime import date
+    d = date.fromisoformat(iso)
+    return f'{d.day} de {period_text(iso[:7])}'
+
+
 def fonts():
     import matplotlib
     matplotlib.use('Agg')
@@ -30,7 +37,7 @@ def interval_plot(facts: dict,out: Path) -> None:
     fonts()
     import matplotlib.pyplot as plt
     with plt.rc_context({'font.family':'Noto Sans','font.size':9}):
-        fig,ax=plt.subplots(figsize=(6.1,1.65))
+        fig,ax=plt.subplots(figsize=(6.1,1.34))
         lo,hi,center=[facts['values'][i]*100 for i in (4,5,3)]
         ax.errorbar(center,0,xerr=[[center-lo],[hi-center]],fmt='o',color='#10312B',ecolor='#235B4C',capsize=8,linewidth=2,markersize=7)
         ax.axvline(0,color='#999999',linestyle='--',linewidth=1)
@@ -63,7 +70,6 @@ def opportunity_plot(facts: dict,out: Path) -> None:
 def build(facts: dict,url: str,template: Path,out: Path) -> str:
     from docx.enum.table import WD_TABLE_ALIGNMENT, WD_CELL_VERTICAL_ALIGNMENT
     from docx.oxml import OxmlElement
-    from sources.inegi_bulletin import MESES_NOMBRE
     if not facts.get('context'):raise ValueError('Faltan los datos ampliados de evaluación y metodología')
     v,c=facts['values'],facts['context']
     interval_plot(facts,out.parent/'intervalo.png');opportunity_plot(facts,out.parent/'oportunidad.png')
@@ -128,27 +134,26 @@ def build(facts: dict,url: str,template: Path,out: Path) -> str:
                 cell.width=Inches(w)
                 fill='10312B' if ri==0 and header else ('F4F4F2' if ri%2 else 'FFFFFF')
                 color='FFFFFF' if ri==0 and header else '000000'
-                cell_text(cell,[(text,10.5,ri==0 or ci==0,color)],fill,ALIGN.LEFT if ci==0 else ALIGN.CENTER)
+                cell_text(cell,[(text,8,ri==0 or ci==0,color)],fill,ALIGN.LEFT if ci==0 else ALIGN.CENTER)
             pr=t.rows[-1]._tr.get_or_add_trPr();pr.append(OxmlElement('w:cantSplit'))
             if ri==0 and header:pr.append(OxmlElement('w:tblHeader'))
         return t
     def figure(path):
         p=doc.add_paragraph();pf(p,ALIGN.CENTER);p.add_run().add_picture(str(path),width=Inches(6.05))
     # Cabecera visual derivada del Word ENOE aportado por el usuario.
-    year,month,day=map(int,facts['publication_date'].split('-'))
-    publication=f'{day} de {MESES_NOMBRE[month-1]} de {year}'
+    publication=fecha_boletin(facts['publication_date'])
     hero=doc.add_table(rows=3,cols=2);hero.alignment=WD_TABLE_ALIGNMENT.CENTER;hero.autofit=False
     for col in hero.columns:col.width=Inches(3.065)
     cell=hero.cell(0,0).merge(hero.cell(0,1))
     cell_text(cell,[(f'Boletín del {publication} | INEGI',10,True,'FFFFFF')],'10312B')
     cell=hero.cell(1,0).merge(hero.cell(1,1))
-    cell_text(cell,[('Indicador Mensual Oportuno de la Actividad Manufacturera',11,False,'FFFFFF'),('IMOAM · '+period_text(facts['ym']).replace(' de ',' ').capitalize(),20,True,'FFFFFF')],'235B4C')
+    cell_text(cell,[('Indicador Mensual Oportuno de la Actividad Manufacturera',11,False,'FFFFFF'),('IMOAM · '+period_text(facts['ym']).capitalize(),18,True,'FFFFFF')],'235B4C')
     for cell,label,value,sub in [(hero.cell(2,0),'ÍNDICE ESTIMADO',number(v[0]),'Puntos · cifras originales'),(hero.cell(2,1),'VARIACIÓN ANUAL ESTIMADA',number(v[3],True),'Respecto al mismo mes del año anterior')]:
         cell_text(cell,[(label,9.5,True,'FFFFFF'),(value,26,True,'FFFFFF'),(sub,8.5,False,'FFFFFF')],'538135')
     for row in hero.rows:row._tr.get_or_add_trPr().append(OxmlElement('w:cantSplit'))
     note('Nota: estadística experimental. El IMOAM anticipa el IMAI manufacturero; no representa un dato observado definitivo.')
     heading('Resumen ejecutivo')
-    para('La estimación puntual apunta a '+('un aumento' if v[3]>0 else 'una disminución' if v[3]<0 else 'estabilidad')+' de la actividad manufacturera en su comparación anual. La lectura debe considerar los intervalos de confianza y el carácter oportuno del indicador.')
+    para(f'Para {period_text(facts["ym"])}, el INEGI estima una variación anual de {number(v[3],True)} en la actividad manufacturera. El intervalo de confianza de 95% va de {number(v[4],True)} a {number(v[5],True)}, en cifras originales.')
     cross=v[4]<=0<=v[5]
     bullet(('El intervalo anual incluye cero y valores negativos: la señal puntual positiva no implica certeza de crecimiento.' if v[3]>0 and v[4]<0<=v[5] else 'El intervalo anual incluye cero: la estimación está sujeta a incertidumbre sobre el signo del cambio.') if cross else ('El intervalo anual permanece por encima de cero.' if v[4]>0 else 'El intervalo anual permanece por debajo de cero.'))
     bullet(f'La amplitud del intervalo anual es de {number((v[5]-v[4])*100)} puntos porcentuales; la del índice es de {number(v[2]-v[1])} puntos.')
@@ -158,7 +163,8 @@ def build(facts: dict,url: str,template: Path,out: Path) -> str:
     note('IC al 95%. Fuente: INEGI, cuadro 1, página 1. Amplitud = límite superior − límite inferior; cálculo a partir de las cifras publicadas.')
     figure(out.parent/'intervalo.png')
     note('Fuente: INEGI, IMOAM. El punto indica la estimación; el segmento muestra el intervalo al 95%.')
-    # Segunda parte: contenido sustantivo, sin salto de página impuesto.
+    # Mantener juntos los cuatro renglones de la evaluación y su fuente.
+    doc.add_page_break()
     heading('Evaluación histórica y oportunidad de publicación')
     para(f'INEGI reporta que el IMAI manufacturero quedó dentro del intervalo de confianza del IMOAM en {c["coverage"]:g}% de las ocasiones. La comparación presentada en esta edición abarca de {period_text(c["evaluation_start"])} a {period_text(c["evaluation_end"])}.')
     table([['Dato de evaluación','Resultado reportado'],['Cobertura histórica del intervalo',f'{c["coverage"]:g}% de las ocasiones'],['Inicio del cálculo del IMOAM',period_text(c['calculation_start']).capitalize()],['Comparación de referencia','IMOAM frente al IMAI del sector manufacturero'],['Nivel nominal del intervalo','95% de confianza']],[2.65,3.48])

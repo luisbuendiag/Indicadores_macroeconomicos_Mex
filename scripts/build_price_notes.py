@@ -62,9 +62,11 @@ def run(key,root=ROOT,publish_requested=False,pdf_path=None):
         pdf=pdf_path.read_bytes() if pdf_path else download(url,key)
         f=N.extract(pdf,key)
         if f['period']!=ind['last_observation']:raise ValueError('Periodo distinto al de la ficha')
-        if int(f['publication_date'][:4])!=cfg['template_year']:raise ValueError('Actualizar el membrete institucional')
+        A.validate_template(root, cfg, f['publication_date'])
+        f['history'] = N.price_history(f, ind)
         h=hashlib.sha256(pdf+(root/cfg['template']).read_bytes()+VERSION.encode())
         h.update(json.dumps(cfg,sort_keys=True).encode())
+        h.update(json.dumps(f['history'], sort_keys=True, allow_nan=False).encode())
         for name in ('build_price_notes.py','notas_precios.py','notas_precios_word.py','notas_layout.py','notas_word.py','build_auto_notes.py','sources/inegi_inpp.py'):h.update((root/'scripts'/name).read_bytes())
         fp=h.hexdigest();state['candidate_fingerprint']=fp
         dest=root/f'downloads/indicadores/{key}/nota/{key}_nota.docx';pub=previous.get('published',{})
@@ -74,7 +76,7 @@ def run(key,root=ROOT,publish_requested=False,pdf_path=None):
         work.mkdir(parents=True,exist_ok=True)
         (work/'boletin.pdf').write_bytes(pdf);(work/'boletin.txt').write_text('\n\n'.join(f['pages']))
         A.write_json(work/'hechos.json',{**f,'source_url':url})
-        evidence=[]
+        evidence = N.history_evidence(f)
         if f['index'] is not None:evidence.append(dict(variable='total index',valor=f['index'],unidad='puntos',periodo=f['ym'],serie='publicada',ubicacion='p. 1',fuente=url))
         groups=[f['rows'],f['generics'],f['destinations']]+f['groups'][1:]
         for rows in groups:

@@ -40,18 +40,21 @@ def run(key,root=ROOT,publish_requested=False,pdf_path=None):
     work=None
     try:
         cfg=json.loads((root/'config/notas_automaticas.json').read_text())
+        if cfg.get('enabled') is False or os.environ.get('NOTES_PILOT_ENABLED') == 'false':
+            return {**state, 'status': 'deshabilitada'}
         if pdf_path and publish_requested:raise ValueError('No publicar desde un PDF local')
         url=ind['url_boletin_oficial']
         if not allowed(url,key):raise ValueError('Boletín no oficial')
         pdf=pdf_path.read_bytes() if pdf_path else download(url,key)
         f=N.extract(pdf,key)
         if f['period']!=ind['last_observation']:raise ValueError('Periodo distinto al de la ficha')
-        if int(f['publication_date'][:4])!=cfg['template_year']:raise ValueError('Actualizar el membrete institucional')
+        A.validate_template(root, cfg, f['publication_date'])
         snapshot=ind.get('boletin_cifras',{}).get(f['ym'],{})
         col=4 if key=='IMAI' else 1;expected=f['rows'][0]['original' if key=='IMAI' else 'mom']/100
         if str(col) in snapshot and snapshot[str(col)]['url']==url and abs(snapshot[str(col)]['value']-expected)>1e-8:raise ValueError('La fotografía del boletín difiere de su PDF')
         h=hashlib.sha256(pdf+(root/cfg['template']).read_bytes()+VERSION.encode())
-        for name in ('build_activity_notes.py','notas_actividad.py','notas_actividad_word.py','notas_word.py','build_auto_notes.py'):h.update((root/'scripts'/name).read_bytes())
+        h.update(json.dumps(cfg,sort_keys=True).encode())
+        for name in ('build_activity_notes.py','notas_actividad.py','notas_actividad_word.py','notas_layout.py','notas_word.py','build_auto_notes.py'):h.update((root/'scripts'/name).read_bytes())
         fp=h.hexdigest();state['candidate_fingerprint']=fp
         dest=root/f'downloads/indicadores/{key}/nota/{key}_nota.docx';pub=previous.get('published',{})
         if pub.get('fingerprint')==fp and dest.exists() and S.digest(dest)==pub.get('docx_sha256'):return {**previous,'unchanged':True}
@@ -61,7 +64,7 @@ def run(key,root=ROOT,publish_requested=False,pdf_path=None):
         A.write_json(work/'hechos.json',{**f,'source_url':url})
         with (work/'trazabilidad.csv').open('w',encoding='utf-8-sig',newline='') as stream:
             writer=csv.DictWriter(stream,fieldnames=['variable','valor','unidad','periodo','serie','ubicacion','fuente']);writer.writeheader()
-            for row in f['rows']:
+            for row in [*f['rows'], *f.get('sectors', [])]:
                 for field in ('index','mom','yoy','original','ytd'):
                     if row[field] is not None:writer.writerow(dict(variable=row['label']+' '+field,valor=row[field],unidad='puntos' if field=='index' else 'porcentaje',periodo=f['ym'],serie='original' if field in ('original','ytd') else 'desestacionalizada',ubicacion='página 4, cuadro 2' if field in ('original','ytd') else 'páginas 1–2, cuadro 1',fuente=url))
         out=work/f'{key}_nota.docx';V.build(f,url,root/cfg['template'],out)
@@ -70,7 +73,9 @@ def run(key,root=ROOT,publish_requested=False,pdf_path=None):
         validate_tables(N.extract((work/'boletin.pdf').read_bytes(),key),Document(out))
         result=dict(passed=True,kind='reglas_python',model=VERSION,result=dict(datos=True,logica=True,estructura=True,render=True,issues=[]),limits=['Controles locales; no equivalen a revisión visual humana.'])
         A.write_json(work/'revision.json',result)
-        if publish_requested and os.environ.get('NOTES_AUTO_PUBLISH','true')=='true':return A.publish(root,work,f,fp,url,result,previous)
+        if (publish_requested and cfg.get('auto_publish') is True
+                and os.environ.get('NOTES_AUTO_PUBLISH', 'true') == 'true'):
+            return A.publish(root,work,f,fp,url,result,previous)
         state.update(status='validada_sin_publicar',message='Nota validada por reglas Python; publicación deshabilitada')
     except Exception as e:state.update(status='error',message='No se publicó la candidata: '+(str(e)[:180] if isinstance(e,(ValueError,RuntimeError)) else type(e).__name__))
     if work:A.write_json(work/'estado.json',state)
