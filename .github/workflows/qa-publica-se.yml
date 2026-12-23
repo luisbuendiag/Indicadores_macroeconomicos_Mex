@@ -1,0 +1,54 @@
+name: Cotejo temporal de la edición SE
+on:
+  pull_request:
+    paths: ['.github/workflows/qa-publica-se.yml']
+permissions:
+  contents: read
+jobs:
+  cotejo:
+    if: github.head_ref == 'codex/se-verificar-publicacion-dic23'
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    env:
+      SITE: https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Abrir las fichas públicas
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts --no-audit --no-fund playwright-core@1.51.1
+          node --input-type=module <<'JS'
+          import { chromium } from 'playwright-core';
+          import assert from 'node:assert/strict';
+          import { readFileSync } from 'node:fs';
+          import { programasEstatales } from './assets/js/programas-estatales.mjs';
+          const entities=JSON.parse(readFileSync('data/estados.json')).entidades;
+          assert.equal(entities.length,32);
+          const browser=await chromium.launch({channel:'chrome',headless:true});
+          try {
+            for (const width of [390,1440]){
+              const page=await browser.newPage({viewport:{width,height:900}});
+              await page.goto(process.env.SITE+'?qa='+Date.now(),{waitUntil:'domcontentloaded'});
+              await page.waitForSelector('.rg-hero');
+              let count=0;
+              for (const e of entities){
+                await page.evaluate(k=>location.hash='estatal-'+k,e.clave);
+                await page.waitForFunction(name=>document.querySelector('.pe-f-name')?.textContent===name,e.nombre);
+                const expected=programasEstatales(e.clave);
+                const summary=await page.locator('.pe-programas').textContent();
+                assert(summary.startsWith(expected.resumen),e.clave);
+                count+=Number(summary.match(/· (\d+) programas/)[1]);
+                const detail=page.locator('.pe-programas-detalle');
+                await detail.locator('summary').press('Enter');
+                assert(await detail.locator('table').isVisible());
+                assert.deepEqual(await detail.locator('tbody tr').evaluateAll(rs=>rs.map(r=>Array.from(r.cells,c=>c.textContent))),expected.filas);
+                assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+                if(e.clave==='17')console.log('MORELOS',summary);
+              }
+              assert.equal(count,1419);
+              console.log('PUBLICA',width,entities.length,count);
+              await page.close();
+            }
+          } finally {await browser.close()}
+          JS
