@@ -37,7 +37,7 @@ def interval_plot(facts: dict,out: Path) -> None:
     fonts()
     import matplotlib.pyplot as plt
     with plt.rc_context({'font.family':'Noto Sans','font.size':9}):
-        fig,ax=plt.subplots(figsize=(6.1,1.65))
+        fig,ax=plt.subplots(figsize=(6.1,1.34))
         lo,hi,center=[facts['values'][i]*100 for i in (4,5,3)]
         ax.errorbar(center,0,xerr=[[center-lo],[hi-center]],fmt='o',color='#10312B',ecolor='#235B4C',capsize=8,linewidth=2,markersize=7)
         ax.axvline(0,color='#999999',linestyle='--',linewidth=1)
@@ -134,15 +134,14 @@ def build(facts: dict,url: str,template: Path,out: Path) -> str:
                 cell.width=Inches(w)
                 fill='10312B' if ri==0 and header else ('F4F4F2' if ri%2 else 'FFFFFF')
                 color='FFFFFF' if ri==0 and header else '000000'
-                cell_text(cell,[(text,10.5,ri==0 or ci==0,color)],fill,ALIGN.LEFT if ci==0 else ALIGN.CENTER)
+                cell_text(cell,[(text,8,ri==0 or ci==0,color)],fill,ALIGN.LEFT if ci==0 else ALIGN.CENTER)
             pr=t.rows[-1]._tr.get_or_add_trPr();pr.append(OxmlElement('w:cantSplit'))
             if ri==0 and header:pr.append(OxmlElement('w:tblHeader'))
         return t
     def figure(path):
         p=doc.add_paragraph();pf(p,ALIGN.CENTER);p.add_run().add_picture(str(path),width=Inches(6.05))
     # Cabecera visual derivada del Word ENOE aportado por el usuario.
-    year,month,day=map(int,facts['publication_date'].split('-'))
-    publication=f'{day} de {MESES_NOMBRE[month-1]} de {year}'
+    publication=fecha_boletin(facts['publication_date'])
     hero=doc.add_table(rows=3,cols=2);hero.alignment=WD_TABLE_ALIGNMENT.CENTER;hero.autofit=False
     for col in hero.columns:col.width=Inches(3.065)
     cell=hero.cell(0,0).merge(hero.cell(0,1))

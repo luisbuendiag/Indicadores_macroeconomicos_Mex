@@ -136,7 +136,7 @@ def bars(x, name, labels, values, title, unit, digits=2):
              'Paquetes de internet, telefonía y televisión de paga':'Internet, telefonía y TV'}
     labels = [shorten(short.get(s,s), width=30, placeholder='…') for s in labels]
     with plt.rc_context({'font.family':'Noto Sans','font.size':9,'axes.unicode_minus':False}):
-        fig, ax = plt.subplots(figsize=(6.1, 2.28 if len(values)>4 else 2.1))
+        fig, ax = plt.subplots(figsize=(6.1, 1.92 if len(values)>4 else 1.7))
         ys = list(range(len(values)))
         colors = ['#235B4C' if v > 0 else '#611232' if v < 0 else '#827B74' for v in values]
         ax.barh(ys, values, color=colors, height=.62)
@@ -193,7 +193,7 @@ def annual_chart(x, f):
         return
     x.h(trend_title(history))
     with plt.rc_context({'font.family':'Noto Sans', 'font.size':9,'axes.unicode_minus':False}):
-        fig, ax = plt.subplots(figsize=(6.1, 2.55))
+        fig, ax = plt.subplots(figsize=(6.1, 2.15))
         for field, label, color, marker in [('general','General','#146355','o'),('core','Subyacente','#995622','s')]:
             ax.plot([r[field] for r in history], color=color, lw=1.8, marker=marker, ms=3.5, label=label)
         ax.set_xticks(range(0,13,2), [ym_to_label(r['ym'],8) for r in history[::2]])
@@ -226,7 +226,7 @@ def interpretation(x, f):
 
 
 def build(f, url, template, out):
-    x = Layout(template, out)
+    x = Layout(template, out, table_size=8)
     key, data = f['indicator'], tables(f)
     title = 'Precios al consumidor' if key=='INPC' else 'Precios al productor'
     x.table(data[0], True)
