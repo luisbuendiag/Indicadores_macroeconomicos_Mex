@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-23T16:32:43+00:00",
+    "generated_at": "2026-12-23T20:10:01+00:00",
     "base_year": 2018,
     "default_window": "since_2018",
     "windows": [
@@ -10,7 +10,7 @@
       "max"
     ],
     "note": "Datos inicializados desde el dashboard legado; el pipeline los actualiza.",
-    "last_update_ct": "2026-12-23T10:32:43-06:00",
+    "last_update_ct": "2026-12-23T14:10:01-06:00",
     "periodo_referencia_reciente": {
       "period": "Nov 26",
       "period_long": "Nov 26"
@@ -1618,9 +1618,9 @@
         "periodo": "3T-26 P",
         "generated_from": "boletin_validado",
         "automatic": true,
-        "generated_at": "2026-11-05T02:55:02+00:00",
+        "generated_at": "2026-12-23T20:14:32+00:00",
         "source_sha256": "331bcfbadefa753281cd4705a76809c7fc2a20c0e8267e00236329e10bc0036a",
-        "fingerprint": "6c3301e8d2db55841b6fd21fffaac3bbb9c56641a873341721949a00d251fac9",
+        "fingerprint": "d276d235bfee36cb2e58104d9b587a57a99aff4eae999bf766a3653b0d28d1fd",
         "status": "vigente",
         "target_period": "3T-26 P",
         "message": "Nota generada y validada por reglas Python"
@@ -5488,9 +5488,9 @@
         "periodo": "3T-26",
         "generated_from": "boletin_validado",
         "automatic": true,
-        "generated_at": "2026-11-23T19:38:13+00:00",
+        "generated_at": "2026-12-23T20:14:36+00:00",
         "source_sha256": "8ba02b658dd8ef132d0c0da7d4a62a13eba421514861402986012bf4a107b4f9",
-        "fingerprint": "2626a5211f6b6ffda72ef249dff1a5cdab6b040ad3d4d587e72f4dcefdbe028e",
+        "fingerprint": "3fdf364db473c388158a2336b6d48e278a5eaf08e8ebfeb8373b24932ad63eca",
         "status": "vigente",
         "target_period": "3T-26",
         "message": "Nota generada y validada por reglas Python"
@@ -12584,9 +12584,9 @@
         "periodo": "Oct 26",
         "generated_from": "boletin_validado",
         "automatic": true,
-        "generated_at": "2026-12-23T14:36:16+00:00",
+        "generated_at": "2026-12-23T20:13:59+00:00",
         "source_sha256": "01609c2e1a872fc029ec1015959467355eae86a2c43e257e9ce2922c5fe33a15",
-        "fingerprint": "3c1ebf4cc858951ebfdfea4efbeb47ee1536e7f7f7e370b5e3c0797cddb115fc",
+        "fingerprint": "4983cfc0af807fb0baf879e4fc9b0bf1be2ced3e1ad4479c17ca550c6866538a",
         "status": "vigente",
         "target_period": "Oct 26",
         "message": "Nota generada y validada por reglas Python"
@@ -25281,9 +25281,9 @@
         "periodo": "Oct 26",
         "generated_from": "boletin_validado",
         "automatic": true,
-        "generated_at": "2026-12-11T16:16:27+00:00",
+        "generated_at": "2026-12-23T20:13:55+00:00",
         "source_sha256": "33a31f3f64919f3e20786e1e622104ab32a1a2fcb96e2efb1a1272185dba5778",
-        "fingerprint": "cf1b3df86fc942f2c95bc259a2dccc74f9fdf545885e1ef48bc030b5f7bff215",
+        "fingerprint": "5c79e71bf98d4f8af96f5a1a3e9707a422059f4b7748c518f0199c97e3ebafbf",
         "status": "vigente",
         "target_period": "Oct 26",
         "message": "Nota generada y validada por reglas Python"
@@ -28872,9 +28872,9 @@
         "periodo": "Sep 26",
         "generated_from": "boletin_validado",
         "automatic": true,
-        "generated_at": "2026-12-04T16:13:02+00:00",
+        "generated_at": "2026-12-23T20:14:13+00:00",
         "source_sha256": "86fa1025688e698b9e5c62a0acbf9b0e140059192a87c5681decd80815f532c2",
-        "fingerprint": "27a8d42ffdcb3c0beefa62489450574d1c231fa8553f61b63ccaf103311ace6e",
+        "fingerprint": "e48f85edb98598cf55fd547af8b50063a6858db85d3294cac01f9be0faf6a51d",
         "status": "vigente",
         "target_period": "Sep 26",
         "message": "Nota generada y validada por reglas Python"
@@ -36997,9 +36997,9 @@
         "periodo": "Oct 26",
         "generated_from": "boletin_validado",
         "automatic": true,
-        "generated_at": "2026-11-26T16:21:13+00:00",
+        "generated_at": "2026-12-23T20:14:54+00:00",
         "source_sha256": "998a8835622fda6f22d7fdc75d6ffb3ca138f9776200a87f1b676b285c6db688",
-        "fingerprint": "8a5cf3b02dfa0bb3a3dc9b0be34708ff0ae40a36768d03536699baf63f8ad3eb",
+        "fingerprint": "a0bf69fb423eb4dc952a583ba722d6fdbb955e6aa8175e01c262839b808ab22b",
         "status": "vigente",
         "target_period": "Oct 26",
         "message": "Nota generada y validada por reglas Python"
@@ -39928,9 +39928,9 @@
         "periodo": "Nov 26",
         "generated_from": "boletin_validado",
         "automatic": true,
-        "generated_at": "2026-12-21T13:49:56+00:00",
+        "generated_at": "2026-12-23T20:14:22+00:00",
         "source_sha256": "2c24ada121e934914603df52c22aa496725f4c8c140ca44693164eb9f72070d6",
-        "fingerprint": "8635d9f9185faa4d1c2d251f0541be0cee0d4f5af6dfa9fdb124dc0bc6a38949",
+        "fingerprint": "ccc087e8412b0018f335d98b150d81c57a585486054d2af3848282360e1cb40c",
         "status": "vigente",
         "target_period": "Nov 26",
         "message": "Nota generada y validada por reglas Python"
@@ -59396,9 +59396,9 @@
         "periodo": "Sep 26",
         "generated_from": "boletin_validado",
         "automatic": true,
-        "generated_at": "2026-12-04T16:13:06+00:00",
+        "generated_at": "2026-12-23T20:14:18+00:00",
         "source_sha256": "b4c9825d5b331a531ca570ab44e23c3502b65c0a376708fc421eab01f5f0a567",
-        "fingerprint": "95cca686aaff317da8fcac55a14ca5775d16a602acd571b0fbedf0f060bf9fb1",
+        "fingerprint": "ff79a57a36af0cd7a45fcba7de674981ec1cbb47a358e2337daad889cfa3baf1",
         "status": "vigente",
         "target_period": "Sep 26",
         "message": "Nota generada y validada por reglas Python"
@@ -61022,9 +61022,9 @@
         "periodo": "Nov 26",
         "generated_from": "boletin_validado",
         "automatic": true,
-        "generated_at": "2026-12-18T14:08:37+00:00",
+        "generated_at": "2026-12-23T20:14:47+00:00",
         "source_sha256": "06bb6f4224925abd42026d286748e4e6dc4ebab8561edd06726a209001fe005d",
-        "fingerprint": "7332a22bdafc9fb46df24716ec769e937e62510dc66d751435159affe313a1dd",
+        "fingerprint": "7a1cd628cc71239b5df5cd89ed957bd279ff7c7155b0c6e268c31e4b3a0a3372",
         "status": "vigente",
         "target_period": "Nov 26",
         "message": "Nota generada y validada por reglas Python"
@@ -68168,9 +68168,9 @@
         "periodo": "Oct 26",
         "generated_from": "boletin_validado",
         "automatic": true,
-        "generated_at": "2026-12-16T14:39:28+00:00",
+        "generated_at": "2026-12-23T20:14:04+00:00",
         "source_sha256": "997f42abcce966bea69b9f692f3d80063c21c1e734f0f65cc19f8c065be0d941",
-        "fingerprint": "60ab773ac451ed7cae47ba84a7dcf22dd3dbe4f592fff778f41eeeeeea059715",
+        "fingerprint": "6a07ae09d5190cb9bdc7024f00005999291fa3ad271998cdfcf52f4a8dab1e99",
         "status": "vigente",
         "target_period": "Oct 26",
         "message": "Nota generada y validada por reglas Python"
@@ -121179,9 +121179,15 @@
           "values": [
             19.964
           ]
+        },
+        {
+          "period": "2026-12-23",
+          "values": [
+            19.9072
+          ]
         }
       ],
-      "last_observation": "2026-12-22",
+      "last_observation": "2026-12-23",
       "last_updated": "2026-12-23",
       "last_checked": "2026-12-23",
       "requiere_token": "BANXICO",
@@ -121190,25 +121196,25 @@
       "estado": "ACTUALIZADO",
       "origen_dato": "api",
       "fecha_publicacion": null,
-      "periodo_referencia": "2026-12-22",
+      "periodo_referencia": "2026-12-23",
       "fecha_consulta": "2026-12-23",
       "source_origin": "api",
       "metrics": {
         "kpi": {
-          "ultimoP": "22 Dic 26",
-          "ultimoRaw": 19.964,
-          "ultimoFmt": "$19.96",
-          "varText": "+0.09%",
-          "varMag": 0.000943,
+          "ultimoP": "23 Dic 26",
+          "ultimoRaw": 19.9072,
+          "ultimoFmt": "$19.91",
+          "varText": "-0.28%",
+          "varMag": -0.002845,
           "varLabel": "Cambio diario",
-          "pos": true,
-          "varColor": "#1e5b4f",
-          "monthlyText": "+1.20%",
+          "pos": false,
+          "varColor": "#9b2247",
+          "monthlyText": "+0.91%",
           "monthlyLabel": "Cambio mensual",
-          "yoyText": "+11.04%",
+          "yoyText": "+11.01%",
           "yoyLabel": "Cambio anual",
-          "yoyRaw": 0.110437,
-          "yoyMag": 0.110437,
+          "yoyRaw": 0.110075,
+          "yoyMag": 0.110075,
           "yoyPos": true,
           "yoyColor": "#1e5b4f",
           "range12mText": "$16.87 — $20.09",
@@ -121219,7 +121225,7 @@
           "minP": "4 Mar 92",
           "maxFmt": "$25.12",
           "minFmt": "$3.06",
-          "lastI": 8824,
+          "lastI": 8825,
           "series": [
             3.0735,
             3.0712,
@@ -130045,7 +130051,8 @@
             19.9257,
             20.0927,
             19.9452,
-            19.964
+            19.964,
+            19.9072
           ],
           "periods": [
             "1991-11-12",
@@ -138872,29 +138879,30 @@
             "2026-12-17",
             "2026-12-18",
             "2026-12-21",
-            "2026-12-22"
+            "2026-12-22",
+            "2026-12-23"
           ],
           "assessment": "neutral",
-          "dir": "up",
+          "dir": "down",
           "semaforo": "estable"
         },
         "yoy": {
-          "mag": 0.110437,
+          "mag": 0.110075,
           "pos": true,
-          "text": "+11.04%",
+          "text": "+11.01%",
           "label": "Cambio anual"
         },
         "resumen": [
-          "En 22 de diciembre de 2026, el tipo de cambio FIX se ubicó en $19.96 (pesos por dólar).",
-          "El cambio diario fue de +0.09% respecto al día hábil previo.",
-          "Respecto al último día hábil del mes previo, el FIX registró un cambio mensual de +1.20%.",
-          "A tasa anual, el FIX varió +11.04%; en los últimos 12 meses osciló entre $16.87 — $20.09."
+          "En 23 de diciembre de 2026, el tipo de cambio FIX se ubicó en $19.91 (pesos por dólar).",
+          "El cambio diario fue de -0.28% respecto al día hábil previo.",
+          "Respecto al último día hábil del mes previo, el FIX registró un cambio mensual de +0.91%.",
+          "A tasa anual, el FIX varió +11.01%; en los últimos 12 meses osciló entre $16.87 — $20.09."
         ]
       },
       "periodo_referencia_oficial": "Dic 26",
       "fecha_publicacion_oficial": null,
       "proxima_publicacion": null,
-      "motivo_frescura": "El periodo cargado (2026-12-22) coincide con el último periodo esperado (22 de diciembre de 2026).",
+      "motivo_frescura": "El periodo cargado (2026-12-23) coincide con el último periodo esperado (23 de diciembre de 2026).",
       "url_boletin_oficial": "https://www.banxico.org.mx/tipcamb/tipCamMIAction.do",
       "xlsx_disponible": true,
       "url_excel_individual": "downloads/indicadores/TIPOCAMBIO/TIPOCAMBIO_datos.xlsx",
@@ -138903,7 +138911,7 @@
       "nota_causa": null,
       "url_nota_individual": "downloads/indicadores/TIPOCAMBIO/nota/TIPOCAMBIO_nota.docx",
       "frecuencia_original": "Diaria",
-      "fecha_ultima_observacion": "2026-12-22",
+      "fecha_ultima_observacion": "2026-12-23",
       "url_fuente_oficial": "https://www.banxico.org.mx/tipcamb/tipCamMIAction.do",
       "fecha_ultima_publicacion": null,
       "regla_publicacion": null,
@@ -141469,7 +141477,7 @@
         {
           "period": "Dic 26",
           "values": [
-            19.964
+            19.9072
           ]
         }
       ],
@@ -141478,7 +141486,7 @@
         "format": "docx",
         "automatic": false,
         "generated_from": "snapshot_oficial",
-        "periodo": "2026-12-22",
+        "periodo": "2026-12-23",
         "path": "downloads/indicadores/TIPOCAMBIO/nota/TIPOCAMBIO_nota.docx",
         "status": "vigente"
       }
@@ -207024,9 +207032,9 @@
         "periodo": "Nov 26",
         "generated_from": "boletin_validado",
         "automatic": true,
-        "generated_at": "2026-12-02T04:42:24+00:00",
+        "generated_at": "2026-12-23T20:14:08+00:00",
         "source_sha256": "00490bc4948dc71828180aff70c8c7e6cc49c05289abbb0addeb9d840ca46453",
-        "fingerprint": "712bc1f90493daa75ee191b6788b9679f9b954abeb88b80bc6e7606b10bf9ed8",
+        "fingerprint": "bf5d275289eb2e8fe9ef498920d3ffa5e9c34589abb7252f162218b3981151d9",
         "status": "vigente",
         "target_period": "Nov 26",
         "message": "Nota generada y validada por reglas Python"
@@ -227603,15 +227611,15 @@
         "available": true,
         "format": "docx",
         "path": "downloads/indicadores/BCMM/nota/BCMM_nota.docx",
-        "periodo": "Oct 26",
+        "periodo": "Nov 26",
         "generated_from": "boletin_validado",
         "automatic": true,
-        "generated_at": "2026-11-27T18:52:59+00:00",
-        "source_sha256": "a2176a50843df638944122c5da0029e0e1f05f680e045d527d272a35a6d5110e",
-        "fingerprint": "8befbeef9c9510dc68a624b414ea07a0dc0583909a5ad6be60c6a4ce160075a8",
-        "status": "error",
+        "generated_at": "2026-12-23T20:14:59+00:00",
+        "source_sha256": "29b4dc7b9553dff37c1f1de9b594b68f43fe04e4f1f0af9437b490864b5ac719",
+        "fingerprint": "2caea4e2db47aac3524bfaa3b696d8823be456297c0ef3ea3a2373c6154a7c02",
+        "status": "vigente",
         "target_period": "Nov 26",
-        "message": "No se publicó la candidata: Falta tasa ajustada exports_non_oil"
+        "message": "Nota generada y validada por reglas Python"
       },
       "boletin_validado": true
     },
@@ -230172,14 +230180,15 @@
         "periodo": "Nov 26",
         "generated_from": "boletin_validado",
         "automatic": true,
-        "generated_at": "2026-12-21T13:50:02+00:00",
+        "generated_at": "2026-12-23T20:14:28+00:00",
         "source_sha256": "ee1bca730004a2442160cd9aba65f4a1dfe130ad0bb785720b78ee090f0c1d7a",
-        "fingerprint": "6e3f6965750b5569aca8a32752951d79cd2e6058f9604ebf8290da39fc03d886",
+        "fingerprint": "0a8b9ea5fe0e13c6ca93567199a8d99ca080972bf1540f0730c3f88d0015d5be",
         "status": "vigente",
         "target_period": "Nov 26",
         "message": "Nota generada y validada por reglas Python"
       },
-      "numero_boletin": "789/26"
+      "numero_boletin": "789/26",
+      "boletin_validado": true
     },
     "SIC": {
       "key": "SIC",
@@ -244461,16 +244470,17 @@
         "periodo": "Sep 26",
         "generated_from": "boletin_validado",
         "automatic": true,
-        "generated_at": "2026-12-18T16:45:13+00:00",
+        "generated_at": "2026-12-23T20:14:42+00:00",
         "source_sha256": "c6a872432d613c1f3612fccfc75433627881e141f0cfd33606fec149d40af08f",
-        "fingerprint": "338d40211936619919f738ceb8386dea9f7010685b8a644fc7475c92d4bee583",
+        "fingerprint": "b3fbb96b67ececc845d80b09880b05c3553890fde7d55b52ed01b3bc3cb66321",
         "status": "vigente",
         "target_period": "Sep 26",
         "message": "Nota generada y validada por reglas Python"
       },
       "periodo_boletin": "Sep 26",
       "numero_boletin": "781/26",
-      "producto_boletin": "Sistema de Indicadores Cíclicos"
+      "producto_boletin": "Sistema de Indicadores Cíclicos",
+      "boletin_validado": true
     },
     "IMOAM": {
       "key": "IMOAM",
@@ -245203,9 +245213,9 @@
         "periodo": "Nov 26",
         "generated_from": "boletin_validado",
         "automatic": true,
-        "generated_at": "2026-12-21T13:49:43+00:00",
+        "generated_at": "2026-12-23T20:13:51+00:00",
         "source_sha256": "ddebe4b2c679b07cc23d7ac8c0542a6f0c5cba91d821442c73d9e9f3bdeaddc3",
-        "fingerprint": "d614353eab7d00e53ece7dc0daa9297b9cc2de62c97ebb59129b8a41af916026",
+        "fingerprint": "b5fc2acb4c3418a39f89cecc7c959999f1d8943f2f960c0f1809398532a785fd",
         "status": "vigente",
         "target_period": "Nov 26",
         "message": "Nota generada y validada por reglas Python"

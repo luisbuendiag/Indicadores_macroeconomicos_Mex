@@ -1,6 +1,6 @@
 {
-  "checked_at": "2026-12-23T16:52:38+00:00",
-  "data_checked_at": "2026-12-23T16:32:51+00:00",
+  "checked_at": "2026-12-23T20:15:14+00:00",
+  "data_checked_at": "2026-12-23T20:10:10+00:00",
   "data_error": false,
   "pending_data": [],
   "queried_indicators": [
@@ -26,9 +26,7 @@
     "TIPOCAMBIO"
   ],
   "query_coverage": "valid",
-  "pending_notes": [
-    "BCMM"
-  ],
+  "pending_notes": [],
   "isolated_failures": {},
-  "run_url": "https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/actions/runs/51379688391"
+  "run_url": "https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/actions/runs/51420665477"
 }

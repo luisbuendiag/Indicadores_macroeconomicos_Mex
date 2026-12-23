@@ -1,24 +1,25 @@
 {
-  "corte": "2026-12-23T16:32:43+00:00",
+  "corte": "2026-12-23T20:10:01+00:00",
   "vigentes": {
-    "PIB": "downloads/historial-se/SE_PIB_df6a8f508968135c798f0c710713c9ce77cf80dc0fe0403cc6b80a9942a11d07.pdf",
-    "PIBSEC": "downloads/historial-se/SE_PIBSEC_ec3e1d9898688687543b7fac18813f11d3aa85b6eb819860e699204c5a7c4cc8.pdf",
-    "IGAE": "downloads/historial-se/SE_IGAE_cc9930672e6696d37e979bb2b5e88e2c5befcd7ff11c640d2fa53cc00c7a1cae.pdf",
-    "IMAI": "downloads/historial-se/SE_IMAI_66d6b7ebfef51648a8f8599987bdeff988419470ed4d909ca8d079756d117f38.pdf",
-    "CONSUMO": "downloads/historial-se/SE_CONSUMO_825b82328afdcc4ff2382d35aece2f1856147342c542ebd6c94a60bd4cf03c5a.pdf",
+    "PIB": "downloads/historial-se/SE_PIB_1be5f973c2a3d43bf844bfd5fc70a80208ced329dcc658d5bc38b4e098d73edd.pdf",
+    "PIBSEC": "downloads/historial-se/SE_PIBSEC_572184a91e9269a6c3a988c99f8737535545fdfa0eb0dd0170455178d8bd01ce.pdf",
+    "IGAE": "downloads/historial-se/SE_IGAE_b1bfa9a7cc7df50b52966ab1d713c3ddd707900bd67f63719350afa98626ad4d.pdf",
+    "IMAI": "downloads/historial-se/SE_IMAI_2e4d9a983cb827c8c6e30bd9aff6a6d9e48efdb00df1428db51798830e7b82ba.pdf",
+    "CONSUMO": "downloads/historial-se/SE_CONSUMO_eeda1c622246ebd89ae355f9b4c7aa3f85560d0ad4bc6c7fd66e97f9affdf2bb.pdf",
     "IED": "downloads/historial-se/SE_IED_5044ef2141450e74b81c2e16e8bf07454d36a81e844a40704cc58887514a1553.pdf",
-    "DESOCUP": "downloads/historial-se/SE_DESOCUP_202348147a5a7896d68c647e92fa2347635a00850e53c9ed65b12999b5a7b94b.pdf",
-    "INPC": "downloads/historial-se/SE_INPC_963f989dcdd7d03a3f6238624d1fe1e21191ec764c6cf845ee34d857f0dfa947.pdf",
-    "IMFBCF": "downloads/historial-se/SE_IMFBCF_1054122bf2b5ef36cd72c5535926e696a6274a6758ca5384ff3ec02c3258d006.pdf",
-    "IOAE": "downloads/historial-se/SE_IOAE_57aa0b1dbc81ae4942d576fd79e4e08b1c19352f7b2f07883fc1726d7ef6a4e8.pdf",
-    "EMIM": "downloads/historial-se/SE_EMIM_93360697df2ea2020b8ecc5040c6087de38a5122f2b118ad52ce478e03478434.pdf",
-    "TIPOCAMBIO": "downloads/historial-se/SE_TIPOCAMBIO_a040e2d2ed844f71d4b5fbf3f7c92a1f57ef8aae3ddf49f3a07bfa12b2a17442.pdf",
+    "DESOCUP": "downloads/historial-se/SE_DESOCUP_cfd1fa28fd56a73945100cfc8664ec5a2d2ebc83af3a58fe10be6f2b3a4f3814.pdf",
+    "INPC": "downloads/historial-se/SE_INPC_341c0d0840fedf0aadc9b02df356b0a74193c5157a8fe6e9a15ee82f0d6b2261.pdf",
+    "IMFBCF": "downloads/historial-se/SE_IMFBCF_a1e3f25cce6befca2275aff466a222e165727a81c394b07f7c27e8f621aeb87a.pdf",
+    "IOAE": "downloads/historial-se/SE_IOAE_1c8efc75b808d075b51d476fdab6225efe6a4b5c7f9c369574b995e32af55301.pdf",
+    "EMIM": "downloads/historial-se/SE_EMIM_947838bafb1a0751aa0fe0103e57a70bcaaf191668f98fc95481d68a4acfc08b.pdf",
+    "TIPOCAMBIO": "downloads/historial-se/SE_TIPOCAMBIO_325e7c7b643228a05fd68bc26bdded5410b20e8c43ebb6a396c44e1a11881006.pdf",
     "TASA": "downloads/historial-se/SE_TASA_76003a829d295061a91019843281040100fd0d77dc8b1d5672c0c4432c8145f1.pdf",
     "RESERVAS": "downloads/historial-se/SE_RESERVAS_b69a82bdfd60608f7e402e09ffd864524b354fffa4fa3017e9ef9932b194976c.pdf",
-    "EMOE": "downloads/historial-se/SE_EMOE_8c280e5009b95fbd163308d764bce0b5683977fdbdb6b77621c2789d278b6d8f.pdf",
-    "INPP": "downloads/historial-se/SE_INPP_4042d72ad29f9d535b7750950565a4d975b5fbfb5755147be6c24f081abe3b4f.pdf",
-    "SIC": "downloads/historial-se/SE_SIC_00684d19fd24b1d427b86637c635bc3acdb77877ace1be22bdd11bcff9d95480.pdf",
-    "IMOAM": "downloads/historial-se/SE_IMOAM_50dbaf3c166fb25461d5f419f3457d64b952d04ed1eb936468e138937b3625ca.pdf",
+    "EMOE": "downloads/historial-se/SE_EMOE_57336029975f23e55ae2b529443379aa65fd91ad6cd659dd3939524bd33d8deb.pdf",
+    "BCMM": "downloads/historial-se/SE_BCMM_5872a2001060ec9d303dc1769b863dd8ce91996da0ce2bc63d4d178e299fd985.pdf",
+    "INPP": "downloads/historial-se/SE_INPP_3dcea09321373a230995f143ecfb9cdfaad26d2ab79744d9035874b727997e93.pdf",
+    "SIC": "downloads/historial-se/SE_SIC_7256559ae38e86ce103e6f647617a98c1e2fcfe17a344207134d55e9549a43f1.pdf",
+    "IMOAM": "downloads/historial-se/SE_IMOAM_0b81f20dcf7c4097394b210fe6cc3c28ca0e6aa51ad2d715d22025628e0eb9e1.pdf",
     "REMESAS": "downloads/historial-se/SE_REMESAS_2f4d36ec3032a057ebcc4e0179e9f5e010fe724b01168e20d03d122751653e54.pdf"
   },
   "ediciones": [
@@ -311,6 +312,166 @@
       "huella_pdf": "da2a8a04e53a898cdd57ea0275101c6c8440a137bde8863d11f32b0378b0614c",
       "fuente": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/igae/igae2026_12.pdf",
       "huella_fuente": "01609c2e1a872fc029ec1015959467355eae86a2c43e257e9ce2922c5fe33a15"
+    },
+    {
+      "clave": "PIB",
+      "periodo": "3T-26 P",
+      "publicacion": "30 de octubre de 2026",
+      "edicion": "2026-12-23T20:10:01+00:00",
+      "pdf": "downloads/historial-se/SE_PIB_1be5f973c2a3d43bf844bfd5fc70a80208ced329dcc658d5bc38b4e098d73edd.pdf",
+      "huella_pdf": "1775cf06d8c08ae0730bb62e5ef9eeaa5c4e609cad33c787b88394ca870e2b1d",
+      "fuente": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/pibo/pib_eo2026_10.pdf",
+      "huella_fuente": "331bcfbadefa753281cd4705a76809c7fc2a20c0e8267e00236329e10bc0036a"
+    },
+    {
+      "clave": "PIBSEC",
+      "periodo": "3T-26",
+      "publicacion": "23 de noviembre de 2026",
+      "edicion": "2026-12-23T20:10:01+00:00",
+      "pdf": "downloads/historial-se/SE_PIBSEC_572184a91e9269a6c3a988c99f8737535545fdfa0eb0dd0170455178d8bd01ce.pdf",
+      "huella_pdf": "0eb4199e362198aa816ba1e76501395f4a958076569d916486c3e88b59f45d7f",
+      "fuente": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/pibt/pib_Pconst2026_11.pdf",
+      "huella_fuente": "8ba02b658dd8ef132d0c0da7d4a62a13eba421514861402986012bf4a107b4f9"
+    },
+    {
+      "clave": "IGAE",
+      "periodo": "Oct 26",
+      "publicacion": "23 de diciembre de 2026",
+      "edicion": "2026-12-23T20:10:01+00:00",
+      "pdf": "downloads/historial-se/SE_IGAE_b1bfa9a7cc7df50b52966ab1d713c3ddd707900bd67f63719350afa98626ad4d.pdf",
+      "huella_pdf": "5bc57f2353175e596b539c478b21913ad28acb434839626843838337673380da",
+      "fuente": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/igae/igae2026_12.pdf",
+      "huella_fuente": "01609c2e1a872fc029ec1015959467355eae86a2c43e257e9ce2922c5fe33a15"
+    },
+    {
+      "clave": "IMAI",
+      "periodo": "Oct 26",
+      "publicacion": "11 de diciembre de 2026",
+      "edicion": "2026-12-23T20:10:01+00:00",
+      "pdf": "downloads/historial-se/SE_IMAI_2e4d9a983cb827c8c6e30bd9aff6a6d9e48efdb00df1428db51798830e7b82ba.pdf",
+      "huella_pdf": "dd9e877fb06b7bd0f8b4fabd3eaadcd69d3c091501018b9af30e637afd0acf17",
+      "fuente": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imai/imai2026_12.pdf",
+      "huella_fuente": "33a31f3f64919f3e20786e1e622104ab32a1a2fcb96e2efb1a1272185dba5778"
+    },
+    {
+      "clave": "CONSUMO",
+      "periodo": "Sep 26",
+      "publicacion": "4 de diciembre de 2026",
+      "edicion": "2026-12-23T20:10:01+00:00",
+      "pdf": "downloads/historial-se/SE_CONSUMO_eeda1c622246ebd89ae355f9b4c7aa3f85560d0ad4bc6c7fd66e97f9affdf2bb.pdf",
+      "huella_pdf": "fe1d49f344cf84255b91805ba227471cc67133bc65a6ec50c4cd2eabbbbe8644",
+      "fuente": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imcp/imcpmi2026_12.pdf",
+      "huella_fuente": "86fa1025688e698b9e5c62a0acbf9b0e140059192a87c5681decd80815f532c2"
+    },
+    {
+      "clave": "DESOCUP",
+      "periodo": "Oct 26",
+      "publicacion": "26 de noviembre de 2026",
+      "edicion": "2026-12-23T20:10:01+00:00",
+      "pdf": "downloads/historial-se/SE_DESOCUP_cfd1fa28fd56a73945100cfc8664ec5a2d2ebc83af3a58fe10be6f2b3a4f3814.pdf",
+      "huella_pdf": "d6f94ec53a2614398312855599a9369a193c917dcfc95464a688bf789bc986c3",
+      "fuente": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/iooe/IOE2026_11.pdf",
+      "huella_fuente": "998a8835622fda6f22d7fdc75d6ffb3ca138f9776200a87f1b676b285c6db688"
+    },
+    {
+      "clave": "INPC",
+      "periodo": "Nov 26",
+      "publicacion": "9 de diciembre de 2026",
+      "edicion": "2026-12-23T20:10:01+00:00",
+      "pdf": "downloads/historial-se/SE_INPC_341c0d0840fedf0aadc9b02df356b0a74193c5157a8fe6e9a15ee82f0d6b2261.pdf",
+      "huella_pdf": "10cbb904125839c07ed1623190d95e656a3d458ff76cc269fadf07432121ba6c",
+      "fuente": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/inpc/inpc_2q2026_12.pdf",
+      "huella_fuente": "2c24ada121e934914603df52c22aa496725f4c8c140ca44693164eb9f72070d6"
+    },
+    {
+      "clave": "IMFBCF",
+      "periodo": "Sep 26",
+      "publicacion": "4 de diciembre de 2026",
+      "edicion": "2026-12-23T20:10:01+00:00",
+      "pdf": "downloads/historial-se/SE_IMFBCF_a1e3f25cce6befca2275aff466a222e165727a81c394b07f7c27e8f621aeb87a.pdf",
+      "huella_pdf": "e2f78d05c11c4331e8237fa7ae5ab1c4e71e37658b9ebc367a9f0681cde89278",
+      "fuente": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ifb/imfbcf2026_12.pdf",
+      "huella_fuente": "b4c9825d5b331a531ca570ab44e23c3502b65c0a376708fc421eab01f5f0a567"
+    },
+    {
+      "clave": "IOAE",
+      "periodo": "Nov 26",
+      "publicacion": "18 de diciembre de 2026",
+      "edicion": "2026-12-23T20:10:01+00:00",
+      "pdf": "downloads/historial-se/SE_IOAE_1c8efc75b808d075b51d476fdab6225efe6a4b5c7f9c369574b995e32af55301.pdf",
+      "huella_pdf": "cd3ee92f311bbb80673e64627e8e4a871e823d1406f207b4705c8414a8cf23fa",
+      "fuente": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ioae/ioae2026_12.pdf",
+      "huella_fuente": "06bb6f4224925abd42026d286748e4e6dc4ebab8561edd06726a209001fe005d"
+    },
+    {
+      "clave": "EMIM",
+      "periodo": "Oct 26",
+      "publicacion": "16 de diciembre de 2026",
+      "edicion": "2026-12-23T20:10:01+00:00",
+      "pdf": "downloads/historial-se/SE_EMIM_947838bafb1a0751aa0fe0103e57a70bcaaf191668f98fc95481d68a4acfc08b.pdf",
+      "huella_pdf": "bb9be3183b06de838c7b07c664cc50287390b614980ca9d6e1166ba85775ae0e",
+      "fuente": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/emim/emim2026_12.pdf",
+      "huella_fuente": "997f42abcce966bea69b9f692f3d80063c21c1e734f0f65cc19f8c065be0d941"
+    },
+    {
+      "clave": "TIPOCAMBIO",
+      "periodo": "2026-12-23",
+      "publicacion": null,
+      "edicion": "2026-12-23T20:10:01+00:00",
+      "pdf": "downloads/historial-se/SE_TIPOCAMBIO_325e7c7b643228a05fd68bc26bdded5410b20e8c43ebb6a396c44e1a11881006.pdf",
+      "huella_pdf": "34cda9991483e9f668ebd025248823699b79000200eab282b1258af3235b5c28",
+      "fuente": "https://www.banxico.org.mx/tipcamb/tipCamMIAction.do",
+      "huella_fuente": null
+    },
+    {
+      "clave": "EMOE",
+      "periodo": "Nov 26",
+      "publicacion": "1 de diciembre de 2026",
+      "edicion": "2026-12-23T20:10:01+00:00",
+      "pdf": "downloads/historial-se/SE_EMOE_57336029975f23e55ae2b529443379aa65fd91ad6cd659dd3939524bd33d8deb.pdf",
+      "huella_pdf": "6137a0b824514f934488bf44b1c89ef0ed787ea636e58c928b09002de28a373c",
+      "fuente": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ice/ice2026_12.pdf",
+      "huella_fuente": "00490bc4948dc71828180aff70c8c7e6cc49c05289abbb0addeb9d840ca46453"
+    },
+    {
+      "clave": "BCMM",
+      "periodo": "Nov 26",
+      "publicacion": "23 de diciembre de 2026",
+      "edicion": "2026-12-23T20:10:01+00:00",
+      "pdf": "downloads/historial-se/SE_BCMM_5872a2001060ec9d303dc1769b863dd8ce91996da0ce2bc63d4d178e299fd985.pdf",
+      "huella_pdf": "b44dd1f4a5022eb21653dab5c8e65e55ae47835265f069ca812bc917956a1505",
+      "fuente": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/comext_o/balcom_o2026_12.pdf",
+      "huella_fuente": "29b4dc7b9553dff37c1f1de9b594b68f43fe04e4f1f0af9437b490864b5ac719"
+    },
+    {
+      "clave": "INPP",
+      "periodo": "Nov 26",
+      "publicacion": "9 de diciembre de 2026",
+      "edicion": "2026-12-23T20:10:01+00:00",
+      "pdf": "downloads/historial-se/SE_INPP_3dcea09321373a230995f143ecfb9cdfaad26d2ab79744d9035874b727997e93.pdf",
+      "huella_pdf": "8a9da01aca9076bef4b28a4be2c57081b8ea9e87f728c7d93a61ff0480227514",
+      "fuente": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/inpp/inpp2026_12.pdf",
+      "huella_fuente": "ee1bca730004a2442160cd9aba65f4a1dfe130ad0bb785720b78ee090f0c1d7a"
+    },
+    {
+      "clave": "SIC",
+      "periodo": "Sep 26",
+      "publicacion": "3 de diciembre de 2026",
+      "edicion": "2026-12-23T20:10:01+00:00",
+      "pdf": "downloads/historial-se/SE_SIC_7256559ae38e86ce103e6f647617a98c1e2fcfe17a344207134d55e9549a43f1.pdf",
+      "huella_pdf": "7573e1cd93e4e467ae6011ac66b89bde69ff6be613dc426c22b14bd182d91c92",
+      "fuente": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/sic_cya/sic2026_12.pdf",
+      "huella_fuente": "c6a872432d613c1f3612fccfc75433627881e141f0cfd33606fec149d40af08f"
+    },
+    {
+      "clave": "IMOAM",
+      "periodo": "Nov 26",
+      "publicacion": "21 de diciembre de 2026",
+      "edicion": "2026-12-23T20:10:01+00:00",
+      "pdf": "downloads/historial-se/SE_IMOAM_0b81f20dcf7c4097394b210fe6cc3c28ca0e6aa51ad2d715d22025628e0eb9e1.pdf",
+      "huella_pdf": "8464486a6a1f76874489fc46d607fc125afb5a6be1082881636926a86d7d0fe1",
+      "fuente": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imoam/imoam2026_12.pdf",
+      "huella_fuente": "ddebe4b2c679b07cc23d7ac8c0542a6f0c5cba91d821442c73d9e9f3bdeaddc3"
     }
   ]
 }
