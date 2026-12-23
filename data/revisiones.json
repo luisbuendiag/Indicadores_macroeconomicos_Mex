@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-23T08:34:32+00:00",
+  "actualizado": "2026-12-23T14:33:12+00:00",
   "ventana_dias": 45,
   "ultimas": {
     "EMIM": {
@@ -94,6 +94,77 @@
         }
       ]
     },
+    "IGAE": {
+      "edicion": "2026-12-23T14:33:12+00:00",
+      "fecha": "2026-12-23T08:33:12-06:00",
+      "n": 8,
+      "recalculo": false,
+      "cambios": [
+        {
+          "periodo": "Sep 26",
+          "columna": "IGAE (índice)",
+          "formato": "idx",
+          "antes": 106.843744,
+          "despues": 107.005775
+        },
+        {
+          "periodo": "Sep 26",
+          "columna": "Var. anual original (%)",
+          "formato": "pct-frac",
+          "antes": 0.030177,
+          "despues": 0.031739
+        },
+        {
+          "periodo": "Sep 26",
+          "columna": "Act. primarias (índice)",
+          "formato": "idx",
+          "antes": 91.413682,
+          "despues": 91.789004
+        },
+        {
+          "periodo": "Sep 26",
+          "columna": "Var. anual original act. primarias (%)",
+          "formato": "pct-frac",
+          "antes": 0.038996,
+          "despues": 0.043262
+        },
+        {
+          "periodo": "Sep 26",
+          "columna": "Act. secundarias (índice)",
+          "formato": "idx",
+          "antes": 100.648794,
+          "despues": 100.978916
+        },
+        {
+          "periodo": "Sep 26",
+          "columna": "Var. anual original act. secundarias (%)",
+          "formato": "pct-frac",
+          "antes": 0.012988,
+          "despues": 0.016311
+        },
+        {
+          "periodo": "Sep 26",
+          "columna": "Act. terciarias (índice)",
+          "formato": "idx",
+          "antes": 111.222363,
+          "despues": 111.277029
+        },
+        {
+          "periodo": "Sep 26",
+          "columna": "Var. anual original act. terciarias (%)",
+          "formato": "pct-frac",
+          "antes": 0.038834,
+          "despues": 0.039345
+        }
+      ]
+    },
+    "IMAI": {
+      "edicion": "2026-12-23T14:33:12+00:00",
+      "fecha": "2026-12-23T08:33:12-06:00",
+      "n": 3488,
+      "recalculo": true,
+      "cambios": []
+    },
     "IOAE": {
       "edicion": "2026-12-18T17:45:03+00:00",
       "fecha": "2026-12-18T11:45:03-06:00",
@@ -166,99 +237,108 @@
       "cambios": []
     },
     "SIC": {
-      "edicion": "2026-12-17T14:38:08+00:00",
-      "fecha": "2026-12-17T08:38:07-06:00",
-      "n": 489,
+      "edicion": "2026-12-23T14:33:12+00:00",
+      "fecha": "2026-12-23T08:33:12-06:00",
+      "n": 1123,
       "recalculo": false,
       "cambios": [
         {
-          "periodo": "Sep 26",
-          "columna": "Comp. Coincidente: Ingresos por suministro de bienes y servicios al por menor (puntos)",
+          "periodo": "Oct 26",
+          "columna": "Comp. Coincidente: Importaciones totales (puntos)",
           "formato": "idx",
-          "antes": 99.856005,
-          "despues": 99.860069
+          "antes": 101.662366,
+          "despues": 101.789752
+        },
+        {
+          "periodo": "Sep 26",
+          "columna": "Comp. Coincidente: IGAE (puntos)",
+          "formato": "idx",
+          "antes": 100.563733,
+          "despues": 100.568002
+        },
+        {
+          "periodo": "Sep 26",
+          "columna": "Comp. Coincidente: Importaciones totales (puntos)",
+          "formato": "idx",
+          "antes": 101.500241,
+          "despues": 101.568365
         },
         {
           "periodo": "Ago 26",
-          "columna": "Comp. Coincidente: Ingresos por suministro de bienes y servicios al por menor (puntos)",
+          "columna": "Comp. Coincidente: IGAE (puntos)",
           "formato": "idx",
-          "antes": 99.859588,
-          "despues": 99.865593
+          "antes": 100.504631,
+          "despues": 100.502823
+        },
+        {
+          "periodo": "Ago 26",
+          "columna": "Comp. Coincidente: Importaciones totales (puntos)",
+          "formato": "idx",
+          "antes": 101.319877,
+          "despues": 101.342472
         },
         {
           "periodo": "Jul 26",
-          "columna": "Comp. Coincidente: Ingresos por suministro de bienes y servicios al por menor (puntos)",
+          "columna": "Comp. Coincidente: IGAE (puntos)",
           "formato": "idx",
-          "antes": 99.863173,
-          "despues": 99.870865
+          "antes": 100.426282,
+          "despues": 100.41514
+        },
+        {
+          "periodo": "Jul 26",
+          "columna": "Comp. Coincidente: Importaciones totales (puntos)",
+          "formato": "idx",
+          "antes": 101.10761,
+          "despues": 101.098745
         },
         {
           "periodo": "Jun 26",
-          "columna": "Comp. Coincidente: Ingresos por suministro de bienes y servicios al por menor (puntos)",
+          "columna": "Comp. Coincidente: IGAE (puntos)",
           "formato": "idx",
-          "antes": 99.876143,
-          "despues": 99.885417
+          "antes": 100.325878,
+          "despues": 100.303793
+        },
+        {
+          "periodo": "Jun 26",
+          "columna": "Comp. Coincidente: Importaciones totales (puntos)",
+          "formato": "idx",
+          "antes": 100.852733,
+          "despues": 100.824256
         },
         {
           "periodo": "May 26",
-          "columna": "Comp. Coincidente: Ingresos por suministro de bienes y servicios al por menor (puntos)",
+          "columna": "Comp. Coincidente: IGAE (puntos)",
           "formato": "idx",
-          "antes": 99.897807,
-          "despues": 99.908647
+          "antes": 100.213281,
+          "despues": 100.180359
+        },
+        {
+          "periodo": "May 26",
+          "columna": "Comp. Coincidente: Importaciones totales (puntos)",
+          "formato": "idx",
+          "antes": 100.599562,
+          "despues": 100.560144
         },
         {
           "periodo": "Abr 26",
-          "columna": "Comp. Coincidente: Ingresos por suministro de bienes y servicios al por menor (puntos)",
+          "columna": "Comp. Coincidente: IGAE (puntos)",
           "formato": "idx",
-          "antes": 99.92166,
-          "despues": 99.9341
-        },
-        {
-          "periodo": "Mar 26",
-          "columna": "Comp. Coincidente: Ingresos por suministro de bienes y servicios al por menor (puntos)",
-          "formato": "idx",
-          "antes": 99.945291,
-          "despues": 99.959256
-        },
-        {
-          "periodo": "Feb 26",
-          "columna": "Comp. Coincidente: Ingresos por suministro de bienes y servicios al por menor (puntos)",
-          "formato": "idx",
-          "antes": 99.968528,
-          "despues": 99.98374
-        },
-        {
-          "periodo": "Ene 26",
-          "columna": "Comp. Coincidente: Ingresos por suministro de bienes y servicios al por menor (puntos)",
-          "formato": "idx",
-          "antes": 99.990654,
-          "despues": 100.006588
-        },
-        {
-          "periodo": "Dic 25",
-          "columna": "Comp. Coincidente: Ingresos por suministro de bienes y servicios al por menor (puntos)",
-          "formato": "idx",
-          "antes": 99.997565,
-          "despues": 100.013382
-        },
-        {
-          "periodo": "Nov 25",
-          "columna": "Comp. Coincidente: Ingresos por suministro de bienes y servicios al por menor (puntos)",
-          "formato": "idx",
-          "antes": 99.98901,
-          "despues": 100.003675
-        },
-        {
-          "periodo": "Oct 25",
-          "columna": "Comp. Coincidente: Ingresos por suministro de bienes y servicios al por menor (puntos)",
-          "formato": "idx",
-          "antes": 99.962485,
-          "despues": 99.974984
+          "antes": 100.087276,
+          "despues": 100.045257
         }
       ]
     }
   },
   "historial": [
+    {
+      "edicion": "2026-12-23T14:33:12+00:00",
+      "fecha": "2026-12-23T08:33:12-06:00",
+      "indicadores": {
+        "IGAE": 8,
+        "IMAI": 3488,
+        "SIC": 1123
+      }
+    },
     {
       "edicion": "2026-12-20T03:30:22+00:00",
       "fecha": "2026-12-19T21:30:22-06:00",

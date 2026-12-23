@@ -966,9 +966,9 @@ DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 SUMMARY:BCMM · Noviembre de 2026
 DESCRIPTION:Balanza Comercial de Mercancías de México
-URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
- rio
-STATUS:TENTATIVE
+URL:https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/comext_
+ o/balcom_o2026_12.pdf
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -979,9 +979,9 @@ DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 SUMMARY:IGAE · Octubre de 2026
 DESCRIPTION:Indicador Global de la Actividad Económica
-URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
- rio
-STATUS:TENTATIVE
+URL:https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/igae/ig
+ ae2026_12.pdf
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

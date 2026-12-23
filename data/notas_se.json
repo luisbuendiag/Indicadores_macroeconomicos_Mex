@@ -1,9 +1,9 @@
 {
-  "corte": "2026-12-23T08:34:32+00:00",
+  "corte": "2026-12-23T14:33:12+00:00",
   "vigentes": {
     "PIB": "downloads/historial-se/SE_PIB_df6a8f508968135c798f0c710713c9ce77cf80dc0fe0403cc6b80a9942a11d07.pdf",
     "PIBSEC": "downloads/historial-se/SE_PIBSEC_ec3e1d9898688687543b7fac18813f11d3aa85b6eb819860e699204c5a7c4cc8.pdf",
-    "IGAE": "downloads/historial-se/SE_IGAE_004b0880195785023b7d6c4868eb96449366b9bd09abb2acdfbc9d37a06282c4.pdf",
+    "IGAE": "downloads/historial-se/SE_IGAE_cc9930672e6696d37e979bb2b5e88e2c5befcd7ff11c640d2fa53cc00c7a1cae.pdf",
     "IMAI": "downloads/historial-se/SE_IMAI_66d6b7ebfef51648a8f8599987bdeff988419470ed4d909ca8d079756d117f38.pdf",
     "CONSUMO": "downloads/historial-se/SE_CONSUMO_825b82328afdcc4ff2382d35aece2f1856147342c542ebd6c94a60bd4cf03c5a.pdf",
     "IED": "downloads/historial-se/SE_IED_5044ef2141450e74b81c2e16e8bf07454d36a81e844a40704cc58887514a1553.pdf",
@@ -16,7 +16,6 @@
     "TASA": "downloads/historial-se/SE_TASA_76003a829d295061a91019843281040100fd0d77dc8b1d5672c0c4432c8145f1.pdf",
     "RESERVAS": "downloads/historial-se/SE_RESERVAS_b69a82bdfd60608f7e402e09ffd864524b354fffa4fa3017e9ef9932b194976c.pdf",
     "EMOE": "downloads/historial-se/SE_EMOE_8c280e5009b95fbd163308d764bce0b5683977fdbdb6b77621c2789d278b6d8f.pdf",
-    "BCMM": "downloads/historial-se/SE_BCMM_20614d030df41d6f9f25d79cb0875b8276f6ae174b0117cf230d52678dbe4693.pdf",
     "INPP": "downloads/historial-se/SE_INPP_4042d72ad29f9d535b7750950565a4d975b5fbfb5755147be6c24f081abe3b4f.pdf",
     "SIC": "downloads/historial-se/SE_SIC_00684d19fd24b1d427b86637c635bc3acdb77877ace1be22bdd11bcff9d95480.pdf",
     "IMOAM": "downloads/historial-se/SE_IMOAM_50dbaf3c166fb25461d5f419f3457d64b952d04ed1eb936468e138937b3625ca.pdf",
@@ -302,6 +301,16 @@
       "huella_pdf": "d0db9bc9e11fdce61322b3e8e06a847acf9f4df99f2ac8f4bb4c407c8ea9e323",
       "fuente": "https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/{14AC4FB4-390E-3B0C-BA3D-C035E78959FF}.pdf",
       "huella_fuente": null
+    },
+    {
+      "clave": "IGAE",
+      "periodo": "Oct 26",
+      "publicacion": "23 de diciembre de 2026",
+      "edicion": "2026-12-23T14:33:12+00:00",
+      "pdf": "downloads/historial-se/SE_IGAE_cc9930672e6696d37e979bb2b5e88e2c5befcd7ff11c640d2fa53cc00c7a1cae.pdf",
+      "huella_pdf": "da2a8a04e53a898cdd57ea0275101c6c8440a137bde8863d11f32b0378b0614c",
+      "fuente": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/igae/igae2026_12.pdf",
+      "huella_fuente": "01609c2e1a872fc029ec1015959467355eae86a2c43e257e9ce2922c5fe33a15"
     }
   ]
 }

@@ -9585,8 +9585,10 @@
       "mes": 12,
       "periodo_referencia": "Noviembre de 2026",
       "estatus": "publicado",
-      "publication_confirmed": false,
-      "url_boletin": "https://www.inegi.org.mx/programas/comext/",
+      "publication_confirmed": true,
+      "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/comext_o/balcom_o2026_12.pdf",
+      "publication_evidence_date": "2026-12-23",
+      "url_boletin": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/comext_o/balcom_o2026_12.pdf",
       "comentario": "Información de Interés Nacional. Las fechas de publicación son preliminares, por lo que pueden presentar modificaciones. Incluye boletín de indicador."
     },
     {
@@ -9603,8 +9605,10 @@
       "mes": 12,
       "periodo_referencia": "Octubre de 2026",
       "estatus": "publicado",
-      "publication_confirmed": false,
-      "url_boletin": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "publication_confirmed": true,
+      "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/igae/igae2026_12.pdf",
+      "publication_evidence_date": "2026-12-23",
+      "url_boletin": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/igae/igae2026_12.pdf",
       "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador."
     },
     {

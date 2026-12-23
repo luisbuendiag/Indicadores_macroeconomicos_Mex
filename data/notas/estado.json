@@ -34,17 +34,17 @@
   "IGAE": {
     "status": "vigente",
     "message": "Nota generada y validada por reglas Python",
-    "target_period": "Sep 26",
+    "target_period": "Oct 26",
     "published": {
-      "periodo": "Sep 26",
-      "generated_at": "2026-11-23T19:37:53+00:00",
-      "source_sha256": "6671e3597476ce0b31f74bae97d98f896e8941d571f1d7c50d6b3fad3b7dcf7a",
-      "fingerprint": "0afe532dcbba81089f341e469ff3cee3f91949b1b80ba4adc1faf72e0f3e0618",
-      "docx_sha256": "4a8e37c95d04200ceffa57349a771ce44266551838cfd3cbf953452024c50381",
-      "source_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/igae/igae2026_11.pdf",
+      "periodo": "Oct 26",
+      "generated_at": "2026-12-23T14:36:16+00:00",
+      "source_sha256": "01609c2e1a872fc029ec1015959467355eae86a2c43e257e9ce2922c5fe33a15",
+      "fingerprint": "3c1ebf4cc858951ebfdfea4efbeb47ee1536e7f7f7e370b5e3c0797cddb115fc",
+      "docx_sha256": "1c35f392580e896d88ecb3609fc785f1a70ab3e70b3a32a02380f6cfa7c15e89",
+      "source_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/igae/igae2026_12.pdf",
       "review_model": "actividad-python-1",
       "review_kind": "reglas_python",
-      "archive": "data/notas/IGAE/0afe532dcbba81089f341e469ff3cee3f91949b1b80ba4adc1faf72e0f3e0618-4a8e37c95d04"
+      "archive": "data/notas/IGAE/3c1ebf4cc858951ebfdfea4efbeb47ee1536e7f7f7e370b5e3c0797cddb115fc-1c35f392580e"
     }
   },
   "EMIM": {
@@ -224,9 +224,8 @@
     }
   },
   "BCMM": {
-    "status": "vigente",
-    "message": "Nota generada y validada por reglas Python",
-    "target_period": "Oct 26",
+    "status": "error",
+    "target_period": "Nov 26",
     "published": {
       "periodo": "Oct 26",
       "generated_at": "2026-11-27T18:52:59+00:00",
@@ -237,6 +236,7 @@
       "review_model": "bcmm-python-1",
       "review_kind": "reglas_python",
       "archive": "data/notas/BCMM/8befbeef9c9510dc68a624b414ea07a0dc0583909a5ad6be60c6a4ce160075a8-2ab1af4bb8f8"
-    }
+    },
+    "message": "No se publicó la candidata: Falta tasa ajustada exports_non_oil"
   }
 }
