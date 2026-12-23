@@ -74,8 +74,8 @@ def component_table(x, rows, fields, headers):
         for j, cell in enumerate(row.cells):
             cell.width = table.columns[j].width
             p = cell.paragraphs[0]
-            p.paragraph_format.space_before = Pt(1)
-            p.paragraph_format.space_after = Pt(1)
+            p.paragraph_format.space_before = Pt(0)
+            p.paragraph_format.space_after = Pt(0)
             if j:
                 p.alignment = Align.RIGHT
             if i == 1:
@@ -96,7 +96,7 @@ def figure(x, name, fig, description):
 def breadth_plot(x, rows, fields, headings):
     """Conteo de observaciones por signo. Se muestran también los ceros publicados."""
     import matplotlib.pyplot as plt
-    fig, ax = plt.subplots(figsize=(6.1, 1.12))
+    fig, ax = plt.subplots(figsize=(6.1, 1.0))
     fig.subplots_adjust(left=0, bottom=0, right=1, top=1)
     ax.set(xlim=(0, 1), ylim=(0, 3))
     ax.axis('off')
@@ -122,7 +122,7 @@ def detail_plot(x, rows, fields, headings):
     rows = sorted(rows, key=lambda r: r[fields[0]])
     n = len(rows)
     largest = max(1, *(abs(r[fields[0]]) for r in rows))
-    fig, ax = plt.subplots(figsize=(6.1, min(5.38, (n+1)*.275)))
+    fig, ax = plt.subplots(figsize=(6.1, min(4.55, (n+1)*.228)))
     fig.subplots_adjust(left=0, bottom=0, right=1, top=1)
     ax.set(xlim=(0, 1), ylim=(n+.5, -.5))
     ax.axis('off')
@@ -177,7 +177,7 @@ def sector_comment(rows, parts, igae):
 
 
 def build(f, url, template, out):
-    x = Layout(template, out)
+    x = Layout(template, out, table_size=8)
     import matplotlib.pyplot as plt
     key, ym = f['indicator'], f['ym']
     igae = key == 'IGAE'

@@ -39,6 +39,19 @@ jobs:
                   pdf=Path(pub['archive'])/'boletin.pdf'
                   assert hashlib.sha256(pdf.read_bytes()).hexdigest()==pub['source_sha256']
                   mod=importlib.import_module('build_'+name+'_notes')
+                  if key=='BCMM':
+                      data=Path('data/indicadores.json')
+                      payload=json.loads(data.read_text())
+                      ind=payload['indicators'][key]
+                      try:
+                          raw=mod.download(ind['url_boletin_oficial'],key)
+                          import pdfplumber,io
+                          with pdfplumber.open(io.BytesIO(raw)) as d:
+                              print('NOVBCMM',mod.N.flat(d.pages[4].extract_text())[:1200])
+                          print('NOVSTATUS',mod.N.extract(raw,key)['period'])
+                      except Exception: traceback.print_exc()
+                      ind.update(last_observation=pub['periodo'],url_boletin_oficial=pub['source_url'])
+                      data.write_text(json.dumps(payload))
                   s=mod.run(*([] if key=='IMOAM' else [key]),pdf_path=pdf)
                   print('RESULT',key,s['status'],s['message'])
                   folder=Path(os.environ['NOTES_WORK_DIR'])

@@ -120,13 +120,13 @@ def build(f,url,template,out):
             for j,(c,txt,w) in enumerate(zip(rr.cells,row,widths)):
                 c.width=Inches(w);c.text=str(txt);shade=OxmlElement('w:shd');shade.set(qn('w:fill'),'10312B' if hero or i==0 else ('F4F4F2' if i%2 else 'FFFFFF'));c._tc.get_or_add_tcPr().append(shade)
                 for x in c.paragraphs:
-                    x.paragraph_format.space_before=Pt(1);x.paragraph_format.space_after=Pt(1);x.paragraph_format.line_spacing=1
+                    x.paragraph_format.space_before=Pt(0);x.paragraph_format.space_after=Pt(0);x.paragraph_format.line_spacing=1
                     if j and not hero:x.alignment=ALIGN.RIGHT
-                    for r in x.runs:r.font.name='Noto Sans';r.font.size=Pt(10);r.bold=hero or i==0;r.font.color.rgb=RGBColor.from_string('FFFFFF' if hero or i==0 else '000000')
+                    for r in x.runs:r.font.name='Noto Sans';r.font.size=Pt(10 if hero else 8);r.bold=hero or i==0;r.font.color.rgb=RGBColor.from_string('FFFFFF' if hero or i==0 else '000000')
         return t
     def plot(name,labels,vals,title,unit,other=None):
         with plt.rc_context({'font.family':'Noto Sans','font.size':9,'axes.unicode_minus':False}):
-            fig,ax=plt.subplots(figsize=(6.1,2.05 if len(vals)<=4 else 2.65));ys=list(range(len(vals)))
+            fig,ax=plt.subplots(figsize=(6.1,1.62 if len(vals)<=4 else 2.1));ys=list(range(len(vals)))
             if other is None:ax.barh(ys,vals,color=['#235B4C' if v>=0 else '#611232' for v in vals])
             else:
                 ax.barh([y-.17 for y in ys],vals,height=.32,color='#235B4C')
