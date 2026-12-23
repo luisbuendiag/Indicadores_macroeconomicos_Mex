@@ -61,6 +61,18 @@ def download(url: str) -> bytes:
     return pdf
 
 
+def validate_template(root, cfg, publication_date):
+    """Usar el año de difusión aunque el periodo observado sea del año previo."""
+    from datetime import date
+    published = date.fromisoformat(publication_date)
+    if published.year != cfg.get('template_year'):
+        raise ValueError('Actualizar el membrete institucional para el año de publicación')
+    template = root / cfg['template']
+    digest = hashlib.sha256(template.read_bytes()).hexdigest()
+    if digest != cfg.get('template_sha256') or (published.year != 2026 and digest == 'b35bab84bbc0f1464f408fcb42c1c167c94c47f169531a3ad19947a3f0c1b25f'):
+        raise ValueError('El membrete no coincide con el archivo institucional validado para este año')
+
+
 def fingerprint(pdf: bytes, template: Path, rules: Path, model: str, root: Path=ROOT) -> str:
     h=hashlib.sha256()
     for data in (pdf,template.read_bytes(),rules.read_bytes(),VERSION.encode(),model.encode()):h.update(hashlib.sha256(data).digest())
@@ -120,17 +132,16 @@ def run(root: Path=ROOT, publish_requested=False, record_status=False, pdf_path:
     state=dict(status='pendiente',target_period=ind['last_observation'],published=previous.get('published',{}),message='')
     work=None
     try:
+        if cfg.get('enabled') is False or os.environ.get('NOTES_PILOT_ENABLED') == 'false':
+            return {**state, 'status': 'deshabilitada', 'message': 'Generación IMOAM en pausa'}
         if pdf_path and publish_requested:
             raise ValueError('No se permite publicar desde un PDF local')
         url=ind.get('url_boletin_oficial','')
         if not official_url(url):raise ValueError('La ficha no identifica un boletín IMOAM oficial')
         pdf=pdf_path.read_bytes() if pdf_path else download(url)
         facts=I.extract(pdf);I.align(facts,ind)
-        if cfg.get('template_year') and int(facts['publication_date'][:4]) != cfg['template_year']:
-            raise ValueError('Actualizar el membrete y su año antes de publicar esta edición')
+        validate_template(root, cfg, facts['publication_date'])
         if len(facts['pages'])>cfg['max_source_pages']:raise ValueError('El boletín excede la cobertura del piloto')
-        if cfg.get('enabled') is False:
-            return {**state,'status':'deshabilitada','message':'Generación IMOAM deshabilitada en configuración'}
         fp=fingerprint(pdf,root/cfg['template'],root/cfg['rules'],R.VERSION,root)
         state['candidate_fingerprint']=fp
         dest=root/'downloads/indicadores/IMOAM/nota/IMOAM_nota.docx'
@@ -163,7 +174,7 @@ def run(root: Path=ROOT, publish_requested=False, record_status=False, pdf_path:
             raise ValueError('Solo se aceptan controles locales identificados y versionados')
         if result.get('passed') is not True or not R.validate(result['result']):
             state.update(status='rechazada',message='Controles locales detectaron incidencias; requiere revisión y se conserva la última nota')
-        elif publish_requested and os.environ.get('NOTES_AUTO_PUBLISH','true' if cfg.get('auto_publish') else 'false')=='true':
+        elif publish_requested and cfg.get('auto_publish') is True and os.environ.get('NOTES_AUTO_PUBLISH','true')=='true':
             return publish(root,work,facts,fp,url,result,previous)
         else:
             state.update(status='validada_sin_publicar',message='Candidata validada por reglas Python; publicación deshabilitada')

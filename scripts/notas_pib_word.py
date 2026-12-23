@@ -1,18 +1,23 @@
 """Notas ejecutivas trimestrales con tasas de la edición, sin ponderaciones inventadas."""
-from notas_layout import Layout
+from notas_word import fecha_boletin
+from notas_layout import Layout, acumulado, cambio
 from notas_pib import NAMES
 
 def originals(f):return [next(r for r in f['originals'] if r['id']==i) for i in ['total','primarias','secundarias','terciarias']]
 def selected(f):
     rows=[r for r in f['originals'] if r['id'] not in ['total','primarias','secundarias','terciarias']]
     return sorted(rows,key=lambda r:(-r['original'],r['id']))[:3]+sorted(rows,key=lambda r:(r['original'],r['id']))[:3]
+def periodo_acumulado(f, breve=False):
+    return acumulado(f"{f['year']}-{3*f['quarter']:02d}", breve)
+
+
 def tables(f):
     t=f['rows'][0]
     return [
-      [[NAMES[f['indicator']]+' · '+f['period'],'Publicación '+f['publication_date']],
+      [[NAMES[f['indicator']]+' · '+f['period'],'INEGI · '+fecha_boletin(f['publication_date'])],
        [f'Trimestral ajustada {t["mom"]:.1f}%',f'Anual ajustada {t["yoy"]:.1f}%']],
       [['Actividad','Trimestral (%)','Anual (%)','Acumulado (%)']]+[[r['label'],f'{r["mom"]:.1f}',f'{r["yoy"]:.1f}',f'{r["ytd"]:.1f}'] for r in f['rows']],
-      [['Actividad','Anual original (%)','Enero–trimestre (%)']]+[[r['label'],f'{r["original"]:.1f}',f'{r["ytd"]:.1f}'] for r in originals(f)],
+      [['Actividad','Anual original (%)',periodo_acumulado(f, True).capitalize() + ' (%)']]+[[r['label'],f'{r["original"]:.1f}',f'{r["ytd"]:.1f}'] for r in originals(f)],
     ]
 
 def build(f,url,template,out):
@@ -20,15 +25,16 @@ def build(f,url,template,out):
     x.table(data[0],True);x.p('Estimación oportuna del PIB' if op else 'Producto interno bruto trimestral',bold=True,color='10312B')
     x.note('Variaciones reales. Base '+f['base']+'. Edición del boletín '+f['bulletin']+'.')
     x.h('Resumen ejecutivo')
-    x.p(f'En el {f["reference"]}, el PIB registró {t["mom"]:.1f}% respecto al trimestre previo y {t["yoy"]:.1f}% frente al mismo trimestre del año anterior, con cifras desestacionalizadas.',gray=True)
-    sectors=f['rows'][1:];up=sum(r['mom']>0 for r in sectors);down=sum(r['mom']<0 for r in sectors)
-    x.bullet(f'De las tres grandes actividades, {up} crecieron y {down} disminuyeron frente al trimestre previo; {3-up-down} no registraron cambio. Esta comparación no pondera su tamaño.',True)
-    best=max(sectors,key=lambda r:r['mom']);worst=min(sectors,key=lambda r:r['mom'])
-    x.bullet(f'Las {best["label"].lower()} presentaron la mayor tasa trimestral ({best["mom"]:.1f}%); las {worst["label"].lower()}, la menor ({worst["mom"]:.1f}%). Las tasas no son aportaciones al PIB.',True)
+    inicio = 'El INEGI estimó que el PIB' if op else 'El PIB'
+    x.p(f'{inicio} {cambio(t["mom"])} en el {f["reference"]} respecto al trimestre previo y {cambio(t["yoy"])} frente al mismo trimestre del año anterior. Cifras reales desestacionalizadas.', gray=True)
+    sectors = f['rows'][1:]
+    cambios = {r['id']: cambio(r['mom']) for r in sectors}
+    x.bullet(f'Frente al trimestre previo, la actividad de los sectores primarios {cambios["primarias"]}, la de los secundarios {cambios["secundarias"]} y la de los terciarios {cambios["terciarias"]}.', True)
+    x.bullet(f'En el periodo de {periodo_acumulado(f)}, el PIB {cambio(t["ytd"])} frente al mismo periodo del año anterior con ajuste estacional.', True)
     x.h('Actividad económica con ajuste estacional');x.table(data[1]);x.note('Cuadro 1, p. 2. Trimestral frente al trimestre previo; anual frente al mismo trimestre de un año antes. Acumulado desde enero hasta el trimestre de referencia frente al mismo lapso previo.')
     x.bars('trimestral',[r['label'].replace('Actividades ','').capitalize() for r in sectors],[r['mom'] for r in sectors],'Variación trimestral por actividad','Variación real trimestral (%) · cifras desestacionalizadas')
-    x.h('Balance de lo que va del año')
-    x.p(f'El PIB acumuló una variación de {t["ytd"]:.1f}% con ajuste estacional y de {o["ytd"]:.1f}% con cifras originales. Son resultados de series distintas para el mismo intervalo; no se promedian tasas trimestrales.')
+    x.h('El acumulado por actividad')
+    x.p(f'Con cifras originales, el PIB {cambio(o["ytd"])} en el acumulado anual. En el mismo periodo, la actividad primaria {cambio(originals(f)[1]["ytd"])}, la secundaria {cambio(originals(f)[2]["ytd"])} y la terciaria {cambio(originals(f)[3]["ytd"])}.')
     x.note('La estimación oportuna está sujeta a cambios al incorporarse información y no reemplaza al cálculo trimestral.' if op else 'El cálculo trimestral incorpora información más reciente y conserva cifras preliminares y revisadas según los pies del boletín.')
     x.doc.add_page_break();x.h('Resultados con cifras originales');x.table(data[2]);x.note('Cuadro 2, p. '+('3' if op else '4')+'. Anual: mismo trimestre del año anterior. Acumulado: enero al trimestre de referencia. No equivale a tasa anualizada.')
     if op:
@@ -49,7 +55,7 @@ def build(f,url,template,out):
     x.h('Notas metodológicas')
     x.p('El PIB mide la actividad productiva en términos reales. Las tasas ajustadas y originales se conservan por separado; no son variaciones nominales ni medidas directas de bienestar.')
     x.note('El ajuste estacional utiliza X-13ARIMA-SEATS. El total ajustado se calcula de manera independiente a sus componentes: no se suman ni se promedian sus tasas. No se estiman contribuciones sin ponderaciones compatibles ni se reconstruyen niveles desde gráficas PDF.')
-    x.note(f'Fuente: INEGI, boletín {f["bulletin"]}, {f["publication_date"]}. Cuadros 1 y 2; ficha metodológica p. {len(f["pages"])}. Cifras sujetas a revisión.');x.note(url)
+    x.note(f'Fuente: INEGI, boletín {f["bulletin"]}, {fecha_boletin(f["publication_date"])}. Cuadros 1 y 2; ficha metodológica p. {len(f["pages"])}. Cifras sujetas a revisión.');x.note(url)
     x.save(NAMES[f['indicator']]+' '+f['period'])
 
 def validate(f,doc):

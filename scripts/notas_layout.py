@@ -6,6 +6,28 @@ from docx.oxml.ns import qn
 from docx.enum.text import WD_ALIGN_PARAGRAPH as ALIGN
 import notas_word as W
 
+def acumulado(ym, breve=False):
+    """Meses efectivamente cubiertos, sin dar por terminado el año."""
+    from notas_imoam import period_text
+    mes = period_text(ym).split(' de ')[0]
+    if mes == 'enero':
+        return 'enero'
+    return 'ene–' + mes[:3] if breve else 'enero a ' + mes
+
+
+def cambio(tasa):
+    if round(tasa, 1) == 0:
+        return 'se mantuvo sin cambio'
+    return ('aumentó' if tasa > 0 else 'disminuyó') + f' {abs(tasa):.1f}%'
+
+
+def diferencia(valor, decimales=1):
+    """Signo explícito para diferencias distintas de cero a la precisión publicada."""
+    if round(valor, decimales) == 0:
+        return f'{0:.{decimales}f}'
+    return f'{valor:+.{decimales}f}'
+
+
 class Layout:
     def __init__(self,template,out):
         W.fonts();self.out=out;self.doc=Document(template)

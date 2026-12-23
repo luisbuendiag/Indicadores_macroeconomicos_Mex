@@ -29,12 +29,12 @@ def facts():
 def sandbox(tmp_path,monkeypatch,facts):
     root=tmp_path
     for folder in ('config','scripts','data','downloads/indicadores/IMOAM/nota'):(root/folder).mkdir(parents=True,exist_ok=True)
-    cfg=dict(template='template.docx',rules='config/reglas.md',max_source_pages=12,max_note_pages=2)
+    Document().save(root/'template.docx')
+    cfg=dict(template_year=2026,auto_publish=True,template_sha256=A.hashlib.sha256((root/'template.docx').read_bytes()).hexdigest(),template='template.docx',rules='config/reglas.md',max_source_pages=12,max_note_pages=2)
     (root/'config/notas_automaticas.json').write_text(json.dumps(cfg))
     (root/'config/reglas.md').write_text('Reglas de precisión y Word institucional')
     for name in ('build_auto_notes.py','notas_imoam.py','notas_word.py','notas_review.py'):
         shutil.copyfile(ROOT/'scripts'/name,root/'scripts'/name)
-    Document().save(root/'template.docx')
     old=Document();old.add_paragraph('Nota anterior');old.save(root/'downloads/indicadores/IMOAM/nota/IMOAM_nota.docx')
     ind=dict(key='IMOAM',last_observation='Sep 26',url_boletin_oficial=URL,
              observations=[dict(period='Sep 26',values=facts['values'].copy())],
@@ -351,3 +351,26 @@ def test_local_validator_blocks_corrupted_candidate(local_review_case,damage):
         d.save(work/'IMOAM_nota.docx')
     result=R.review(facts,draft,'reglas',images)
     assert not result['passed'] and result['result']['issues']
+
+
+def test_plantilla_se_vigente_y_sin_prorroga_automatica(tmp_path):
+    cfg=json.loads((ROOT/'config/notas_automaticas.json').read_text())
+    A.validate_template(ROOT, cfg, '2026-12-31')
+    with pytest.raises(ValueError):
+        A.validate_template(ROOT, cfg, '2027-01-04')
+    with pytest.raises(ValueError):
+        A.validate_template(ROOT, dict(cfg,template_year=2027), '2027-01-04')
+    with pytest.raises(ValueError):
+        A.validate_template(ROOT, dict(cfg,template_sha256='0'*64), '2026-12-30')
+
+
+def test_pausa_sin_descarga(sandbox,monkeypatch):
+    import build_activity_notes as activity
+    monkeypatch.setenv("NOTES_PILOT_ENABLED","false")
+    before=(sandbox/'data/indicadores.json').read_bytes()
+    assert A.run(sandbox,True,True)['status']=='deshabilitada'
+    assert (sandbox/'data/indicadores.json').read_bytes()==before
+    data=json.loads(before)
+    data['indicators']['IGAE']=data['indicators']['IMOAM']
+    (sandbox/'data/indicadores.json').write_text(json.dumps(data))
+    assert activity.run("IGAE",sandbox,True)['status']=='deshabilitada'

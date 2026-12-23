@@ -1,5 +1,5 @@
 """Precios publicados: variaciones e incidencias conservan sus unidades."""
-import hashlib,io,re
+import hashlib,io,math,re
 from datetime import date
 import pdfplumber
 from sources import inegi_bulletin as B,inegi
@@ -7,6 +7,86 @@ NAMES={'INPC':6,'INPP':8}
 CP=[('total','INPC','General'),('subyacente','Subyacente','Subyacente'),('mercancias','Mercancías','Mercancías'),('alimentos','Alimentos, bebidas y tabaco','Alimentos procesados'),('no_alimentos','Mercancías no alimenticias','Mercancías no alimenticias'),('servicios','Servicios','Servicios'),('vivienda','Vivienda','Vivienda'),('educacion','Educación (colegiaturas)','Educación'),('otros_servicios','Otros servicios','Otros servicios'),('no_subyacente','No subyacente','No subyacente'),('agro','Agropecuarios','Agropecuarios'),('frutas','Frutas y verduras','Frutas y verduras'),('pecuarios','Pecuarios','Pecuarios'),('energia_tarifas','Energéticos y tarifas autorizadas por','Energéticos y tarifas'),('energia','Energéticos','Energéticos'),('tarifas','Tarifas autorizadas por el gobierno','Tarifas autorizadas')]
 PP=[('total','Índice Nacional de Precios Productor','Total'),('primarias','Actividades primarias','Primarias'),('secundarias','Actividades secundarias','Secundarias'),('mineria','Minería','Minería'),('energia','energía eléctrica, suministro de agua y de gas natural por','Energía, agua y gas'),('construccion','Construcción','Construcción'),('manufacturas','Industrias manufactureras','Manufacturas'),('terciarias','Actividades terciarias','Terciarias')]
 NUM=r'-?\d+\.\d+'
+
+# Índice, variación mensual y variación anual en porcentaje, nunca en fracción.
+_INPC_SERIES = (
+    ('general', 'total', 'INPC', 2),
+    ('core', 'subyacente', 'Subyacente', 5),
+    ('noncore', 'no_subyacente', 'No subyacente', 11),
+)
+
+
+def price_history(f, ind):
+    """Contexto opcional. Ante una discontinuidad, conservar solo el boletín."""
+    if f['indicator'] != 'INPC' or ind.get('key') != 'INPC':
+        return []
+    if (ind.get('frecuencia') != 'Mensual' or ind.get('ajuste_estacional') != 'Cifras originales'
+            or ind.get('last_observation') != f['period']):
+        return []
+    columns, observations = ind.get('columns'), ind.get('observations')
+    if not isinstance(columns, list) or not isinstance(observations, list) or len(observations) < 13:
+        return []
+    expected = {0: ('INPC (índice)', 'idx')}
+    for _, _, label, col in _INPC_SERIES:
+        expected[col-1] = (label+' var. mensual (%)', 'pct-raw')
+        expected[col] = (label+' inflación anual (%)', 'pct-raw')
+    for col, (label, fmt) in expected.items():
+        if len(columns) <= col or not isinstance(columns[col], dict):
+            return []
+        meta = columns[col]
+        if meta.get('index') != col or meta.get('fmt') != fmt or meta.get('label') != label:
+            return []
+    facts = {row['id']: row for row in f['rows']}
+    year, month = map(int, f['ym'].split('-'))
+    history = []
+    for i, obs in enumerate(observations[-13:]):
+        y, m = divmod((year-1)*12 + month-1 + i, 12)
+        ym = f'{y:04d}-{m+1:02d}'
+        if not isinstance(obs, dict) or obs.get('period') != inegi.ym_to_label(ym, 8):
+            return []
+        values = obs.get('values')
+        if not isinstance(values, list) or len(values) <= 11:
+            return []
+        point = {'ym': ym}
+        for field, ident, _, col in _INPC_SERIES:
+            value = values[col]
+            if type(value) not in (float, int) or not math.isfinite(value) or value <= -100:
+                return []
+            if round(value, 2) != value:
+                return []
+            # El primer y el último mes están documentados en el cuadro 1 del PDF.
+            if i in (0,12):
+                row = facts[ident]
+                if value != row['prior_yoy' if i == 0 else 'yoy']:
+                    return []
+                monthly = values[col-1]
+                if type(monthly) not in (float, int) or monthly != row['values'][1 if i == 0 else 2]:
+                    return []
+            point[field] = value
+        history.append(point)
+    return history if values[0] == f['index'] else []
+
+
+def history_evidence(f):
+    return [
+        dict(variable=label+' inflación anual', valor=point[field], unidad='porcentaje',
+             periodo=point['ym'], serie='original', ubicacion=f'INPC, observations.values[{col}]',
+             fuente='data/indicadores.json')
+        for point in f.get('history', []) for field, _, label, col in _INPC_SERIES
+    ]
+
+
+def tariff_context(pages, month, products):
+    """Conservar el contexto sólo si coinciden la llamada, el periodo y las ciudades."""
+    if not any(p.get('source_label') == 'Electricidad2/' for p in products):
+        return None
+    cover = ' '.join(pages[0].split())
+    foot = ' '.join(pages[3].split())
+    count = re.search(r'tarifas eléctricas de temporada (?:de )?(?:cálida|verano) en (\d+) ciudades', cover)
+    cities = re.search(r'2/ El programa de tarifas eléctricas de temporada cálida terminó su periodo de '
+                       r'vigencia durante '+re.escape(month)+r' en las siguientes ciudades: (.+?)\. Fuente:', foot)
+    if count and cities and len(re.split(r', | y ', cities[1])) == int(count[1]):
+        return f'En {month} terminó el programa de tarifas eléctricas de temporada cálida en {count[1]} ciudades.'
 
 def vectors(text,count):
     pat=r'(?<![\d.])'+r'\s+'.join(['('+NUM+r')']*count)+r'(?![\d.])'
@@ -40,7 +120,9 @@ def generics(page,key):
             label=' '.join(w['text'] for w in words if lo<=w['top']<hi and w['x1']<a['x0']-2)
             v,inc=float(a['text']),float(b['text'])
             if not label or 'mensual' in label.lower() or (side==0 and (v<0 or inc<0)) or (side==1 and (v>0 or inc>0)):raise ValueError('Etiqueta o signo de genérico incompatible')
-            result.append(dict(id=f'generico_{side}_{i}',label=label,mom=v,incidence=inc,location='p. 4, cuadro 2' if key=='INPC' else 'p. 5, cuadro 3'))
+            clean = re.sub(r'\s*\d+/$', '', label).strip()
+            if not clean:raise ValueError('Genérico sin nombre')
+            result.append(dict(id=f'generico_{side}_{i}',label=clean,source_label=label,mom=v,incidence=inc,location='p. 4, cuadro 2' if key=='INPC' else 'p. 5, cuadro 3'))
     return result
 
 def extract(pdf,key):
@@ -87,4 +169,5 @@ def extract(pdf,key):
         if (destinations[0]['mom'],destinations[0]['yoy'])!=(headline[2]['mom'],headline[2]['yoy']):raise ValueError('Finales incompatibles entre cuadros')
     if covervals!=[v for r in headline for v in (r['mom'],r['yoy'])]:raise ValueError('Portada y cuadros incompatibles')
     ym=f'{y:04d}-{ref[1]:02d}'
-    return dict(indicator=key,ym=ym,period=inegi.ym_to_label(ym,8),publication_date=f'{pub[0]:04d}-{pub[1]:02d}-{pub[2]:02d}',bulletin=number,base=base,index=index,rows=data,groups=groups,destinations=destinations,generics=products,pages=pages,source_sha256=hashlib.sha256(pdf).hexdigest())
+    tariff = tariff_context(pages,month,products) if key=='INPC' else None
+    return dict(indicator=key,ym=ym,period=inegi.ym_to_label(ym,8),publication_date=f'{pub[0]:04d}-{pub[1]:02d}-{pub[2]:02d}',bulletin=number,base=base,index=index,rows=data,groups=groups,destinations=destinations,generics=products,tariff=tariff,pages=pages,source_sha256=hashlib.sha256(pdf).hexdigest())
