@@ -66,6 +66,11 @@ try {
       await go("estatal-"+e.clave);
       await page.waitForFunction(name=>document.querySelector(".pe-f-name")?.textContent===name,e.nombre);
       await page.waitForSelector(".se-shape[viewBox]");
+      const detalle = page.locator(".pe-programas-detalle");
+      await detalle.locator("summary").press("Enter");
+      assert.equal(await detalle.locator("tbody tr").count(),3);
+      assert.ok(await detalle.locator("table").isVisible());
+      assert.match(await page.locator(".pe-programas").innerText(),/2025/);
       await check(e.clave);
     }
     console.log(width,"32 fichas",Array.from(issues));

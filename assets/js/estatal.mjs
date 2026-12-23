@@ -1,3 +1,4 @@
+import { bloqueProgramas } from "./programas-estatales.mjs";
 import { identities, plot } from "./series-se.mjs";
 import { botonExcel, estados as excelEstados } from "./comparacion-excel.mjs";
 // N-040 · Panorama Estatal: mapa de los 32 estados, tabla ordenable y ficha por estado.
@@ -370,6 +371,8 @@ export function renderEstatal(root, data, geo, opts = {}) {
               [nombre,fmt.num(contratos[j]),cuota(contratos,j),pesos[j] == null ? "—" : nf(1).format(pesos[j]/1e6),cuota(pesos,j)]))),
         h("p", {class:"pe-src"}, h("a", {href:meta.url_contratos}, "INEGI · Censo Nacional de Gobiernos Estatales"), " · Pesos corrientes. Cada porcentaje se calcula con el total de su columna. El guion indica que el dato no está disponible."));
     }
+
+    blocks.push(...bloqueProgramas(h, clave));
 
     const rates = e.ind.ENOE?.tasas;
     if (rates) blocks.push(h("h4", { class: "pe-f-h4" }, `Mercado laboral · ${indOf("ENOE").periodo}`),

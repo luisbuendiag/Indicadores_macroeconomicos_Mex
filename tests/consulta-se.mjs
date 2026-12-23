@@ -84,3 +84,17 @@ for (const [delta, expected, dir] of [[0,"0.00","flat"],[-0.001409,"0.00","flat"
   assert.ok(lines[0].includes("$6,069 millones de dólares") && lines[0].includes("6.3%"));
   assert.ok(lines[1].includes("$53,255 millones de dólares") && lines[1].includes("2.6%"));
 }
+
+{
+  const { registros, ejercicio } = await import("../assets/js/cnge-2025.mjs");
+  const { programasEstatales } = await import("../assets/js/programas-estatales.mjs");
+  assert.equal(ejercicio,2025);
+  const keys=Object.keys(registros).filter(k=>k!=="00");
+  assert.equal(keys.length,32);
+  assert.deepEqual(registros["00"],[1419,174916424374,99777526769,1028,1098,500]);
+  assert.deepEqual(registros["00"].map((_,i)=>keys.reduce((s,k)=>s+(registros[k][i]??0),0)),registros["00"]);
+  assert.equal(programasEstatales("00"),null);
+  assert.match(programasEstatales("17").resumen,/66 programas.*no informó/);
+  assert.equal(programasEstatales("17").filas[0][2],"100.0\u00a0%");
+  assert.equal(programasEstatales("17").filas[0][3],"72.4\u00a0%");
+}

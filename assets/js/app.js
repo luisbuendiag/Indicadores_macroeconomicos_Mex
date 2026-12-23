@@ -444,7 +444,7 @@ async function ensureEstatal(clave) {
     }
     try {
       const [{ renderEstatal }, data, geo] = await Promise.all([
-        import("./estatal.mjs?v=se2212"), loadJSON("data/estados.json"), loadJSON("assets/geo/mexico_estados.json"),
+        import("./estatal.mjs?v=se2312"), loadJSON("data/estados.json"), loadJSON("assets/geo/mexico_estados.json"),
       ]);
       estatalApi = renderEstatal(root, data, geo, { clave: comparar ? null : clave, comparar, onRoute: (c) => { const h = c ? `estatal-${c}` : "estatal"; state.active = h; try { history.replaceState(null, "", `#${h}`); } catch (e) { /* file:// */ } } });
     } catch (e) {
