@@ -1,0 +1,62 @@
+name: Verificación de notas SE
+on:
+  pull_request:
+    paths: ['.github/workflows/qa-notas-se.yml','scripts/**','config/**']
+permissions:
+  contents: read
+jobs:
+  revision:
+    if: github.head_ref == 'codex/se-qa-notas-dic23'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          pip install -r requirements.txt
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libreoffice-writer fonts-noto-core poppler-utils
+      - env:
+          NOTES_AUTO_PUBLISH: 'false'
+          NOTES_PILOT_ENABLED: 'true'
+          NOTES_WORK_DIR: ${{ runner.temp }}/qa
+          PYTHONPATH: scripts
+        run: |
+          python -u - <<'PY'
+          from pathlib import Path
+          import json, os, hashlib, subprocess, importlib, traceback
+          file=Path('data/notas/estado.json')
+          states=json.loads(file.read_text())
+          file.write_text('{}')
+          fails=[]
+          for key,name in zip('IMOAM IMAI IGAE EMIM EMOE CONSUMO IMFBCF INPC INPP PIB PIBSEC SIC IOAE DESOCUP BCMM'.split(),'auto activity activity survey survey demand demand price price gdp gdp cycle nowcast labor trade'.split(),strict=True):
+              try:
+                  pub=states[key]['published']
+                  pdf=Path(pub['archive'])/'boletin.pdf'
+                  assert hashlib.sha256(pdf.read_bytes()).hexdigest()==pub['source_sha256']
+                  mod=importlib.import_module('build_'+name+'_notes')
+                  s=mod.run(*([] if key=='IMOAM' else [key]),pdf_path=pdf)
+                  print('RESULT',key,s['status'],s['message'])
+                  folder=Path(os.environ['NOTES_WORK_DIR'])
+                  out,=folder.glob(key+'/*/'+key+'_nota.pdf')
+                  pages=subprocess.check_output(['pdftotext',str(out),'-']).decode().rstrip('\f').split('\f')
+                  fonts=subprocess.check_output(['pdffonts',str(out)]).decode()
+                  print('PAGES',key,[len(p.strip()) for p in pages])
+                  assert len(pages)==2 and min(len(p.strip()) for p in pages)>100 and 'NotoSans' in fonts
+                  assert 'macrom' not in ''.join(pages).lower()
+                  assert s['status']=='validada_sin_publicar'
+              except Exception:
+                  traceback.print_exc()
+                  fails.append(key)
+          assert not fails,fails
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: revision-se
+          retention-days: 1
+          path: ${{ runner.temp }}/qa/*/*/*_nota.pdf
