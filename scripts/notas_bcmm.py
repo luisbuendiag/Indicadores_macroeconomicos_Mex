@@ -13,7 +13,7 @@ MARKET_LABELS=['Total','Estados Unidos','Automotriz','Otras','Resto del mundo','
 MARKET_IDS=['total','usa','usa_auto','usa_other','rest','rest_auto','rest_other']
 NUM=r'-?\d{1,3}(?: \d{3})*\.\d'
 PCT=r'(?:-?\d+\.\d|S\.S\.)'
-DIRS={'descenso':-1,'retroceso':-1,'caída':-1,'disminución':-1,'reducción':-1,'aumento':1,'avance':1,'alza':1,'crecimiento':1,'incremento':1}
+DIRS={'ascenso':1,'descenso':-1,'retroceso':-1,'caída':-1,'disminución':-1,'reducción':-1,'aumento':1,'avance':1,'alza':1,'crecimiento':1,'incremento':1}
 D='('+'|'.join(DIRS)+')'
 def flat(s):return re.sub(r'\s+',' ',s).strip()
 def value(s):return None if s=='S.S.' else float(s.replace(' ',''))
@@ -66,13 +66,19 @@ def adjusted(pages):
     exports, imports = flat(pages[4]), flat(pages[6])
     out = []
     number = r'(\d+\.\d+)'
+    both = re.search(r'aumentos de ' + number + r' % en las no petroleras y de ' +
+                     number + r' % en las exportaciones petroleras', exports)
     for ident, label, pattern in [
         ('exports', 'Exportaciones totales', r'exportaciones totales registraron un ' + D + r' mensual de ' + number + r' por ciento'),
         ('exports_non_oil', 'Exportaciones no petroleras', r'un ' + D + r' de ' + number + r' % en las exportaciones no petroleras'),
         ('exports_oil', 'Exportaciones petroleras', r'una? ' + D + r' de ' + number + r' % en las petroleras'),
         ('manufacturing', 'Exportaciones manufactureras', r'las manufactureras presentaron una? ' + D + r' mensual de ' + number + r' por ciento'),
     ]:
-        out.append(rate(exports, pattern, ident, label, 5))
+        if both and ident in ('exports_non_oil', 'exports_oil'):
+            value = both[1 if ident == 'exports_non_oil' else 2]
+            out.append(adjusted_record(ident, label, float(value), 5, both[0]))
+        else:
+            out.append(rate(exports, pattern, ident, label, 5))
 
     auto = ('automotive', 'Exportaciones automotrices')
     non_auto = ('non_automotive', 'Exportaciones no automotrices')
@@ -91,8 +97,8 @@ def adjusted(pages):
         exports,
         r'alzas de ' + number + r' % en las exportaciones automotrices y de ' + number + r' % en las manufactureras no automotrices',
         auto, non_auto,
-        (r'una? ' + D + r' de ' + number + r' % en las automotrices',
-         r'una? ' + D + r' de ' + number + r' % en las exportaciones manufactureras no automotrices'),
+        (r'una? ' + D + r' de ' + number + r' % en las (?:exportaciones )?automotrices',
+         r'una? ' + D + r' de ' + number + r' % en las (?:exportaciones )?manufactureras no automotrices'),
         5,
     )[::-1])
     out.append(rate(imports, r'importaciones totales de mercancías mostraron una? ' + D +
@@ -143,8 +149,8 @@ def adjusted(pages):
     balances = [dict(id='balance', current=balance_value(total[1], total[2]),
                      previous=balance_value(total[3] or total[1], total[4]), location='p. 5, texto')]
     for ident, kind in [('balance_non_oil', 'no petroleros'), ('balance_oil', 'petroleros')]:
-        match = re.search(r'un (?:menor|mayor) (superávit|déficit) de la balanza de productos ' +
-                          kind + r'.*?pasó de ([\d ]+) mdd.*?a ([\d ]+) mdd', exports)
+        match = re.search(r'(?:un (?:menor|mayor) |(?:la disminución|un descenso) del )(superávit|déficit) de la balanza de productos ' +
+                          kind + r'[^.]*?pasó de ([\d ]+) mdd.*?a ([\d ]+) mdd', exports)
         if not match:
             raise ValueError('Falta saldo ajustado ' + ident)
         balances.append(dict(id=ident, previous=balance_value(match[1], match[2]),

@@ -40,20 +40,10 @@ jobs:
                   pdf=Path(pub['archive'])/'boletin.pdf'
                   assert hashlib.sha256(pdf.read_bytes()).hexdigest()==pub['source_sha256']
                   mod=importlib.import_module('build_'+name+'_notes')
-                  if key=='BCMM':
-                      data=Path('data/indicadores.json')
-                      payload=json.loads(data.read_text())
-                      ind=payload['indicators'][key]
-                      try:
-                          raw=mod.download(ind['url_boletin_oficial'],key)
-                          import pdfplumber,io
-                          with pdfplumber.open(io.BytesIO(raw)) as d:
-                              print('NOVBCMM',mod.N.flat(d.pages[4].extract_text())[1200:],mod.N.flat(d.pages[6].extract_text()))
-                          Path('/tmp/bcmm-nov.pdf').write_bytes(raw)
-                          print('NOVSTATUS',mod.N.extract(raw,key)['period'])
-                      except Exception: traceback.print_exc()
-                      ind.update(last_observation=pub['periodo'],url_boletin_oficial=pub['source_url'])
-                      data.write_text(json.dumps(payload))
+                  url=json.loads(Path('data/indicadores.json').read_text())['indicators'][key]['url_boletin_oficial']
+                  pdf=Path('/tmp/nov.pdf')
+                  pdf.write_bytes(mod.download(url,key))
+                  assert hashlib.sha256(pdf.read_bytes()).hexdigest()=='29b4dc7b9553dff37c1f1de9b594b68f43fe04e4f1f0af9437b490864b5ac719'
                   s=mod.run(*([] if key=='IMOAM' else [key]),pdf_path=pdf)
                   print('RESULT',key,s['status'],s['message'])
                   folder=Path(os.environ['NOTES_WORK_DIR'])
@@ -72,6 +62,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: boletin-inegi
+          name: revision-se
           retention-days: 1
-          path: /tmp/bcmm-nov.pdf
+          path: ${{ runner.temp }}/qa/*/*/*_nota.pdf
