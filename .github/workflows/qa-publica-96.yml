@@ -1,0 +1,157 @@
+name: Comprobar publicación de Economía
+on:
+  pull_request:
+    paths: ['.github/workflows/qa-publica-96.yml']
+permissions:
+  contents: read
+jobs:
+  comprobar:
+    if: github.head_ref == 'codex/se-verificacion-96'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SITE: https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verificar archivos publicados
+        run: |
+          python -m pip install -q pypdf openpyxl
+          python -u - <<'PY'
+          import os,time,json,hashlib,urllib.request,zipfile,io
+          from pathlib import Path
+          from pypdf import PdfReader
+          def get(p):
+              assert '..' not in p and not p.startswith('/')
+              for i in range(3):
+                  try:
+                      with urllib.request.urlopen(os.environ['SITE']+p+'?ver='+str(time.time_ns()),timeout=25) as r:
+                          return r.read()
+                  except OSError:
+                      if i==2:raise
+                      time.sleep(2)
+          receipt=json.loads(get("data/release_receipt.json"))
+          print("EDICION",receipt["run_url"])
+          assert receipt['run_url'].endswith('/51661558419')
+          def check(path):
+              data=get(path)
+              assert hashlib.sha256(data).hexdigest()==receipt["sha256"][path],path
+              return data
+          for asset in ['programas-estatales','cnge-2025','estatal','fichas-mundiales']:
+              path=f'assets/js/{asset}.mjs'
+              assert check(path)==Path(path).read_bytes()
+          pdfs=json.loads(check('data/notas_se.json'))
+          aliases=json.loads(get('downloads/SE/catalogo.json'))
+          for key in 'PIB PIBSEC CONSUMO IMFBCF'.split():
+              doc=f'downloads/indicadores/{key}/nota/{key}_nota.docx'
+              word=check(doc)
+              assert get('downloads/SE/'+aliases[doc])==word
+              assert zipfile.ZipFile(io.BytesIO(word)).testzip() is None
+              pdf=check(pdfs["vigentes"][key])
+              pages=PdfReader(io.BytesIO(pdf)).pages
+              assert len(pages)==2 and all(len(p.extract_text())>100 for p in pages)
+              print('NOTA',key,aliases[doc],len(pages))
+          print('VIGENTES',len(pdfs['vigentes']))
+          PY
+      - name: Abrir fichas y descargar comparaciones
+        if: always()
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts --no-audit --no-fund playwright-core@1.51.1
+          node --input-type=module <<'JS'
+          import {chromium} from 'playwright-core';
+          import {readFileSync,writeFileSync} from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {programasEstatales} from './assets/js/programas-estatales.mjs';
+          const url=process.env.SITE;
+          const browser=await chromium.launch({channel:"chrome",headless:true});
+          const entities=JSON.parse(readFileSync('data/estados.json')).entidades;
+          const expected={};
+          try {
+            for(const width of [390,1440]){
+              const page=await browser.newPage({viewport:{width,height:900}});
+              await page.goto(url+'?qa='+Date.now(),{waitUntil:'domcontentloaded'});
+              await page.waitForSelector('.rg-hero');
+              let count=0;
+              for(const e of entities){
+                await page.evaluate(k=>location.hash='estatal-'+k,e.clave);
+                await page.waitForFunction(name=>document.querySelector(".pe-f-name")?.textContent===name,e.nombre);
+                const detalle=page.locator(".pe-programas-detalle");
+                await detalle.locator(':scope > summary').press('Enter');
+                const info=programasEstatales(e.clave);
+                for(const [i,row] of info.desglose.entries()){
+                  const box=detalle.locator('.pe-respuestas').nth(i);
+                  await box.locator('summary').press('Enter');
+                  assert(await box.locator('table').isVisible());
+                  const data=await box.locator('tbody tr').evaluateAll(rows=>rows.map(r=>Array.from(r.cells,c=>c.textContent)));
+                  assert.deepEqual(data,['Sí','En proceso','No','No aplica','Sin identificar'].map((s,j)=>[s,String(row.entidad[j]),String(row.nacional[j])]));
+                  count++;
+                }
+                assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+              }
+              assert.equal(count,96);
+              console.log('FICHAS',width,entities.length,count);
+              await page.close();
+            }
+            for(const [group,scope,keys] of [["estado","pe",["14","17","20","32"]],["socio","pm",["JPN","USA","CAN","CHN"]]]){
+              const page=await browser.newPage({viewport:{width:390,height:850}});
+              await page.goto(url+'consulta/'+group+'/'+keys[0]+'/?qa='+Date.now());
+              await page.locator('.accion').press('Enter');
+              const picks=page.locator('.'+scope+'-cmp-pick select');
+              await picks.first().waitFor();
+              assert.equal(await picks.first().inputValue(),keys[0]);
+              const excel=page.locator('.'+scope+'-root button').filter({hasText:/Excel/}).first();
+              assert.equal(await excel.count(),0);
+              for(let i=1;i<keys.length;i++){
+                await picks.nth(i).selectOption(keys[i]);
+                const download=page.waitForEvent('download');
+                await excel.click();
+                const file=await download;
+                assert(file.suggestedFilename().includes(keys.slice(0,i+1).join('-')));
+                const path='/tmp/'+group+i+'.xlsx';
+                await file.saveAs(path);
+                expected[path]=(await picks.evaluateAll(xs=>xs.filter(x=>x.value).map(x=>x.selectedOptions[0].textContent)));
+                assert.equal(expected[path].length,i+1);
+                console.log('EXCEL',file.suggestedFilename());
+              }
+              await page.close();
+            }
+            const directory=await browser.newPage();
+            await directory.goto(url+'consulta/?qa='+Date.now());
+            const stats=await directory.evaluate(async()=>{
+              const links=Array.from(document.querySelectorAll('li a'),a=>a.href);
+              const totals={indicador:0,socio:0,estado:0};
+              async function worker(){
+                while(links.length){
+                  const u=new URL(links.pop());
+                  if(u.origin!==location.origin)throw Error('Origen inesperado');
+                  const r=await fetch(u,{cache:'no-store'});
+                  const [group,key]=u.pathname.split('/').slice(-3,-1);
+                  const doc=new DOMParser().parseFromString(await r.text(),'text/html');
+                  const href=doc.querySelector('a.accion')?.getAttribute('href');
+                  const scope=group==='socio'?'mundial':'estatal';
+                  const target=group==='indicador'?'../../../downloads/indicadores/'+key+'/'+key+'_datos.xlsx':'../../../#'+scope+'-cmp-'+key;
+                  if(!r.ok||href!==target||!doc.querySelector('a[href="../../"]'))throw Error(u.href+' '+href);
+                  totals[group]++;
+                }
+              }
+              await Promise.all(Array.from({length:4},worker));
+              return totals;
+            });
+            console.log('DIRECTORIO',stats);
+            assert.equal(stats.indicador,20);
+            assert.equal(stats.estado,32);
+            assert(stats.socio>0);
+            writeFileSync('/tmp/esperados.json',JSON.stringify(expected));
+          } finally {await browser.close()}
+          JS
+          python - <<'PY'
+          from openpyxl import load_workbook
+          import json
+          for path,expected in json.load(open('/tmp/esperados.json')).items():
+              sheet=load_workbook(path).active
+              actual=[c.value for c in sheet[2]][3:]
+              print('COLUMNAS',actual)
+              assert actual==expected+(['Nacional'] if 'estado' in path else [])
+              assert sheet.max_row>5
+          PY
