@@ -1,18 +1,18 @@
 {
   "TIPOCAMBIO": {
-    "period": "2026-12-23",
-    "docx_sha256": "916000499a36b7a03c72cfa2d091b6637c8d6836a75e9748582fe505834cf7b6",
+    "period": "2026-12-24",
+    "docx_sha256": "9f58983931d0b59aef30a036708fccfccab9be1e8b6682bb26b32c7a5c2bd721",
     "source": "https://www.banxico.org.mx/tipcamb/tipCamMIAction.do",
-    "generated_at": "2026-12-23T20:15:01.504111+00:00",
-    "input_sha256": "39d040fcc51194bae4086bfcc22122112bd259a69e6573059102fd729a835c37"
+    "generated_at": "2026-12-24T20:06:16.119090+00:00",
+    "input_sha256": "724c1f7ecb299b8da3c3884a86bdd53e2506ffdf8184db93b4c941b91a7c8b85"
   },
   "TASA": {
-    "period": "2026-12-24",
-    "docx_sha256": "fe64e08625729828eda4da4a6cb784b40546f34938cfa008f5d4bee4d711f215",
+    "period": "2026-12-25",
+    "docx_sha256": "b65565cb174ad4a0f357088438fac3306b4066b3444373222074376cb4dd521c",
     "source": "https://www.banxico.org.mx/mercados/tasas-de-referencia.html",
-    "generated_at": "2026-12-24T08:36:15.247521+00:00",
+    "generated_at": "2026-12-24T20:06:17.187459+00:00",
     "observed_through": "2026-12-24",
-    "input_sha256": "151c6e4476d4659374130bfb38a5a83064709bd2ebc5015b67462ddb85e8c527"
+    "input_sha256": "b9dc2dd2d059d1c659afb7d1e3ce602b6de6667c1525ddce2c3f96b3fbd40f90"
   },
   "RESERVAS": {
     "period": "2026-12-18",

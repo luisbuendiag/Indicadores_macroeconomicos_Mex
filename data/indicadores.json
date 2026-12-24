@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-24T16:32:33+00:00",
+    "generated_at": "2026-12-24T19:46:37+00:00",
     "base_year": 2018,
     "default_window": "since_2018",
     "windows": [
@@ -10,7 +10,7 @@
       "max"
     ],
     "note": "Datos inicializados desde el dashboard legado; el pipeline los actualiza.",
-    "last_update_ct": "2026-12-24T10:32:33-06:00",
+    "last_update_ct": "2026-12-24T13:46:37-06:00",
     "periodo_referencia_reciente": {
       "period": "Nov 26",
       "period_long": "Nov 26"
@@ -121198,9 +121198,15 @@
           "values": [
             19.9072
           ]
+        },
+        {
+          "period": "2026-12-24",
+          "values": [
+            19.851
+          ]
         }
       ],
-      "last_observation": "2026-12-23",
+      "last_observation": "2026-12-24",
       "last_updated": "2026-12-24",
       "last_checked": "2026-12-24",
       "requiere_token": "BANXICO",
@@ -121209,25 +121215,25 @@
       "estado": "ACTUALIZADO",
       "origen_dato": "api",
       "fecha_publicacion": null,
-      "periodo_referencia": "2026-12-23",
+      "periodo_referencia": "2026-12-24",
       "fecha_consulta": "2026-12-24",
       "source_origin": "api",
       "metrics": {
         "kpi": {
-          "ultimoP": "23 Dic 26",
-          "ultimoRaw": 19.9072,
-          "ultimoFmt": "$19.91",
+          "ultimoP": "24 Dic 26",
+          "ultimoRaw": 19.851,
+          "ultimoFmt": "$19.85",
           "varText": "-0.28%",
-          "varMag": -0.002845,
+          "varMag": -0.002823,
           "varLabel": "Cambio diario",
           "pos": false,
           "varColor": "#9b2247",
-          "monthlyText": "+0.91%",
+          "monthlyText": "+0.63%",
           "monthlyLabel": "Cambio mensual",
-          "yoyText": "+11.01%",
+          "yoyText": "+10.75%",
           "yoyLabel": "Cambio anual",
-          "yoyRaw": 0.110075,
-          "yoyMag": 0.110075,
+          "yoyRaw": 0.10746,
+          "yoyMag": 0.10746,
           "yoyPos": true,
           "yoyColor": "#1e5b4f",
           "range12mText": "$16.87 — $20.09",
@@ -121238,7 +121244,7 @@
           "minP": "4 Mar 92",
           "maxFmt": "$25.12",
           "minFmt": "$3.06",
-          "lastI": 8825,
+          "lastI": 8826,
           "series": [
             3.0735,
             3.0712,
@@ -130065,7 +130071,8 @@
             20.0927,
             19.9452,
             19.964,
-            19.9072
+            19.9072,
+            19.851
           ],
           "periods": [
             "1991-11-12",
@@ -138893,29 +138900,30 @@
             "2026-12-18",
             "2026-12-21",
             "2026-12-22",
-            "2026-12-23"
+            "2026-12-23",
+            "2026-12-24"
           ],
           "assessment": "neutral",
           "dir": "down",
           "semaforo": "estable"
         },
         "yoy": {
-          "mag": 0.110075,
+          "mag": 0.10746,
           "pos": true,
-          "text": "+11.01%",
+          "text": "+10.75%",
           "label": "Cambio anual"
         },
         "resumen": [
-          "En 23 de diciembre de 2026, el tipo de cambio FIX se ubicó en $19.91 (pesos por dólar).",
+          "En 24 de diciembre de 2026, el tipo de cambio FIX se ubicó en $19.85 (pesos por dólar).",
           "El cambio diario fue de -0.28% respecto al día hábil previo.",
-          "Respecto al último día hábil del mes previo, el FIX registró un cambio mensual de +0.91%.",
-          "A tasa anual, el FIX varió +11.01%; en los últimos 12 meses osciló entre $16.87 — $20.09."
+          "Respecto al último día hábil del mes previo, el FIX registró un cambio mensual de +0.63%.",
+          "A tasa anual, el FIX varió +10.75%; en los últimos 12 meses osciló entre $16.87 — $20.09."
         ]
       },
       "periodo_referencia_oficial": "Dic 26",
       "fecha_publicacion_oficial": null,
       "proxima_publicacion": null,
-      "motivo_frescura": "El periodo cargado (2026-12-23) coincide con el último periodo esperado (23 de diciembre de 2026).",
+      "motivo_frescura": "El dashboard tiene 2026-12-24, que está adelantado al periodo esperado (23 de diciembre de 2026); se recomienda revisar el calendario.",
       "url_boletin_oficial": "https://www.banxico.org.mx/tipcamb/tipCamMIAction.do",
       "xlsx_disponible": true,
       "url_excel_individual": "downloads/indicadores/TIPOCAMBIO/TIPOCAMBIO_datos.xlsx",
@@ -138924,7 +138932,7 @@
       "nota_causa": null,
       "url_nota_individual": "downloads/indicadores/TIPOCAMBIO/nota/TIPOCAMBIO_nota.docx",
       "frecuencia_original": "Diaria",
-      "fecha_ultima_observacion": "2026-12-23",
+      "fecha_ultima_observacion": "2026-12-24",
       "url_fuente_oficial": "https://www.banxico.org.mx/tipcamb/tipCamMIAction.do",
       "fecha_ultima_publicacion": null,
       "regla_publicacion": null,
@@ -141490,7 +141498,7 @@
         {
           "period": "Dic 26",
           "values": [
-            19.9072
+            19.851
           ]
         }
       ],
@@ -141499,7 +141507,7 @@
         "format": "docx",
         "automatic": false,
         "generated_from": "snapshot_oficial",
-        "periodo": "2026-12-23",
+        "periodo": "2026-12-24",
         "path": "downloads/indicadores/TIPOCAMBIO/nota/TIPOCAMBIO_nota.docx",
         "status": "vigente"
       }
@@ -182429,9 +182437,15 @@
           "values": [
             6.25
           ]
+        },
+        {
+          "period": "2026-12-25",
+          "values": [
+            6.25
+          ]
         }
       ],
-      "last_observation": "2026-12-24",
+      "last_observation": "2026-12-25",
       "last_updated": "2026-12-24",
       "last_checked": "2026-12-24",
       "requiere_token": "BANXICO",
@@ -182440,7 +182454,7 @@
       "estado": "ACTUALIZADO",
       "origen_dato": "api",
       "fecha_publicacion": null,
-      "periodo_referencia": "2026-12-24",
+      "periodo_referencia": "2026-12-25",
       "fecha_consulta": "2026-12-24",
       "source_origin": "api",
       "metrics": {
@@ -182523,7 +182537,7 @@
       "periodo_referencia_oficial": "Dic 26",
       "fecha_publicacion_oficial": null,
       "proxima_publicacion": null,
-      "motivo_frescura": "El periodo cargado (2026-12-24) coincide con el último periodo esperado (Dic 26).",
+      "motivo_frescura": "El periodo cargado (2026-12-25) coincide con el último periodo esperado (Dic 26).",
       "url_boletin_oficial": "https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/{14AC4FB4-390E-3B0C-BA3D-C035E78959FF}.pdf",
       "xlsx_disponible": true,
       "url_excel_individual": "downloads/indicadores/TASA/TASA_datos.xlsx",
@@ -182532,7 +182546,7 @@
       "nota_causa": null,
       "url_nota_individual": "downloads/indicadores/TASA/nota/TASA_nota.docx",
       "frecuencia_original": "Diaria",
-      "fecha_ultima_observacion": "2026-12-24",
+      "fecha_ultima_observacion": "2026-12-25",
       "url_fuente_oficial": "https://www.banxico.org.mx/mercados/tasas-de-referencia.html",
       "fecha_ultima_publicacion": null,
       "regla_publicacion": null,
@@ -185231,7 +185245,7 @@
         "format": "docx",
         "automatic": false,
         "generated_from": "snapshot_oficial",
-        "periodo": "2026-12-24",
+        "periodo": "2026-12-25",
         "path": "downloads/indicadores/TASA/nota/TASA_nota.docx",
         "status": "vigente",
         "observed_through": "2026-12-24"

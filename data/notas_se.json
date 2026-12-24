@@ -1,5 +1,5 @@
 {
-  "corte": "2026-12-24T16:32:33+00:00",
+  "corte": "2026-12-24T19:46:37+00:00",
   "vigentes": {
     "PIB": "downloads/historial-se/SE_PIB_1be5f973c2a3d43bf844bfd5fc70a80208ced329dcc658d5bc38b4e098d73edd.pdf",
     "PIBSEC": "downloads/historial-se/SE_PIBSEC_572184a91e9269a6c3a988c99f8737535545fdfa0eb0dd0170455178d8bd01ce.pdf",
@@ -12,7 +12,7 @@
     "IMFBCF": "downloads/historial-se/SE_IMFBCF_a1e3f25cce6befca2275aff466a222e165727a81c394b07f7c27e8f621aeb87a.pdf",
     "IOAE": "downloads/historial-se/SE_IOAE_1c8efc75b808d075b51d476fdab6225efe6a4b5c7f9c369574b995e32af55301.pdf",
     "EMIM": "downloads/historial-se/SE_EMIM_947838bafb1a0751aa0fe0103e57a70bcaaf191668f98fc95481d68a4acfc08b.pdf",
-    "TIPOCAMBIO": "downloads/historial-se/SE_TIPOCAMBIO_325e7c7b643228a05fd68bc26bdded5410b20e8c43ebb6a396c44e1a11881006.pdf",
+    "TIPOCAMBIO": "downloads/historial-se/SE_TIPOCAMBIO_6fdec2b3c813319582067e9eb21bfc9e18104e5e6dae3f6e89f060fb907e8503.pdf",
     "TASA": "downloads/historial-se/SE_TASA_6efdfd890f86df7718f70ca570332121d7c6d99c90a2f0378c672858ff9533b9.pdf",
     "RESERVAS": "downloads/historial-se/SE_RESERVAS_b69a82bdfd60608f7e402e09ffd864524b354fffa4fa3017e9ef9932b194976c.pdf",
     "EMOE": "downloads/historial-se/SE_EMOE_57336029975f23e55ae2b529443379aa65fd91ad6cd659dd3939524bd33d8deb.pdf",
@@ -492,6 +492,16 @@
       "huella_pdf": "b63dc39995bc71209516b36c7a45c6be425d0c830c169ce6b65d9abaf7b7e4a8",
       "fuente": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/iooe/IOE2026_12.pdf",
       "huella_fuente": "6800dade6c24ac2d779c838c451f2cf30b4b80af12fae295f922ce1fa27a2a65"
+    },
+    {
+      "clave": "TIPOCAMBIO",
+      "periodo": "2026-12-24",
+      "publicacion": null,
+      "edicion": "2026-12-24T19:46:37+00:00",
+      "pdf": "downloads/historial-se/SE_TIPOCAMBIO_6fdec2b3c813319582067e9eb21bfc9e18104e5e6dae3f6e89f060fb907e8503.pdf",
+      "huella_pdf": "120aaa8228b5215e18e8ae627cae7ad0e785cbe52b450b849dd759a92143963b",
+      "fuente": "https://www.banxico.org.mx/tipcamb/tipCamMIAction.do",
+      "huella_fuente": null
     }
   ]
 }
