@@ -1,5 +1,5 @@
 {
-  "started_at": "2026-12-24T14:24:02+00:00",
+  "started_at": "2026-12-24T14:49:18+00:00",
   "mode": "online",
   "network_calls": true,
   "warnings": [
@@ -378,11 +378,11 @@
     "inegi: actualizado IMAI (última obs Oct 26, sin cambio de periodo)",
     "inegi: actualizado IMAI (última obs Oct 26, sin cambio de periodo)",
     "inegi: actualizado IMAI (última obs Oct 26, sin cambio de periodo)",
-    "inegi: actualizado DESOCUP (última obs Oct 26, sin cambio de periodo)",
-    "inegi: actualizado DESOCUP (última obs Nov 26, dato nuevo)",
-    "inegi: actualizado DESOCUP (última obs Nov 26, dato nuevo)",
-    "inegi: actualizado DESOCUP (última obs Nov 26, dato nuevo)",
-    "inegi: actualizado DESOCUP (última obs Nov 26, dato nuevo)",
+    "inegi: actualizado DESOCUP (última obs Nov 26, sin cambio de periodo)",
+    "inegi: actualizado DESOCUP (última obs Nov 26, sin cambio de periodo)",
+    "inegi: actualizado DESOCUP (última obs Nov 26, sin cambio de periodo)",
+    "inegi: actualizado DESOCUP (última obs Nov 26, sin cambio de periodo)",
+    "inegi: actualizado DESOCUP (última obs Nov 26, sin cambio de periodo)",
     "inegi: actualizado EMIM (última obs Oct 26, sin cambio de periodo)",
     "inegi: actualizado EMIM (última obs Oct 26, sin cambio de periodo)",
     "inegi: actualizado EMIM (última obs Oct 26, sin cambio de periodo)",
@@ -544,9 +544,8 @@
     "frescura: SIC -> ACTUALIZADO",
     "frescura: IMOAM -> ACTUALIZADO",
     "frescura: REMESAS -> ACTUALIZADO",
-    "DESOCUP: población mensual y tasas ajustadas del boletín",
     "métricas: data/metrics.json regenerado",
-    "meta: last_update_ct=2026-12-24T08:38:52-06:00",
+    "meta: last_update_ct=2026-12-24T09:03:19-06:00",
     "notas: 15 vigentes (0 provisionadas desde machote)"
   ],
   "consultas": [
@@ -3087,9 +3086,9 @@
       "indicador": "DESOCUP",
       "serie": "446565",
       "observaciones": 35,
-      "ultima_observacion": "Oct 26",
+      "ultima_observacion": "Nov 26",
       "ultimo_valor": 60162442.0,
-      "observacion_previa": "Oct 26",
+      "observacion_previa": "Nov 26",
       "actualizacion_fuente": "25/11/2026 12:00:00 a. m.",
       "dato_nuevo": false,
       "resultado": "consulta válida"
@@ -3101,9 +3100,9 @@
       "observaciones": 107,
       "ultima_observacion": "Nov 26",
       "ultimo_valor": 2.81389,
-      "observacion_previa": "Oct 26",
+      "observacion_previa": "Nov 26",
       "actualizacion_fuente": "24/12/2026 12:00:00 a. m.",
-      "dato_nuevo": true,
+      "dato_nuevo": false,
       "resultado": "consulta válida"
     },
     {
@@ -3113,9 +3112,9 @@
       "observaciones": 107,
       "ultima_observacion": "Nov 26",
       "ultimo_valor": 59.194438,
-      "observacion_previa": "Oct 26",
+      "observacion_previa": "Nov 26",
       "actualizacion_fuente": "24/12/2026 12:00:00 a. m.",
-      "dato_nuevo": true,
+      "dato_nuevo": false,
       "resultado": "consulta válida"
     },
     {
@@ -3125,9 +3124,9 @@
       "observaciones": 107,
       "ultima_observacion": "Nov 26",
       "ultimo_valor": 55.440765,
-      "observacion_previa": "Oct 26",
+      "observacion_previa": "Nov 26",
       "actualizacion_fuente": "24/12/2026 12:00:00 a. m.",
-      "dato_nuevo": true,
+      "dato_nuevo": false,
       "resultado": "consulta válida"
     },
     {
@@ -3137,9 +3136,9 @@
       "observaciones": 107,
       "ultima_observacion": "Nov 26",
       "ultimo_valor": 6.700215,
-      "observacion_previa": "Oct 26",
+      "observacion_previa": "Nov 26",
       "actualizacion_fuente": "24/12/2026 12:00:00 a. m.",
-      "dato_nuevo": true,
+      "dato_nuevo": false,
       "resultado": "consulta válida"
     },
     {
@@ -4178,11 +4177,11 @@
         "decision": "conservar",
         "motivo": "captura no acreditada"
       },
-      "RESERVAS": {
+      "TASA": {
         "decision": "directo",
         "motivo": "fuente oficial configurada"
       },
-      "TASA": {
+      "RESERVAS": {
         "decision": "directo",
         "motivo": "fuente oficial configurada"
       }
@@ -4196,5 +4195,5 @@
     "pendientes": []
   },
   "result": "OK",
-  "finished_at": "2026-12-24T14:39:01+00:00"
+  "finished_at": "2026-12-24T15:03:26+00:00"
 }
