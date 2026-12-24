@@ -1,0 +1,600 @@
+{
+  "indicator": "BCMM",
+  "ym": "2026-11",
+  "period": "Nov 26",
+  "publication_date": "2026-12-23",
+  "bulletin": "808/26",
+  "rows": [
+    {
+      "id": "exports",
+      "label": "Exportaciones totales",
+      "amount": 81321.3,
+      "yoy": 44.3,
+      "ytd": 794524.2,
+      "ytd_yoy": 31.6,
+      "location": "p. 1, cuadro 1",
+      "series": "original",
+      "evidence": "Exportaciones totales 81 321.3 44.3 794 524.2 31.6"
+    },
+    {
+      "id": "exports_oil",
+      "label": "Petroleras",
+      "amount": 1746.9,
+      "yoy": 13.3,
+      "ytd": 19836.3,
+      "ytd_yoy": 0.6,
+      "location": "p. 1, cuadro 1",
+      "series": "original",
+      "evidence": "Petroleras 1 746.9 13.3 19 836.3 0.6"
+    },
+    {
+      "id": "exports_non_oil",
+      "label": "No petroleras",
+      "amount": 79574.4,
+      "yoy": 45.2,
+      "ytd": 774688.0,
+      "ytd_yoy": 32.7,
+      "location": "p. 1, cuadro 1",
+      "series": "original",
+      "evidence": "No petroleras 79 574.4 45.2 774 688.0 32.7"
+    },
+    {
+      "id": "agriculture",
+      "label": "Agropecuarias",
+      "amount": 1630.0,
+      "yoy": 15.3,
+      "ytd": 18695.9,
+      "ytd_yoy": -0.3,
+      "location": "p. 1, cuadro 1",
+      "series": "original",
+      "evidence": "Agropecuarias 1 630.0 15.3 18 695.9 -0.3"
+    },
+    {
+      "id": "extractive",
+      "label": "Extractivas",
+      "amount": 1712.2,
+      "yoy": 27.4,
+      "ytd": 19920.3,
+      "ytd_yoy": 63.7,
+      "location": "p. 1, cuadro 1",
+      "series": "original",
+      "evidence": "Extractivas 1 712.2 27.4 19 920.3 63.7"
+    },
+    {
+      "id": "manufacturing",
+      "label": "Manufactureras",
+      "amount": 76232.1,
+      "yoy": 46.4,
+      "ytd": 736071.8,
+      "ytd_yoy": 33.1,
+      "location": "p. 1, cuadro 1",
+      "series": "original",
+      "evidence": "Manufactureras 76 232.1 46.4 736 071.8 33.1"
+    },
+    {
+      "id": "automotive",
+      "label": "Automotrices",
+      "amount": 16041.2,
+      "yoy": 0.7,
+      "ytd": 175246.1,
+      "ytd_yoy": 1.7,
+      "location": "p. 1, cuadro 1",
+      "series": "original",
+      "evidence": "Automotrices 16 041.2 0.7 175 246.1 1.7"
+    },
+    {
+      "id": "non_automotive",
+      "label": "No automotrices",
+      "amount": 60190.9,
+      "yoy": 66.6,
+      "ytd": 560825.7,
+      "ytd_yoy": 47.4,
+      "location": "p. 1, cuadro 1",
+      "series": "original",
+      "evidence": "No automotrices 60 190.9 66.6 560 825.7 47.4"
+    },
+    {
+      "id": "imports",
+      "label": "Importaciones totales",
+      "amount": 80063.4,
+      "yoy": 43.6,
+      "ytd": 783713.9,
+      "ytd_yoy": 29.4,
+      "location": "p. 1, cuadro 1",
+      "series": "original",
+      "evidence": "Importaciones totales 80 063.4 43.6 783 713.9 29.4"
+    },
+    {
+      "id": "imports_oil",
+      "label": "Petroleras",
+      "amount": 5158.2,
+      "yoy": 38.6,
+      "ytd": 53224.9,
+      "ytd_yoy": 24.2,
+      "location": "p. 1, cuadro 1",
+      "series": "original",
+      "evidence": "Petroleras 5 158.2 38.6 53 224.9 24.2"
+    },
+    {
+      "id": "imports_non_oil",
+      "label": "No petroleras",
+      "amount": 74905.2,
+      "yoy": 44.0,
+      "ytd": 730489.0,
+      "ytd_yoy": 29.8,
+      "location": "p. 1, cuadro 1",
+      "series": "original",
+      "evidence": "No petroleras 74 905.2 44.0 730 489.0 29.8"
+    },
+    {
+      "id": "consumption",
+      "label": "Bienes de consumo",
+      "amount": 9978.2,
+      "yoy": 18.3,
+      "ytd": 97402.2,
+      "ytd_yoy": 10.0,
+      "location": "p. 1, cuadro 1",
+      "series": "original",
+      "evidence": "Bienes de consumo 9 978.2 18.3 97 402.2 10.0"
+    },
+    {
+      "id": "consumption_oil",
+      "label": "Petroleras",
+      "amount": 1612.5,
+      "yoy": 23.7,
+      "ytd": 17657.0,
+      "ytd_yoy": 28.4,
+      "location": "p. 1, cuadro 1",
+      "series": "original",
+      "evidence": "Petroleras 1 612.5 23.7 17 657.0 28.4"
+    },
+    {
+      "id": "consumption_non_oil",
+      "label": "No petroleras",
+      "amount": 8365.7,
+      "yoy": 17.3,
+      "ytd": 79745.2,
+      "ytd_yoy": 6.7,
+      "location": "p. 1, cuadro 1",
+      "series": "original",
+      "evidence": "No petroleras 8 365.7 17.3 79 745.2 6.7"
+    },
+    {
+      "id": "intermediate",
+      "label": "Bienes intermedios",
+      "amount": 65026.7,
+      "yoy": 51.4,
+      "ytd": 631980.9,
+      "ytd_yoy": 35.6,
+      "location": "p. 1, cuadro 1",
+      "series": "original",
+      "evidence": "Bienes intermedios 65 026.7 51.4 631 980.9 35.6"
+    },
+    {
+      "id": "intermediate_oil",
+      "label": "Petroleras",
+      "amount": 3545.7,
+      "yoy": 46.6,
+      "ytd": 35567.9,
+      "ytd_yoy": 22.2,
+      "location": "p. 1, cuadro 1",
+      "series": "original",
+      "evidence": "Petroleras 3 545.7 46.6 35 567.9 22.2"
+    },
+    {
+      "id": "intermediate_non_oil",
+      "label": "No petroleras",
+      "amount": 61481.0,
+      "yoy": 51.7,
+      "ytd": 596413.0,
+      "ytd_yoy": 36.5,
+      "location": "p. 1, cuadro 1",
+      "series": "original",
+      "evidence": "No petroleras 61 481.0 51.7 596 413.0 36.5"
+    },
+    {
+      "id": "capital",
+      "label": "Bienes de capital",
+      "amount": 5058.5,
+      "yoy": 15.9,
+      "ytd": 54330.8,
+      "ytd_yoy": 6.2,
+      "location": "p. 1, cuadro 1",
+      "series": "original",
+      "evidence": "Bienes de capital 5 058.5 15.9 54 330.8 6.2"
+    },
+    {
+      "id": "balance",
+      "label": "Saldo de la balanza comercial",
+      "amount": 1257.9,
+      "yoy": 105.1,
+      "ytd": 10810.4,
+      "ytd_yoy": null,
+      "location": "p. 1, cuadro 1",
+      "series": "original",
+      "evidence": "Saldo de la balanza comercial 1 257.9 105.1 10 810.4 S.S.\n"
+    }
+  ],
+  "history": [
+    {
+      "id": "exports",
+      "label": "Exportaciones totales",
+      "values": [
+        617771,
+        664267,
+        77797,
+        86009,
+        81321,
+        794524
+      ],
+      "location": "p. 2, cuadro 2",
+      "series": "original"
+    },
+    {
+      "id": "exports_oil",
+      "label": "Petroleras",
+      "values": [
+        28954,
+        21245,
+        1803,
+        1738,
+        1747,
+        19836
+      ],
+      "location": "p. 2, cuadro 2",
+      "series": "original"
+    },
+    {
+      "id": "exports_non_oil",
+      "label": "No petroleras",
+      "values": [
+        588817,
+        643022,
+        75993,
+        84270,
+        79574,
+        774688
+      ],
+      "location": "p. 2, cuadro 2",
+      "series": "original"
+    },
+    {
+      "id": "imports",
+      "label": "Importaciones totales",
+      "values": [
+        636218,
+        664057,
+        78403,
+        85711,
+        80063,
+        783714
+      ],
+      "location": "p. 2, cuadro 2",
+      "series": "original"
+    },
+    {
+      "id": "imports_oil",
+      "label": "Petroleras",
+      "values": [
+        50087,
+        46797,
+        5157,
+        6031,
+        5158,
+        53225
+      ],
+      "location": "p. 2, cuadro 2",
+      "series": "original"
+    },
+    {
+      "id": "imports_non_oil",
+      "label": "No petroleras",
+      "values": [
+        586131,
+        617260,
+        73245,
+        79679,
+        74905,
+        730489
+      ],
+      "location": "p. 2, cuadro 2",
+      "series": "original"
+    },
+    {
+      "id": "balance",
+      "label": "Balanza comercial total",
+      "values": [
+        -18447,
+        209,
+        -606,
+        298,
+        1258,
+        10810
+      ],
+      "location": "p. 2, cuadro 2",
+      "series": "original"
+    },
+    {
+      "id": "balance_oil",
+      "label": "Petrolera",
+      "values": [
+        -21133,
+        -25553,
+        -3354,
+        -4293,
+        -3411,
+        -33389
+      ],
+      "location": "p. 2, cuadro 2",
+      "series": "original"
+    },
+    {
+      "id": "balance_non_oil",
+      "label": "No petrolera",
+      "values": [
+        2686,
+        25762,
+        2748,
+        4591,
+        4669,
+        44199
+      ],
+      "location": "p. 2, cuadro 2",
+      "series": "original"
+    }
+  ],
+  "markets": [
+    {
+      "id": "total",
+      "label": "Total",
+      "share": 100.0,
+      "values": [
+        9.2,
+        38.8,
+        31.2,
+        45.2,
+        32.7
+      ],
+      "location": "p. 3, cuadro 3",
+      "series": "original",
+      "evidence": "Total 100.00 9.2 38.8 31.2 45.2 32.7"
+    },
+    {
+      "id": "usa",
+      "label": "Estados Unidos",
+      "share": 85.44,
+      "values": [
+        8.7,
+        43.5,
+        36.8,
+        54.9,
+        35.4
+      ],
+      "location": "p. 3, cuadro 3",
+      "series": "original",
+      "evidence": "Estados Unidos 85.44 8.7 43.5 36.8 54.9 35.4"
+    },
+    {
+      "id": "usa_auto",
+      "label": "Automotriz",
+      "share": 18.96,
+      "values": [
+        -5.8,
+        8.5,
+        7.2,
+        4.1,
+        0.6
+      ],
+      "location": "p. 3, cuadro 3",
+      "series": "original",
+      "evidence": "Automotriz 18.96 -5.8 8.5 7.2 4.1 0.6"
+    },
+    {
+      "id": "usa_other",
+      "label": "Otras",
+      "share": 66.48,
+      "values": [
+        16.2,
+        57.2,
+        46.9,
+        75.8,
+        50.2
+      ],
+      "location": "p. 3, cuadro 3",
+      "series": "original",
+      "evidence": "Otras 66.48 16.2 57.2 46.9 75.8 50.2"
+    },
+    {
+      "id": "rest",
+      "label": "Resto del mundo",
+      "share": 14.56,
+      "values": [
+        11.7,
+        16.4,
+        0.8,
+        0.3,
+        18.8
+      ],
+      "location": "p. 3, cuadro 3",
+      "series": "original",
+      "evidence": "Resto del mundo 14.56 11.7 16.4 0.8 0.3 18.8"
+    },
+    {
+      "id": "rest_auto",
+      "label": "Automotriz",
+      "share": 3.66,
+      "values": [
+        4.3,
+        -7.4,
+        -3.3,
+        -15.4,
+        7.6
+      ],
+      "location": "p. 3, cuadro 3",
+      "series": "original",
+      "evidence": "Automotriz 3.66 4.3 -7.4 -3.3 -15.4 7.6"
+    },
+    {
+      "id": "rest_other",
+      "label": "Otras",
+      "share": 10.9,
+      "values": [
+        14.9,
+        26.3,
+        2.1,
+        6.5,
+        23.1
+      ],
+      "location": "p. 3, cuadro 3",
+      "series": "original",
+      "evidence": "Otras 10.90 14.9 26.3 2.1 6.5 23.1\n"
+    }
+  ],
+  "adjusted": [
+    {
+      "id": "exports",
+      "label": "Exportaciones totales",
+      "value": 1.19,
+      "location": "p. 5, texto",
+      "series": "desestacionalizada",
+      "evidence": "exportaciones totales registraron un incremento mensual de 1.19 por ciento"
+    },
+    {
+      "id": "exports_non_oil",
+      "label": "Exportaciones no petroleras",
+      "value": 1.05,
+      "location": "p. 5, texto",
+      "series": "desestacionalizada",
+      "evidence": "aumentos de 1.05 % en las no petroleras y de 7.89 % en las exportaciones petroleras"
+    },
+    {
+      "id": "exports_oil",
+      "label": "Exportaciones petroleras",
+      "value": 7.89,
+      "location": "p. 5, texto",
+      "series": "desestacionalizada",
+      "evidence": "aumentos de 1.05 % en las no petroleras y de 7.89 % en las exportaciones petroleras"
+    },
+    {
+      "id": "manufacturing",
+      "label": "Exportaciones manufactureras",
+      "value": 0.75,
+      "location": "p. 5, texto",
+      "series": "desestacionalizada",
+      "evidence": "las manufactureras presentaron un avance mensual de 0.75 por ciento"
+    },
+    {
+      "id": "non_automotive",
+      "label": "Exportaciones no automotrices",
+      "value": 1.56,
+      "location": "p. 5, texto",
+      "series": "desestacionalizada",
+      "evidence": "un ascenso de 1.56 % en las manufactureras no automotrices"
+    },
+    {
+      "id": "automotive",
+      "label": "Exportaciones automotrices",
+      "value": -2.24,
+      "location": "p. 5, texto",
+      "series": "desestacionalizada",
+      "evidence": "una disminución de 2.24 % en las exportaciones automotrices"
+    },
+    {
+      "id": "imports",
+      "label": "Importaciones totales",
+      "value": 2.52,
+      "location": "p. 7, texto",
+      "series": "desestacionalizada",
+      "evidence": "importaciones totales de mercancías mostraron un aumento mensual de 2.52 %"
+    },
+    {
+      "id": "imports_non_oil",
+      "label": "Importaciones no petroleras",
+      "value": 3.39,
+      "location": "p. 7, texto",
+      "series": "desestacionalizada",
+      "evidence": "un alza de 3.39 % en las importaciones no petroleras"
+    },
+    {
+      "id": "imports_oil",
+      "label": "Importaciones petroleras",
+      "value": -8.39,
+      "location": "p. 7, texto",
+      "series": "desestacionalizada",
+      "evidence": "una caída de 8.39 % en las petroleras"
+    },
+    {
+      "id": "consumption",
+      "label": "Importaciones de consumo",
+      "value": 2.49,
+      "location": "p. 7, texto",
+      "series": "desestacionalizada",
+      "evidence": "se observaron incrementos mensuales de 2.49 % en las importaciones de bienes de consumo (ascenso de 5.91 % en las de bienes de consumo no petroleros) y de 2.84 % en las de bienes de uso intermedio (avance de 3.50 % en las de bienes de uso intermedio no petroleros)"
+    },
+    {
+      "id": "consumption_non_oil",
+      "label": "Consumo no petrolero",
+      "value": 5.91,
+      "location": "p. 7, texto",
+      "series": "desestacionalizada",
+      "evidence": "se observaron incrementos mensuales de 2.49 % en las importaciones de bienes de consumo (ascenso de 5.91 % en las de bienes de consumo no petroleros) y de 2.84 % en las de bienes de uso intermedio (avance de 3.50 % en las de bienes de uso intermedio no petroleros)"
+    },
+    {
+      "id": "intermediate",
+      "label": "Importaciones intermedias",
+      "value": 2.84,
+      "location": "p. 7, texto",
+      "series": "desestacionalizada",
+      "evidence": "se observaron incrementos mensuales de 2.49 % en las importaciones de bienes de consumo (ascenso de 5.91 % en las de bienes de consumo no petroleros) y de 2.84 % en las de bienes de uso intermedio (avance de 3.50 % en las de bienes de uso intermedio no petroleros)"
+    },
+    {
+      "id": "intermediate_non_oil",
+      "label": "Intermedios no petroleros",
+      "value": 3.5,
+      "location": "p. 7, texto",
+      "series": "desestacionalizada",
+      "evidence": "se observaron incrementos mensuales de 2.49 % en las importaciones de bienes de consumo (ascenso de 5.91 % en las de bienes de consumo no petroleros) y de 2.84 % en las de bienes de uso intermedio (avance de 3.50 % en las de bienes de uso intermedio no petroleros)"
+    },
+    {
+      "id": "capital",
+      "label": "Importaciones de capital",
+      "value": -1.44,
+      "location": "p. 7, texto",
+      "series": "desestacionalizada",
+      "evidence": "Las de bienes de capital registraron una reducción de 1.44 por ciento"
+    }
+  ],
+  "balances": [
+    {
+      "id": "balance",
+      "current": 783,
+      "previous": 1816,
+      "location": "p. 5, texto"
+    },
+    {
+      "id": "balance_non_oil",
+      "previous": 5995,
+      "current": 4339,
+      "location": "p. 5, texto"
+    },
+    {
+      "id": "balance_oil",
+      "previous": -4180,
+      "current": -3556,
+      "location": "p. 5, texto"
+    }
+  ],
+  "pages": [
+    "BOLETÍN DE INDICADOR 808/26\nBALANZA COMERCIAL DE\nMERCANCÍAS DE MÉXICO (BCMM)\n23 de diciembre de 2026\nPágina 1/9\nPróxima publicación: 26 de enero de 2027\nSaldo Exportaciones Importaciones\nnoviembre noviembre noviembre\nmillones de dólares (mdd) mdd variación anual mdd variación anual\n1 258 81 321 ▲ 44.3 % 80 063 ▲ 43.6 %\nAumentaron las exportaciones 44.3 %\ny las importaciones 43.6 %, a tasa anual, en noviembre de 2026\nI. CIFRAS ORIGINALES\nCuadro 1\nBalanza Comercial de Mercancías de México\na noviembre de 20261/\n(millones de dólares y variación porcentual anual)\nNoviembre de 2026 Enero-noviembre de 2026\nConcepto\nmillones variación millones variación\nde dólares % anual de dólares % anual\nExportaciones totales 81 321.3 44.3 794 524.2 31.6\nPetroleras 1 746.9 13.3 19 836.3 0.6\nNo petroleras 79 574.4 45.2 774 688.0 32.7\nAgropecuarias 1 630.0 15.3 18 695.9 -0.3\nExtractivas 1 712.2 27.4 19 920.3 63.7\nManufactureras 76 232.1 46.4 736 071.8 33.1\nAutomotrices 16 041.2 0.7 175 246.1 1.7\nNo automotrices 60 190.9 66.6 560 825.7 47.4\nImportaciones totales 80 063.4 43.6 783 713.9 29.4\nPetroleras 5 158.2 38.6 53 224.9 24.2\nNo petroleras 74 905.2 44.0 730 489.0 29.8\nBienes de consumo 9 978.2 18.3 97 402.2 10.0\nPetroleras 1 612.5 23.7 17 657.0 28.4\nNo petroleras 8 365.7 17.3 79 745.2 6.7\nBienes intermedios 65 026.7 51.4 631 980.9 35.6\nPetroleras 3 545.7 46.6 35 567.9 22.2\nNo petroleras 61 481.0 51.7 596 413.0 36.5\nBienes de capital 5 058.5 15.9 54 330.8 6.2\nSaldo de la balanza comercial 1 257.9 105.1 10 810.4 S.S.\nNota: Debido al redondeo de las cifras, las sumas de los parciales pueden no coincidir con los totales.\n1/ Cifras oportunas.\nS.S. Sin significado.\nFuente: Servicio de Administración Tributaria (SAT), Secretaría de Economía (SE), Banco de México e INEGI.\nBalanza Comercial de Mercancías de México (BCMM), 2026.",
+    "BOLETÍN DE INDICADOR 808/26\nBALANZA COMERCIAL DE\nMERCANCÍAS DE MÉXICO (BCMM)\n23 de diciembre de 2026\nPágina 2/9\nSaldo de la balanza comercial de mercancías\nEn noviembre de 2026, la información oportuna de comercio exterior registró un superávit\ncomercial de 1 258 millones de dólares (mdd). Dicho superávit se compara con el de 298 mdd\nreportado en octubre. El aumento del superávit comercial entre octubre y noviembre resultó\nde un menor déficit de la balanza de productos petroleros, que pasó de 4 293 mdd a\n3 411 mdd, y del aumento en el superávit de la balanza de productos no petroleros, que pasó\nde 4 591 mdd, en octubre, a 4 669 mdd, en noviembre1 (ver cuadro 2).\nPara los primeros once meses de 2026, la balanza comercial presentó un superávit de\n10 810 mdd. En el mismo periodo de 2025, registró un déficit de 2 258 mdd (ver cuadro 2).\nCuadro 2\nBalanza Comercial de Mercancías de México\na noviembre de 2026\n(millones de dólares)\n2026\nConcepto 2024 2025\nsep. oct. nov.1/ ene.-nov.1/\nExportaciones totales 617 771 664 267 77 797 86 009 81 321 794 524\nPetroleras 28 954 21 245 1 803 1 738 1 747 19 836\nNo petroleras 588 817 643 022 75 993 84 270 79 574 774 688\nImportaciones totales 636 218 664 057 78 403 85 711 80 063 783 714\nPetroleras 50 087 46 797 5 157 6 031 5 158 53 225\nNo petroleras 586 131 617 260 73 245 79 679 74 905 730 489\nBalanza comercial total -18 447 209 -606 298 1 258 10 810\nPetrolera -21 133 -25 553 -3 354 -4 293 -3 411 -33 389\nNo petrolera 2 686 25 762 2 748 4 591 4 669 44 199\n1/ Cifras oportunas.\nFuente: Servicio de Administración Tributaria (SAT), Secretaría de Economía (SE), Banco de México e INEGI.\nBalanza Comercial de Mercancías de México (BCMM), 2026.\nExportaciones totales de mercancías\nEn el penúltimo mes del año en curso, el valor de las exportaciones de mercancías fue de\n81 321 mdd, monto superior en 44.3 % al del mismo mes de 2025. Dicha tasa resultó de\ncrecimientos de 45.2 % en las exportaciones no petroleras y de 13.3 % en las petroleras.\nAl interior de las exportaciones no petroleras, se presentaron incrementos anuales de 54.9 %\nen las dirigidas a Estados Unidos y de 0.3 % en las canalizadas al resto del mundo\n(ver cuadros 2 y 3).\n1 Las sumas de los componentes que integran la estadística de la Balanza Comercial de Mercancías de México que se presentan en este\nboletín pueden no coincidir con los totales debido al redondeo de las cifras.",
+    "BOLETÍN DE INDICADOR 808/26\nBALANZA COMERCIAL DE\nMERCANCÍAS DE MÉXICO (BCMM)\n23 de diciembre de 2026\nPágina 3/9\nCuadro 3\nExportaciones no petroleras a distintos mercados\na noviembre de 2026\n(participación y variación)\nParticipación Variación porcentual anual\nporcentual\nConcepto 2025 2026\nene.-nov.\nde 20261/ anual sep. oct. nov.1/ ene.-nov.1/\nTotal 100.00 9.2 38.8 31.2 45.2 32.7\nEstados Unidos 85.44 8.7 43.5 36.8 54.9 35.4\nAutomotriz 18.96 -5.8 8.5 7.2 4.1 0.6\nOtras 66.48 16.2 57.2 46.9 75.8 50.2\nResto del mundo 14.56 11.7 16.4 0.8 0.3 18.8\nAutomotriz 3.66 4.3 -7.4 -3.3 -15.4 7.6\nOtras 10.90 14.9 26.3 2.1 6.5 23.1\n1/ Cifras oportunas.\nFuente: Servicio de Administración Tributaria (SAT), Secretaría de Economía (SE), Banco de México e INEGI.\nBalanza Comercial de Mercancías de México (BCMM), 2026.\nExportaciones según tipo de mercancía\nEn noviembre de 2026, el valor de las exportaciones de productos manufacturados fue de\n76 232 mdd, lo que representó un alza de 46.4 % a tasa anual. Las alzas anuales más\nsignificativas se observaron en las exportaciones de equipos y aparatos eléctricos y\nelectrónicos (119.9 %), de maquinaria y equipo especial para industrias diversas (12.9 %),\nde productos químicos (11.7 %), de productos de la minerometalurgia (10.2 %)\ny de productos automotrices (0.7 %). A su vez, el aumento anual de las exportaciones de\nproductos automotrices derivó de un incremento de 4.1 % en las ventas canalizadas a\nEstados Unidos y de una disminución de 15.4 % en las dirigidas a otros mercados\n(ver cuadro 3).\nEn el mes de referencia, el valor de las exportaciones petroleras fue de 1 747 mdd.\nEste monto se conformó de 1 069 mdd de ventas de petróleo crudo2 y de 678 mdd de\nexportaciones de otros productos petroleros. En ese mes, el precio promedio de la mezcla\nmexicana de crudo de exportación se situó en 89.25 dólares por barril, cifra menor en\n8.20 dólares a la del mes previo, pero mayor en 31.86 dólares a la de noviembre de 2025.\nPor su parte, el volumen de crudo exportado se ubicó en 399 mil barriles diarios, que se\ncompara con el de 408 mil barriles diarios de octubre y con el de 597 mil barriles diarios de\nnoviembre de 2025.\nEn el penúltimo mes de 2026, el valor de las exportaciones agropecuarias y pesqueras fue\nde 1 630 mdd, monto que implicó un incremento anual de 15.3 por ciento. Los mayores\ncrecimientos se registraron en las exportaciones de cítricos (42.4 %), jitomate (22.4 %),\npepino (16.9 %), pimiento (12.4 %) y de legumbres y hortalizas frescas (5.1 %).\n2 Información proporcionada, principalmente, por PMI Comercio Internacional, S. A. de C. V., que corresponde a sus cifras operativas y está\nsujeta a revisiones posteriores.",
+    "BOLETÍN DE INDICADOR 808/26\nBALANZA COMERCIAL DE\nMERCANCÍAS DE MÉXICO (BCMM)\n23 de diciembre de 2026\nPágina 4/9\nEn contraste, las caídas anuales más relevantes se presentaron en las exportaciones de\nmelón, sandía y papaya (17.8 %) y de pescados, crustáceos y moluscos (14.5 %).\nLas exportaciones extractivas se ubicaron en 1 712 mdd: mostraron un alza anual de\n27.4 por ciento.\nEn el periodo enero-noviembre de 2026, el valor de las exportaciones totales sumó\n794 524 mdd, lo que significó un crecimiento anual de 31.6 por ciento. Dicha tasa fue reflejo\nde aumentos de 32.7 % en las exportaciones no petroleras y de 0.6 % en las petroleras.\nEstructura de las exportaciones\nEn los once primeros meses de este año, la estructura del valor de las exportaciones de\nmercancías fue la siguiente: bienes manufacturados, 92.6 %; productos extractivos no\npetroleros, 2.5 %; bienes petroleros, 2.5 %; y productos agropecuarios, 2.4 por ciento.\nImportaciones totales de mercancías\nEn noviembre de 2026, el valor de las importaciones de mercancías fue de 80 063 mdd y\nrepresentó un incremento anual de 43.6 por ciento.\nImportaciones según tipo de bien\nEn el mes de referencia, las importaciones de bienes de consumo llegaron a 9 978 mdd,\ncifra que significó un ascenso anual de 18.3 por ciento. Dicha tasa resultó de incrementos de\n17.3 % en las importaciones de bienes de consumo no petroleros y de 23.7 % en las de\nbienes de consumo petroleros (gasolina y gas butano y propano).\nSe importaron bienes de uso intermedio por un valor de 65 027 mdd, nivel superior en 51.4 %\nal reportado en noviembre de 2025. A su vez, esta cifra derivó de avances de 51.7 % en las\nimportaciones de productos no petroleros de uso intermedio y de 46.6 % en las de bienes\npetroleros de uso intermedio.\nPor su parte, las importaciones de bienes de capital alcanzaron 5 059 mdd, lo que implicó un\ncrecimiento anual de 15.9 por ciento.\nEn el periodo enero-noviembre de 2026, el valor acumulado de las importaciones totales fue\nde 783 714 mdd, monto 29.4 % mayor que el observado en igual lapso de 2025. A su interior,\nlas importaciones no petroleras subieron 29.8 % y las petroleras, 24.2 %, a tasa anual.\nEstructura de las importaciones\nEn el periodo enero-noviembre de 2026, la estructura del valor de las importaciones fue la\nsiguiente: bienes de uso intermedio, 80.7 %; bienes de consumo, 12.4 %; y bienes de capital,\n6.9 por ciento.",
+    "BOLETÍN DE INDICADOR 808/26\nBALANZA COMERCIAL DE\nMERCANCÍAS DE MÉXICO (BCMM)\n23 de diciembre de 2026\nPágina 5/9\nII. CIFRAS DESESTACIONALIZADAS\nEn noviembre de 2026 y con cifras desestacionalizadas,3 la balanza comercial registró un\nsuperávit de 783 mdd, monto que se compara con el superávit de 1 816 mdd de octubre\n(ver gráfica 1). La reducción del superávit entre octubre y noviembre resultó de la disminución\ndel superávit de la balanza de productos no petroleros —que pasó de 5 995 mdd, en octubre,\na 4 339 mdd, en noviembre— y de un descenso del déficit de la balanza de productos\npetroleros —que pasó de 4 180 mdd a 3 556 mdd, en esa misma comparación—.\nGráfica 1\nSerie desestacionalizada y de tendencia-ciclo\ndel saldo de la Balanza Comercial de Mercancías de México\nenero de 2022–noviembre de 20261/\n(millones de dólares)\n4 000\n2 000\n0\n-2 000\n-4 000\n-6 000\n2022 2023 2024 2025 2026\nSerie desestacionalizada Serie tendencia-ciclo\nNota: Series elaboradas mediante métodos econométricos.\n1/ Cifras oportunas para noviembre de 2026.\nFuente: Servicio de Administración Tributaria (SAT), Secretaría de Economía (SE), Banco de México e INEGI.\nBalanza Comercial de Mercancías de México (BCMM), 2026.\nEn el mes que se reporta, en términos desestacionalizados, las exportaciones totales\nregistraron un incremento mensual de 1.19 por ciento. Este resultó de aumentos de 1.05 %\nen las no petroleras y de 7.89 % en las exportaciones petroleras. Al interior de las\nexportaciones no petroleras, las manufactureras presentaron un avance mensual de\n0.75 por ciento. Esta tasa derivó de un ascenso de 1.56 % en las manufactureras\nno automotrices y de una disminución de 2.24 % en las exportaciones automotrices.\n3 La mayoría de las series económicas se ve afectada por factores estacionales y de calendario. El ajuste de los datos por dichos factores\npermite obtener las cifras desestacionalizadas.\nLa tendencia-ciclo es la combinación de los componentes de tendencia y ciclo. La tendencia se refiere a la evolución de largo plazo de\nla serie de tiempo, y el ciclo, a las desviaciones alrededor de la tendencia. Su análisis ayuda a realizar un mejor diagnóstico de la\nevolución de las variables.",
+    "BOLETÍN DE INDICADOR 808/26\nBALANZA COMERCIAL DE\nMERCANCÍAS DE MÉXICO (BCMM)\n23 de diciembre de 2026\nPágina 6/9\nGráfica 2\nSerie desestacionalizada y de tendencia-ciclo de las Exportaciones de mercancías\nenero de 2022–noviembre de 20261/\n(millones de dólares)\nTotales Petroleras\n80 000\n4 000\n70 000 3 400\n2 800\n60 000\n2 200\n50 000\n1 600\n40 000 1 000\n2022 2023 2024 2025 2026 2022 2023 2024 2025 2026\nNo petroleras Manufactureras\n84 000\n75 000\n76 000\n65 000\n68 000\n60 000 55 000\n52 000\n45 000\n44 000\n36 000 35 000\n2022 2023 2024 2025 2026 2022 2023 2024 2025 2026\nAutomotrices Manufactureras no automotrices\n18 000 64 000\n56 000\n16 000\n48 000\n14 000\n40 000\n12 000\n32 000\n10 000 24 000\n2022 2023 2024 2025 2026 2022 2023 2024 2025 2026\nSerie desestacionalizada Serie tendencia-ciclo\nNota: Series elaboradas mediante métodos econométricos.\n1/ Cifras oportunas para noviembre de 2026.\nFuente: Servicio de Administración Tributaria (SAT), Secretaría de Economía (SE), Banco de México e INEGI.\nBalanza Comercial de Mercancías de México (BCMM), 2026.",
+    "BOLETÍN DE INDICADOR 808/26\nBALANZA COMERCIAL DE\nMERCANCÍAS DE MÉXICO (BCMM)\n23 de diciembre de 2026\nPágina 7/9\nEn noviembre de 2026, con cifras ajustadas por estacionalidad, las importaciones totales de\nmercancías mostraron un aumento mensual de 2.52 %; producto de un alza de 3.39 % en las\nimportaciones no petroleras y de una caída de 8.39 % en las petroleras. Según el tipo de\nbien, se observaron incrementos mensuales de 2.49 % en las importaciones de bienes de\nconsumo (ascenso de 5.91 % en las de bienes de consumo no petroleros) y de 2.84 % en las\nde bienes de uso intermedio (avance de 3.50 % en las de bienes de uso intermedio\nno petroleros). Las de bienes de capital registraron una reducción de 1.44 por ciento.\nGráfica 3\nSerie desestacionalizada y de tendencia-ciclo de las Importaciones de mercancías\nenero de 2022–noviembre de 20261/\n(millones de dólares)\nTotales Petroleras\n84 000 8 500\n76 000\n6 500\n68 000\n60 000\n4 500\n52 000\n44 000 2 500\n2022 2023 2024 2025 2026 2022 2023 2024 2025 2026\nNo petroleras Bienes de consumo\n79 000\n9 300\n71 000\n63 000 8 000\n55 000\n6 700\n47 000\n39 000 5 400\n2022 2023 2024 2025 2026 2022 2023 2024 2025 2026\n(continúa)",
+    "BOLETÍN DE INDICADOR 808/26\nBALANZA COMERCIAL DE\nMERCANCÍAS DE MÉXICO (BCMM)\n23 de diciembre de 2026\nPágina 8/9\nBienes intermedios Bienes de capital\n69 000\n5 500\n60 000 5 000\n51 000 4 500\n42 000 4 000\n33 000 3 500\n2022 2023 2024 2025 2026 2022 2023 2024 2025 2026\nSerie desestacionalizada Serie tendencia-ciclo\n(concluye)\nNota: Series elaboradas mediante métodos econométricos.\n1/ Cifras oportunas para noviembre de 2026.\nFuente: Servicio de Administración Tributaria (SAT), Secretaría de Economía (SE), Banco de México e INEGI.\nBalanza Comercial de Mercancías de México (BCMM), 2026.\nLa presente información oportuna de comercio exterior la elaboran: el Servicio de\nAdministración Tributaria, la Secretaría de Economía, el Banco de México y el Instituto\nNacional de Estadística y Geografía. Balanza Comercial de Mercancías de México.\nSistema Nacional de Información Estadística y Geográfica (SNIEG). Información de\nInterés Nacional.",
+    "BOLETÍN DE INDICADOR 808/26\nBALANZA COMERCIAL DE\nMERCANCÍAS DE MÉXICO (BCMM)\n23 de diciembre de 2026\nPágina 9/9\nIII. FICHA METODOLÓGICA\nLa Balanza Comercial de Mercancías de México (BCMM) es un programa estadístico\nque realizan el Servicio de Administración Tributaria (SAT), Secretaría de Economía\n(SE), Banco de México y el Instituto Nacional de Estadística y Geografía (INEGI). Su\nobjetivo es proporcionar información que permita conocer el intercambio comercial de\nmercancías que realiza México con el resto del mundo y que sirva como insumo para\nel Sistema de Cuentas Nacionales, los cálculos de la Balanza de Pagos y programas\nque se relacionan con la vinculación estadística. En 1980 se inició la utilización de la\nAntecedentes\nClasificación Industrial Internacional Uniforme (CIIU) para la presentación de resultados\nsegún la actividad económica de origen y principales productos. Asimismo, a partir del\nsegundo semestre de 1988, se instrumentó el Sistema Armonizado de Designación y\nCodificación de Mercancías (SA). Con este, se perfeccionó el empleo de la\nnomenclatura arancelaria y se avanzó en la presentación de cifras homogéneas entre\nlos países. A partir de mayo de 2005, se abandonó la difusión de información con base\nen la CIIU y entró en vigor la publicación de los Principales Productos del SA.\nUnidad de Cada una de las operaciones comerciales que realizan las personas físicas y morales\nobservación con el resto del mundo. Estas se asientan en las declaraciones de aduanas.\nFuentes Pedimento aduanal\nLa cobertura y desglose geográfico de la BCMM es nacional y considera los datos de\nCobertura geográfica\nlas 50 aduanas ubicadas en todo el territorio (incluye 128 secciones aduanales).\nPeriodicidad Mensual\nSe trata de una estadística cuya fuente principal son los registros administrativos. La\ninformación se obtiene mediante el pedimento aduanal; a través de este, se consignan\nMétodo para generar todas las operaciones de entrada y/o salida de mercancías del territorio nacional. La\nla estadística responsabilidad de proporcionar la base de datos con los registros administrativos\npara la generación de la BCMM recae en el Servicio de Administración Tributaria,\nórgano desconcentrado de la Secretaría de Hacienda y Crédito Público (SHCP).\nLas series originales se ajustan estacionalmente mediante el paquete estadístico\nX-13ARIMA-SEATS. Para conocer la metodología, consúltese la siguiente liga:\nhttps://www.inegi.org.mx/app/biblioteca/ficha.html?upc=702825099060\nAjuste estacional y\nLas especificaciones de los modelos están disponibles en el Banco de Información\nmodelos\nEconómica (BIE). Seleccione «Indicadores económicos de coyuntura, Balanza\ncomercial de mercancías de México» y vaya al icono de información correspondiente\na las «series desestacionalizadas y de tendencia-ciclo».\nPublicación de La BCMM se publica en el portal del INEGI (www.inegi.org.mx) conforme a las fechas del\nresultados Calendario de Difusión de Información Estadística y Geográfica y de Interés Nacional.\nNota al El INEGI invita a conocer a mayor detalle la síntesis metodológica de la BCMM en la\npúblico usuario siguiente liga: https://inegi.org.mx/programas/comext/\nLa información estadística y geográfica que genera el INEGI es un bien público y nos permite\na todas y a todos tomar mejores decisiones. ¡Conócela, úsala y compártela!"
+  ],
+  "source_sha256": "29b4dc7b9553dff37c1f1de9b594b68f43fe04e4f1f0af9437b490864b5ac719",
+  "source_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/comext_o/balcom_o2026_12.pdf"
+}
