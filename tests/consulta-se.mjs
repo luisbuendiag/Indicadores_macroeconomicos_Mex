@@ -86,13 +86,25 @@ for (const [delta, expected, dir] of [[0,"0.00","flat"],[-0.001409,"0.00","flat"
 }
 
 {
-  const { registros, ejercicio } = await import("../assets/js/cnge-2025.mjs");
+  const { registros, ejercicio, mecanismos } = await import("../assets/js/cnge-2025.mjs");
   const { programasEstatales } = await import("../assets/js/programas-estatales.mjs");
   assert.equal(ejercicio,2025);
   const keys=Object.keys(registros).filter(k=>k!=="00");
   assert.equal(keys.length,32);
   assert.deepEqual(registros["00"],[1419,174916424374,99777526769,1028,1098,500]);
   assert.deepEqual(registros["00"].map((_,i)=>keys.reduce((s,k)=>s+(registros[k][i]??0),0)),registros["00"]);
+  for(const k of [...keys,"00"]) {
+    assert.equal(mecanismos[k].length,3);
+    for(const [i,counts] of mecanismos[k].entries()){
+      assert.equal(counts.length,5);
+      assert.ok(counts.every(v=>Number.isInteger(v)&&v>=0));
+      assert.equal(counts.reduce((a,b)=>a+b,0),registros[k][0]);
+      assert.equal(counts[0],registros[k][i+3]);
+      for(let j=0;j<5;j++)assert.equal(mecanismos["00"][i][j],keys.reduce((s,c)=>s+mecanismos[c][i][j],0));
+    }
+  }
+  assert.deepEqual(programasEstatales("20").desglose[2].entidad,[0,0,0,0,86]);
+  assert.deepEqual(programasEstatales("17").desglose[2].entidad,[18,0,0,0,48]);
   assert.equal(programasEstatales("00"),null);
   assert.match(programasEstatales("17").resumen,/66 programas.*no informó/);
   assert.equal(programasEstatales("17").filas[0][2],"100.0\u00a0%");

@@ -67,10 +67,20 @@ try {
       await page.waitForFunction(name=>document.querySelector(".pe-f-name")?.textContent===name,e.nombre);
       await page.waitForSelector(".se-shape[viewBox]");
       const detalle = page.locator(".pe-programas-detalle");
-      await detalle.locator("summary").press("Enter");
-      assert.equal(await detalle.locator("tbody tr").count(),3);
-      assert.ok(await detalle.locator("table").isVisible());
+      await detalle.locator(":scope > summary").press("Enter");
+      assert.equal(await detalle.locator(":scope > .pe-tablewrap tbody tr").count(),3);
+      assert.ok(await detalle.locator("table").first().isVisible());
       assert.match(await page.locator(".pe-programas").innerText(),/2025/);
+      const respuestas=detalle.locator(".pe-respuestas");
+      assert.equal(await respuestas.count(),3);
+      if (["17","20","32"].includes(e.clave)) {
+        const caja=respuestas.last();
+        await caja.locator("summary").press("Enter");
+        assert.equal(await caja.locator("tbody tr").count(),5);
+        const ultima=await caja.locator("tbody tr").last().locator("td").allTextContents();
+        assert.equal(ultima[1],"180");
+        if(e.clave!=="32")assert.equal(ultima[0],e.clave==="17"?"48":"86");
+      }
       await check(e.clave);
     }
     console.log(width,"32 fichas",Array.from(issues));
@@ -137,6 +147,29 @@ try {
     if (variant==="ligera") globalThis.previewText=signature;
     else assert.equal(signature===globalThis.previewText,true,"Contenido de la portada");
     console.log("Medición",variant,ms,"ms");
+    await page.close();
+  }
+  for(const [group,scope,keys] of [["estado","pe",["14","17","20","32"]],["socio","pm",["JPN","USA","CAN","CHN"]]]){
+    const page=await browser.newPage({viewport:{width:390,height:850}});
+    page.setDefaultTimeout(15000);
+    await page.route("**/*",r=>r.request().url().endsWith("echarts.min.js")?r.fulfill({path:"node_modules/echarts/dist/echarts.min.js"}):r.request().url().startsWith(url)?r.continue():r.abort());
+    await page.goto(url+"consulta/"+group+"/"+keys[0]+"/");
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    await page.locator(".accion").press("Enter");
+    const picks=page.locator("."+scope+"-cmp-pick select");
+    await picks.first().waitFor();
+    assert.equal(await picks.first().inputValue(),keys[0]);
+    const excel=page.locator("."+scope+"-root button").filter({hasText:/Excel/}).first();
+    assert.equal(await excel.count(),0);
+    for(let i=1;i<keys.length;i++){
+      await picks.nth(i).selectOption(keys[i]);
+      const download=page.waitForEvent("download");
+      await excel.click();
+      const file=await download;
+      assert.ok(file.suggestedFilename().includes(keys.slice(0,i+1).join("-")));
+      assert.equal(readFileSync(await file.path()).subarray(0,2).toString(),"PK");
+      console.log(group,file.suggestedFilename());
+    }
     await page.close();
   }
   assert.deepEqual([...issues],[]);

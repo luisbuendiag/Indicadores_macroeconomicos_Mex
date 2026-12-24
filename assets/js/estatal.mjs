@@ -439,7 +439,7 @@ export function renderEstatal(root, data, geo, opts = {}) {
     const blocks = [head, h("h3", { class: "pe-cmp-title" }, "Comparar estados"),
       h("p", { class: "pe-caption" }, `Elige de 2 a ${MAX_COMPARAR} entidades. Último dato publicado de cada fuente; el enlace de esta página conserva la selección.`), pickers];
     if (sel.length < 2) {
-      blocks.push(h("p", { class: "pe-src" }, "Agrega al menos dos estados para ver la comparación."));
+      blocks.push(h("p", { class: "pe-src" }, sel.length ? "Agrega otra entidad para comparar y descargar en Excel." : "Elige al menos dos estados para ver la comparación."));
       body.replaceChildren(...blocks);
       return;
     }

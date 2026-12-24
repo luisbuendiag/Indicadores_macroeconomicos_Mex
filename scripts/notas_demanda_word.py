@@ -1,6 +1,6 @@
 """Notas IMCP e IMFBCF: originales, ajustadas y acumulados sin mezclar."""
 from notas_word import fecha_boletin
-from notas_layout import Layout, acumulado, cambio
+from notas_layout import Layout, acumulado, cambio, tasa_cuadro
 from notas_imoam import period_text
 
 CORE={'CONSUMO':['total','nacional','nacional_bienes','nacional_servicios','importado'],
@@ -18,12 +18,12 @@ def hero(f):
 
 def tables(f):
     key=f['indicator'];parts=[row(f,i) for i in CORE[key]]
-    adjusted=[['Componente','Mensual (%)','Anual (%)']]+[[label(f,r),f'{r["mom"]:.1f}',f'{r["yoy"]:.1f}'] for r in parts]
+    adjusted=[['Componente','Mensual (%)','Anual (%)']]+[[label(f,r),tasa_cuadro(r,'mom'),tasa_cuadro(r,'yoy')] for r in parts]
     originals=[r for r in f['originals'] if r['id']!='importado_bienes'] if key=='CONSUMO' else [row(f,i,True) for i in CORE[key]]
-    original=[['Componente','Anual original (%)',acumulado(f['ym'], True).capitalize() + ' (%)']]+[[label(f,r),f'{r["original"]:.1f}',f'{r["ytd"]:.1f}'] for r in originals]
+    original=[['Componente','Anual original (%)',acumulado(f['ym'], True).capitalize() + ' (%)']]+[[label(f,r),tasa_cuadro(r,'original'),tasa_cuadro(r,'ytd')] for r in originals]
     data=[hero(f),adjusted,original]
     if key=='IMFBCF':
-        data.append([['Comprador del total','Anual original (%)',acumulado(f['ym'], True).capitalize() + ' (%)']]+[[t,f'{row(f,"total_"+i,True)["original"]:.1f}',f'{row(f,"total_"+i,True)["ytd"]:.1f}'] for i,t in [('privada','Privado'),('publica','Público')]])
+        data.append([['Comprador del total','Anual original (%)',acumulado(f['ym'], True).capitalize() + ' (%)']]+[[t,tasa_cuadro(row(f,"total_"+i,True),'original'),tasa_cuadro(row(f,"total_"+i,True),'ytd')] for i,t in [('privada','Privado'),('publica','Público')]])
     return data
 
 def build(f,url,template,out):

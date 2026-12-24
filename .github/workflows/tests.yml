@@ -27,6 +27,7 @@ jobs:
         timeout-minutes: 5
         run: |
           python scripts/vistas_ligeras.py
+          python scripts/consulta_se.py
           node tests/consulta-se.mjs
           npm install --no-save --no-package-lock --ignore-scripts --no-audit --no-fund playwright-core@1.51.1 axe-core@4.10.3 echarts@5.5.1
           python -m http.server 8117 --bind 127.0.0.1 > /dev/null 2>&1 &
