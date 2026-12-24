@@ -41,7 +41,12 @@ def _raw_observations(datos, factor: float = 1.0) -> list[dict]:
     for d in datos:
         try:
             dt = datetime.strptime(d["fecha"], "%d/%m/%Y")
-            val = float(d["dato"].replace(",", "")) * factor
+            dato = d["dato"]
+            if not isinstance(dato, str):
+                continue
+            val = float(dato.replace(",", "")) * factor
+            if not isfinite(val):
+                continue
         except (ValueError, KeyError, TypeError):
             continue
         obs.append({"period": dt.strftime("%Y-%m-%d"), "values": [round(val, 6)]})
@@ -58,7 +63,12 @@ def _monthly_last(datos, factor: float = 1.0) -> list[dict]:
     for d in datos:
         try:
             dt = datetime.strptime(d["fecha"], "%d/%m/%Y")
-            val = float(d["dato"].replace(",", "")) * factor
+            dato = d["dato"]
+            if not isinstance(dato, str):
+                continue
+            val = float(dato.replace(",", "")) * factor
+            if not isfinite(val):
+                continue
         except (ValueError, KeyError, TypeError):
             continue
         by_month[(dt.year, dt.month)] = val
