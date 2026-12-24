@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-24T08:31:52+00:00",
+  "actualizado": "2026-12-24T14:38:53+00:00",
   "ventana_dias": 45,
   "ultimas": {
     "EMIM": {
@@ -237,99 +237,106 @@
       "cambios": []
     },
     "SIC": {
-      "edicion": "2026-12-23T14:33:12+00:00",
-      "fecha": "2026-12-23T08:33:12-06:00",
-      "n": 1123,
+      "edicion": "2026-12-24T14:38:53+00:00",
+      "fecha": "2026-12-24T08:38:52-06:00",
+      "n": 477,
       "recalculo": false,
       "cambios": [
         {
           "periodo": "Oct 26",
-          "columna": "Comp. Coincidente: Importaciones totales (puntos)",
+          "columna": "Comp. Coincidente: Tasa de desocupación urbana (serie inversa, puntos)",
           "formato": "idx",
-          "antes": 101.662366,
-          "despues": 101.789752
+          "antes": 101.157594,
+          "despues": 101.007696
         },
         {
           "periodo": "Sep 26",
-          "columna": "Comp. Coincidente: IGAE (puntos)",
+          "columna": "Comp. Coincidente: Tasa de desocupación urbana (serie inversa, puntos)",
           "formato": "idx",
-          "antes": 100.563733,
-          "despues": 100.568002
-        },
-        {
-          "periodo": "Sep 26",
-          "columna": "Comp. Coincidente: Importaciones totales (puntos)",
-          "formato": "idx",
-          "antes": 101.500241,
-          "despues": 101.568365
+          "antes": 100.9235,
+          "despues": 100.807274
         },
         {
           "periodo": "Ago 26",
-          "columna": "Comp. Coincidente: IGAE (puntos)",
+          "columna": "Comp. Coincidente: Tasa de desocupación urbana (serie inversa, puntos)",
           "formato": "idx",
-          "antes": 100.504631,
-          "despues": 100.502823
-        },
-        {
-          "periodo": "Ago 26",
-          "columna": "Comp. Coincidente: Importaciones totales (puntos)",
-          "formato": "idx",
-          "antes": 101.319877,
-          "despues": 101.342472
+          "antes": 100.745526,
+          "despues": 100.654089
         },
         {
           "periodo": "Jul 26",
-          "columna": "Comp. Coincidente: IGAE (puntos)",
+          "columna": "Comp. Coincidente: Tasa de desocupación urbana (serie inversa, puntos)",
           "formato": "idx",
-          "antes": 100.426282,
-          "despues": 100.41514
-        },
-        {
-          "periodo": "Jul 26",
-          "columna": "Comp. Coincidente: Importaciones totales (puntos)",
-          "formato": "idx",
-          "antes": 101.10761,
-          "despues": 101.098745
+          "antes": 100.64494,
+          "despues": 100.570904
         },
         {
           "periodo": "Jun 26",
-          "columna": "Comp. Coincidente: IGAE (puntos)",
+          "columna": "Comp. Coincidente: Tasa de desocupación urbana (serie inversa, puntos)",
           "formato": "idx",
-          "antes": 100.325878,
-          "despues": 100.303793
-        },
-        {
-          "periodo": "Jun 26",
-          "columna": "Comp. Coincidente: Importaciones totales (puntos)",
-          "formato": "idx",
-          "antes": 100.852733,
-          "despues": 100.824256
+          "antes": 100.59086,
+          "despues": 100.527413
         },
         {
           "periodo": "May 26",
-          "columna": "Comp. Coincidente: IGAE (puntos)",
+          "columna": "Comp. Coincidente: Tasa de desocupación urbana (serie inversa, puntos)",
           "formato": "idx",
-          "antes": 100.213281,
-          "despues": 100.180359
-        },
-        {
-          "periodo": "May 26",
-          "columna": "Comp. Coincidente: Importaciones totales (puntos)",
-          "formato": "idx",
-          "antes": 100.599562,
-          "despues": 100.560144
+          "antes": 100.543474,
+          "despues": 100.485525
         },
         {
           "periodo": "Abr 26",
-          "columna": "Comp. Coincidente: IGAE (puntos)",
+          "columna": "Comp. Coincidente: Tasa de desocupación urbana (serie inversa, puntos)",
           "formato": "idx",
-          "antes": 100.087276,
-          "despues": 100.045257
+          "antes": 100.483518,
+          "despues": 100.427773
+        },
+        {
+          "periodo": "Mar 26",
+          "columna": "Comp. Coincidente: Tasa de desocupación urbana (serie inversa, puntos)",
+          "formato": "idx",
+          "antes": 100.403833,
+          "despues": 100.348403
+        },
+        {
+          "periodo": "Feb 26",
+          "columna": "Comp. Coincidente: Tasa de desocupación urbana (serie inversa, puntos)",
+          "formato": "idx",
+          "antes": 100.301056,
+          "despues": 100.245145
+        },
+        {
+          "periodo": "Ene 26",
+          "columna": "Comp. Coincidente: Tasa de desocupación urbana (serie inversa, puntos)",
+          "formato": "idx",
+          "antes": 100.200505,
+          "despues": 100.144285
+        },
+        {
+          "periodo": "Dic 25",
+          "columna": "Comp. Coincidente: Tasa de desocupación urbana (serie inversa, puntos)",
+          "formato": "idx",
+          "antes": 100.123648,
+          "despues": 100.067828
+        },
+        {
+          "periodo": "Nov 25",
+          "columna": "Comp. Coincidente: Tasa de desocupación urbana (serie inversa, puntos)",
+          "formato": "idx",
+          "antes": 100.081499,
+          "despues": 100.027515
         }
       ]
     }
   },
   "historial": [
+    {
+      "edicion": "2026-12-24T14:38:53+00:00",
+      "fecha": "2026-12-24T08:38:52-06:00",
+      "indicadores": {
+        "SIC": 477
+      }
+    },
     {
       "edicion": "2026-12-23T14:33:12+00:00",
       "fecha": "2026-12-23T08:33:12-06:00",

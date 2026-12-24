@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-24T08:31:52+00:00",
-  "last_update_ct": "2026-12-23T14:55:36-06:00",
+  "generated_at": "2026-12-24T14:38:52+00:00",
+  "last_update_ct": "2026-12-24T02:31:52-06:00",
   "indicators": {
     "PIB": {
       "kpi": {
@@ -2652,18 +2652,18 @@
     },
     "DESOCUP": {
       "kpi": {
-        "ultimoP": "Oct 26",
-        "ultimoRaw": 2.965607,
-        "ultimoFmt": "3.0%",
-        "varText": "+0.4 p.p.",
-        "varRaw": 0.4,
-        "varMag": 0.4,
+        "ultimoP": "Nov 26",
+        "ultimoRaw": 2.81389,
+        "ultimoFmt": "2.8%",
+        "varText": "+0.2 p.p.",
+        "varRaw": 0.2,
+        "varMag": 0.2,
         "pos": true,
         "varColor": "#1e5b4f",
         "varLabel": "Cambio anual original",
-        "yoyText": "+0.4 p.p.",
-        "yoyRaw": 0.4,
-        "yoyMag": 0.4,
+        "yoyText": "+0.2 p.p.",
+        "yoyRaw": 0.2,
+        "yoyMag": 0.2,
         "yoyPos": true,
         "yoyColor": "#1e5b4f",
         "yoyLabel": "Cambio anual",
@@ -2676,7 +2676,7 @@
         "minP": "Mar 25",
         "maxFmt": "5.5%",
         "minFmt": "2.2%",
-        "lastI": 105,
+        "lastI": 106,
         "series": [
           3.364517,
           3.173574,
@@ -2783,7 +2783,8 @@
           2.898233,
           3.010724,
           2.847999,
-          2.965607
+          2.965607,
+          2.81389
         ],
         "periods": [
           "Ene 18",
@@ -2891,87 +2892,88 @@
           "Jul 26",
           "Ago 26",
           "Sep 26",
-          "Oct 26"
+          "Oct 26",
+          "Nov 26"
         ],
         "cards": [
           {
             "name": "Desocupación",
             "art": "la",
             "col": 0,
-            "nivelRaw": 2.965607,
-            "nivelText": "3.0%",
-            "momRaw": 0.3,
-            "momText": "+0.3 p.p.",
-            "yoyRaw": 0.4,
-            "yoyText": "+0.4 p.p.",
-            "ultimoP": "Oct 26",
-            "nivelDesest": 3.0
+            "nivelRaw": 2.81389,
+            "nivelText": "2.8%",
+            "momRaw": -0.1,
+            "momText": "-0.1 p.p.",
+            "yoyRaw": 0.2,
+            "yoyText": "+0.2 p.p.",
+            "ultimoP": "Nov 26",
+            "nivelDesest": 2.8
           },
           {
             "name": "Participación",
             "art": "la",
             "col": 1,
-            "nivelRaw": 59.180552,
+            "nivelRaw": 59.194438,
             "nivelText": "59.2%",
-            "momRaw": 0.3,
-            "momText": "+0.3 p.p.",
-            "yoyRaw": -0.7,
-            "yoyText": "-0.7 p.p.",
-            "ultimoP": "Oct 26",
-            "nivelDesest": 58.8
+            "momRaw": 0.2,
+            "momText": "+0.2 p.p.",
+            "yoyRaw": 0.2,
+            "yoyText": "+0.2 p.p.",
+            "ultimoP": "Nov 26",
+            "nivelDesest": 59.0
           },
           {
             "name": "Informalidad",
             "art": "la",
             "col": 2,
-            "nivelRaw": 55.682831,
-            "nivelText": "55.7%",
-            "momRaw": 0.9,
-            "momText": "+0.9 p.p.",
-            "yoyRaw": 0.0,
-            "yoyText": "0.0 p.p.",
-            "ultimoP": "Oct 26",
+            "nivelRaw": 55.440765,
+            "nivelText": "55.4%",
+            "momRaw": 0.0,
+            "momText": "0.0 p.p.",
+            "yoyRaw": 0.6,
+            "yoyText": "+0.6 p.p.",
+            "ultimoP": "Nov 26",
             "nivelDesest": 55.3
           },
           {
             "name": "Subocupación",
             "art": "la",
             "col": 3,
-            "nivelRaw": 7.18716,
-            "nivelText": "7.2%",
-            "momRaw": 0.2,
-            "momText": "+0.2 p.p.",
-            "yoyRaw": -0.3,
-            "yoyText": "-0.3 p.p.",
-            "ultimoP": "Oct 26",
-            "nivelDesest": 6.7
+            "nivelRaw": 6.700215,
+            "nivelText": "6.7%",
+            "momRaw": -0.3,
+            "momText": "-0.3 p.p.",
+            "yoyRaw": -0.5,
+            "yoyText": "-0.5 p.p.",
+            "ultimoP": "Nov 26",
+            "nivelDesest": 6.4
           }
         ],
         "poblacion": {
-          "periodo": "Oct 26",
-          "personas": 60715334,
-          "millones": 60.715334,
+          "periodo": "Nov 26",
+          "personas": 61011121,
+          "millones": 61.011121,
           "frecuencia": "mensual",
-          "textMillones": "60.7 millones de personas"
+          "textMillones": "61.0 millones de personas"
         }
       },
       "analysis": [
-        "En octubre de 2026, la tasa de desocupación fue 3.0% en cifras originales (+0.4 p.p. anual).",
-        "En cifras desestacionalizadas, la desocupación se ubicó en 3.0% (+0.3 p.p. mensual).",
-        "Las demás tasas laborales originales se ubicaron en participación 59.2%, informalidad 55.7%, subocupación 7.2%.",
-        "La población ocupada se ubicó en 60.7 millones de personas en octubre de 2026 (dato mensual original)."
+        "En noviembre de 2026, la tasa de desocupación fue 2.8% en cifras originales (+0.2 p.p. anual).",
+        "En cifras desestacionalizadas, la desocupación se ubicó en 2.8% (-0.1 p.p. mensual).",
+        "Las demás tasas laborales originales se ubicaron en participación 59.2%, informalidad 55.4%, subocupación 6.7%.",
+        "La población ocupada se ubicó en 61.0 millones de personas en noviembre de 2026 (dato mensual original)."
       ],
       "resumen": [
-        "En octubre de 2026, la tasa de desocupación fue 3.0% en cifras originales (+0.4 p.p. anual).",
-        "En cifras desestacionalizadas, la desocupación se ubicó en 3.0% (+0.3 p.p. mensual).",
-        "Las demás tasas laborales originales se ubicaron en participación 59.2%, informalidad 55.7%, subocupación 7.2%.",
-        "La población ocupada se ubicó en 60.7 millones de personas en octubre de 2026 (dato mensual original)."
+        "En noviembre de 2026, la tasa de desocupación fue 2.8% en cifras originales (+0.2 p.p. anual).",
+        "En cifras desestacionalizadas, la desocupación se ubicó en 2.8% (-0.1 p.p. mensual).",
+        "Las demás tasas laborales originales se ubicaron en participación 59.2%, informalidad 55.4%, subocupación 6.7%.",
+        "La población ocupada se ubicó en 61.0 millones de personas en noviembre de 2026 (dato mensual original)."
       ],
       "annualVar": null,
       "yoy": {
-        "mag": 0.4,
+        "mag": 0.2,
         "pos": true,
-        "text": "+0.4 p.p.",
+        "text": "+0.2 p.p.",
         "label": "Cambio anual"
       }
     },
@@ -29120,12 +29122,12 @@
       "resumen": [
         "En septiembre de 2026, el Indicador Coincidente se ubicó en 100.01 puntos, por encima de su tendencia de largo plazo (100 puntos). La diferencia respecto a agosto de 2026 fue inferior a 0.005 puntos en valor absoluto.",
         "En octubre de 2026, el Indicador Adelantado se ubicó en 100.62 puntos, por encima de su tendencia de largo plazo. Disminuyó 0.04 puntos respecto a septiembre de 2026.",
-        "Entre los componentes del Coincidente, el mayor aumento mensual correspondió a la tasa de desocupación urbana (+0.23 puntos) y el mayor descenso fue el de los ingresos por suministro al por menor (−0.01 puntos)."
+        "Entre los componentes del Coincidente, el mayor aumento mensual correspondió a las importaciones totales (+0.22 puntos) y el mayor descenso fue el de los ingresos por suministro al por menor (−0.01 puntos)."
       ],
       "analysis": [
         "En septiembre de 2026, el Indicador Coincidente se ubicó en 100.01 puntos, por encima de su tendencia de largo plazo (100 puntos). La diferencia respecto a agosto de 2026 fue inferior a 0.005 puntos en valor absoluto.",
         "En octubre de 2026, el Indicador Adelantado se ubicó en 100.62 puntos, por encima de su tendencia de largo plazo. Disminuyó 0.04 puntos respecto a septiembre de 2026.",
-        "Entre los componentes del Coincidente, el mayor aumento mensual correspondió a la tasa de desocupación urbana (+0.23 puntos) y el mayor descenso fue el de los ingresos por suministro al por menor (−0.01 puntos)."
+        "Entre los componentes del Coincidente, el mayor aumento mensual correspondió a las importaciones totales (+0.22 puntos) y el mayor descenso fue el de los ingresos por suministro al por menor (−0.01 puntos)."
       ]
     },
     "IMOAM": {

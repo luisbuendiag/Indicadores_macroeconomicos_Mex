@@ -1,5 +1,5 @@
 {
-  "corte": "2026-12-24T08:31:52+00:00",
+  "corte": "2026-12-24T14:38:53+00:00",
   "vigentes": {
     "PIB": "downloads/historial-se/SE_PIB_1be5f973c2a3d43bf844bfd5fc70a80208ced329dcc658d5bc38b4e098d73edd.pdf",
     "PIBSEC": "downloads/historial-se/SE_PIBSEC_572184a91e9269a6c3a988c99f8737535545fdfa0eb0dd0170455178d8bd01ce.pdf",
@@ -7,7 +7,7 @@
     "IMAI": "downloads/historial-se/SE_IMAI_2e4d9a983cb827c8c6e30bd9aff6a6d9e48efdb00df1428db51798830e7b82ba.pdf",
     "CONSUMO": "downloads/historial-se/SE_CONSUMO_eeda1c622246ebd89ae355f9b4c7aa3f85560d0ad4bc6c7fd66e97f9affdf2bb.pdf",
     "IED": "downloads/historial-se/SE_IED_5044ef2141450e74b81c2e16e8bf07454d36a81e844a40704cc58887514a1553.pdf",
-    "DESOCUP": "downloads/historial-se/SE_DESOCUP_cfd1fa28fd56a73945100cfc8664ec5a2d2ebc83af3a58fe10be6f2b3a4f3814.pdf",
+    "DESOCUP": "downloads/historial-se/SE_DESOCUP_8efa9fef19777228aa248386e6fd5b7ade60bea3e354a3276ac4f5a7c7389b0e.pdf",
     "INPC": "downloads/historial-se/SE_INPC_341c0d0840fedf0aadc9b02df356b0a74193c5157a8fe6e9a15ee82f0d6b2261.pdf",
     "IMFBCF": "downloads/historial-se/SE_IMFBCF_a1e3f25cce6befca2275aff466a222e165727a81c394b07f7c27e8f621aeb87a.pdf",
     "IOAE": "downloads/historial-se/SE_IOAE_1c8efc75b808d075b51d476fdab6225efe6a4b5c7f9c369574b995e32af55301.pdf",
@@ -482,6 +482,16 @@
       "huella_pdf": "d34945bc32386490bed9b8b0aaadf8b105b8e4df6adbf910872a0ddf0e97c285",
       "fuente": "https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/{14AC4FB4-390E-3B0C-BA3D-C035E78959FF}.pdf",
       "huella_fuente": null
+    },
+    {
+      "clave": "DESOCUP",
+      "periodo": "Nov 26",
+      "publicacion": "24 de diciembre de 2026",
+      "edicion": "2026-12-24T14:38:53+00:00",
+      "pdf": "downloads/historial-se/SE_DESOCUP_8efa9fef19777228aa248386e6fd5b7ade60bea3e354a3276ac4f5a7c7389b0e.pdf",
+      "huella_pdf": "b63dc39995bc71209516b36c7a45c6be425d0c830c169ce6b65d9abaf7b7e4a8",
+      "fuente": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/iooe/IOE2026_12.pdf",
+      "huella_fuente": "6800dade6c24ac2d779c838c451f2cf30b4b80af12fae295f922ce1fa27a2a65"
     }
   ]
 }

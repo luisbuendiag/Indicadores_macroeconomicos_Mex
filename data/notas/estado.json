@@ -210,17 +210,17 @@
   "DESOCUP": {
     "status": "vigente",
     "message": "Nota generada y validada por reglas Python",
-    "target_period": "Oct 26",
+    "target_period": "Nov 26",
     "published": {
-      "periodo": "Oct 26",
-      "generated_at": "2026-12-23T20:14:54+00:00",
-      "source_sha256": "998a8835622fda6f22d7fdc75d6ffb3ca138f9776200a87f1b676b285c6db688",
-      "fingerprint": "a0bf69fb423eb4dc952a583ba722d6fdbb955e6aa8175e01c262839b808ab22b",
-      "docx_sha256": "c2304d8a8e04f755ef4925d5efed368173dcba300724c25b3b63dd5a3d93776b",
-      "source_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/iooe/IOE2026_11.pdf",
+      "periodo": "Nov 26",
+      "generated_at": "2026-12-24T14:42:31+00:00",
+      "source_sha256": "6800dade6c24ac2d779c838c451f2cf30b4b80af12fae295f922ce1fa27a2a65",
+      "fingerprint": "e6947e3e26f8041c8773faac874364d72b7f145b6bd383904b8253c24ba6373d",
+      "docx_sha256": "ab0f62aa462c39d4e0e315e9c3c951676d512ba562954b110743d88bb0e00aa7",
+      "source_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/iooe/IOE2026_12.pdf",
       "review_model": "enoe-python-1",
       "review_kind": "reglas_python",
-      "archive": "data/notas/DESOCUP/a0bf69fb423eb4dc952a583ba722d6fdbb955e6aa8175e01c262839b808ab22b-c2304d8a8e04"
+      "archive": "data/notas/DESOCUP/e6947e3e26f8041c8773faac874364d72b7f145b6bd383904b8253c24ba6373d-ab0f62aa462c"
     }
   },
   "BCMM": {

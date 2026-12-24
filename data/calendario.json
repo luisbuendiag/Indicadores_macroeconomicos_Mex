@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T08:32:14+00:00",
+  "generated_at": "2026-12-24T14:39:16+00:00",
   "as_of": "2026-12-24",
   "fuente": "Calendario oficial de difusión",
   "sources": {
@@ -20600,27 +20600,43 @@
       "publication_date_display": "24 de diciembre de 2026",
       "reference_period": "Noviembre de 2026",
       "frequency": "Mensual",
-      "status": "por_confirmar",
+      "status": "publicado",
       "source": "INEGI Sala de Prensa",
       "institution": "INEGI",
       "category": "Mercado laboral",
       "sigla": "ENOE",
       "type": "event",
-      "url": "https://www.inegi.org.mx/programas/enoe/15ymas/",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/iooe/IOE2026_12.pdf",
       "deliverables": [
         {
           "type": "comunicado",
-          "format": "html",
-          "url": "https://www.inegi.org.mx/programas/enoe/15ymas/",
-          "label": "Boletín / página oficial",
-          "size": null
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/iooe/IOE2026_12.pdf",
+          "label": "Boletín PDF",
+          "size": "0.42 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/iooe/IOE2026_12.docx",
+          "label": "Boletín Word",
+          "size": "0.39 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "excel",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/iooe/IOE2026_12.xlsx",
+          "label": "Boletín Excel",
+          "size": "0.03 MB"
         }
       ],
       "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
       "anio": 2026,
       "mes": 12,
       "fecha_iso": "2026-12-24",
-      "publication_confirmed": false
+      "publication_confirmed": true,
+      "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/iooe/IOE2026_12.pdf",
+      "publication_evidence_date": "2026-12-24"
     },
     {
       "indicator": "RESERVAS",
@@ -29286,6 +29302,52 @@
   ],
   "recent": [
     {
+      "indicator": "DESOCUP",
+      "program": "Encuesta Nacional de Ocupación y Empleo (ENOE), población de 15 años y más de edad. Indicadores de Ocupación y Empleo. Cifras definitivas",
+      "product": "ENOE · Indicadores mensuales de ocupación y empleo",
+      "publication_date": "2026-12-24",
+      "publication_date_display": "24 de diciembre de 2026",
+      "reference_period": "Noviembre de 2026",
+      "frequency": "Mensual",
+      "status": "publicado",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Mercado laboral",
+      "sigla": "ENOE",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/iooe/IOE2026_12.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/iooe/IOE2026_12.pdf",
+          "label": "Boletín PDF",
+          "size": "0.42 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "word",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/iooe/IOE2026_12.docx",
+          "label": "Boletín Word",
+          "size": "0.39 MB"
+        },
+        {
+          "type": "comunicado",
+          "format": "excel",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/iooe/IOE2026_12.xlsx",
+          "label": "Boletín Excel",
+          "size": "0.03 MB"
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
+      "anio": 2026,
+      "mes": 12,
+      "fecha_iso": "2026-12-24",
+      "publication_confirmed": true,
+      "publication_evidence_url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/iooe/IOE2026_12.pdf",
+      "publication_evidence_date": "2026-12-24"
+    },
+    {
       "indicator": "IGAE",
       "program": "Indicador Global de la Actividad Económica (IGAE). Año base 2018. Cifras preliminares",
       "product": "Indicador Global de la Actividad Económica",
@@ -30048,59 +30110,6 @@
         }
       ],
       "comentario": "Información de Interés Nacional. Incluye boletín de indicador.",
-      "anio": 2026,
-      "mes": 12,
-      "fecha_iso": "2026-12-03",
-      "solo_agenda": true,
-      "usar_para_frescura": false,
-      "publication_verification": "fuera_de_alcance"
-    },
-    {
-      "indicator": "CNGF",
-      "program": "Censo Nacional de Gobierno Federal (CNGF) 2026",
-      "product": "Censo Nacional de Gobierno Federal · Edición 2026",
-      "publication_date": "2026-12-03",
-      "publication_date_display": "3 de diciembre de 2026",
-      "reference_period": "2025",
-      "frequency": "Anual",
-      "status": "publicado",
-      "source": "INEGI Sala de Prensa",
-      "institution": "INEGI",
-      "category": "Gobierno",
-      "sigla": "CNGF",
-      "type": "event",
-      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/cngf/CNGE-F2025_CP.pdf",
-      "deliverables": [
-        {
-          "type": "comunicado",
-          "format": "pdf",
-          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/cngf/CNGE-F2025_CP.pdf",
-          "label": "Boletín PDF",
-          "size": "0.36 MB"
-        },
-        {
-          "type": "comunicado",
-          "format": "word",
-          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/cngf/CNGE-F2025_CP.docx",
-          "label": "Boletín Word",
-          "size": "0.17 MB"
-        },
-        {
-          "type": "reporte",
-          "format": "pdf",
-          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/cngf/CNGE-F2025_RR.pdf",
-          "label": "Reporte PDF",
-          "size": "1.24 MB"
-        },
-        {
-          "type": "reporte",
-          "format": "word",
-          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/cngf/CNGE-F2025_RR.docx",
-          "label": "Reporte Word",
-          "size": "0.64 MB"
-        }
-      ],
-      "comentario": "Incluye comunicado de prensa y reporte de resultados. En la fecha indicada se publican los tabulados predefinidos, documento de diseño y presentación de resultados generales del programa. Los metadatos y datos abiertos se publicarán 60 días hábiles después.",
       "anio": 2026,
       "mes": 12,
       "fecha_iso": "2026-12-03",
