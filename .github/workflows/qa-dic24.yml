@@ -1,0 +1,84 @@
+name: Validar notas y directorio SE
+on:
+  pull_request:
+    paths: ['.github/workflows/qa-dic24.yml','scripts/**']
+permissions:
+  contents: read
+jobs:
+  validar:
+    if: github.head_ref == 'codex/se-qa-dic24'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          pip install -q -r requirements.txt
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libreoffice-writer fonts-noto-core poppler-utils
+      - name: Verificar rutas, ficheros y periodos
+        run: |
+          python scripts/consulta_se.py
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          for group,route in [('estado','estatal'),('socio','mundial'),('indicador',None)]:
+              pages=list(Path('consulta',group).glob('*/index.html'))
+              assert pages
+              for p in pages:
+                  k=p.parent.name
+                  t=p.read_text()
+                  assert f'../../../#{route+"-" if route else ""}{k}"' in t and 'href="../../"' in t
+                  if route:
+                      assert f'../../../#{route}-cmp-{k}"' in t
+                  else:
+                      book=f'downloads/indicadores/{k}/{k}_datos.xlsx'
+                      assert (book in t)==Path(book).is_file()
+              print('DIRECTORIO',group,len(pages))
+          PY
+      - name: Comprobar originales y casos sin tasa
+        if: always()
+        env:
+          PYTHONPATH: scripts
+          NOTES_AUTO_PUBLISH: 'false'
+        run: |
+          python -u - <<'PY'
+          from pathlib import Path
+          import json,hashlib,traceback
+          from importlib import import_module
+          from docx import Document
+          import notas_word as W
+          states=json.loads(Path('data/notas/estado.json').read_text())
+          template=Path(json.loads(Path('config/notas_automaticas.json').read_text())['template'])
+          failed=[]
+          for key in ['PIB','PIBSEC','CONSUMO','IMFBCF']:
+              pub=states[key]['published']
+              src=Path(pub['archive'])/'boletin.pdf'
+              assert hashlib.sha256(src.read_bytes()).hexdigest()==pub['source_sha256']
+              name='notas_pib' if key.startswith('PIB') else 'notas_demanda'
+              N=import_module(name)
+              V=import_module(name+'_word')
+              for missing in (False,True):
+                  try:
+                      f=N.extract(src.read_bytes(),key)
+                      if missing:
+                          f['rows'][1]['mom']=None
+                      out=Path('/tmp')/(key+str(missing))
+                      out.mkdir()
+                      file=out/'prueba.docx'
+                      V.build(f,pub['source_url'],template,file)
+                      d=Document(file)
+                      V.validate(f,d)
+                      if missing: assert any('no tiene dato comparable' in p.text for p in d.paragraphs)
+                      pdf,pages=W.render(file,2)
+                      assert len(pages)==2
+                      print('RENDER',key,missing,len(pages))
+                  except Exception:
+                      traceback.print_exc()
+                      failed.append((key,missing))
+          assert not failed,failed
+          PY
