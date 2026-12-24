@@ -1,8 +1,8 @@
 {
   "_comment": "Generado por scripts/build_calendar.py a partir de fuentes oficiales y respaldos. No editar a mano.",
   "fuente": "INEGI Sala de Prensa | Banco de México calendario | Secretaría de Economía (manual)",
-  "actualizado": "2026-12-23",
-  "as_of": "2026-12-23",
+  "actualizado": "2026-12-24",
+  "as_of": "2026-12-24",
   "anios": [
     2025,
     2026,
@@ -9628,8 +9628,9 @@
       "anio": 2026,
       "mes": 12,
       "periodo_referencia": "Noviembre de 2026",
-      "estatus": "próximo",
-      "url_boletin": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "estatus": "publicado",
+      "publication_confirmed": false,
+      "url_boletin": "https://www.inegi.org.mx/programas/enoe/15ymas/",
       "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador."
     },
     {

@@ -1,5 +1,5 @@
 {
-  "started_at": "2026-12-23T20:42:22+00:00",
+  "started_at": "2026-12-24T08:18:03+00:00",
   "mode": "online",
   "network_calls": true,
   "warnings": [
@@ -323,7 +323,7 @@
     "imoam: actualizado IMOAM (última obs Nov 26, sin cambio de periodo)",
     "imoam: actualizado IMOAM (última obs Nov 26, sin cambio de periodo)",
     "banxico: actualizado TIPOCAMBIO (última obs 2026-12-23, sin cambio de periodo)",
-    "banxico: actualizado TASA (última obs 2026-12-23, sin cambio de periodo)",
+    "banxico: actualizado TASA (última obs 2026-12-24, dato nuevo)",
     "banxico: actualizado RESERVAS (última obs 2026-12-18, sin cambio de periodo)",
     "banxico: actualizado REMESAS (última obs Oct 26, sin cambio de periodo)",
     "inegi: actualizado PIB (última obs 3T-26, dato nuevo)",
@@ -519,7 +519,7 @@
     "TASA: calendario de publicaciones con 24 eventos",
     "TASA: 16 decisiones de politica monetaria construidas",
     "TASA: 73 regímenes detectados",
-    "calendario: regenerado con as_of=2026-12-23",
+    "calendario: regenerado con as_of=2026-12-24",
     "frescura: PIB -> ACTUALIZADO",
     "frescura: PIBSEC -> ACTUALIZADO",
     "frescura: IGAE -> ACTUALIZADO",
@@ -545,7 +545,7 @@
     "frescura: IMOAM -> ACTUALIZADO",
     "frescura: REMESAS -> ACTUALIZADO",
     "métricas: data/metrics.json regenerado",
-    "meta: last_update_ct=2026-12-23T14:55:36-06:00",
+    "meta: last_update_ct=2026-12-24T02:31:52-06:00",
     "notas: 15 vigentes (0 provisionadas desde machote)"
   ],
   "consultas": [
@@ -2425,12 +2425,12 @@
       "fuente": "banxico",
       "indicador": "TASA",
       "serie": "SF61745",
-      "observaciones": 6816,
-      "ultima_observacion": "2026-12-23",
+      "observaciones": 6817,
+      "ultima_observacion": "2026-12-24",
       "ultimo_valor": 6.25,
       "observacion_previa": "2026-12-23",
       "actualizacion_fuente": null,
-      "dato_nuevo": false,
+      "dato_nuevo": true,
       "resultado": "consulta válida"
     },
     {
@@ -4165,7 +4165,7 @@
   "critical": [],
   "shared_pibt": {
     "used": false,
-    "provenance": "INEGI directo: la edición compartida no acredita equivalencia y vigencia"
+    "provenance": "INEGI directo: el piloto de PIBT requiere una captura del mediodía"
   },
   "shared_banxico": {
     "decisiones": {
@@ -4177,11 +4177,11 @@
         "decision": "conservar",
         "motivo": "captura no acreditada"
       },
-      "TASA": {
+      "RESERVAS": {
         "decision": "directo",
         "motivo": "fuente oficial configurada"
       },
-      "RESERVAS": {
+      "TASA": {
         "decision": "directo",
         "motivo": "fuente oficial configurada"
       }
@@ -4195,5 +4195,5 @@
     "pendientes": []
   },
   "result": "OK",
-  "finished_at": "2026-12-23T20:55:43+00:00"
+  "finished_at": "2026-12-24T08:32:01+00:00"
 }

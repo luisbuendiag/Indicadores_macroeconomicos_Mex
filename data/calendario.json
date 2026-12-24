@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-12-23T20:55:56+00:00",
-  "as_of": "2026-12-23",
+  "generated_at": "2026-12-24T08:32:14+00:00",
+  "as_of": "2026-12-24",
   "fuente": "Calendario oficial de difusión",
   "sources": {
     "INEGI Sala de Prensa": {
       "status": "ok",
       "count": 1856,
       "message": "1856 eventos consultados del INEGI",
-      "consulted_at": "2026-12-23",
+      "consulted_at": "2026-12-24",
       "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/"
     },
     "Banco de México calendario": {
       "status": "ok",
       "count": 216,
       "message": "216 eventos consultados de Banxico",
-      "consulted_at": "2026-12-23",
+      "consulted_at": "2026-12-24",
       "url": "https://www.banxico.org.mx/publicaciones-y-prensa/calendario-de-publicaciones-banco-de-mexico/"
     },
     "Secretaría de Economía (manual)": {
@@ -20600,18 +20600,18 @@
       "publication_date_display": "24 de diciembre de 2026",
       "reference_period": "Noviembre de 2026",
       "frequency": "Mensual",
-      "status": "próximo",
+      "status": "por_confirmar",
       "source": "INEGI Sala de Prensa",
       "institution": "INEGI",
       "category": "Mercado laboral",
       "sigla": "ENOE",
       "type": "event",
-      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "url": "https://www.inegi.org.mx/programas/enoe/15ymas/",
       "deliverables": [
         {
           "type": "comunicado",
           "format": "html",
-          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "url": "https://www.inegi.org.mx/programas/enoe/15ymas/",
           "label": "Boletín / página oficial",
           "size": null
         }
@@ -20619,7 +20619,8 @@
       "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
       "anio": 2026,
       "mes": 12,
-      "fecha_iso": "2026-12-24"
+      "fecha_iso": "2026-12-24",
+      "publication_confirmed": false
     },
     {
       "indicator": "RESERVAS",
@@ -28697,35 +28698,6 @@
   ],
   "upcoming": [
     {
-      "indicator": "DESOCUP",
-      "program": "Encuesta Nacional de Ocupación y Empleo (ENOE), población de 15 años y más de edad. Indicadores de Ocupación y Empleo. Cifras definitivas",
-      "product": "ENOE · Indicadores mensuales de ocupación y empleo",
-      "publication_date": "2026-12-24",
-      "publication_date_display": "24 de diciembre de 2026",
-      "reference_period": "Noviembre de 2026",
-      "frequency": "Mensual",
-      "status": "próximo",
-      "source": "INEGI Sala de Prensa",
-      "institution": "INEGI",
-      "category": "Mercado laboral",
-      "sigla": "ENOE",
-      "type": "event",
-      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
-      "deliverables": [
-        {
-          "type": "comunicado",
-          "format": "html",
-          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
-          "label": "Boletín / página oficial",
-          "size": null
-        }
-      ],
-      "comentario": "Información de Interés Nacional. Incluye cuadro de estadísticas generales. Incluye boletín de indicador.",
-      "anio": 2026,
-      "mes": 12,
-      "fecha_iso": "2026-12-24"
-    },
-    {
       "indicator": "RESERVAS",
       "program": "Estado de cuenta del Banco de México",
       "product": "Estado de cuenta del Banco de México",
@@ -29281,6 +29253,35 @@
       "anio": 2027,
       "mes": 1,
       "fecha_iso": "2027-01-25"
+    },
+    {
+      "indicator": "BCMM",
+      "program": "Balanza Comercial de Mercancías de México. Información oportuna. Cifras preliminares",
+      "product": "Balanza Comercial de Mercancías de México",
+      "publication_date": "2027-01-26",
+      "publication_date_display": "26 de enero de 2027",
+      "reference_period": "Diciembre de 2026",
+      "frequency": "Mensual",
+      "status": "próximo",
+      "source": "INEGI Sala de Prensa",
+      "institution": "INEGI",
+      "category": "Sector externo",
+      "sigla": "BCMM",
+      "type": "event",
+      "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": "Información de Interés Nacional. Las fechas de publicación son preliminares, por lo que pueden presentar modificaciones. Incluye boletín de indicador.",
+      "anio": 2027,
+      "mes": 1,
+      "fecha_iso": "2027-01-26"
     }
   ],
   "recent": [
