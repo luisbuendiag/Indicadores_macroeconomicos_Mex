@@ -15,7 +15,18 @@ def acumulado(ym, breve=False):
     return 'ene–' + mes[:3] if breve else 'enero a ' + mes
 
 
+def tasa_cuadro(fila, campo):
+    valor = fila[campo]
+    if valor is None:
+        if fila['id'] == 'total':
+            raise ValueError('Falta una tasa del agregado principal')
+        return 'Sin dato'
+    return f'{valor:.1f}'
+
+
 def cambio(tasa):
+    if tasa is None:
+        return 'no tiene dato comparable'
     if round(tasa, 1) == 0:
         return 'se mantuvo sin cambio'
     return ('aumentó' if tasa > 0 else 'disminuyó') + f' {abs(tasa):.1f}%'
@@ -84,16 +95,26 @@ class Layout:
         import matplotlib.pyplot as plt
         with plt.rc_context({'font.family':'Noto Sans','font.size':9,'axes.unicode_minus':False}):
             fig,ax=plt.subplots(figsize=(6.1,1.75));ys=list(range(len(labels)))
+            # Una tasa ausente conserva su renglón sin dibujar una barra de cero.
+            def barras(posiciones, serie, **estilo):
+                datos = [(y,v) for y,v in zip(posiciones,serie,strict=True) if v is not None]
+                if datos:
+                    ax.barh([y for y,_ in datos],[v for _,v in datos],**estilo)
             if other is None:
-                ax.barh(ys,values,color=['#235B4C' if v>=0 else '#611232' for v in values])
+                barras(ys,values,color=['#235B4C' if v>=0 else '#611232' for v in values if v is not None])
                 pairs=[(ys,values)]
             else:
                 a=[y-.17 for y in ys];b=[y+.17 for y in ys]
-                ax.barh(a,values,height=.31,color='#235B4C');ax.barh(b,other,height=.31,color='#A57F2C');pairs=[(a,values),(b,other)]
+                barras(a,values,height=.31,color='#235B4C');barras(b,other,height=.31,color='#A57F2C');pairs=[(a,values),(b,other)]
             allvals=list(values)+(list(other) if other is not None else [])
+            allvals=[v for v in allvals if v is not None] or [0]
             pad=max(1,max(abs(v) for v in allvals))*.25;ax.set_xlim(min(0,min(allvals))-pad,max(0,max(allvals))+pad)
             for ypos,vals in pairs:
-                for y,v in zip(ypos,vals):ax.text(v,y,f' {v:.1f}' if v>=0 else f'{v:.1f} ',ha='left' if v>=0 else 'right',va='center',fontsize=8)
+                for y,v in zip(ypos,vals):
+                    if v is None:
+                        ax.text(.02,y,'Sin dato',va='center',fontsize=8,color='#555555',transform=ax.get_yaxis_transform())
+                    else:
+                        ax.text(v,y,f' {v:.1f}' if v>=0 else f'{v:.1f} ',ha='left' if v>=0 else 'right',va='center',fontsize=8)
             ax.set_yticks(ys,labels);ax.invert_yaxis();ax.axvline(0,color='#777777',lw=.7);ax.set_title(title,fontsize=11,color='#10312B');ax.set_xlabel(unit,fontsize=9)
             ax.spines[['top','right']].set_visible(False);fig.tight_layout();path=self.out.parent/(name+'.png');fig.savefig(path,dpi=300);plt.close(fig)
         self.doc.add_picture(str(path),width=Inches(6.05))

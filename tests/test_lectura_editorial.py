@@ -63,3 +63,21 @@ def test_saldo_de_enero_se_compara_con_diciembre_sin_tomar_el_acumulado():
     assert "999" not in text
 
 
+
+def test_componentes_sin_dato(tmp_path):
+    from notas_layout import tasa_cuadro, Layout
+    from notas_demanda_word import tables, CORE
+    assert cambio(None) == 'no tiene dato comparable'
+    for key in ('CONSUMO', 'IMFBCF'):
+        rows = [dict(id=i, label=i, mom=0., yoy=1., original=1., ytd=2.)
+                for i in CORE[key] + ['total_privada', 'total_publica']]
+        f = dict(indicator=key, rows=rows, originals=rows, index=110.,
+                 ym='2026-09', publication_date='2026-11-01')
+        rows[1]['mom'] = None
+        assert tables(f)[1][2][1] == 'Sin dato'
+        assert tables(f)[1][1][1] == '0.0'
+    with pytest.raises(ValueError):
+        tasa_cuadro(dict(id='total', yoy=None), 'yoy')
+    x = SimpleNamespace(doc=Document(),out=tmp_path/'prueba.docx')
+    Layout.bars(x,'serie',['A','B'],[None,0.0],'Comparación','%',other=[1.0,None])
+    assert len(x.doc.inline_shapes)==1

@@ -734,7 +734,7 @@ export function renderMundial(root, data, geo, acuerdos, opts = {}) {
       h("div", { class: "pm-cmp-picks" }, ...sel.map((c, i) => picker(c, i)), sel.length < MAX_SOCIOS ? picker(null, sel.length) : null),
     ];
     if (sel.length < 2) {
-      blocks.push(h("p", { class: "pm-src" }, "Agrega al menos dos socios para ver la comparación."));
+      blocks.push(h("p", { class: "pm-src" }, sel.length ? "Agrega otro socio para comparar y descargar en Excel." : "Elige al menos dos socios para ver la comparación."));
       body.replaceChildren(...blocks); return;
     }
     const months = ventana(R.fin,24);

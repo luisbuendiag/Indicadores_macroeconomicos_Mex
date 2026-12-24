@@ -1,11 +1,14 @@
 """Notas ejecutivas trimestrales con tasas de la edición, sin ponderaciones inventadas."""
 from notas_word import fecha_boletin
-from notas_layout import Layout, acumulado, cambio
+from notas_layout import Layout, acumulado, cambio, tasa_cuadro
 from notas_pib import NAMES
 
 def originals(f):return [next(r for r in f['originals'] if r['id']==i) for i in ['total','primarias','secundarias','terciarias']]
 def selected(f):
     rows=[r for r in f['originals'] if r['id'] not in ['total','primarias','secundarias','terciarias']]
+    rows=[r for r in rows if r['original'] is not None]
+    if len(rows)<6:
+        raise ValueError('Faltan sectores comparables para los dos grupos de tres')
     return sorted(rows,key=lambda r:(-r['original'],r['id']))[:3]+sorted(rows,key=lambda r:(r['original'],r['id']))[:3]
 def periodo_acumulado(f, breve=False):
     return acumulado(f"{f['year']}-{3*f['quarter']:02d}", breve)
@@ -16,8 +19,8 @@ def tables(f):
     return [
       [[NAMES[f['indicator']]+' · '+f['period'],'INEGI · '+fecha_boletin(f['publication_date'])],
        [f'Trimestral ajustada {t["mom"]:.1f}%',f'Anual ajustada {t["yoy"]:.1f}%']],
-      [['Actividad','Trimestral (%)','Anual (%)','Acumulado (%)']]+[[r['label'],f'{r["mom"]:.1f}',f'{r["yoy"]:.1f}',f'{r["ytd"]:.1f}'] for r in f['rows']],
-      [['Actividad','Anual original (%)',periodo_acumulado(f, True).capitalize() + ' (%)']]+[[r['label'],f'{r["original"]:.1f}',f'{r["ytd"]:.1f}'] for r in originals(f)],
+      [['Actividad','Trimestral (%)','Anual (%)','Acumulado (%)']]+[[r['label'],tasa_cuadro(r,'mom'),tasa_cuadro(r,'yoy'),tasa_cuadro(r,'ytd')] for r in f['rows']],
+      [['Actividad','Anual original (%)',periodo_acumulado(f, True).capitalize() + ' (%)']]+[[r['label'],tasa_cuadro(r,'original'),tasa_cuadro(r,'ytd')] for r in originals(f)],
     ]
 
 def build(f,url,template,out):
@@ -51,7 +54,10 @@ def build(f,url,template,out):
         n=sum(r['original']>0 for r in f['originals'] if r['id'].isdigit() or r['id'] in ['31-33','48-49'])
         x.p(f'De los 20 sectores publicados, {n} registraron crecimiento anual en cifras originales. La gráfica muestra los tres con mayores y los tres con menores tasas; esta selección no mide sus contribuciones al crecimiento.')
         manuf=next(r for r in f['originals'] if r['id']=='31-33')
-        x.bullet(f'Las manufacturas registraron {manuf["original"]:.1f}% anual y {manuf["ytd"]:.1f}% en el acumulado, con cifras originales. Su desempeño debe distinguirse del agregado de actividades secundarias.')
+        if manuf['original'] is None or manuf['ytd'] is None:
+            x.bullet('Las manufacturas carecen de una comparación completa entre el trimestre y el acumulado.')
+        else:
+            x.bullet(f'Las manufacturas registraron {manuf["original"]:.1f}% anual y {manuf["ytd"]:.1f}% en el acumulado, con cifras originales. Su desempeño debe distinguirse del agregado de actividades secundarias.')
     x.h('Notas metodológicas')
     x.p('El PIB mide la actividad productiva en términos reales. Las tasas ajustadas y originales se conservan por separado; no son variaciones nominales ni medidas directas de bienestar.')
     x.note('El ajuste estacional utiliza X-13ARIMA-SEATS. El total ajustado se calcula de manera independiente a sus componentes: no se suman ni se promedian sus tasas. No se estiman contribuciones sin ponderaciones compatibles ni se reconstruyen niveles desde gráficas PDF.')

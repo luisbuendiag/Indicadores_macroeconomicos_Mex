@@ -1,5 +1,5 @@
 // INST-094. El ejercicio de programas es independiente del corte de contratación.
-import { ejercicio, fuente, registros } from "./cnge-2025.mjs";
+import { ejercicio, fuente, registros, mecanismos } from "./cnge-2025.mjs";
 
 const formato = new Intl.NumberFormat("es-MX", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const conceptos = ["Reglas o lineamientos", "Padrón de beneficiarios", "Contraloría social"];
@@ -16,6 +16,7 @@ export function programasEstatales(clave) {
   const [base, , , ...estatales] = registros["00"];
   return {
     resumen: "Ejercicio " + ejercicio + " · " + total + " programas o acciones de desarrollo social. " + resumen,
+    desglose: conceptos.map((nombre, i) => ({ nombre, entidad: mecanismos[clave][i], nacional: mecanismos["00"][i] })),
     filas: conceptos.map((nombre, i) => [
       nombre, String(conteos[i]), porcentaje(conteos[i], total), porcentaje(estatales[i], base),
     ]),
@@ -38,7 +39,20 @@ export function bloqueProgramas(h, clave) {
             (nombre, i) => h("th", { scope: "col", class: i ? "num" : "" }, nombre)))),
           h("tbody", {}, ...info.filas.map(([nombre, ...datos]) => h("tr", {},
             h("th", { scope: "row" }, nombre), ...datos.map(v => h("td", { class: "num" }, v))))))),
-      h("p", { class: "pe-src" }, "Entidad y Nacional indican el porcentaje de programas que cuentan con el mecanismo en el estado y en el conjunto de las 32 entidades. Un programa puede tener varios mecanismos.")),
+      h("p", { class: "pe-src" }, "Entidad y Nacional indican el porcentaje de programas que cuentan con el mecanismo en el estado y en el conjunto de las 32 entidades. Un programa puede tener varios mecanismos. Un caso sin identificar no implica que el programa carezca del mecanismo."),
+      ...info.desglose.map(({nombre, entidad, nacional}) =>
+        h("details", {class: "pe-respuestas"},
+          h("summary", {}, nombre + " · Desglose de respuestas"),
+          h("div", {class:"pe-tablewrap"},
+            h("table", {class:"pe-table"},
+              h("caption", {}, nombre + " · Número de programas"),
+              h("thead", {}, h("tr", {}, ...["Respuesta","Entidad","Nacional"].map((v,i) =>
+                h("th", {scope:"col", class:i ? "num" : ""}, v)))),
+              h("tbody", {}, ...["Sí","En proceso","No","No aplica","Sin identificar"].map((v,i) =>
+                h("tr", {}, h("th", {scope:"row"}, v),
+                  h("td", {class:"num"}, String(entidad[i])),
+                  h("td", {class:"num"}, String(nacional[i])))))))))),
+
     h("p", { class: "pe-src" }, h("a", { href: fuente }, "INEGI · CNGE 2026 · Programas sociales (Excel)"), " · Pesos corrientes."),
   ];
 }

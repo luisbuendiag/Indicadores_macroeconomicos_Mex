@@ -82,13 +82,24 @@ def _render(root, folder):
         title, detail, source = map(escape, (title, detail, source))
         url = BASE + route
         meta = f'<meta property="og:image" content="{url}tarjeta.png">' if group == "socio" else ""
+        if group in ("estado", "socio"):
+            scope, item = ("estatal", "otra entidad") if group == "estado" else ("mundial", "otro socio")
+            action = (f'<a class="accion" href="../../../#{scope}-cmp-{code}">Comparar y descargar en Excel</a>'
+                      f'<p class="ayuda">Agrega {item} para habilitar la descarga. Puedes comparar hasta cuatro.</p>')
+        else:
+            book = f"downloads/indicadores/{code}/{code}_datos.xlsx"
+            action = (f'<a class="accion" href="../../../{book}" download>Descargar serie en Excel</a>'
+                      if (root/book).is_file() else "")
         (dest/"index.html").write_text(f"""<!doctype html><html lang="es-MX"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} · Secretaría de Economía</title><link rel="canonical" href="{url}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{detail}">
 <meta property="og:url" content="{url}"><meta property="og:type" content="website">{meta}
-<style>body{{font:1.1rem/1.55 'Noto Sans',sans-serif;margin:8vh auto;max-width:40rem;padding:1rem;color:#222}}h1,a{{color:{GREEN}}}strong{{color:{WINE}}}</style>
+<style>body{{font:1.1rem/1.55 'Noto Sans',sans-serif;margin:8vh auto;max-width:40rem;padding:1rem;color:#222}}h1,a{{color:{GREEN}}}strong{{color:{WINE}}}
+body{{overflow-wrap:anywhere}}.accion{{display:inline-block;background:{GREEN};color:white;padding:.75rem 1rem;border-radius:.3rem;font-weight:600}}
+.ayuda{{font-size:1rem;margin-top:.6rem}}a:focus-visible{{outline:3px solid {WINE};outline-offset:4px}}</style>
 <main><strong>Secretaría de Economía</strong><h1>{title}</h1><p>{detail}</p><p>Fuente · {source}</p>
+<div>{action}</div>
 <a href="../../../#{fragment}">Abrir ficha interactiva</a> · <a href="../../">Directorio</a></main></html>""", encoding="utf-8")
         links.append(f'<li><a href="{route}">{title}</a></li>')
         return dest
