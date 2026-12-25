@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-25T16:31:34+00:00",
+    "generated_at": "2026-12-25T19:34:03+00:00",
     "base_year": 2018,
     "default_window": "since_2018",
     "windows": [
@@ -10,7 +10,7 @@
       "max"
     ],
     "note": "Datos inicializados desde el dashboard legado; el pipeline los actualiza.",
-    "last_update_ct": "2026-12-25T10:31:34-06:00",
+    "last_update_ct": "2026-12-25T13:34:03-06:00",
     "periodo_referencia_reciente": {
       "period": "Nov 26",
       "period_long": "Nov 26"
@@ -68221,7 +68221,7 @@
     },
     "TIPOCAMBIO": {
       "key": "TIPOCAMBIO",
-      "nombre": "Tipo de cambio FIX",
+      "nombre": "Tipo de cambio FIX (pesos por dólar)",
       "descripcion": "Tipo de cambio de referencia (peso por dólar) determinado por el Banco de México, utilizado para solventar obligaciones denominadas en dólares.",
       "frecuencia": "Diaria",
       "unidad": "Pesos por dólar",
@@ -182443,9 +182443,15 @@
           "values": [
             6.25
           ]
+        },
+        {
+          "period": "2026-12-26",
+          "values": [
+            6.25
+          ]
         }
       ],
-      "last_observation": "2026-12-25",
+      "last_observation": "2026-12-26",
       "last_updated": "2026-12-25",
       "last_checked": "2026-12-25",
       "requiere_token": "BANXICO",
@@ -182454,7 +182460,7 @@
       "estado": "ACTUALIZADO",
       "origen_dato": "api",
       "fecha_publicacion": null,
-      "periodo_referencia": "2026-12-25",
+      "periodo_referencia": "2026-12-26",
       "fecha_consulta": "2026-12-25",
       "source_origin": "api",
       "metrics": {
@@ -182537,7 +182543,7 @@
       "periodo_referencia_oficial": "Dic 26",
       "fecha_publicacion_oficial": null,
       "proxima_publicacion": null,
-      "motivo_frescura": "El periodo cargado (2026-12-25) coincide con el último periodo esperado (Dic 26).",
+      "motivo_frescura": "El periodo cargado (2026-12-26) coincide con el último periodo esperado (Dic 26).",
       "url_boletin_oficial": "https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/{14AC4FB4-390E-3B0C-BA3D-C035E78959FF}.pdf",
       "xlsx_disponible": true,
       "url_excel_individual": "downloads/indicadores/TASA/TASA_datos.xlsx",
@@ -182546,7 +182552,7 @@
       "nota_causa": null,
       "url_nota_individual": "downloads/indicadores/TASA/nota/TASA_nota.docx",
       "frecuencia_original": "Diaria",
-      "fecha_ultima_observacion": "2026-12-25",
+      "fecha_ultima_observacion": "2026-12-26",
       "url_fuente_oficial": "https://www.banxico.org.mx/mercados/tasas-de-referencia.html",
       "fecha_ultima_publicacion": null,
       "regla_publicacion": null,
@@ -185245,7 +185251,7 @@
         "format": "docx",
         "automatic": false,
         "generated_from": "snapshot_oficial",
-        "periodo": "2026-12-25",
+        "periodo": "2026-12-26",
         "path": "downloads/indicadores/TASA/nota/TASA_nota.docx",
         "status": "vigente",
         "observed_through": "2026-12-25"
