@@ -1,6 +1,6 @@
 # Dashboard Institucional | PRD maestro
 
-Versión 1.1.0 · 25 de diciembre de 2026 · Secretaría de Economía · Continuidad de notas y ampliación de la consulta
+Versión 1.2.0 · 25 de diciembre de 2026 · Secretaría de Economía · Directorio y calendario de reservas
 Fuente de edición en GitHub
 https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/blob/main/docs/PRD.md
 
@@ -14,7 +14,7 @@ El sitio público de GitHub Pages ofrece datos y productos institucionales autor
 
 ## 2. Estado y criterios de éxito
 
-La rama dot/tablero-coordinacion mantiene el registro de trabajo mediante el PR #28. Al 25 de diciembre, 96 de los 101 tickets constan completos y cinco en revisión. El PR #28 permanece como referencia del tablero. Para comprobar una entrega se requiere evidencia de main y de la edición publicada pertinente. Los resultados históricos citados no sustituyen una prueba en vivo de la edición siguiente.
+La rama dot/tablero-coordinacion mantiene el registro de trabajo mediante el PR #28. Al 25 de diciembre, 96 de los 102 tickets constan completos y seis en revisión. El PR #28 permanece como referencia del tablero. Para comprobar una entrega se requiere evidencia de main y de la edición publicada pertinente. Los resultados históricos citados no sustituyen una prueba en vivo de la edición siguiente.
 
 Criterios de salida: ningún producto visible mezcla periodos o versiones, toda cifra tiene fuente y unidad, cada rezago está explicado y todos los enlaces ofrecidos abren la edición anunciada. Validar el objetivo de dos minutos pidiendo localizar el último cambio, una publicación pendiente y su nota desde el inicio. Medir el tiempo en escritorio y celular. La línea base de esa prueba sigue por documentar.
 
@@ -25,11 +25,14 @@ La edición de referencia comprende 20 indicadores con notas, 32 entidades y 89 
 SE-01 · Portada. INST-043 a INST-045, 053, 056 y 079. Mostrar indicadores principales, balance de mejoras y deterioros, alertas, publicaciones del día, revisiones, próximo dato y acceso al Excel. Distinguir publicación nueva, corrección histórica y cambio de fecha. Comparar IGAE e IMAI mediante variaciones mensuales equivalentes. Revalidar al regresar a la pestaña y al cambiar el día civil de México.
 Prueba: si la portada ligera falta o corresponde a otra edición, cargar la base íntegra compatible. Si no hay datos nuevos, conservar la última edición válida y su fecha. El periodo observado nunca se sustituye por la hora de consulta.
 
-SE-02 · Ficha y Tarjeta Indicador. INST-049, 054, 058, 082 a 084 y 088. Mostrar nombre completo, sigla, unidad, periodo, variación, fuente, estatus y acceso a serie, metodología, tarjeta y descargas disponibles. El buscador debe anunciar la opción activa completa y permitir teclado. Los enlaces profundos y vistas previas deben funcionar bajo el subdirectorio de Pages. Evitar que una falla de gráficas bloquee el texto.
-Prueba: validar a 390 y 1440 px, con nombres largos, sin fotografía y al girar el teléfono. Apilar paneles y conservar selección. Simular un error transitorio, reintentar la carga y ofrecer una salida legible. Probar lector de pantalla y navegación atrás. PR #78, #84 y #87. INST-092 y 093 añaden al cotejo las remesas con unidad única y separador de miles, el orden estatal anunciado al lector de pantalla, los faltantes al final, la tabla de IED accesible por teclado y la fecha completa de la tasa. PR #90.
+SE-02 · Ficha y Tarjeta Indicador. INST-049, 054, 058, 082 a 084, 088 y 102. Mostrar nombre completo, sigla, unidad, periodo, variación, fuente, estatus y acceso a serie, metodología, tarjeta y descargas disponibles. El buscador debe anunciar la opción activa completa y permitir teclado. Los enlaces profundos y vistas previas deben funcionar bajo el subdirectorio de Pages. Evitar que una falla de gráficas bloquee el texto. El directorio debe enlazar indicadores nacionales relacionados desde las fichas de indicador, estado y socio solo si existe el destino. Conservar la ruta institucional, sin redirecciones ni rastreo comercial.
+Prueba: validar a 390 y 1440 px, con nombres largos, sin fotografía y al girar el teléfono. Apilar paneles y conservar selección. Simular un error transitorio, reintentar la carga y ofrecer una salida legible. Probar lector de pantalla y navegación atrás. PR #78, #84 y #87. INST-092 y 093 añaden al cotejo las remesas con unidad única y separador de miles, el orden estatal anunciado al lector de pantalla, los faltantes al final, la tabla de IED accesible por teclado y la fecha completa de la tasa. PR #90. Para INST-102 comprobar también los enlaces por teclado sin JavaScript a 320 y 1440 px y conservar el acceso a los comparadores y las descargas.
 
 SE-03 · Análisis de coyuntura. INST-005, 009, 013 a 019, 061 a 069 y 086. El núcleo comprende PIB oportuno, PIB trimestral, SIC, IOAE, IGAE, IMAI, IMOAM, EMIM, EMOE, ENOE, INPC, INPP, consumo privado, inversión fija y BCMM. Complementar con entorno financiero, IED, confianza, remesas y empleo según catálogo. Separar porcentajes, puntos porcentuales, puntos de índice y montos. Documentar si la serie es original, desestacionalizada, estimada, preliminar o revisada.
 Prueba: contrastar PIB oportuno con la edición trimestral posterior sin sobrescribir su estimación original. Comparar IOAE con IGAE observado bajo el mismo ajuste. Conservar las revisiones de remuneraciones reales EMIM y el acumulado BCMM. En INPP explicitar uso intermedio sin petróleo. Para INPC admitir boletines de seis o siete páginas verificando el contenido antes de extraer.
+
+En el directorio, mostrar el FIX de la observación fechada con cuatro decimales y unidad de pesos por dólar. Si no se confirma la observación, señalar la ausencia. Distinguir inflación anual y variación mensual del INPC. Identificar el ajuste de la tasa de desocupación según la fuente.
+Prueba: cotejar el FIX con la cifra original, antes del redondeo de portada. Cambiar de forma aislada la columna, el periodo o la escala del INPC. En cada caso omitir la tasa mensual incompatible y conservar la anual si sigue validada. Verificar que la etiqueta de desocupación coincide con la serie. INST-102, PR #101.
 
 SE-04 · Empleo, confianza y vehículos. INST-037 y 038. Diferenciar ENOE, empleo formal IMSS y confianza del consumidor ENCO. No extrapolar coberturas poblacionales ni equiparar puestos con personas. Aislar temporales de ENCO fuera de los datos publicados. RAIAVL mantiene edición manual de ventas, producción y exportación de vehículos ligeros hasta comprobar el registro completo en origen. Separar avance y reporte mensual.
 Prueba: reproducir las tres series y sus variaciones en gráfica, CSV, Excel y PDF con la misma edición. Un tiempo de espera agotado o una respuesta parcial no reemplazan la edición completa. PR #63, #64 y #73.
@@ -60,6 +63,8 @@ Prueba: abrir el enlace de Estados Unidos, Canadá, Alemania y Japón de septiem
 
 SE-10 · Calendario institucional. INST-008, 012, 050, 051, 072 a 075, 078 y 089. Buscar por sigla y filtrar semana y disponibilidad de nota. Distinguir tentativo, programado, confirmado y reprogramado. Confirmar con publicación oficial, folio, fecha y documento verificable. Un evento informativo no activa una nueva descarga de datos. Conservar archivo por edición y suscripción iCal con UID estable, estado y fechas de Ciudad de México.
 Prueba: reprogramar un evento sin duplicar la suscripción. Comprobar IMOAM, decisión sin cambio de tasa y dos publicaciones el mismo día. El PR #86 registra PIB trimestral real de 3T 2027 para el 24 de noviembre junto con IGAE. Tratarlo como agenda futura sujeta a cambios. Para IMOAM conservar los doce eventos mensuales de 2026 sin duplicados. Para reservas exigir la serie SF43707, la semana exacta, un único saldo válido y una fecha de publicación ya alcanzada. Hacer coincidir los estados de agenda, ficha e iCal. INST-090 y 091, PR #89.
+Para reservas separar la fecha programada de difusión de la semana del saldo. Sin cierre explícito en el título o el enlace de la fuente, mostrar «Semana por confirmar». El viernes anterior solo sirve para conservar el identificador de iCal. Antes de marcar la publicación como confirmada exigir que el saldo corresponda a un cierre anterior a la difusión.
+Prueba: simular una difusión de fin de año sin semana explícita. Conservar la cita y su UID sin asignar un saldo por deducción. Rechazar cierres posteriores o iguales a la difusión, registros duplicados y saldos ausentes. Al confirmar el cierre, actualizar esa misma cita. INST-070, PR #102.
 
 SE-11 · Notas y libros. INST-021, 022, 057, 076 a 078 y 087. Mantener Word editable y PDF de las notas, Excel general e individuales, panorama y calendario exportables. Incluir periodo y versión de contenido en nombres institucionales. Regenerar solo los productos afectados. Preservar encabezado y pie SE, Noto Sans, unidad, fuentes, paginación y gráficas legibles. El texto ejecutivo debe expresar el dato y su comparación con neutralidad.
 Prueba: cotejar los 20 pares de referencia con sus bases y huellas. Si un PDF está vencido o falta, ocultar ese enlace y conservar la salida válida identificada. Para boletines cargados localmente, comprobar que el archivo no sale del navegador. El PDF local es rasterizado. Si falla la conversión, mantener el Word y explicar la incidencia.
@@ -79,17 +84,19 @@ Prueba: verificar que una ejecución activa impida duplicación. Confirmar el re
 
 SE-14 · Paridad. INST-034 y 060. Para nuevas funciones compartidas, exigir evidencia de PR o commit probado en MacroMéxico antes de adaptar. Evaluar utilidad institucional, probar con bases SE y conservar enlaces. Transferir selectivamente la función, nunca el repositorio, permisos, colores comerciales o automatizaciones. Las correcciones específicas del tablero se verifican con sus propias fuentes. PR #59.
 
-## 8. Cinco cierres pendientes
+## 8. Seis cierres pendientes
 
 INST-038 · Cotejar el siguiente RAIAVL mensual completo y documentar la primera consulta automática efectiva en origen. Mantener edición manual hasta entonces.
 
 INST-060 · Completar INST-038 para cerrar la auditoría de paridad. El PR #88 se cerró sin fusionar porque el PR #90 ya incluyó la corrección del SIC. El cotejo publicado conserva la diferencia de −0.001409 puntos en la serie y la presenta como 0.00 en tono neutro. La edición 8836235b del 25 de diciembre permitió verificar 20 juegos de Word, PDF y Excel, 96 productos estatales y 413 mundiales. Los pilotos comerciales quedan fuera del conteo.
 
-INST-070 · Tras la integración del PR #99, comprobar la primera semana de enero contra la última observación semanal válida de diciembre. La publicación está prevista para el 5 de enero de 2027. Si falta el saldo, conservar la base anterior sin inventar una observación. Probar ausencia de base y semana sin publicación.
+INST-070 · Tras integrar los PR #99 y #102, comprobar la primera semana de enero contra la última observación semanal válida de diciembre. La publicación está prevista para el 5 de enero de 2027. Si falta el saldo, conservar la base anterior sin inventar una observación. Probar ausencia de base y semana sin publicación.
 
 INST-071 · Mantener deshabilitado el aviso trimestral de IED hasta probar archivo nuevo, repetido, vacío y enlace roto. Exigir autorización para activarlo y emitir como máximo un aviso técnico por corte.
 
 INST-073 · Cotejar el próximo comunicado efectivo de Banxico. Conservar los PDF históricos y probar anuncio futuro, decisión sin cambio, repetición y caída de fuente.
+
+INST-102 · Los PR #101 y #102 se integraron el 25 de diciembre. Cotejar la edición publicada con el directorio y la agenda regenerados. El PR #101 reportó 141 fichas y 260 enlaces en la prueba local. El despliegue de la ejecución 51901252343 terminó correctamente. Falta verificar las salidas en el sitio público. Son valores de referencia, no metas fijas. Verificar accesibilidad, unidades, ajuste, enlaces y descargas antes de cerrar.
 
 ## 9. Evidencia y mantenimiento
 
@@ -103,8 +110,13 @@ https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/pull/92
 https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/pull/96
 https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/pull/99
 https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/pull/100
+https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/pull/101
+https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/pull/102
+https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/actions/runs/51901252343
 https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#panorama
+
+Historial v1.2.0 · 25 de diciembre de 2026. Se precisan SE-02, SE-03 y SE-10 con los cambios integrados en c1f7c27 y 0bc6ea5. La integración no acredita por sí sola la comprobación en Pages.
 
 Historial v1.1.0 · 25 de diciembre de 2026. Se incorporan programas sociales, validación de membretes, consulta desde el directorio y criterios de agenda, accesibilidad y redondeo. Se revisan los cinco cierres pendientes.
 
-Historial v1.0.0 · 21 de diciembre de 2026. Primera consolidación de decisiones, tablero de coordinación, fuentes, arquitectura y PR institucionales de noviembre y diciembre de 2026. Las pruebas enunciadas son criterios de aceptación salvo resultados históricos atribuidos al tablero. Actualizar por solicitud el mismo archivo de GitHub y su copia de Drive. Registrar por separado cambios integrados, publicados y pendientes.
+Historial v1.0.0 · 21 de diciembre de 2026. Primera consolidación de decisiones, tablero de coordinación, fuentes, arquitectura y PR institucionales de noviembre y diciembre de 2026. Las pruebas enunciadas son criterios de aceptación salvo resultados históricos atribuidos al tablero. Mantener el mismo archivo de GitHub y su copia de Drive. Registrar por separado cambios integrados, publicados y pendientes.
