@@ -49,6 +49,9 @@ def build(root: Path = ROOT, *, now: datetime | None = None) -> dict:
                      if note.get('status') != 'vigente'
                      or note.get('target_period') != note.get('published', {}).get('periodo')}
     pending_notes.update(key for key, failure in isolated.items() if failure['phase'] == 'note')
+    indicators = read(root / 'data/indicadores.json', {}).get('indicators', {})
+    pending_notes.update(key for key, ind in indicators.items()
+                         if (ind.get('nota') or {}).get('pending_reason') == 'membrete')
     health = {
         'checked_at': now.isoformat(timespec='seconds'),
         'data_checked_at': log.get('finished_at') if valid else None,
