@@ -57,17 +57,20 @@ def _parse_ddmmyyyy(txt: str) -> date | None:
         return None
 
 
-def _previous_friday(d: date) -> date:
-    """Devuelve el viernes anterior más cercano."""
+RESERVAS_SIN_CORTE = "Semana por confirmar"
+
+
+def reserves_uid_period(d: date) -> str:
+    """Conserva la clave semanal de iCal, nunca el periodo del saldo."""
     while d.weekday() != 4:
         d -= timedelta(days=1)
-    return d
+    return _format_date(d)
 
 
-def _extract_period_date(title: str, pub_date: date) -> date:
-    """Intenta extraer la fecha de cierre de la semana del título."""
+def _extract_period_date(title: str, pub_date: date) -> date | None:
+    """La agenda sin cierre explícito solo acredita el día de difusión."""
     if not title:
-        return _previous_friday(pub_date)
+        return None
     # Busca patrones: "al 21 de agosto de 2026", "al 31 de julio y del mes de julio de 2026"
     m = re.search(r"al\s+(\d{1,2})\s+de\s+([a-zA-ZáéíóúÁÉÍÓÚñÑ]+)\s+(?:y\s+.*\s+)?(?:de\s+)?(\d{4})", title, re.IGNORECASE)
     if not m:
@@ -75,10 +78,11 @@ def _extract_period_date(title: str, pub_date: date) -> date:
     if m:
         try:
             mes = MESES_ES.index(m.group(2).lower()) + 1
-            return date(int(m.group(3)), mes, int(m.group(1)))
+            cutoff = date(int(m.group(3)), mes, int(m.group(1)))
+            return cutoff if cutoff < pub_date else None
         except (ValueError, IndexError):
             pass
-    return _previous_friday(pub_date)
+    return None
 
 
 def _full_url(path: str | None) -> str:
@@ -165,8 +169,8 @@ def _normalize_reservas(res: dict) -> dict | None:
     d = _parse_ddmmyyyy(res.get("referenceDate") or res.get("firstPublishingDate"))
     if not d:
         return None
-    title = res.get("title") or res.get("linkText") or ""
-    period_date = _extract_period_date(title, d)
+    period_date = (_extract_period_date(res.get("title") or "", d)
+                   or _extract_period_date(res.get("linkText") or "", d))
     deliverables: list[dict] = []
     dev = _deliverable_for(res)
     if dev:
@@ -175,7 +179,7 @@ def _normalize_reservas(res: dict) -> dict | None:
         "source": "Banco de México calendario",
         "institution": "Banco de México",
         "program": res.get("linkText") or res.get("title") or "Estado de cuenta del Banco de México",
-        "period": _format_date(period_date),
+        "period": _format_date(period_date) if period_date else RESERVAS_SIN_CORTE,
         "date": d,
         "url": deliverables[0]["url"] if deliverables else "https://www.banxico.org.mx/publicaciones-y-prensa/reservas-internacionales/",
         "deliverables": deliverables,

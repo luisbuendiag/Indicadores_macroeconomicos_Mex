@@ -49,6 +49,7 @@ def calendar_bytes(payload):
     first = today - timedelta(days=92)
     selected = {}
     confirmed = {}
+    reserve_labels = {}
     for event in payload["events"]:
         try:
             day = date.fromisoformat(event.get("publication_date") or "")
@@ -60,6 +61,13 @@ def calendar_bytes(payload):
                     for k in ("indicator", "product", "reference_period"))
         if not all(key):
             continue
+        if key[0] == "RESERVAS":
+            # Mantener cada cita y su UID al sustituir la agenda por el
+            # boletín, aunque el cierre se adelante por un día festivo.
+            from sources.calendar_banxico import reserves_uid_period
+            indicator, product, period = key
+            key = (indicator, product, reserves_uid_period(day))
+            reserve_labels[key] = period
         selected[key] = day
         if (event.get("publication_confirmed") is True and day <= today
                 and not event.get("solo_agenda")):
@@ -72,6 +80,7 @@ def calendar_bytes(payload):
     for key, day in sorted(selected.items(), key=lambda entry: (entry[1], entry[0])):
         uid = sha256(json.dumps(key, ensure_ascii=False).encode()).hexdigest()
         indicator, product, period = key
+        period = reserve_labels.get(key, period)
         lines.extend(["BEGIN:VEVENT", f"UID:{uid}@luisbuendiag.github.io",
                       f"DTSTAMP:{today:%Y%m%d}T060000Z",
                       f"DTSTART;VALUE=DATE:{day:%Y%m%d}",
