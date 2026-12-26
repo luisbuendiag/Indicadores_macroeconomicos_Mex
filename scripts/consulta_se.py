@@ -8,9 +8,89 @@ from html import escape
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
+from lib_format import fmt_val, per_long, per_short
+
 BASE = "https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/consulta/"
 GREEN = "#1e5b4f"
 WINE = "#811d41"
+
+
+# Sólo se enlazan fichas de la misma edición. Los indicadores son nacionales.
+RELATED = {
+    "TIPOCAMBIO": ("TASA", "RESERVAS"), "RESERVAS": ("TIPOCAMBIO", "TASA"),
+    "TASA": ("INPC", "TIPOCAMBIO"), "INPC": ("INPP", "TASA"),
+    "INPP": ("INPC", "IGAE"), "DESOCUP": ("IGAE", "INPC"),
+    "IGAE": ("DESOCUP", "INPC"), "REMESAS": ("TIPOCAMBIO", "INPC"),
+    "IED": ("TIPOCAMBIO", "IGAE"), "estado": ("REMESAS", "DESOCUP"),
+    "socio": ("TIPOCAMBIO", "IED"),
+}
+LABELS = {
+    "TIPOCAMBIO": "Tipo de cambio FIX", "RESERVAS": "Reservas internacionales",
+    "TASA": "Tasa objetivo de Banxico", "INPC": "Inflación (INPC)",
+    "INPP": "Precios al productor", "IGAE": "Actividad económica (IGAE)",
+    "DESOCUP": "Tasa de desocupación", "REMESAS": "Remesas",
+    "IED": "Inversión extranjera directa",
+}
+
+
+def related_links(group, code, indicators):
+    keys = RELATED.get(code if group == "indicador" else group, ())
+    links = [f'<a href="../../indicador/{key}/">{LABELS[key]}</a>' for key in keys if key in indicators]
+    if not links:
+        return ""
+    return ('<nav aria-label="Indicadores relacionados"><strong>Indicadores relacionados</strong>'
+            '<ul>' + "".join(f"<li>{link}</li>" for link in links) + '</ul></nav>')
+
+
+def finite(value):
+    return type(value) in (int, float) and math.isfinite(value)
+
+
+def indicator_detail(key, ind):
+    kpi = (ind.get("metrics") or {}).get("kpi") or {}
+    period = kpi.get("ultimoP") or "Periodo sin confirmar"
+    raw = kpi.get("ultimoRaw")
+    if key == "TIPOCAMBIO":
+        # El formato abreviado de la portada redondea el FIX a dos decimales.
+        rows = ind.get("observations") or []
+        index = kpi.get("lastI")
+        row = rows[index] if type(index) is int and 0 <= index < len(rows) else {}
+        stamp = row.get("period")
+        if (stamp and stamp == ind.get("last_observation") and per_short(stamp) == period
+                and finite(raw) and raw > 0 and row.get("values")
+                and finite(row["values"][0]) and row["values"][0] == raw):
+            return f"{per_long(stamp)} · {raw:.4f} pesos por dólar"
+        return "FIX sin dato confirmado"
+    if key == "INPC" and finite(raw):
+        detail = f"{per_long(period).capitalize()} · Inflación anual de {fmt_val(raw, 'pct-rate')}"
+        # varMag es el cambio de la tasa anual en puntos porcentuales.
+        # La variación mensual del índice proviene de otra columna.
+        cols = ind.get("columns") or []
+        rows = [r for r in ind.get("observations", []) if r.get("period") == period]
+        values = (rows[0].get("values") or []) if len(rows) == 1 else []
+        if (len(cols) >= 3 and cols[1].get("label") == "INPC var. mensual (%)"
+                and cols[1].get("fmt") == cols[2].get("fmt") == "pct-raw"
+                and cols[2].get("label") == "INPC inflación anual (%)"
+                and len(values) >= 3 and finite(values[2]) and values[2] == raw and finite(values[1])):
+            detail += f" · Variación mensual de {fmt_val(values[1], 'pct-rate')}"
+        return detail
+    if key == "DESOCUP" and finite(raw):
+        adjustment = ind.get("ajuste_estacional")
+        detail = f"{per_long(period).capitalize()} · Tasa de desocupación de {fmt_val(raw, 'pct-raw')}"
+        return detail + (f" · {adjustment}" if adjustment else "")
+    value = kpi.get("ultimoFmt") or "Sin dato"
+    if key in ("INPC", "DESOCUP") and not finite(raw):
+        value = "Sin dato"
+    concept = {
+        "PIB":"Variación trimestral desestacionalizada",
+        "IOAE":"Variación anual estimada del IGAE, desestacionalizada",
+        "INPC":"Inflación general anual", "INPP":"Variación anual con petróleo",
+        "DESOCUP":"Tasa de desocupación", "IED":"Acumulado desde enero",
+        "TASA":"Objetivo a un día", "BCMM":"Saldo mensual", "REMESAS":"Flujo mensual"
+    }.get(key)
+    label = f"{period} · {concept}" if concept else period
+    units = ind["unidad"].split(" / ")[0] if re.fullmatch(r"[0-9,.$+-]+", value) else ""
+    return f"{label} · {value} {units}".strip()
 
 
 def card(row, period, dest):
@@ -73,6 +153,8 @@ def _render(root, folder):
     links = []
     read = lambda path: json.loads((root/path).read_bytes())
 
+    indicators = read("data/indicadores.json")["indicators"]
+
     def page(group, code, title, detail, source, fragment):
         if not re.fullmatch("[A-Z0-9_-]+", code):
             raise ValueError(code)
@@ -97,27 +179,19 @@ def _render(root, folder):
 <meta property="og:url" content="{url}"><meta property="og:type" content="website">{meta}
 <style>body{{font:1.1rem/1.55 'Noto Sans',sans-serif;margin:8vh auto;max-width:40rem;padding:1rem;color:#222}}h1,a{{color:{GREEN}}}strong{{color:{WINE}}}
 body{{overflow-wrap:anywhere}}.accion{{display:inline-block;background:{GREEN};color:white;padding:.75rem 1rem;border-radius:.3rem;font-weight:600}}
-.ayuda{{font-size:1rem;margin-top:.6rem}}a:focus-visible{{outline:3px solid {WINE};outline-offset:4px}}</style>
+.ayuda{{font-size:1rem;margin-top:.6rem}}a:focus-visible{{outline:3px solid {WINE};outline-offset:4px}}
+nav{{margin-top:1.5rem;border-top:1px solid #a57f2c;padding-top:1rem;font-size:1rem}}
+nav ul{{list-style:none;padding:0;margin:.35rem 0;display:flex;flex-wrap:wrap;gap:.25rem 1.5rem}}
+nav a{{display:inline-block;padding:.5rem 0}}</style>
 <main><strong>Secretaría de Economía</strong><h1>{title}</h1><p>{detail}</p><p>Fuente · {source}</p>
 <div>{action}</div>
-<a href="../../../#{fragment}">Abrir ficha interactiva</a> · <a href="../../">Directorio</a></main></html>""", encoding="utf-8")
+<a href="../../../#{fragment}">Abrir ficha interactiva</a> · <a href="../../">Directorio</a>
+{related_links(group, code, indicators)}</main></html>""", encoding="utf-8")
         links.append(f'<li><a href="{route}">{title}</a></li>')
         return dest
 
-    for k, ind in read("data/indicadores.json")["indicators"].items():
-        v = ind["metrics"]["kpi"]
-        value = v.get("ultimoFmt") or "Sin dato"
-        concept = {
-            "PIB":"Variación trimestral desestacionalizada",
-            "IOAE":"Variación anual estimada del IGAE, desestacionalizada",
-            "INPC":"Inflación general anual", "INPP":"Variación anual con petróleo",
-            "DESOCUP":"Tasa de desocupación", "IED":"Acumulado desde enero",
-            "TASA":"Objetivo a un día", "BCMM":"Saldo mensual", "REMESAS":"Flujo mensual"
-        }.get(k)
-        period = v.get("ultimoP") or "Periodo sin confirmar"
-        label = f"{period} · {concept}" if concept else period
-        units = ind["unidad"].split(" / ")[0] if re.fullmatch(r"[0-9,.$+-]+", value) else ""
-        page("indicador", k, ind["nombre"], f'{label} · {value} {units}'.strip(), ind["fuente"]["nombre"], k)
+    for k, ind in indicators.items():
+        page("indicador", k, ind["nombre"], indicator_detail(k, ind), ind["fuente"]["nombre"], k)
     states = read("data/estados.json")
     meta = next(m for m in states["indicadores"] if m["clave"] == "ITAEE")
     for ent in states["entidades"]:
