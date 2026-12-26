@@ -2164,7 +2164,7 @@ def _reservas_metrics(ind: dict, kpicfg: dict, offline: bool = False) -> dict[st
             cambio_semanal = round(v - vals[i - 1], 6)
 
         cambio_ytd = None
-        if d is not None and d.year - 1 in last_by_year:
+        if d is not None and v is not None and d.year - 1 in last_by_year:
             j = last_by_year[d.year - 1]
             if vals[j] is not None:
                 cambio_ytd = round(v - vals[j], 6)
