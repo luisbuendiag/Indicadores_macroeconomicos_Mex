@@ -137,6 +137,11 @@ def run(root=ROOT, keys=None):
     _generate(root, keys, selective=False)
 
 
+def _emission_date():
+    # En estas cinco notas la referencia puede ser anterior o posterior al día de emisión.
+    return datetime.now(ZoneInfo('America/Mexico_City')).date().isoformat()
+
+
 def _generate(root, keys, *, selective):
     keys = KEYS if keys is None else tuple(dict.fromkeys(keys))
     payload_path = root / 'data/indicadores.json'
@@ -144,10 +149,17 @@ def _generate(root, keys, *, selective):
     initial_data = payload_path.read_bytes()
     initial_state = state_path.read_bytes() if state_path.exists() else None
     payload = json.loads(initial_data)
-    states = json.loads(initial_state) if (selective or keys != KEYS) and initial_state is not None else {}
+    states = json.loads(initial_state) if initial_state is not None else {}
     cfg = json.loads((root / 'config/notas_automaticas.json').read_bytes())
-    template = root / cfg['template']
-    recipe = note_recipe(template) if selective else None
+    issued = _emission_date()
+    pending = set()
+    try:
+        A.validate_template(root, cfg, issued)
+        template = root / cfg['template']
+    except (ValueError, OSError, KeyError):
+        template = None
+        print('::warning::Se requiere el membrete institucional validado para ' + issued[:4])
+    recipe = note_recipe(template) if template is not None and selective else None
     work_dir = root / '.notes-work' if selective else Path(os.environ.get('NOTES_WORK_DIR', str(root / '.notes-work')))
     documents = {}
     for key in keys:
@@ -158,12 +170,18 @@ def _generate(root, keys, *, selective):
             if detalle:
                 f['extra'].insert(1, detalle)
         dest = root / f'downloads/indicadores/{key}/nota/{key}_nota.docx'
+        prior = states.get(key) or {}
+        same_file = (prior.get('period') == f['period'] and prior.get('source') == f['source']
+                     and dest.is_file() and hashlib.sha256(dest.read_bytes()).hexdigest() == prior.get('docx_sha256'))
+        # Comparar el contenido publicado aunque ya no exista el membrete anterior.
+        content_digest = note_signature(f, None)
+        if template is None:
+            if not same_file or prior.get('content_sha256') != content_digest:
+                pending.add(key)
+            continue
         if selective:
             signature = note_signature(f, recipe)
-            prior = states.get(key) or {}
-            if (prior.get('input_sha256') == signature and prior.get('period') == f['period']
-                    and prior.get('source') == f['source'] and dest.is_file()
-                    and hashlib.sha256(dest.read_bytes()).hexdigest() == prior.get('docx_sha256')):
+            if same_file and prior.get('input_sha256') == signature:
                 continue
         work = work_dir / key
         work.mkdir(parents=True, exist_ok=True)
@@ -173,13 +191,16 @@ def _generate(root, keys, *, selective):
         if not 1 <= len(pages) <= 2:
             raise ValueError('Extensión inválida')
         documents[dest] = out.read_bytes()
-        states[key] = dict(period=f['period'], docx_sha256=hashlib.sha256(documents[dest]).hexdigest(),
+        states[key] = dict(period=f['period'], content_sha256=content_digest, docx_sha256=hashlib.sha256(documents[dest]).hexdigest(),
                            source=f['source'], generated_at=datetime.now(timezone.utc).isoformat())
         if key == 'TASA':
             states[key]['observed_through'] = f['series'][-1]['period']
         if selective:
             states[key]['input_sha256'] = signature
 
+    if documents:
+        # No reemplazar la edición si el lote cruza el cambio de año o cambia la plantilla.
+        A.validate_template(root, cfg, _emission_date())
     latest_state = state_path.read_bytes() if state_path.exists() else None
     if payload_path.read_bytes() != initial_data or latest_state != initial_state:
         raise ValueError('La edición institucional cambió mientras se preparaban las notas')
@@ -190,11 +211,17 @@ def _generate(root, keys, *, selective):
         for path, content in documents.items():
             A.atomic(path, content)
             written.append(path)
-        if documents or not selective:
+        if documents:
             A.write_json(state_path, states)
             written.append(state_path)
         for key in keys:
-            decorate(payload['indicators'][key], root)
+            ind = payload['indicators'][key]
+            decorate(ind, root)
+            if key in pending:
+                ind.update(nota_disponible=False, url_nota_individual=None,
+                           nota_causa='Nota pendiente de actualización del membrete institucional.')
+                ind['nota'].update(available=False, status='pendiente', path=None,
+                                   pending_reason='membrete')
         if not selective or payload != json.loads(initial_data):
             A.write_json(payload_path, payload)
     except Exception:
@@ -205,7 +232,9 @@ def _generate(root, keys, *, selective):
             else:
                 A.atomic(path, previous)
         raise
-    if selective:
+    if pending:
+        print('Notas pendientes por membrete: ' + ', '.join(sorted(pending)))
+    elif selective:
         print(f'Notas regeneradas: {len(documents)}. Reutilizadas: {len(keys) - len(documents)}.')
     else:
         print('Notas financieras validadas:',', '.join(keys))

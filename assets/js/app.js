@@ -882,6 +882,7 @@ function renderIndicatorView(key) {
   panel.append(fichaHeader(ind));
   if (ind.nota?.status && ind.nota.status !== "vigente") {
     panel.append(el("div", {class:"ficha-note-status",role:"status"},
+      ind.nota.pending_reason === "membrete" ? ind.nota_causa :
       `Nota disponible: ${ind.nota.periodo || "periodo por confirmar"}. Consulta su periodo antes de utilizarla.`));
   }
 

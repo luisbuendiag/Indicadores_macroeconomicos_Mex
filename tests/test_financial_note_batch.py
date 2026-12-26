@@ -19,7 +19,8 @@ def batch(tmp_path, monkeypatch):
     state.write_text(json.dumps({"TASA": {"period": "conservar"}}))
     config = tmp_path / "config/notas_automaticas.json"
     config.parent.mkdir()
-    config.write_text('{"template":"plantilla.docx"}')
+    monkeypatch.setattr(notes, "_emission_date", lambda: "2026-12-31")
+    approve(tmp_path, 2026, b"plantilla de ensayo")
     docs = []
     for key in keys:
         dest = tmp_path / f"downloads/indicadores/{key}/nota/{key}_nota.docx"
@@ -109,7 +110,7 @@ def test_selective_preview_checks_visible_inputs_and_integrity(tmp_path, batch):
             damage()
             notes.preview(tmp_path, keys)
         assert render.call_count == 6
-        (tmp_path / "plantilla.docx").write_bytes(b"otra edicion")
+        approve(tmp_path, 2026, b"otra edicion")
         notes.preview(tmp_path, keys)
         assert render.call_count == 8
 
@@ -124,7 +125,7 @@ def test_selective_preview_rejects_project_and_linked_outputs(tmp_path):
 
 def test_production_selection_seeds_legacy_repairs_and_reverts(tmp_path, batch):
     keys, _, state, docs = batch
-    (tmp_path / "plantilla.docx").write_bytes(b"plantilla")
+    approve(tmp_path, 2026, b"plantilla")
     with patch.object(notes.W, "render", return_value=(None, [1])) as render:
         notes.run(tmp_path, keys)
         assert not any("input_sha256" in r for r in json.loads(state.read_bytes()).values())
@@ -139,3 +140,59 @@ def test_production_selection_seeds_legacy_repairs_and_reverts(tmp_path, batch):
         assert render.call_count == 7
         assert docs[0].exists()
         assert all("input_sha256" not in json.loads(state.read_bytes())[k] for k in keys)
+
+
+def approve(root, year, content):
+    (root / "plantilla.docx").write_bytes(content)
+    (root / "config/notas_automaticas.json").write_text(json.dumps({
+        "template": "plantilla.docx", "template_year": year,
+        "template_sha256": hashlib.sha256(content).hexdigest(),
+    }))
+
+
+@pytest.mark.parametrize("runner", [notes.run, notes.run_selective])
+@pytest.mark.parametrize("reason", ["year", "tampered", "missing"])
+def test_expired_template_keeps_series_and_documents(tmp_path, batch, monkeypatch, runner, reason):
+    from build_update_health import build
+    keys, data, state, docs = batch
+    with patch.object(notes.W, "render", return_value=(None, [1])) as render:
+        runner(tmp_path, keys)
+        old = {p:p.read_bytes() for p in (*docs, state)}
+        # Revisión dentro del mismo periodo. No basta comparar la fecha.
+        payload = json.loads(data.read_bytes())
+        rem = payload["indicators"]["REMESAS"]
+        rem["observations"][-1]["values"][2] += 1
+        data.write_text(json.dumps(payload))
+        if reason == "year":
+            monkeypatch.setattr(notes, "_emission_date", lambda: "2027-01-01")
+        elif reason == "tampered":
+            (tmp_path / "plantilla.docx").write_bytes(b"cambio sin validar")
+        else:
+            (tmp_path / "plantilla.docx").unlink()
+        runner(tmp_path, keys)
+        assert render.call_count == 2
+        assert all(path.read_bytes() == content for path, content in old.items())
+        current = json.loads(data.read_bytes())["indicators"]
+        assert current["TIPOCAMBIO"]["nota_disponible"]
+        assert current["REMESAS"]["observations"] == rem["observations"]
+        assert not current["REMESAS"]["nota_disponible"]
+        assert current["REMESAS"]["url_nota_individual"] is None
+        assert current["REMESAS"]["nota"]["status"] == "pendiente"
+        assert build(tmp_path)["pending_notes"] == ["REMESAS"]
+        approve(tmp_path, int(notes._emission_date()[:4]), b"nueva plantilla validada")
+        runner(tmp_path, keys)
+        assert render.call_count == 4
+        assert build(tmp_path)["pending_notes"] == []
+        assert json.loads(data.read_bytes())["indicators"]["REMESAS"]["nota_disponible"]
+
+
+def test_template_change_during_render_keeps_batch(tmp_path, batch):
+    keys, data, state, docs = batch
+    old = {p:p.read_bytes() for p in (data,state,*docs)}
+    def change(*args):
+        (tmp_path / "plantilla.docx").write_bytes(b"reemplazo durante el lote")
+        return None, [1]
+    with patch.object(notes.W, "render", side_effect=change):
+        with pytest.raises(ValueError, match="membrete"):
+            notes.run(tmp_path, keys)
+    assert all(path.read_bytes() == content for path, content in old.items())
