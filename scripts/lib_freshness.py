@@ -265,12 +265,15 @@ def _expected_reserves(
             pub = pub.replace(tzinfo=tz)
         if now >= pub + tolerance:
             available.append(it)
-    if available:
-        latest = available[-1]
+    # La agenda puede anunciar el día de difusión sin precisar el cierre.
+    # No exigir un saldo de enero cuando la última semana explícita es de diciembre.
+    for latest in reversed(available):
         period = latest.get("periodo_referencia")
         ym = _period_to_ym_flexible(period)
         if ym:
             return ym, _ym_to_period(ym, frecuencia)
+    if available:
+        return None, None
     # Fallback: mes del último día hábil esperable.
     expected = latest_expected_business_date(now)
     if not _is_business_day(expected):

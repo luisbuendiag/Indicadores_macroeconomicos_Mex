@@ -638,11 +638,16 @@ def _load_fallback_events(years: list[int]) -> list[dict]:
 def _dedup_events(events: list[dict]) -> list[dict]:
     """Elimina eventos duplicados por (indicador, fecha, periodo)."""
     seen: dict[tuple[str, str, str], dict] = {}
+    # Una agenda provisional y el comunicado con corte pueden coexistir.
+    dated = {e.get("date") for e in events if e.get("indicator") == "RESERVAS"
+             and e.get("period") and e["period"] != calendar_banxico.RESERVAS_SIN_CORTE}
     for ev in events:
         key = ev.get("indicator", "")
         d = ev.get("date")
         d_key = d.isoformat() if d else "_"
         period = ev.get("period") or ""
+        if key == "RESERVAS" and d in dated and period == calendar_banxico.RESERVAS_SIN_CORTE:
+            continue
         tup = (key, d_key, period)
         if tup in seen:
             # Conservar el que tenga URL / entregables; si no, el primero.
