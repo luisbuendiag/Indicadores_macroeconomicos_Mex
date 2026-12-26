@@ -149,6 +149,24 @@ try {
     console.log("Medición",variant,ms,"ms");
     await page.close();
   }
+  // El directorio y sus enlaces deben funcionar incluso sin la aplicación.
+  for (const width of [320, 1440]) {
+    const page = await browser.newPage({ viewport: {width, height: 870}, javaScriptEnabled: false });
+    for (const key of ["TIPOCAMBIO", "INPC", "DESOCUP"]) {
+      await page.goto(url+"consulta/indicador/"+key+"/");
+      const nav = page.getByRole("navigation", {name:"Indicadores relacionados"});
+      assert.equal(await nav.getByRole("link").count(), 2);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth+1));
+      const link = nav.getByRole("link").first();
+      const target = new URL(await link.getAttribute("href"), page.url()).href;
+      await link.press("Enter");
+      await page.waitForURL(target, {timeout:5000});
+      assert.ok(await page.locator("main h1").isVisible());
+      assert.ok(await page.locator("a[download]").isVisible());
+    }
+    console.log(width, "directorio sin JavaScript y teclado OK");
+    await page.close();
+  }
   for(const [group,scope,keys] of [["estado","pe",["14","17","20","32"]],["socio","pm",["JPN","USA","CAN","CHN"]]]){
     const page=await browser.newPage({viewport:{width:390,height:850}});
     page.setDefaultTimeout(15000);
