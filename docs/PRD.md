@@ -1,6 +1,6 @@
 # Dashboard Institucional | PRD maestro
 
-Versión 1.2.0 · 25 de diciembre de 2026 · Secretaría de Economía · Directorio y calendario de reservas
+Versión 1.2.1 · 26 de diciembre de 2026 · Secretaría de Economía · Directorio y calendario de reservas
 Fuente de edición en GitHub
 https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/blob/main/docs/PRD.md
 
@@ -14,7 +14,7 @@ El sitio público de GitHub Pages ofrece datos y productos institucionales autor
 
 ## 2. Estado y criterios de éxito
 
-La rama dot/tablero-coordinacion mantiene el registro de trabajo mediante el PR #28. Al 25 de diciembre, 96 de los 102 tickets constan completos y seis en revisión. El PR #28 permanece como referencia del tablero. Para comprobar una entrega se requiere evidencia de main y de la edición publicada pertinente. Los resultados históricos citados no sustituyen una prueba en vivo de la edición siguiente.
+La rama dot/tablero-coordinacion mantiene el registro de trabajo mediante el PR #28. Al 25 de diciembre, 97 de los 102 tickets constan completos y cinco en revisión. El PR #28 permanece como referencia del tablero. Para comprobar una entrega se requiere evidencia de main y de la edición publicada pertinente. Los resultados históricos citados no sustituyen una prueba en vivo de la edición siguiente.
 
 Criterios de salida: ningún producto visible mezcla periodos o versiones, toda cifra tiene fuente y unidad, cada rezago está explicado y todos los enlaces ofrecidos abren la edición anunciada. Validar el objetivo de dos minutos pidiendo localizar el último cambio, una publicación pendiente y su nota desde el inicio. Medir el tiempo en escritorio y celular. La línea base de esa prueba sigue por documentar.
 
@@ -84,21 +84,21 @@ Prueba: verificar que una ejecución activa impida duplicación. Confirmar el re
 
 SE-14 · Paridad. INST-034 y 060. Para nuevas funciones compartidas, exigir evidencia de PR o commit probado en MacroMéxico antes de adaptar. Evaluar utilidad institucional, probar con bases SE y conservar enlaces. Transferir selectivamente la función, nunca el repositorio, permisos, colores comerciales o automatizaciones. Las correcciones específicas del tablero se verifican con sus propias fuentes. PR #59.
 
-## 8. Seis cierres pendientes
+## 8. Cinco cierres pendientes
 
 INST-038 · Cotejar el siguiente RAIAVL mensual completo y documentar la primera consulta automática efectiva en origen. Mantener edición manual hasta entonces.
 
 INST-060 · Completar INST-038 para cerrar la auditoría de paridad. El PR #88 se cerró sin fusionar porque el PR #90 ya incluyó la corrección del SIC. El cotejo publicado conserva la diferencia de −0.001409 puntos en la serie y la presenta como 0.00 en tono neutro. La edición 8836235b del 25 de diciembre permitió verificar 20 juegos de Word, PDF y Excel, 96 productos estatales y 413 mundiales. Los pilotos comerciales quedan fuera del conteo.
 
-INST-070 · Tras integrar los PR #99 y #102, comprobar la primera semana de enero contra la última observación semanal válida de diciembre. La publicación está prevista para el 5 de enero de 2027. Si falta el saldo, conservar la base anterior sin inventar una observación. Probar ausencia de base y semana sin publicación.
+INST-070 · El tablero registra el cotejo en Pages de la edición 3196ef35. Las 103 semanas confirmadas coinciden con SF43707 y los 53 cierres futuros muestran «Semana por confirmar», incluidos los del 29 de diciembre y 5 de enero. Se conservaron los 348 identificadores de iCal. Sigue pendiente cotejar el primer saldo de 2027 con la última observación semanal válida de diciembre. Ante una semana sin saldo, conservar la base anterior.
 
 INST-071 · Mantener deshabilitado el aviso trimestral de IED hasta probar archivo nuevo, repetido, vacío y enlace roto. Exigir autorización para activarlo y emitir como máximo un aviso técnico por corte.
 
 INST-073 · Cotejar el próximo comunicado efectivo de Banxico. Conservar los PDF históricos y probar anuncio futuro, decisión sin cambio, repetición y caída de fuente.
 
-INST-102 · Los PR #101 y #102 se integraron el 25 de diciembre. Cotejar la edición publicada con el directorio y la agenda regenerados. El PR #101 reportó 141 fichas y 260 enlaces en la prueba local. El despliegue de la ejecución 51901252343 terminó correctamente. Falta verificar las salidas en el sitio público. Son valores de referencia, no metas fijas. Verificar accesibilidad, unidades, ajuste, enlaces y descargas antes de cerrar.
-
 ## 9. Evidencia y mantenimiento
+
+INST-102 · Completo al 25 de diciembre de 2026. El tablero registra que la edición 3196ef35 pasó el cotejo en Pages de 141 fichas, 260 enlaces relacionados, 121 accesos al comparador y 20 Excel contra el recibo. Se verificaron la navegación desde el FIX, su descarga y la precisión de las cifras visibles. Los conteos corresponden a la edición cotejada.
 
 https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/blob/dot/tablero-coordinacion/docs/coordination/tablero.csv
 https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/blob/main/ARCHITECTURE.md
@@ -114,6 +114,8 @@ https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/pull/101
 https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/pull/102
 https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/actions/runs/51901252343
 https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#panorama
+
+Historial v1.2.1 · 26 de diciembre de 2026. Se incorpora el cotejo público registrado en INST-070 e INST-102 para la edición 3196ef35, publicada mediante la ejecución 51901252343. Se cierra INST-102. El primer saldo de reservas de 2027 sigue pendiente de cotejo.
 
 Historial v1.2.0 · 25 de diciembre de 2026. Se precisan SE-02, SE-03 y SE-10 con los cambios integrados en c1f7c27 y 0bc6ea5. La integración no acredita por sí sola la comprobación en Pages.
 
