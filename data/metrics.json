@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-28T17:57:43+00:00",
-  "last_update_ct": "2026-12-28T10:33:17-06:00",
+  "generated_at": "2026-12-28T20:32:09+00:00",
+  "last_update_ct": "2026-12-28T11:57:43-06:00",
   "indicators": {
     "PIB": {
       "kpi": {
@@ -4972,20 +4972,20 @@
     },
     "TIPOCAMBIO": {
       "kpi": {
-        "ultimoP": "24 Dic 26",
-        "ultimoRaw": 19.851,
-        "ultimoFmt": "$19.85",
-        "varText": "-0.28%",
-        "varMag": -0.002823,
+        "ultimoP": "28 Dic 26",
+        "ultimoRaw": 19.9152,
+        "ultimoFmt": "$19.92",
+        "varText": "+0.32%",
+        "varMag": 0.003234,
         "varLabel": "Cambio diario",
-        "pos": false,
-        "varColor": "#9b2247",
-        "monthlyText": "+0.63%",
+        "pos": true,
+        "varColor": "#1e5b4f",
+        "monthlyText": "+0.96%",
         "monthlyLabel": "Cambio mensual",
-        "yoyText": "+10.75%",
+        "yoyText": "+11.23%",
         "yoyLabel": "Cambio anual",
-        "yoyRaw": 0.10746,
-        "yoyMag": 0.10746,
+        "yoyRaw": 0.11232,
+        "yoyMag": 0.11232,
         "yoyPos": true,
         "yoyColor": "#1e5b4f",
         "range12mText": "$16.87 — $20.09",
@@ -4996,7 +4996,7 @@
         "minP": "4 Mar 92",
         "maxFmt": "$25.12",
         "minFmt": "$3.06",
-        "lastI": 8826,
+        "lastI": 8827,
         "series": [
           3.0735,
           3.0712,
@@ -13824,7 +13824,8 @@
           19.9452,
           19.964,
           19.9072,
-          19.851
+          19.851,
+          19.9152
         ],
         "periods": [
           "1991-11-12",
@@ -22653,29 +22654,30 @@
           "2026-12-21",
           "2026-12-22",
           "2026-12-23",
-          "2026-12-24"
+          "2026-12-24",
+          "2026-12-28"
         ],
         "assessment": "neutral",
-        "dir": "down",
+        "dir": "up",
         "semaforo": "estable"
       },
       "yoy": {
-        "mag": 0.10746,
+        "mag": 0.11232,
         "pos": true,
-        "text": "+10.75%",
+        "text": "+11.23%",
         "label": "Cambio anual"
       },
       "annualVar": {
-        "mag": 0.10746,
+        "mag": 0.11232,
         "pos": true,
-        "text": "+10.75%",
+        "text": "+11.23%",
         "label": "Cambio anual"
       },
       "resumen": [
-        "En 24 de diciembre de 2026, el tipo de cambio FIX se ubicó en $19.85 (pesos por dólar).",
-        "El cambio diario fue de -0.28% respecto al día hábil previo.",
-        "Respecto al último día hábil del mes previo, el FIX registró un cambio mensual de +0.63%.",
-        "A tasa anual, el FIX varió +10.75%; en los últimos 12 meses osciló entre $16.87 — $20.09."
+        "En 28 de diciembre de 2026, el tipo de cambio FIX se ubicó en $19.92 (pesos por dólar).",
+        "El cambio diario fue de +0.32% respecto al día hábil previo.",
+        "Respecto al último día hábil del mes previo, el FIX registró un cambio mensual de +0.96%.",
+        "A tasa anual, el FIX varió +11.23%; en los últimos 12 meses osciló entre $16.87 — $20.09."
       ],
       "analysis": []
     },
