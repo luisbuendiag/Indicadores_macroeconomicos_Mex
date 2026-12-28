@@ -1,5 +1,5 @@
 {
-  "started_at": "2026-12-28T20:18:07+00:00",
+  "started_at": "2026-12-28T23:23:38+00:00",
   "mode": "online",
   "network_calls": true,
   "warnings": [
@@ -108,7 +108,6 @@
   "changes": [
     "PIBSEC: se reutilizó el histórico público validado de MacroMéxico",
     "IGAE: fuente normalizada a serie total 737121",
-    "TIPOCAMBIO: actualizado nombre",
     "TIPOCAMBIO: actualizado fuente",
     "TASA: actualizado descripcion",
     "TASA: actualizado fuente",
@@ -310,9 +309,9 @@
     "imoam: actualizado IMOAM (última obs Nov 26, sin cambio de periodo)",
     "imoam: actualizado IMOAM (última obs Nov 26, sin cambio de periodo)",
     "imoam: actualizado IMOAM (última obs Nov 26, sin cambio de periodo)",
-    "banxico: actualizado TIPOCAMBIO (última obs 2026-12-28, dato nuevo)",
+    "banxico: actualizado TIPOCAMBIO (última obs 2026-12-28, sin cambio de periodo)",
     "banxico: actualizado REMESAS (última obs Oct 26, sin cambio de periodo)",
-    "banxico: actualizado TASA (última obs 2026-12-29, dato nuevo)",
+    "banxico: actualizado TASA (última obs 2026-12-29, sin cambio de periodo)",
     "banxico: actualizado RESERVAS (última obs 2026-12-18, sin cambio de periodo)",
     "inegi: actualizado SIC (última obs Oct 26, dato nuevo)",
     "inegi: actualizado SIC (última obs Oct 26, dato nuevo)",
@@ -517,7 +516,7 @@
     "frescura: IMOAM -> ACTUALIZADO",
     "frescura: REMESAS -> ACTUALIZADO",
     "métricas: data/metrics.json regenerado",
-    "meta: last_update_ct=2026-12-28T14:32:09-06:00",
+    "meta: last_update_ct=2026-12-28T17:37:14-06:00",
     "notas: 15 vigentes (0 provisionadas desde machote)"
   ],
   "consultas": [
@@ -2388,9 +2387,9 @@
       "observaciones": 8828,
       "ultima_observacion": "2026-12-28",
       "ultimo_valor": 19.9152,
-      "observacion_previa": "2026-12-24",
+      "observacion_previa": "2026-12-28",
       "actualizacion_fuente": null,
-      "dato_nuevo": true,
+      "dato_nuevo": false,
       "resultado": "consulta válida",
       "procedencia": "captura compartida",
       "release_id": "60a48d6991d1cbe968536d9a5df323f8136acf6e4084039548901e7a613a0889"
@@ -2416,9 +2415,9 @@
       "observaciones": 6822,
       "ultima_observacion": "2026-12-29",
       "ultimo_valor": 6.25,
-      "observacion_previa": "2026-12-28",
+      "observacion_previa": "2026-12-29",
       "actualizacion_fuente": null,
-      "dato_nuevo": true,
+      "dato_nuevo": false,
       "resultado": "consulta válida"
     },
     {
@@ -3896,16 +3895,16 @@
     "captura_consultada": "2026-12-28T19:25:59+00:00",
     "decisiones": {
       "TIPOCAMBIO": {
-        "decision": "adoptar",
+        "decision": "equivalente",
         "corte": "2026-12-28",
         "series": {
           "observations": {
-            "nuevos": 1,
+            "nuevos": 0,
             "revisados": 0
           },
           "observations_mensual": {
             "nuevos": 0,
-            "revisados": 1
+            "revisados": 0
           }
         }
       },
@@ -3937,5 +3936,5 @@
     "pendientes": []
   },
   "result": "OK",
-  "finished_at": "2026-12-28T20:32:17+00:00"
+  "finished_at": "2026-12-28T23:37:19+00:00"
 }
