@@ -1,5 +1,5 @@
 {
-  "started_at": "2026-12-28T08:20:58+00:00",
+  "started_at": "2026-12-28T14:22:39+00:00",
   "mode": "online",
   "network_calls": true,
   "warnings": [
@@ -322,10 +322,10 @@
     "imoam: actualizado IMOAM (última obs Nov 26, sin cambio de periodo)",
     "imoam: actualizado IMOAM (última obs Nov 26, sin cambio de periodo)",
     "imoam: actualizado IMOAM (última obs Nov 26, sin cambio de periodo)",
-    "banxico: actualizado TIPOCAMBIO (última obs 2026-12-24, sin cambio de periodo)",
-    "banxico: actualizado TASA (última obs 2026-12-28, dato nuevo)",
-    "banxico: actualizado RESERVAS (última obs 2026-12-18, sin cambio de periodo)",
     "banxico: actualizado REMESAS (última obs Oct 26, sin cambio de periodo)",
+    "banxico: actualizado TIPOCAMBIO (última obs 2026-12-24, sin cambio de periodo)",
+    "banxico: actualizado TASA (última obs 2026-12-28, sin cambio de periodo)",
+    "banxico: actualizado RESERVAS (última obs 2026-12-18, sin cambio de periodo)",
     "inegi: actualizado PIB (última obs 3T-26, dato nuevo)",
     "inegi: actualizado PIBSEC (última obs 3T-26, sin cambio de periodo)",
     "inegi: actualizado PIBSEC (última obs 3T-26, sin cambio de periodo)",
@@ -461,7 +461,6 @@
     "inegi_inpp: actualizado INPP (última obs Nov 26, sin cambio de periodo)",
     "ied: actualizado IED (última obs 3T-26, sin cambio de periodo)",
     "columnas override REMESAS: 4 columnas",
-    "columnas padding REMESAS: 3 columnas nuevas",
     "columnas override PIB: 5 columnas",
     "columnas override PIBSEC: 16 columnas",
     "columnas override SIC: 18 columnas",
@@ -545,7 +544,7 @@
     "frescura: IMOAM -> ACTUALIZADO",
     "frescura: REMESAS -> ACTUALIZADO",
     "métricas: data/metrics.json regenerado",
-    "meta: last_update_ct=2026-12-28T02:36:03-06:00",
+    "meta: last_update_ct=2026-12-28T08:37:40-06:00",
     "notas: 15 vigentes (0 provisionadas desde machote)"
   ],
   "consultas": [
@@ -2411,6 +2410,20 @@
     },
     {
       "fuente": "banxico",
+      "indicador": "REMESAS",
+      "serie": "SE27803",
+      "observaciones": 382,
+      "ultima_observacion": "Oct 26",
+      "ultimo_valor": 6068.6605,
+      "observacion_previa": "Oct 26",
+      "actualizacion_fuente": null,
+      "dato_nuevo": false,
+      "resultado": "consulta válida",
+      "procedencia": "captura compartida",
+      "release_id": "359dd6222b1ce71c8a3e328a75a1504170199a2d26fbd8164c4c9f2d2575aa3e"
+    },
+    {
+      "fuente": "banxico",
       "indicador": "TIPOCAMBIO",
       "serie": "SF43718",
       "observaciones": 8827,
@@ -2428,9 +2441,9 @@
       "observaciones": 6821,
       "ultima_observacion": "2026-12-28",
       "ultimo_valor": 6.25,
-      "observacion_previa": "2026-12-26",
+      "observacion_previa": "2026-12-28",
       "actualizacion_fuente": null,
-      "dato_nuevo": true,
+      "dato_nuevo": false,
       "resultado": "consulta válida"
     },
     {
@@ -2441,18 +2454,6 @@
       "ultima_observacion": "2026-12-18",
       "ultimo_valor": 256235.6,
       "observacion_previa": "2026-12-18",
-      "actualizacion_fuente": null,
-      "dato_nuevo": false,
-      "resultado": "consulta válida"
-    },
-    {
-      "fuente": "banxico",
-      "indicador": "REMESAS",
-      "serie": "SE27803",
-      "observaciones": 382,
-      "ultima_observacion": "Oct 26",
-      "ultimo_valor": 6068.6605,
-      "observacion_previa": "Oct 26",
       "actualizacion_fuente": null,
       "dato_nuevo": false,
       "resultado": "consulta válida"
@@ -4168,14 +4169,23 @@
     "provenance": "INEGI directo: el piloto de PIBT requiere una captura del mediodía"
   },
   "shared_banxico": {
+    "release_id": "359dd6222b1ce71c8a3e328a75a1504170199a2d26fbd8164c4c9f2d2575aa3e",
+    "captura_consultada": "2026-12-28T12:25:58+00:00",
     "decisiones": {
       "TIPOCAMBIO": {
         "decision": "conservar",
-        "motivo": "captura no acreditada"
+        "corte": "2026-12-24",
+        "motivo": "FIX atrasado para la ventana de consulta de Banxico"
       },
       "REMESAS": {
-        "decision": "conservar",
-        "motivo": "captura no acreditada"
+        "decision": "equivalente",
+        "corte": "Oct 26",
+        "series": {
+          "observations": {
+            "nuevos": 0,
+            "revisados": 0
+          }
+        }
       },
       "RESERVAS": {
         "decision": "directo",
@@ -4187,13 +4197,13 @@
       }
     },
     "rutas": {
+      "REMESAS": "captura compartida",
       "TIPOCAMBIO": "Banxico directo",
       "TASA": "Banxico directo",
-      "RESERVAS": "Banxico directo",
-      "REMESAS": "Banxico directo"
+      "RESERVAS": "Banxico directo"
     },
     "pendientes": []
   },
   "result": "OK",
-  "finished_at": "2026-12-28T08:36:16+00:00"
+  "finished_at": "2026-12-28T14:37:49+00:00"
 }
