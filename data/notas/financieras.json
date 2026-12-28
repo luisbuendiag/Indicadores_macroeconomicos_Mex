@@ -8,13 +8,13 @@
     "input_sha256": "6f512426d777075e0bcd179cdc6d0a8b226eca7c2144a1c3cd681f4467243415"
   },
   "TASA": {
-    "period": "2026-12-26",
-    "content_sha256": "2145e54e759043b2fa4f7e2af3b9edb4c008f2935c9d4e11179d4790f7e85716",
-    "docx_sha256": "76f2124c0d4a5edc042e383dbf8b86cc6d96072c8ffcd04fb6b380a5033e5b2f",
+    "period": "2026-12-28",
+    "content_sha256": "6977d42083b3aa6b72c0a4555eba3ee8f79f8c7c2b23fa34c86a658573f8e005",
+    "docx_sha256": "d5ef19384bff7ea7c55c7d0b46bc36fa5768ad52c0678bf59237a5d3f7725f6d",
     "source": "https://www.banxico.org.mx/mercados/tasas-de-referencia.html",
-    "generated_at": "2026-12-26T04:49:06.542963+00:00",
-    "observed_through": "2026-12-25",
-    "input_sha256": "212849decd79c8fc52e43018e41f0fcca1f6958df29f9163657f3a325da57304"
+    "generated_at": "2026-12-28T08:44:55.575795+00:00",
+    "observed_through": "2026-12-28",
+    "input_sha256": "404f0227b7ec60d5ef9eea9c914c68338eb3a29b081edfc590b46b5eae6bd2a2"
   },
   "RESERVAS": {
     "period": "2026-12-18",
