@@ -1,5 +1,5 @@
 {
-  "started_at": "2026-12-29T20:18:02+00:00",
+  "started_at": "2026-12-29T20:48:08+00:00",
   "mode": "online",
   "network_calls": true,
   "warnings": [
@@ -309,9 +309,9 @@
     "imoam: actualizado IMOAM (última obs Nov 26, sin cambio de periodo)",
     "imoam: actualizado IMOAM (última obs Nov 26, sin cambio de periodo)",
     "imoam: actualizado IMOAM (última obs Nov 26, sin cambio de periodo)",
-    "banxico: actualizado TIPOCAMBIO (última obs 2026-12-29, dato nuevo)",
+    "banxico: actualizado TIPOCAMBIO (última obs 2026-12-29, sin cambio de periodo)",
     "banxico: actualizado REMESAS (última obs Oct 26, sin cambio de periodo)",
-    "banxico: actualizado TASA (última obs 2026-12-30, dato nuevo)",
+    "banxico: actualizado TASA (última obs 2026-12-30, sin cambio de periodo)",
     "banxico: actualizado RESERVAS (última obs 2026-12-24, sin cambio de periodo)",
     "inegi: actualizado SIC (última obs Oct 26, dato nuevo)",
     "inegi: actualizado SIC (última obs Oct 26, dato nuevo)",
@@ -516,7 +516,7 @@
     "frescura: IMOAM -> ACTUALIZADO",
     "frescura: REMESAS -> ACTUALIZADO",
     "métricas: data/metrics.json regenerado",
-    "meta: last_update_ct=2026-12-29T14:30:24-06:00",
+    "meta: last_update_ct=2026-12-29T15:03:14-06:00",
     "notas: 15 vigentes (0 provisionadas desde machote)"
   ],
   "consultas": [
@@ -2387,9 +2387,9 @@
       "observaciones": 8829,
       "ultima_observacion": "2026-12-29",
       "ultimo_valor": 19.8885,
-      "observacion_previa": "2026-12-28",
+      "observacion_previa": "2026-12-29",
       "actualizacion_fuente": null,
-      "dato_nuevo": true,
+      "dato_nuevo": false,
       "resultado": "consulta válida",
       "procedencia": "captura compartida",
       "release_id": "d97a268aa3a2133fed87fd52c72ded028cd53ce07f776fd10cd2db9fb118c554"
@@ -2415,9 +2415,9 @@
       "observaciones": 6823,
       "ultima_observacion": "2026-12-30",
       "ultimo_valor": 6.25,
-      "observacion_previa": "2026-12-29",
+      "observacion_previa": "2026-12-30",
       "actualizacion_fuente": null,
-      "dato_nuevo": true,
+      "dato_nuevo": false,
       "resultado": "consulta válida"
     },
     {
@@ -3895,16 +3895,16 @@
     "captura_consultada": "2026-12-29T18:25:47+00:00",
     "decisiones": {
       "TIPOCAMBIO": {
-        "decision": "adoptar",
+        "decision": "equivalente",
         "corte": "2026-12-29",
         "series": {
           "observations": {
-            "nuevos": 1,
+            "nuevos": 0,
             "revisados": 0
           },
           "observations_mensual": {
             "nuevos": 0,
-            "revisados": 1
+            "revisados": 0
           }
         }
       },
@@ -3918,11 +3918,11 @@
           }
         }
       },
-      "TASA": {
+      "RESERVAS": {
         "decision": "directo",
         "motivo": "fuente oficial configurada"
       },
-      "RESERVAS": {
+      "TASA": {
         "decision": "directo",
         "motivo": "fuente oficial configurada"
       }
@@ -3936,5 +3936,5 @@
     "pendientes": []
   },
   "result": "OK",
-  "finished_at": "2026-12-29T20:30:30+00:00"
+  "finished_at": "2026-12-29T21:03:25+00:00"
 }
