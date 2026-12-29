@@ -1,5 +1,5 @@
 {
-  "corte": "2026-12-29T16:00:18+00:00",
+  "corte": "2026-12-29T20:30:24+00:00",
   "vigentes": {
     "PIB": "downloads/historial-se/SE_PIB_1be5f973c2a3d43bf844bfd5fc70a80208ced329dcc658d5bc38b4e098d73edd.pdf",
     "PIBSEC": "downloads/historial-se/SE_PIBSEC_572184a91e9269a6c3a988c99f8737535545fdfa0eb0dd0170455178d8bd01ce.pdf",
@@ -12,7 +12,7 @@
     "IMFBCF": "downloads/historial-se/SE_IMFBCF_a1e3f25cce6befca2275aff466a222e165727a81c394b07f7c27e8f621aeb87a.pdf",
     "IOAE": "downloads/historial-se/SE_IOAE_1c8efc75b808d075b51d476fdab6225efe6a4b5c7f9c369574b995e32af55301.pdf",
     "EMIM": "downloads/historial-se/SE_EMIM_947838bafb1a0751aa0fe0103e57a70bcaaf191668f98fc95481d68a4acfc08b.pdf",
-    "TIPOCAMBIO": "downloads/historial-se/SE_TIPOCAMBIO_d1b402de0e27ab1c3059071544c7fa11ab13308a4af9c4e6676e16214195158e.pdf",
+    "TIPOCAMBIO": "downloads/historial-se/SE_TIPOCAMBIO_0fc92b56b8d0503bed95ebec9bda4be8a2f45c41b3f087f0b1b663c8422f8ce0.pdf",
     "TASA": "downloads/historial-se/SE_TASA_c20c7871600f560d3e7ff7a6592fa11cea8b213767bec78198a02cffbe70b3f6.pdf",
     "RESERVAS": "downloads/historial-se/SE_RESERVAS_bdc32e1c01b55c63e58331565e9439f9f28a9806b5cc474dc637667e508ed156.pdf",
     "EMOE": "downloads/historial-se/SE_EMOE_57336029975f23e55ae2b529443379aa65fd91ad6cd659dd3939524bd33d8deb.pdf",
@@ -551,6 +551,16 @@
       "pdf": "downloads/historial-se/SE_RESERVAS_bdc32e1c01b55c63e58331565e9439f9f28a9806b5cc474dc637667e508ed156.pdf",
       "huella_pdf": "9b384dc2b5cef25d12b37d5cece493e42304d8225b1bd7f291bf4e7b76982b49",
       "fuente": "https://www.banxico.org.mx/publicaciones-y-prensa/estado-de-cuenta-semanal/estado-cuenta-semanal-reserva.html",
+      "huella_fuente": null
+    },
+    {
+      "clave": "TIPOCAMBIO",
+      "periodo": "2026-12-29",
+      "publicacion": null,
+      "edicion": "2026-12-29T20:30:24+00:00",
+      "pdf": "downloads/historial-se/SE_TIPOCAMBIO_0fc92b56b8d0503bed95ebec9bda4be8a2f45c41b3f087f0b1b663c8422f8ce0.pdf",
+      "huella_pdf": "d77e03b550e9181c5704f2f06e69596f8e50a7952a8ecffdbbea9b5c8a212f64",
+      "fuente": "https://www.banxico.org.mx/tipcamb/tipCamMIAction.do",
       "huella_fuente": null
     }
   ]
