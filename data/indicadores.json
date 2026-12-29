@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-29T08:37:35+00:00",
+    "generated_at": "2026-12-29T14:38:49+00:00",
     "base_year": 2018,
     "default_window": "since_2018",
     "windows": [
@@ -10,7 +10,7 @@
       "max"
     ],
     "note": "Datos inicializados desde el dashboard legado; el pipeline los actualiza.",
-    "last_update_ct": "2026-12-29T02:37:35-06:00",
+    "last_update_ct": "2026-12-29T08:38:49-06:00",
     "periodo_referencia_reciente": {
       "period": "Nov 26",
       "period_long": "Nov 26"
@@ -68221,7 +68221,7 @@
     },
     "TIPOCAMBIO": {
       "key": "TIPOCAMBIO",
-      "nombre": "Tipo de cambio FIX (pesos por dólar)",
+      "nombre": "Tipo de cambio FIX",
       "descripcion": "Tipo de cambio de referencia (peso por dólar) determinado por el Banco de México, utilizado para solventar obligaciones denominadas en dólares.",
       "frecuencia": "Diaria",
       "unidad": "Pesos por dólar",
