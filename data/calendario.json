@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-29T00:26:30+00:00",
-  "as_of": "2026-12-28",
+  "generated_at": "2026-12-29T08:37:55+00:00",
+  "as_of": "2026-12-29",
   "fuente": "Calendario oficial de difusión",
   "sources": {
     "INEGI Sala de Prensa": {
@@ -20648,7 +20648,7 @@
       "publication_date_display": "29 de diciembre de 2026",
       "reference_period": "Semana por confirmar",
       "frequency": "Semanal",
-      "status": "próximo",
+      "status": "por_confirmar",
       "source": "Banco de México calendario",
       "institution": "Banco de México",
       "category": "Financiero",
@@ -20668,6 +20668,7 @@
       "anio": 2026,
       "mes": 12,
       "fecha_iso": "2026-12-29",
+      "publication_verification": "fuera_de_alcance",
       "publication_confirmed": false
     },
     {
@@ -28716,36 +28717,6 @@
   ],
   "upcoming": [
     {
-      "indicator": "RESERVAS",
-      "program": "Estado de cuenta del Banco de México",
-      "product": "Estado de cuenta del Banco de México",
-      "publication_date": "2026-12-29",
-      "publication_date_display": "29 de diciembre de 2026",
-      "reference_period": "Semana por confirmar",
-      "frequency": "Semanal",
-      "status": "próximo",
-      "source": "Banco de México calendario",
-      "institution": "Banco de México",
-      "category": "Financiero",
-      "sigla": "RESERVAS",
-      "type": "event",
-      "url": "https://www.banxico.org.mx/publicaciones-y-prensa/reservas-internacionales/",
-      "deliverables": [
-        {
-          "type": "comunicado",
-          "format": "html",
-          "url": "https://www.banxico.org.mx/publicaciones-y-prensa/reservas-internacionales/",
-          "label": "Boletín / página oficial",
-          "size": null
-        }
-      ],
-      "comentario": null,
-      "anio": 2026,
-      "mes": 12,
-      "fecha_iso": "2026-12-29",
-      "publication_confirmed": false
-    },
-    {
       "indicator": "EMOE",
       "program": "Encuesta Mensual de Opinión Empresarial (EMOE). Serie 2018. Indicadores de Confianza Empresarial",
       "product": "Encuesta Mensual de Opinión Empresarial / Indicadores de Confianza Empresarial",
@@ -29300,6 +29271,36 @@
       "anio": 2027,
       "mes": 1,
       "fecha_iso": "2027-01-26"
+    },
+    {
+      "indicator": "RESERVAS",
+      "program": "Estado de cuenta del Banco de México",
+      "product": "Estado de cuenta del Banco de México",
+      "publication_date": "2027-01-26",
+      "publication_date_display": "26 de enero de 2027",
+      "reference_period": "Semana por confirmar",
+      "frequency": "Semanal",
+      "status": "próximo",
+      "source": "Banco de México calendario",
+      "institution": "Banco de México",
+      "category": "Financiero",
+      "sigla": "RESERVAS",
+      "type": "event",
+      "url": "https://www.banxico.org.mx/publicaciones-y-prensa/reservas-internacionales/",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "html",
+          "url": "https://www.banxico.org.mx/publicaciones-y-prensa/reservas-internacionales/",
+          "label": "Boletín / página oficial",
+          "size": null
+        }
+      ],
+      "comentario": null,
+      "anio": 2027,
+      "mes": 1,
+      "fecha_iso": "2027-01-26",
+      "publication_confirmed": false
     }
   ],
   "recent": [
