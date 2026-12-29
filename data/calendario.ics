@@ -925,11 +925,11 @@ UID:9bb7f2aba06cd6a7851ce9e841625bb4c0dd611cc5013834cc492650f542f2be@luisbu
 DTSTAMP:20261229T060000Z
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20261230
-SUMMARY:RESERVAS · Semana por confirmar
+SUMMARY:RESERVAS · 24 de diciembre de 2026
 DESCRIPTION:Estado de cuenta del Banco de México
-URL:https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#calenda
- rio
-STATUS:TENTATIVE
+URL:https://www.banxico.org.mx/publicaciones-y-prensa/estado-de-cuenta-sema
+ nal/%7BB1E4D081-F5B0-8FB4-E25D-AFF68133A8BE%7D.pdf
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

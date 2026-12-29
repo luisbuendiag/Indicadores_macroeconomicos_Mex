@@ -1,5 +1,5 @@
 {
-  "corte": "2026-12-29T14:38:49+00:00",
+  "corte": "2026-12-29T16:00:18+00:00",
   "vigentes": {
     "PIB": "downloads/historial-se/SE_PIB_1be5f973c2a3d43bf844bfd5fc70a80208ced329dcc658d5bc38b4e098d73edd.pdf",
     "PIBSEC": "downloads/historial-se/SE_PIBSEC_572184a91e9269a6c3a988c99f8737535545fdfa0eb0dd0170455178d8bd01ce.pdf",
@@ -14,7 +14,7 @@
     "EMIM": "downloads/historial-se/SE_EMIM_947838bafb1a0751aa0fe0103e57a70bcaaf191668f98fc95481d68a4acfc08b.pdf",
     "TIPOCAMBIO": "downloads/historial-se/SE_TIPOCAMBIO_d1b402de0e27ab1c3059071544c7fa11ab13308a4af9c4e6676e16214195158e.pdf",
     "TASA": "downloads/historial-se/SE_TASA_c20c7871600f560d3e7ff7a6592fa11cea8b213767bec78198a02cffbe70b3f6.pdf",
-    "RESERVAS": "downloads/historial-se/SE_RESERVAS_b69a82bdfd60608f7e402e09ffd864524b354fffa4fa3017e9ef9932b194976c.pdf",
+    "RESERVAS": "downloads/historial-se/SE_RESERVAS_bdc32e1c01b55c63e58331565e9439f9f28a9806b5cc474dc637667e508ed156.pdf",
     "EMOE": "downloads/historial-se/SE_EMOE_57336029975f23e55ae2b529443379aa65fd91ad6cd659dd3939524bd33d8deb.pdf",
     "BCMM": "downloads/historial-se/SE_BCMM_5872a2001060ec9d303dc1769b863dd8ce91996da0ce2bc63d4d178e299fd985.pdf",
     "INPP": "downloads/historial-se/SE_INPP_3dcea09321373a230995f143ecfb9cdfaad26d2ab79744d9035874b727997e93.pdf",
@@ -541,6 +541,16 @@
       "pdf": "downloads/historial-se/SE_TASA_c20c7871600f560d3e7ff7a6592fa11cea8b213767bec78198a02cffbe70b3f6.pdf",
       "huella_pdf": "2f6537d2fee5faad42b59cdbb85532ea4f3c2536a7c4426a164ec4b361dc9b85",
       "fuente": "https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/{14AC4FB4-390E-3B0C-BA3D-C035E78959FF}.pdf",
+      "huella_fuente": null
+    },
+    {
+      "clave": "RESERVAS",
+      "periodo": "2026-12-24",
+      "publicacion": null,
+      "edicion": "2026-12-29T16:00:18+00:00",
+      "pdf": "downloads/historial-se/SE_RESERVAS_bdc32e1c01b55c63e58331565e9439f9f28a9806b5cc474dc637667e508ed156.pdf",
+      "huella_pdf": "9b384dc2b5cef25d12b37d5cece493e42304d8225b1bd7f291bf4e7b76982b49",
+      "fuente": "https://www.banxico.org.mx/publicaciones-y-prensa/estado-de-cuenta-semanal/estado-cuenta-semanal-reserva.html",
       "huella_fuente": null
     }
   ]

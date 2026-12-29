@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T14:39:14+00:00",
+  "generated_at": "2026-12-29T16:00:44+00:00",
   "as_of": "2026-12-29",
   "fuente": "Calendario oficial de difusión",
   "sources": {
@@ -20642,25 +20642,25 @@
     },
     {
       "indicator": "RESERVAS",
-      "program": "Estado de cuenta del Banco de México",
+      "program": "Estado de cuenta del Banco de México de la semana al 24 de diciembre de 2026",
       "product": "Estado de cuenta del Banco de México",
       "publication_date": "2026-12-29",
       "publication_date_display": "29 de diciembre de 2026",
-      "reference_period": "Semana por confirmar",
+      "reference_period": "24 de diciembre de 2026",
       "frequency": "Semanal",
-      "status": "por_confirmar",
+      "status": "publicado",
       "source": "Banco de México calendario",
       "institution": "Banco de México",
       "category": "Financiero",
       "sigla": "RESERVAS",
       "type": "event",
-      "url": "https://www.banxico.org.mx/publicaciones-y-prensa/reservas-internacionales/",
+      "url": "https://www.banxico.org.mx/publicaciones-y-prensa/estado-de-cuenta-semanal/{B1E4D081-F5B0-8FB4-E25D-AFF68133A8BE}.pdf",
       "deliverables": [
         {
           "type": "comunicado",
-          "format": "html",
-          "url": "https://www.banxico.org.mx/publicaciones-y-prensa/reservas-internacionales/",
-          "label": "Boletín / página oficial",
+          "format": "pdf",
+          "url": "https://www.banxico.org.mx/publicaciones-y-prensa/estado-de-cuenta-semanal/{B1E4D081-F5B0-8FB4-E25D-AFF68133A8BE}.pdf",
+          "label": "Estado de cuenta del Banco de México de la semana al 24 de diciembre de 2026",
           "size": null
         }
       ],
@@ -20669,7 +20669,7 @@
       "mes": 12,
       "fecha_iso": "2026-12-29",
       "publication_verification": "fuera_de_alcance",
-      "publication_confirmed": false
+      "publication_confirmed": true
     },
     {
       "indicator": "EMOE",
@@ -29305,6 +29305,37 @@
   ],
   "recent": [
     {
+      "indicator": "RESERVAS",
+      "program": "Estado de cuenta del Banco de México de la semana al 24 de diciembre de 2026",
+      "product": "Estado de cuenta del Banco de México",
+      "publication_date": "2026-12-29",
+      "publication_date_display": "29 de diciembre de 2026",
+      "reference_period": "24 de diciembre de 2026",
+      "frequency": "Semanal",
+      "status": "publicado",
+      "source": "Banco de México calendario",
+      "institution": "Banco de México",
+      "category": "Financiero",
+      "sigla": "RESERVAS",
+      "type": "event",
+      "url": "https://www.banxico.org.mx/publicaciones-y-prensa/estado-de-cuenta-semanal/{B1E4D081-F5B0-8FB4-E25D-AFF68133A8BE}.pdf",
+      "deliverables": [
+        {
+          "type": "comunicado",
+          "format": "pdf",
+          "url": "https://www.banxico.org.mx/publicaciones-y-prensa/estado-de-cuenta-semanal/{B1E4D081-F5B0-8FB4-E25D-AFF68133A8BE}.pdf",
+          "label": "Estado de cuenta del Banco de México de la semana al 24 de diciembre de 2026",
+          "size": null
+        }
+      ],
+      "comentario": null,
+      "anio": 2026,
+      "mes": 12,
+      "fecha_iso": "2026-12-29",
+      "publication_verification": "fuera_de_alcance",
+      "publication_confirmed": true
+    },
+    {
       "indicator": "DESOCUP",
       "program": "Encuesta Nacional de Ocupación y Empleo (ENOE), población de 15 años y más de edad. Indicadores de Ocupación y Empleo. Cifras definitivas",
       "product": "ENOE · Indicadores mensuales de ocupación y empleo",
@@ -30071,45 +30102,6 @@
           "type": "comunicado",
           "format": "word",
           "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/mtptref/MTPTREF2026_12.docx",
-          "label": "Boletín Word",
-          "size": "0.16 MB"
-        }
-      ],
-      "comentario": "Información de Interés Nacional. Incluye boletín de indicador.",
-      "anio": 2026,
-      "mes": 12,
-      "fecha_iso": "2026-12-03",
-      "solo_agenda": true,
-      "usar_para_frescura": false,
-      "publication_verification": "fuera_de_alcance"
-    },
-    {
-      "indicator": "MEITEF",
-      "program": "Mediciones de la Economía Informal Trimestral por Entidad Federativa (MEITEF). Año base 2018. Cifras preliminares",
-      "product": "Mediciones de la Economía Informal Trimestral por Entidad Federativa",
-      "publication_date": "2026-12-03",
-      "publication_date_display": "3 de diciembre de 2026",
-      "reference_period": "Segundo trimestre de 2026",
-      "frequency": "Trimestral",
-      "status": "publicado",
-      "source": "INEGI Sala de Prensa",
-      "institution": "INEGI",
-      "category": "Actividad económica",
-      "sigla": "MEITEF",
-      "type": "event",
-      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/meitef/MEITEF2026_12.pdf",
-      "deliverables": [
-        {
-          "type": "comunicado",
-          "format": "pdf",
-          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/meitef/MEITEF2026_12.pdf",
-          "label": "Boletín PDF",
-          "size": "0.31 MB"
-        },
-        {
-          "type": "comunicado",
-          "format": "word",
-          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/meitef/MEITEF2026_12.docx",
           "label": "Boletín Word",
           "size": "0.16 MB"
         }
