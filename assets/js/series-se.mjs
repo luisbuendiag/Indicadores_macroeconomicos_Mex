@@ -39,7 +39,7 @@ export function plot(h,names,ids,options,read,prefs={}) {
   const body = h("div",{});
   const box = h("section",{class:"se-series"},h("label",{},"Comparar por ",picker),body);
   function draw() {
-    const {periods,rows,unit,note,bar} = read(picker.value);
+    const {periods,rows,unit,note,bar,formatValue} = read(picker.value);
     const valid = rows.flat().filter(finite);
     const low = Math.min(0,...valid), high = Math.max(0,...valid);
     const y = v => 145-125*(v-low)/(high-low || 1);
@@ -47,7 +47,7 @@ export function plot(h,names,ids,options,read,prefs={}) {
     const graph = svg("svg",{viewBox:"0 0 420 170","aria-hidden":"true"});
     graph.append(svg("line",{x1:50,x2:415,y1:y(0),y2:y(0),stroke:"#798984"}));
     const marker = i => h("span",{style:"color:"+palette[ids[i]],"aria-hidden":"true"},shapes[ids[i]]+" ");
-    const value = v => finite(v) ? fmt.format(v) : v ?? "Sin dato";
+    const value = v => finite(v) ? (formatValue ? formatValue(v) : fmt.format(v)) : v ?? "Sin dato";
     const selector = h("select",{"aria-label":"Periodo"},
       ...periods.map(p=>h("option",{},p)));
     selector.selectedIndex = periods.includes(prefs.period)?periods.indexOf(prefs.period):periods.length-1;

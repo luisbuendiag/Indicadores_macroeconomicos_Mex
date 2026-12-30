@@ -15,6 +15,8 @@ from build_estados_remesas import http_get_bytes
 INEGI = "https://www.inegi.org.mx/contenidos/saladeprensa/boletines"
 IMSS = "https://www.imss.gob.mx/sites/all/statics/pdf/informes/afiliacion"
 DECIMAL = r"[-−]?\d+(?: \d{3})*\.\d+"
+# El cuadro 1 de ETEF admite ambos separadores de miles en distintas filas.
+ETEF_AMOUNT = r"[-−]?(?:\d{1,3}(?:,\d{3})+|\d{1,3}(?: \d{3})+|\d+)\.\d+"
 INTEGER = r"(?:\d{1,3}(?:[ ,]\d{3}){1,2}|\d+)"
 IMSS_INTEGER = r"[-−]?(?:\d{1,3}(?:,\d{3})+|\d+)"
 RATES = ("Participación", "Desocupación", "Informalidad laboral (TIL1)")
@@ -62,7 +64,7 @@ def extract_etef(pdf, catalog):
     text = table(pdf, lambda p: "cuadro 1" in p and
                  re.search(r"exportaciones totales (?:segun|por) entidad federativa", p) and
                  "zacatecas" in p and "participacion" in p)
-    values = rows(text, catalog, rf"({DECIMAL}) ({DECIMAL}) ({DECIMAL})",
+    values = rows(text, catalog, rf"({ETEF_AMOUNT}) ({DECIMAL}) ({DECIMAL})",
                   national="Estados Unidos Mexicanos" if "estados unidos mexicanos" in _plano(text)
                   else "Exportaciones totales")
     total = values["00"][0]
@@ -187,8 +189,16 @@ def build_edition(key, catalog, now, previous=None, *, fetch=http_get_bytes):
             pdf = fetch(url, timeout=12)
             if not pdf.startswith(b"%PDF"):
                 raise ValueError("Respuesta distinta de PDF")
-            period, values = EXTRACTORS[key](pdf, catalog)
         except (OSError, ValueError) as error:
+            last_error = error
+            continue
+        try:
+            period, values = EXTRACTORS[key](pdf, catalog)
+        except Exception as error:
+            # Solo hay aviso si llegó un PDF. Una edición futura puede no existir aún.
+            print(f"AVISO {key} estatal: no se pudo leer {url} ({type(error).__name__}): {error}")
+            if not isinstance(error, (OSError, ValueError)):
+                raise  # optional_edition conserva la edición publicada ante errores del lector PDF.
             last_error = error
             continue
         items.append((period, url, values))
@@ -204,6 +214,7 @@ def build_edition(key, catalog, now, previous=None, *, fetch=http_get_bytes):
         previous_period = previous["indicadores"][0]["periodo"]
         period_key = lambda p: (p[3:], p[0]) if "T-" in p else (p, "")
         if period_key(period) < period_key(previous_period):
+            print(f"AVISO {key} estatal: se conserva {previous_period}. Última fuente legible: {period}")
             return previous
 
     name, source, measure, fmt, ranking = METADATA[key]
@@ -232,6 +243,8 @@ def build_edition(key, catalog, now, previous=None, *, fetch=http_get_bytes):
                               "escala": "secuencial", "lugar_por": ranking, "estatus": "oficial",
                               "url_fuente": url}
     if key == "ETEF":
+        indicator["aviso"] = ("El histórico conserva las cifras de cada edición publicada. "
+                              "La variación anual usa la base comparable del boletín vigente.")
         urls = dict(previous["indicadores"][0].get("fuentes_serie", {})) if previous else {}
         urls.update({p: link for p, link, _ in items})
         indicator["fuentes_serie"] = {p: urls[p] for p, _ in national["serie"] if p in urls}

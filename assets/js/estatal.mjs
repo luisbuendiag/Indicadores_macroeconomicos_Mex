@@ -44,6 +44,9 @@ const fmt = {
   mdp: (v) => v == null ? "—" : `${milesMdp(v)} mil mdp`,
   num: (v) => v == null ? "—" : nf(0).format(v),
 };
+// Una participación positiva pequeña no debe leerse como cero.
+const shareText = (k, v) => k === "ETEF" && v > 0 && v < 0.01 ? "<0.01"
+  : nf(k === "ETEF" ? 2 : 1).format(v);
 const fmtVal = (ind, v) => ind.clave === "INPC" && v != null ? `${nf(2).format(v)} %` : (ind.clave === "ENOE" ? fmt.pctPlain : fmt[ind.formato] || fmt.num)(v);
 const fmtCelda = (ind, v) => v == null ? "—" : ind.formato === "mdp" ? milesMdp(v)
   : ind.formato === "mdd" ? nf(1).format(v) : fmtVal(ind, v);
@@ -87,7 +90,7 @@ function detalle(ind, d, nac) {
     const change = d.cambio == null ? "" : ` · ${conSigno(d.cambio)} mdd`;
     parts.push(`Base: ${fmt.mdd(d.comparable)} (${d.periodo_comparable})${change}`);
   }
-  if (d.part != null) parts.push(`${fmt.pctPlain(d.part)} del total nacional`);
+  if (d.part != null) parts.push(`${shareText(ind.clave, d.part)} % del total nacional`);
   if (ind.clave === "ITAEE" && nac?.valor != null) parts.push(`México: ${fmt.pct(nac.valor)}`);
   if (ind.clave === "ENOE" && nac?.valor != null) parts.push(`México: ${fmt.pctPlain(nac.valor)}`);
   return parts.join(" · ");
@@ -113,7 +116,7 @@ export function filasComparador(data, claves) {
       const out = [];
       if (["PIB", "ETEF", "IED", "IMSS", "REMESAS"].includes(k) && d.var != null) out.push(`${conSigno(d.var)} % anual`);
       if (k === "IED" && d.var == null && d.cambio != null) out.push(`${conSigno(d.cambio)} mdd vs. un año antes`);
-      if (["PIB", "ETEF", "IED", "IMSS", "REMESAS"].includes(k) && d.part != null && d.part !== 100) out.push(`${pct1(d.part)} del país`);
+      if (["PIB", "ETEF", "IED", "IMSS", "REMESAS"].includes(k) && d.part != null && d.part !== 100) out.push(`${shareText(k, d.part)} % del país`);
       if (k === "INPC" && Number.isFinite(d.variacion_mensual)) out.push(`${fmtVal(ind, d.variacion_mensual)} mensual`);
       if (k === "ENOE" && d.tasas?.["Informalidad laboral (TIL1)"]) out.push(`informalidad ${pct1(d.tasas["Informalidad laboral (TIL1)"][0])}`);
       return out;
@@ -269,7 +272,7 @@ export function renderEstatal(root, data, geo, opts = {}) {
       h("tbody", {}, ...rows.map(({ e, d }) => h("tr", { tabindex: "0", onclick: () => openFicha(e.clave), onkeydown: (ev) => { if (ev.key === "Enter") openFicha(e.clave); } },
         ranked ? h("td", { class: "num" }, ord(d.lugar)) : null, h("td", {}, e.nombre),
         h("td", { class: "num" }, fmtCelda(ind, d.valor)),
-        hasShare ? h("td", { class: "num" }, d.part == null ? "—" : nf(1).format(d.part)) : null))),
+        hasShare ? h("td", { class: "num" }, d.part == null ? "—" : shareText(ind.clave, d.part)) : null))),
       nac ? h("tfoot", {}, h("tr", {}, ranked ? h("td", {}) : null, h("td", {}, "Nacional"), h("td", { class: "num" }, fmtCelda(ind, nac.valor)), hasShare ? h("td", { class: "num" }, "100.0") : null)) : null);
 
     const ranking = !ranked ? ind.aviso : ind.clave === "ENOE"
@@ -334,7 +337,7 @@ export function renderEstatal(root, data, geo, opts = {}) {
       `${displayPeriod(indOf("IMSS"))} · ${nf(0).format(jobs.valor)} puestos registrados en el IMSS` +
       (Number.isFinite(jobs.var) ? ` (${conSigno(jobs.var)} % anual)` : "")));
     if (Number.isFinite(sales?.part)) title.append(h("p",{class:"pe-f-sub"},
-      `${displayPeriod(indOf("ETEF"))} · ${nf(2).format(sales.part)} % de las exportaciones estatales del país`));
+      `${displayPeriod(indOf("ETEF"))} · ${shareText("ETEF", sales.part)} % de las exportaciones estatales del país`));
     const blocks = [top, title];
     const products = data.descargas?.[clave];
     if (products?.pdf || products?.xlsx || products?.png) {
@@ -383,7 +386,9 @@ export function renderEstatal(root, data, geo, opts = {}) {
           .map(([name, values]) => h("tr", {}, h("th", { scope: "row" }, name),
             ...values.map((value) => h("td", { class: "num" }, fmt.pctPlain(value))))))));
     const serie = e.ind.ETEF?.serie;
-    if (serie?.length) blocks.push(h("h4", { class: "pe-f-h4" }, "Exportaciones trimestrales · millones de dólares"), barChart(serie), h("p", { class: "pe-src" }, "Fuente: INEGI, Exportaciones Trimestrales por Entidad Federativa (ETEF)."));
+    if (serie?.length) blocks.push(h("h4", { class: "pe-f-h4" }, "Exportaciones trimestrales · millones de dólares"), barChart(serie),
+      h("p", { class: "pe-src" }, ["Fuente: INEGI, Exportaciones Trimestrales por Entidad Federativa (ETEF).",
+        indOf("ETEF")?.aviso].filter(Boolean).join(" ")));
     body.replaceChildren(...blocks);
     const b = path.getBBox();
     shape.setAttribute("viewBox", [b.x-2,b.y-2,b.width+4,b.height+4].join(" "));
@@ -470,6 +475,7 @@ export function renderEstatal(root, data, geo, opts = {}) {
     if (measures.length) blocks.push(plot(h,ents.map(e=>e.nombre),identity(sel),measures,key=>{
       const [k,field] = key.split(":");
       return {bar:true, periods:[displayPeriod(indOf(k))],
+        formatValue:k === "ETEF" && field === "part" ? v => shareText(k, v) : undefined,
         unit:field === "part" ? "% del total nacional" : "Lugar entre 32 entidades",
         note:field === "part" ? indOf(k).nombre : k === "ENOE" ? "1.º = mayor desocupación" : "1.º = valor más alto",
         rows:ents.map(e=>[e.ind[k]?.[field]])};

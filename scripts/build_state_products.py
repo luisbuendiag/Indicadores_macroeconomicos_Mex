@@ -10,6 +10,7 @@ from matplotlib import font_manager, rc_context
 from matplotlib.figure import Figure
 from matplotlib.lines import Line2D
 from openpyxl import Workbook
+from openpyxl.comments import Comment
 from openpyxl.drawing.image import Image as SheetImage
 from openpyxl.styles import Font, PatternFill
 from openpyxl.utils import get_column_letter
@@ -38,7 +39,7 @@ def spreadsheet_rows(entity, indicators):
     return summary, history, prices
 
 
-def spreadsheet(path, name, rows, logo, panel, entity, national):
+def spreadsheet(path, name, rows, logo, panel, entity, national, etef=None):
     summary, series_rows, price_row = rows
     book = Workbook()
     sheet = book.active
@@ -56,6 +57,10 @@ def spreadsheet(path, name, rows, logo, panel, entity, national):
         sheet.append(row)
     for row in series_rows:
         history.append(row)
+        if etef and etef.get("aviso") and row[0] == etef["nombre"]:
+            note = Comment(etef["aviso"], "Secretaría de Economía")
+            note.width, note.height = 270, 84
+            history.cell(history.max_row, 3).comment = note
     layouts = [(sheet, 3, [38, 17, 20, 20, 76, 80, 90]), (history, 1, [38, 17, 20, 20])]
     if price_row:
         ws = book.create_sheet("Precios")
@@ -171,6 +176,7 @@ def build(root=ROOT):
     font_manager.fontManager.addfont(font)
     dependencies = hashlib.sha256(Path(__file__).read_bytes() + logo + font.read_bytes()).hexdigest()
     meta = next((m for m in data["indicadores"] if m["clave"] == "MEITEF"), None)
+    etef = next((m for m in data["indicadores"] if m["clave"] == "ETEF"), None)
     panel = None
     national = {}
     if meta:
@@ -196,7 +202,7 @@ def build(root=ROOT):
             for ext, name in names.items():
                 if ext == "xlsx":
                     rows = spreadsheet_rows(e, data["indicadores"])
-                    inputs = [e["nombre"], rows]
+                    inputs = [e["nombre"], rows, etef.get("aviso") if etef else None]
                 else:
                     rows = list(visual_rows(e, data["indicadores"], ext == "png"))
                     inputs = [e["nombre"], rows]
@@ -218,7 +224,7 @@ def build(root=ROOT):
                         continue
                 output = stage / path.name
                 if ext == "xlsx":
-                    spreadsheet(output, e["nombre"], rows, logo, panel, e, national)
+                    spreadsheet(output, e["nombre"], rows, logo, panel, e, national, etef)
                 else:
                     with Image.open(io.BytesIO(logo)) as header:
                         visual(output, e, rows, header, ext == "png", extra)
