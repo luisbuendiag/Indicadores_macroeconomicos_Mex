@@ -1,6 +1,6 @@
 {
-  "checked_at": "2026-12-29T22:07:31+00:00",
-  "data_checked_at": "2026-12-29T22:04:11+00:00",
+  "checked_at": "2026-12-30T08:45:59+00:00",
+  "data_checked_at": "2026-12-30T08:39:41+00:00",
   "data_error": false,
   "pending_data": [],
   "queried_indicators": [
@@ -18,6 +18,7 @@
     "INPP",
     "IOAE",
     "PIB",
+    "PIBSEC",
     "REMESAS",
     "RESERVAS",
     "SIC",
@@ -27,5 +28,5 @@
   "query_coverage": "valid",
   "pending_notes": [],
   "isolated_failures": {},
-  "run_url": "https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/actions/runs/52621263719"
+  "run_url": "https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/actions/runs/52711192143"
 }
