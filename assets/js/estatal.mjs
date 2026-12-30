@@ -396,18 +396,20 @@ export function renderEstatal(root, data, geo, opts = {}) {
 
   // Barras de exportaciones con su tarjeta al pasar el cursor.
   function barChart(serie) {
-    const W = 640, H = 200, pad = { l: 8, r: 8, t: 22, b: 26 };
-    const max = Math.max(...serie.map((x) => x[1]));
+    const W = 640, H = 214, pad = { l: 8, r: 8, t: 30, b: 32 };
+    const max = Math.max(...serie.map((x) => x[1])) || 1;
     const bw = (W - pad.l - pad.r) / serie.length;
-    const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, class: "pe-bars", role: "img", "aria-label": "Exportaciones trimestrales" });
+    const labels = serie.map(([per, v]) => `${per}: ${nf(1).format(v)} mdd`);
+    const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, class: "pe-bars", role: "img",
+      "aria-label": "Exportaciones trimestrales. " + labels.join(". ") });
     svg.append(s("line", { x1: pad.l, x2: W - pad.r, y1: H - pad.b, y2: H - pad.b, stroke: PAL.line }));
     serie.forEach(([per, v], i) => {
       const bh = (v / max) * (H - pad.t - pad.b), x = pad.l + i * bw + 3, y = H - pad.b - bh, last = i === serie.length - 1;
       const r = s("rect", { x, y, width: bw - 6, height: bh, rx: 3, fill: last ? PAL.cafe : "#7FA394" });
-      const t = s("title", {}); t.textContent = `${per}: ${nf(1).format(v)} mdd`; r.append(t);
+      const t = s("title", {}); t.textContent = labels[i]; r.append(t);
       svg.append(r);
       const lab = s("text", { x: x + (bw - 6) / 2, y: H - 8, "text-anchor": "middle", class: "pe-bar-x" }); lab.textContent = per.replace("-20", "-"); svg.append(lab);
-      if (last || i === 0) { const vl = s("text", { x: x + (bw - 6) / 2, y: y - 6, "text-anchor": "middle", class: "pe-bar-v" }); vl.textContent = nf(0).format(v); svg.append(vl); }
+      if (last || i === 0) { const vl = s("text", { x: x + (bw - 6) / 2, y: y - 6, "text-anchor": "middle", class: "pe-bar-v" }); vl.textContent = nf(1).format(v); svg.append(vl); }
     });
     return svg;
   }

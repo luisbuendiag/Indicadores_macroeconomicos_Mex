@@ -71,8 +71,8 @@
 .pe-f-h4 { margin:18px 0 6px; font-size:15px; color:var(--pe-cafe); }
 .pe-bars { width:100%; max-width:720px; height:auto; display:block; }
 .pe-bars rect:hover { opacity:.8; }
-.pe-bar-x { font-size:10px; fill:#545454; }
-.pe-bar-v { font-size:11px; fill:#161A1D; font-weight:600; }
+.pe-bar-x { font-size:12px; fill:#545454; }
+.pe-bar-v { font-size:13px; fill:#161A1D; font-weight:600; }
 
 @media (max-width: 900px) {
   .pe-grid { grid-template-columns:1fr; }
@@ -91,6 +91,7 @@
 .pe-ftable th { position: static; }
 .pe-ftable { scroll-margin-top: 84px; }
 @media (max-width: 600px) {
+  .pe-bar-x, .pe-bar-v { font-size:19px; }
   .pe-f-nav { flex-wrap: wrap; }
   .pe-f-name, .pe-ftable th { overflow-wrap: anywhere; }
   .pe-ftable :is(thead th, th[scope="row"], td) { padding: 7px 4px; }
