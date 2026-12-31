@@ -1,6 +1,6 @@
 # Dashboard Institucional | PRD maestro
 
-Versión 1.2.1 · 26 de diciembre de 2026 · Secretaría de Economía · Directorio y calendario de reservas
+Versión 1.2.2 · 31 de diciembre de 2026 · Secretaría de Economía · Directorio y calendario de reservas
 Fuente de edición en GitHub
 https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/blob/main/docs/PRD.md
 
@@ -14,7 +14,7 @@ El sitio público de GitHub Pages ofrece datos y productos institucionales autor
 
 ## 2. Estado y criterios de éxito
 
-La rama dot/tablero-coordinacion mantiene el registro de trabajo mediante el PR #28. Al 25 de diciembre, 97 de los 102 tickets constan completos y cinco en revisión. El PR #28 permanece como referencia del tablero. Para comprobar una entrega se requiere evidencia de main y de la edición publicada pertinente. Los resultados históricos citados no sustituyen una prueba en vivo de la edición siguiente.
+La rama dot/tablero-coordinacion mantiene el registro de trabajo mediante el PR #28. Al 30 de diciembre, 98 de los 103 tickets constan completos y cinco en revisión. El PR #28 permanece como referencia del tablero. Para comprobar una entrega se requiere evidencia de main y de la edición publicada pertinente. Los resultados históricos citados no sustituyen una prueba en vivo de la edición siguiente.
 
 Criterios de salida: ningún producto visible mezcla periodos o versiones, toda cifra tiene fuente y unidad, cada rezago está explicado y todos los enlaces ofrecidos abren la edición anunciada. Validar el objetivo de dos minutos pidiendo localizar el último cambio, una publicación pendiente y su nota desde el inicio. Medir el tiempo en escritorio y celular. La línea base de esa prueba sigue por documentar.
 
@@ -39,8 +39,10 @@ Prueba: reproducir las tres series y sus variaciones en gráfica, CSV, Excel y P
 
 ## 4. Panorama estatal e inversión
 
-SE-05 · Estados. INST-018, 023, 025, 030, 039 a 042, 046 y 049. Mapa, tabla y ficha para las 32 entidades con lectura ejecutiva, silueta, lugar, participación y comparación nacional. Cubrir PIB estatal, actividad, mercado laboral, IMSS, INPC, IED, informalidad y contratación pública según disponibilidad. Distinguir VAB informal, puestos remunerados por sector SCIAN y contratos de gobiernos estatales. No interpretar el número de contratos como gasto.
+SE-05 · Estados. INST-018, 023, 025, 030, 039 a 042, 046, 049 y 103. Mapa, tabla y ficha para las 32 entidades con lectura ejecutiva, silueta, lugar, participación y comparación nacional. Cubrir PIB estatal, actividad, mercado laboral, IMSS, INPC, IED, informalidad y contratación pública según disponibilidad. Distinguir VAB informal, puestos remunerados por sector SCIAN y contratos de gobiernos estatales. No interpretar el número de contratos como gasto.
 Prueba: revisar las 32 fichas y sus PDF, Excel y PNG. Comparar PIBE real con el cuadro oficial, conservar tasas negativas y explicar el sentido del rango de desocupación. Una ficha sin dato en una serie debe abrir y conservar el resto de las descargas. En el corte de INST-042 se documentaron dos páginas de PDF y ocho hojas de Excel para Chiapas.
+Exportaciones estatales, INST-103. Se restauró el 3T-2026 en Pages tras integrar el PR #103. El lector de ETEF admite comas o espacios en los importes del cuadro 1. Ante un PDF ilegible, se conserva la última edición disponible y el registro local guarda enlace y motivo. El histórico conserva las cifras de cada edición. La ficha y el Excel explican la base comparable de la variación anual. Mostrar participaciones a dos decimales y usar «<0.01 %» para las positivas inferiores a ese umbral, preservando el valor numérico.
+Prueba y cierre: el 30 de diciembre se cotejaron en Pages el cuadro 1 de INEGI 809/26, las 32 fichas, el mapa y el comparador. Se conciliaron las 32 entidades y el total de 216,881.7 mdd. Se verificaron 96 descargas canónicas y sus 96 copias con nombre institucional. Las 132 observaciones históricas de ETEF y las 264 de los otros ocho indicadores se conservaron.
 
 SE-15 · Programas de desarrollo social por entidad. INST-094 y 099. Conservar el ejercicio 2025 del CNGE y distinguir número de programas, presupuesto ejercido, recursos propios y montos no informados. Para reglas de operación, padrón y contraloría social identificar las cinco categorías de respuesta y sus denominadores. Una respuesta negativa y un mecanismo sin identificar deben conservarse por separado.
 Prueba: reconciliar 32 entidades y 1,419 programas en el total nacional. Morelos debe mantener sus 66 programas aunque falte el presupuesto. Verificar los 96 desgloses por ancho a 390 y 1440 px, con teclado y sin alterar el resto de las fichas. Evidencia de publicación y cotejo en INST-094 y 099, PR #91 y #96.
@@ -114,6 +116,10 @@ https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/pull/101
 https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/pull/102
 https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/actions/runs/51901252343
 https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#panorama
+
+Historial v1.2.2 · 31 de diciembre de 2026. Se incorpora en SE-05 la corrección de lectura y presentación de ETEF y el cierre de INST-103 tras el cotejo del 30 de diciembre en Pages, edición d704d814.
+https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/pull/103
+https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/actions/runs/52801858503
 
 Historial v1.2.1 · 26 de diciembre de 2026. Se incorpora el cotejo público registrado en INST-070 e INST-102 para la edición 3196ef35, publicada mediante la ejecución 51901252343. Se cierra INST-102. El primer saldo de reservas de 2027 sigue pendiente de cotejo.
 
