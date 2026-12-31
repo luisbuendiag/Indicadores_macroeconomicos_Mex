@@ -1,5 +1,5 @@
 {
-  "started_at": "2026-12-31T14:21:54+00:00",
+  "started_at": "2026-12-31T15:15:42+00:00",
   "mode": "online",
   "network_calls": true,
   "warnings": [
@@ -120,7 +120,6 @@
   ],
   "changes": [
     "IGAE: fuente normalizada a serie total 737121",
-    "TIPOCAMBIO: actualizado nombre",
     "TIPOCAMBIO: actualizado fuente",
     "TASA: actualizado descripcion",
     "TASA: actualizado fuente",
@@ -543,7 +542,7 @@
     "frescura: IMOAM -> ACTUALIZADO",
     "frescura: REMESAS -> ACTUALIZADO",
     "métricas: data/metrics.json regenerado",
-    "meta: last_update_ct=2026-12-31T08:36:10-06:00",
+    "meta: last_update_ct=2026-12-31T09:30:48-06:00",
     "notas: 15 vigentes (0 provisionadas desde machote)"
   ],
   "consultas": [
@@ -4197,11 +4196,11 @@
           }
         }
       },
-      "RESERVAS": {
+      "TASA": {
         "decision": "directo",
         "motivo": "fuente oficial configurada"
       },
-      "TASA": {
+      "RESERVAS": {
         "decision": "directo",
         "motivo": "fuente oficial configurada"
       }
@@ -4215,5 +4214,5 @@
     "pendientes": []
   },
   "result": "OK",
-  "finished_at": "2026-12-31T14:36:24+00:00"
+  "finished_at": "2026-12-31T15:30:59+00:00"
 }
