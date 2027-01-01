@@ -60,29 +60,41 @@ def _parse_ddmmyyyy(txt: str) -> date | None:
 RESERVAS_SIN_CORTE = "Semana por confirmar"
 
 
+def reserves_uid_friday(d: date) -> date:
+    """Ancla de la cita semanal de iCal. Nunca acredita el cierre del saldo."""
+    return d - timedelta(days=(d.weekday() - 4) % 7)
+
+
 def reserves_uid_period(d: date) -> str:
-    """Conserva la clave semanal de iCal, nunca el periodo del saldo."""
-    while d.weekday() != 4:
-        d -= timedelta(days=1)
-    return _format_date(d)
+    return _format_date(reserves_uid_friday(d))
+
+
+def _period_dates(title: str) -> set[date]:
+    """Incluye expresiones como «al 31 de julio y del mes de julio de 2026»."""
+    dates = set()
+    pattern = r"\bal\s+(\d{1,2})\s+de\s+(\w+)\s+(?:y\s+.*?\s+)?(?:de\s+)?(\d{4})\b"
+    for match in re.finditer(pattern, title, re.IGNORECASE):
+        try:
+            month = MESES_ES.index(match[2].lower()) + 1
+            dates.add(date(int(match[3]), month, int(match[1])))
+        except ValueError:
+            continue
+    return dates
 
 
 def _extract_period_date(title: str, pub_date: date) -> date | None:
-    """La agenda sin cierre explícito solo acredita el día de difusión."""
-    if not title:
-        return None
-    # Busca patrones: "al 21 de agosto de 2026", "al 31 de julio y del mes de julio de 2026"
-    m = re.search(r"al\s+(\d{1,2})\s+de\s+([a-zA-ZáéíóúÁÉÍÓÚñÑ]+)\s+(?:y\s+.*\s+)?(?:de\s+)?(\d{4})", title, re.IGNORECASE)
-    if not m:
-        m = re.search(r"al\s+(\d{1,2})\s+de\s+([a-zA-ZáéíóúÁÉÍÓÚñÑ]+)\s+de\s+(\d{4})", title, re.IGNORECASE)
-    if m:
-        try:
-            mes = MESES_ES.index(m.group(2).lower()) + 1
-            cutoff = date(int(m.group(3)), mes, int(m.group(1)))
-            return cutoff if cutoff < pub_date else None
-        except (ValueError, IndexError):
-            pass
+    """Solo una fecha de cierre inequívoca y anterior a la difusión es utilizable."""
+    dates = _period_dates(title or "")
+    if len(dates) == 1:
+        cutoff = next(iter(dates))
+        if cutoff < pub_date:
+            return cutoff
     return None
+
+
+def reserves_cutoff(period: str, day: date) -> date | None:
+    cutoff = _extract_period_date("al " + period, day)
+    return cutoff if cutoff and _format_date(cutoff) == period else None
 
 
 def _full_url(path: str | None) -> str:
@@ -169,21 +181,26 @@ def _normalize_reservas(res: dict) -> dict | None:
     d = _parse_ddmmyyyy(res.get("referenceDate") or res.get("firstPublishingDate"))
     if not d:
         return None
-    period_date = (_extract_period_date(res.get("title") or "", d)
-                   or _extract_period_date(res.get("linkText") or "", d))
+    # Son dos descripciones del mismo recurso, no cierres independientes.
+    dates = _period_dates(res.get("title") or "") | _period_dates(res.get("linkText") or "")
+    conflict = len(dates) > 1
+    period_date = next(iter(dates)) if len(dates) == 1 else None
+    if period_date and period_date >= d:
+        period_date = None
+    label = None if conflict else res.get("linkText") or res.get("title")
     deliverables: list[dict] = []
-    dev = _deliverable_for(res)
+    dev = None if conflict else _deliverable_for(res)
     if dev:
         deliverables.append(dev)
     return {
         "source": "Banco de México calendario",
         "institution": "Banco de México",
-        "program": res.get("linkText") or res.get("title") or "Estado de cuenta del Banco de México",
+        "program": label or "Estado de cuenta del Banco de México",
         "period": _format_date(period_date) if period_date else RESERVAS_SIN_CORTE,
         "date": d,
         "url": deliverables[0]["url"] if deliverables else "https://www.banxico.org.mx/publicaciones-y-prensa/reservas-internacionales/",
         "deliverables": deliverables,
-        "comentario": None,
+        "comentario": "El título y el enlace indican cierres distintos." if conflict else None,
         "is_evento": False,
         "indicator": "RESERVAS",
     }
