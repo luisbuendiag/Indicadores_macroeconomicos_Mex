@@ -1,16 +1,8 @@
 name: Desplegar a GitHub Pages
 run-name: ${{ inputs.recovery_slot && format('Recuperación {0}', inputs.recovery_slot) || 'Publicación del dashboard' }}
 
-# Publica el sitio estático (dashboard V2) en GitHub Pages.
+# Los push a main ya publican mediante update-data.yml. Esta vía conserva la recuperación manual y del watchdog.
 on:
-  push:
-    branches: ["main"]
-    paths:
-      - "index.html"
-      - "assets/**"
-      - "data/**"
-      - "downloads/**"
-      - "legacy/**"
   workflow_dispatch:
     inputs:
       recovery_slot:
@@ -29,6 +21,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/main'
     timeout-minutes: 15
     environment:
       name: github-pages
@@ -52,11 +45,48 @@ jobs:
             test -s "$file" || { echo "::error::Falta $file en el paquete de Pages"; exit 1; }
           done
       - name: Empaquetar sitio
+        id: package
         uses: actions/upload-pages-artifact@v3
         with:
           path: "."
           name: github-pages-${{ github.run_attempt }}
+      - name: Verificar paquete de Pages y vigencia de main
+        id: check
+        env:
+          ARTIFACT_ID: ${{ steps.package.outputs.artifact_id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$ARTIFACT_ID" =~ ^[1-9][0-9]*$ ]]
+          name="github-pages-$GITHUB_RUN_ATTEMPT"
+          # El repositorio es público. Consultar solo metadatos sin ampliar permisos.
+          url="$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=$name"
+          ready=false
+          for delay in 0 1 2 4 8; do
+            if (( delay )); then sleep "$delay"; fi
+            if curl -fsS --max-time 8 "$url" |
+              jq -e --arg name "$name" --arg id "$ARTIFACT_ID" --arg run "$GITHUB_RUN_ID" --arg sha "$GITHUB_SHA" '
+                .total_count == 1 and (.artifacts | length == 1) and
+                (.artifacts[0] | .name == $name and (.id | tostring) == $id and
+                  .expired == false and (.size_in_bytes | type == "number" and . > 0) and
+                  (.workflow_run.id | tostring) == $run and .workflow_run.head_sha == $sha)
+              ' >/dev/null; then
+              ready=true
+              break
+            fi
+          done
+          if [[ "$ready" != true ]]; then
+            echo "::error::No se pudo confirmar $name con ID $ARTIFACT_ID en esta ejecución."
+            exit 1
+          fi
+          remote=$(git ls-remote --exit-code origin refs/heads/main)
+          if [[ "${remote%%[[:space:]]*}" != "$GITHUB_SHA" ]]; then
+            echo "::notice::main avanzó. Se omite el despliegue de una edición anterior."
+            exit 0
+          fi
+          echo "publish=true" >> "$GITHUB_OUTPUT"
       - id: deployment
+        if: steps.check.outputs.publish == 'true'
         uses: actions/deploy-pages@v4
         with:
           artifact_name: github-pages-${{ github.run_attempt }}
