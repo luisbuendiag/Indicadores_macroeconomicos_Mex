@@ -18,7 +18,9 @@ import hashlib
 import json
 import sys
 import zipfile
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import pytest
 
@@ -35,8 +37,8 @@ CON_NOTA = [
     "PIB", "PIBSEC", "SIC", "IOAE", "IGAE", "IMAI", "IMOAM", "EMIM", "EMOE",
     "DESOCUP", "INPC", "INPP", "CONSUMO", "IMFBCF", "BCMM",
 ]
-# Indicadores sin nota institucional por ahora.
-SIN_NOTA = ["IED", "TIPOCAMBIO", "TASA", "RESERVAS"]
+# Las cinco notas financieras se generan desde la edición de datos, sin machote individual.
+FINANCIERAS = ["IED", "TIPOCAMBIO", "TASA", "RESERVAS", "REMESAS"]
 
 MACHOTE_DIR = ROOT / "data" / "source" / "notas_machote"
 MIN_DOCX_BYTES = 20_000  # una nota institucional con gráficas pesa > 20 KB
@@ -55,8 +57,8 @@ def test_mapa_cubre_exactamente_las_15_notas():
     assert sorted(notas.keys()) == sorted(CON_NOTA), (
         f"notas_map no coincide con las 15 notas: {sorted(notas.keys())}"
     )
-    for k in SIN_NOTA:
-        assert k not in notas, f"{k} no debería tener nota todavía"
+    for k in FINANCIERAS:
+        assert k not in notas, f"{k} no usa un machote individual"
 
 
 @pytest.mark.parametrize("key", CON_NOTA)
@@ -90,12 +92,54 @@ def test_nota_vigente_existe_y_es_docx_real(key):
     assert _docx_ok(path), f"{key}: falta word/document.xml en {rel}"
 
 
-@pytest.mark.parametrize("key", SIN_NOTA)
-def test_notas_financieras_desde_snapshot_disponibles(key):
+@pytest.mark.parametrize("key", FINANCIERAS)
+def test_notas_financieras_desde_snapshot(key, monkeypatch):
+    import build_financial_notes as financial
+
     ind = PAYLOAD["indicators"][key]
+    note = ind["nota"]
+    prior = json.loads((ROOT / "data/notas/financieras.json").read_bytes())[key]
+    rel = f"downloads/indicadores/{key}/nota/{key}_nota.docx"
+    assert note["generated_from"] == "snapshot_oficial"
+    assert note["format"] == "docx"
+    assert _docx_ok(ROOT / rel)
+    assert hashlib.sha256((ROOT / rel).read_bytes()).hexdigest() == prior["docx_sha256"]
+
+    if note.get("pending_reason") == "membrete":
+        # SE-16: la fecha de emisión local rige aunque el periodo observado sea anterior.
+        issued = datetime.fromisoformat(PAYLOAD["meta"]["generated_at"]).astimezone(ZoneInfo("America/Mexico_City"))
+        cfg = json.loads((ROOT / "config/notas_automaticas.json").read_bytes())
+        assert cfg["template_year"] < issued.year
+        assert datetime.fromisoformat(prior["generated_at"]) < issued
+        assert note["status"] == "pendiente" and note["available"] is False
+        assert ind["nota_disponible"] is False and "membrete" in ind["nota_causa"]
+        assert note["path"] is None and ind["url_nota_individual"] is None
+        catalog = json.loads((ROOT / "data/notas_se.json").read_bytes())
+        assert catalog["corte"] == PAYLOAD["meta"]["generated_at"]
+        assert key not in catalog["vigentes"]
+
+        # El cambio de año por sí solo no debe ocultar una edición aún válida.
+        class EditionClock:
+            @staticmethod
+            def now(tz):
+                return issued.astimezone(tz)
+
+        monkeypatch.setattr(financial, "datetime", EditionClock)
+        facts = financial.facts(ind)
+        if key == "IED":
+            from ied_nacional_se import comparar
+            detail = comparar(json.loads((ROOT / "data/ied_estatal.json").read_bytes()), ind)
+            if detail:
+                facts["extra"].insert(1, detail)
+        assert (prior["period"], prior["source"], prior["content_sha256"]) != (
+            facts["period"], facts["source"], financial.note_signature(facts, None)
+        )
+        return
+
     assert ind["nota_disponible"] is True
-    assert ind["nota"]["generated_from"] == "snapshot_oficial"
-    assert _docx_ok(ROOT / ind["url_nota_individual"])
+    assert note["status"] == "vigente" and note["available"] is True
+    assert note["path"] == ind["url_nota_individual"] == rel
+    assert note["periodo"] == prior["period"] == ind["last_observation"]
 
 
 def test_plantilla_maestra_existe():
