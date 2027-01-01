@@ -738,7 +738,7 @@ def compute_state(
             f"Acumulado nacional {periodo_acumulado} vigente según el comunicado de la "
             f"Secretaría de Economía del {pub['fecha_publicacion']}. La comparación anual "
             "usa la cifra originalmente publicada. El flujo trimestral exclusivo y el "
-            "ranking estatal de este corte no están disponibles en la fuente estructurada."
+            "ranking estatal se actualizan por separado con sus respectivas fuentes."
         )
     elif compara == 0:
         estado = ESTADOS["ACTUALIZADO"]
