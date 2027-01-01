@@ -105,37 +105,42 @@ def test_notas_financieras_desde_snapshot(key, monkeypatch):
     assert _docx_ok(ROOT / rel)
     assert hashlib.sha256((ROOT / rel).read_bytes()).hexdigest() == prior["docx_sha256"]
 
+    # Reconstruir la edición al corte, incluso si después se renovó la plantilla.
+    zone = ZoneInfo("America/Mexico_City")
+    issued = datetime.fromisoformat(PAYLOAD["meta"]["generated_at"]).astimezone(zone)
+
+    class EditionClock:
+        @staticmethod
+        def now(tz):
+            return issued.astimezone(tz)
+
+    monkeypatch.setattr(financial, "datetime", EditionClock)
+    facts = financial.facts(ind)
+    if key == "IED":
+        from ied_nacional_se import comparar
+        detail = comparar(json.loads((ROOT / "data/ied_estatal.json").read_bytes()), ind)
+        if detail:
+            facts["extra"].insert(1, detail)
+    matches = (prior["period"], prior["source"], prior["content_sha256"]) == (
+        facts["period"], facts["source"], financial.note_signature(facts, None)
+    )
+    catalog = json.loads((ROOT / "data/notas_se.json").read_bytes())
+    assert catalog["corte"] == PAYLOAD["meta"]["generated_at"]
+
     if note.get("pending_reason") == "membrete":
-        # SE-16: la fecha de emisión local rige aunque el periodo observado sea anterior.
-        issued = datetime.fromisoformat(PAYLOAD["meta"]["generated_at"]).astimezone(ZoneInfo("America/Mexico_City"))
-        cfg = json.loads((ROOT / "config/notas_automaticas.json").read_bytes())
-        assert cfg["template_year"] < issued.year
-        assert datetime.fromisoformat(prior["generated_at"]) < issued
+        # SE-16: el cambio de año por sí solo no invalida una edición sin cambios.
+        assert datetime.fromisoformat(prior["generated_at"]).astimezone(zone).year < issued.year
+        assert not matches
         assert note["status"] == "pendiente" and note["available"] is False
         assert ind["nota_disponible"] is False and "membrete" in ind["nota_causa"]
         assert note["path"] is None and ind["url_nota_individual"] is None
-        catalog = json.loads((ROOT / "data/notas_se.json").read_bytes())
-        assert catalog["corte"] == PAYLOAD["meta"]["generated_at"]
         assert key not in catalog["vigentes"]
-
-        # El cambio de año por sí solo no debe ocultar una edición aún válida.
-        class EditionClock:
-            @staticmethod
-            def now(tz):
-                return issued.astimezone(tz)
-
-        monkeypatch.setattr(financial, "datetime", EditionClock)
-        facts = financial.facts(ind)
-        if key == "IED":
-            from ied_nacional_se import comparar
-            detail = comparar(json.loads((ROOT / "data/ied_estatal.json").read_bytes()), ind)
-            if detail:
-                facts["extra"].insert(1, detail)
-        assert (prior["period"], prior["source"], prior["content_sha256"]) != (
-            facts["period"], facts["source"], financial.note_signature(facts, None)
-        )
         return
 
+    assert matches
+    if key == "TASA":
+        assert note["observed_through"] == prior["observed_through"] == facts["series"][-1]["period"]
+    assert key in catalog["vigentes"]
     assert ind["nota_disponible"] is True
     assert note["status"] == "vigente" and note["available"] is True
     assert note["path"] == ind["url_nota_individual"] == rel
