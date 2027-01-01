@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-31T21:39:20+00:00",
+    "generated_at": "2027-01-01T08:33:22+00:00",
     "base_year": 2018,
     "default_window": "since_2018",
     "windows": [
@@ -10,7 +10,7 @@
       "max"
     ],
     "note": "Datos inicializados desde el dashboard legado; el pipeline los actualiza.",
-    "last_update_ct": "2026-12-31T15:39:20-06:00",
+    "last_update_ct": "2027-01-01T02:33:22-06:00",
     "periodo_referencia_reciente": {
       "period": "Nov 26",
       "period_long": "Nov 26"
@@ -558,8 +558,8 @@
         }
       ],
       "last_observation": "3T-26 P",
-      "last_updated": "2026-12-31",
-      "last_checked": "2026-12-31",
+      "last_updated": "2027-01-01",
+      "last_checked": "2027-01-01",
       "source_origin": "api",
       "requiere_token": "INEGI",
       "serie_confirmada": true,
@@ -568,7 +568,7 @@
       "origen_dato": "api",
       "fecha_publicacion": "30 de octubre de 2026",
       "periodo_referencia": "3T-26 P",
-      "fecha_consulta": "2026-12-31",
+      "fecha_consulta": "2027-01-01",
       "periodo_referencia_oficial": "Tercer trimestre de 2026",
       "fecha_publicacion_oficial": "30 de octubre de 2026",
       "proxima_publicacion": {
@@ -5034,8 +5034,8 @@
         }
       ],
       "last_observation": "3T-26",
-      "last_updated": "2026-12-31",
-      "last_checked": "2026-12-31",
+      "last_updated": "2027-01-01",
+      "last_checked": "2027-01-01",
       "source_origin": "api",
       "requiere_token": "INEGI",
       "serie_confirmada": true,
@@ -5044,7 +5044,7 @@
       "origen_dato": "api",
       "fecha_publicacion": "23 de noviembre de 2026",
       "periodo_referencia": "3T-26",
-      "fecha_consulta": "2026-12-31",
+      "fecha_consulta": "2027-01-01",
       "metrics": {
         "kpi": {
           "assessment": "favorable",
@@ -11664,8 +11664,8 @@
         }
       ],
       "last_observation": "Oct 26",
-      "last_updated": "2026-12-31",
-      "last_checked": "2026-12-31",
+      "last_updated": "2027-01-01",
+      "last_checked": "2027-01-01",
       "source_origin": "api",
       "requiere_token": "INEGI",
       "serie_confirmada": true,
@@ -11674,7 +11674,7 @@
       "origen_dato": "api",
       "fecha_publicacion": "23 de diciembre de 2026",
       "periodo_referencia": "Oct 26",
-      "fecha_consulta": "2026-12-31",
+      "fecha_consulta": "2027-01-01",
       "metrics": {
         "kpi": {
           "assessment": "favorable",
@@ -24319,8 +24319,8 @@
         }
       ],
       "last_observation": "Oct 26",
-      "last_updated": "2026-12-31",
-      "last_checked": "2026-12-31",
+      "last_updated": "2027-01-01",
+      "last_checked": "2027-01-01",
       "source_origin": "api",
       "data_quality": [],
       "requiere_token": "INEGI",
@@ -24330,7 +24330,7 @@
       "origen_dato": "api",
       "fecha_publicacion": "11 de diciembre de 2026",
       "periodo_referencia": "Oct 26",
-      "fecha_consulta": "2026-12-31",
+      "fecha_consulta": "2027-01-01",
       "metrics": {
         "kpi": {
           "assessment": "favorable",
@@ -28715,8 +28715,8 @@
         }
       ],
       "last_observation": "Sep 26",
-      "last_updated": "2026-12-31",
-      "last_checked": "2026-12-31",
+      "last_updated": "2027-01-01",
+      "last_checked": "2027-01-01",
       "source_origin": "api",
       "data_quality": [],
       "requiere_token": "INEGI",
@@ -28726,7 +28726,7 @@
       "origen_dato": "api",
       "fecha_publicacion": "4 de diciembre de 2026",
       "periodo_referencia": "Sep 26",
-      "fecha_consulta": "2026-12-31",
+      "fecha_consulta": "2027-01-01",
       "metrics": {
         "kpi": {
           "assessment": "favorable",
@@ -34592,8 +34592,8 @@
         }
       ],
       "last_observation": "3T-26",
-      "last_updated": "2026-12-31",
-      "last_checked": "2026-12-31",
+      "last_updated": "2027-01-01",
+      "last_checked": "2027-01-01",
       "source_origin": "api",
       "requiere_token": null,
       "serie_confirmada": false,
@@ -34602,7 +34602,7 @@
       "origen_dato": "respaldo",
       "fecha_publicacion": "24 de noviembre de 2026",
       "periodo_referencia": "3T-26",
-      "fecha_consulta": "2026-12-31",
+      "fecha_consulta": "2027-01-01",
       "metrics": {
         "acumulado": {
           "periodo": "Ene-Sep 26",
@@ -34948,14 +34948,14 @@
           "Manufacturas concentró 44.6% de la IED acumulada."
         ]
       },
-      "periodo_referencia_oficial": "3° trimestre 2026",
-      "fecha_publicacion_oficial": "24 de noviembre de 2026",
+      "periodo_referencia_oficial": "2° trimestre 2026",
+      "fecha_publicacion_oficial": "24 de agosto de 2026",
       "proxima_publicacion": {
-        "fecha_publicacion": "Por anunciar",
-        "periodo_referencia": "4° trimestre 2026",
-        "tipo": "no_anunciada"
+        "fecha_publicacion": "24 de noviembre de 2026",
+        "periodo_referencia": "3° trimestre 2026",
+        "tipo": "oficial"
       },
-      "motivo_frescura": "Acumulado nacional Ene-Sep 26 vigente según el comunicado de la Secretaría de Economía del 24 de noviembre de 2026. La comparación anual usa la cifra originalmente publicada. El flujo trimestral exclusivo y el ranking estatal de este corte no están disponibles en la fuente estructurada.",
+      "motivo_frescura": "El dashboard tiene 3T-26, que está adelantado al periodo esperado (2° trimestre 2026); se recomienda revisar el calendario.",
       "url_boletin_oficial": "https://www.gob.mx/se/prensa/mexico-alcanza-un-maximo-historico-de-inversion-extranjera-directa-ied-entre-enero-y-septiembre-de-2026-43-mil-090-millones-de-dolares?idiom=es",
       "xlsx_disponible": true,
       "xlsx_causa": null,
@@ -34964,7 +34964,7 @@
       "nota_causa": null,
       "url_nota_individual": "downloads/indicadores/IED/nota/IED_nota.docx",
       "url_fuente_oficial": "https://www.gob.mx/se/acciones-y-programas/competitividad-y-normatividad-inversion-extranjera-directa",
-      "fecha_ultima_publicacion": "24 de noviembre de 2026",
+      "fecha_ultima_publicacion": "24 de agosto de 2026",
       "regla_publicacion": null,
       "windows": [
         {
@@ -36627,8 +36627,8 @@
         }
       ],
       "last_observation": "Nov 26",
-      "last_updated": "2026-12-31",
-      "last_checked": "2026-12-31",
+      "last_updated": "2027-01-01",
+      "last_checked": "2027-01-01",
       "source_origin": "api",
       "requiere_token": "INEGI",
       "serie_confirmada": true,
@@ -36637,7 +36637,7 @@
       "origen_dato": "api",
       "fecha_publicacion": "24 de diciembre de 2026",
       "periodo_referencia": "Nov 26",
-      "fecha_consulta": "2026-12-31",
+      "fecha_consulta": "2027-01-01",
       "metrics": {
         "kpi": {
           "ultimoP": "Nov 26",
@@ -39625,8 +39625,8 @@
         }
       ],
       "last_observation": "Nov 26",
-      "last_updated": "2026-12-31",
-      "last_checked": "2026-12-31",
+      "last_updated": "2027-01-01",
+      "last_checked": "2027-01-01",
       "source_origin": "api",
       "requiere_token": "INEGI",
       "serie_confirmada": true,
@@ -39635,7 +39635,7 @@
       "origen_dato": "api",
       "fecha_publicacion": "9 de diciembre de 2026",
       "periodo_referencia": "Nov 26",
-      "fecha_consulta": "2026-12-31",
+      "fecha_consulta": "2027-01-01",
       "metrics": {
         "kpi": {
           "assessment": "neutral",
@@ -58396,8 +58396,8 @@
         }
       ],
       "last_observation": "Sep 26",
-      "last_updated": "2026-12-31",
-      "last_checked": "2026-12-31",
+      "last_updated": "2027-01-01",
+      "last_checked": "2027-01-01",
       "requiere_token": null,
       "serie_confirmada": true,
       "clasificacion": "principal",
@@ -58405,7 +58405,7 @@
       "origen_dato": "api",
       "fecha_publicacion": "4 de diciembre de 2026",
       "periodo_referencia": "Sep 26",
-      "fecha_consulta": "2026-12-31",
+      "fecha_consulta": "2027-01-01",
       "source_origin": "api",
       "metrics": {
         "kpi": {
@@ -60782,8 +60782,8 @@
         }
       ],
       "last_observation": "Nov 26",
-      "last_updated": "2026-12-31",
-      "last_checked": "2026-12-31",
+      "last_updated": "2027-01-01",
+      "last_checked": "2027-01-01",
       "requiere_token": null,
       "serie_confirmada": true,
       "clasificacion": "principal",
@@ -60791,7 +60791,7 @@
       "origen_dato": "api",
       "fecha_publicacion": "18 de diciembre de 2026",
       "periodo_referencia": "Nov 26",
-      "fecha_consulta": "2026-12-31",
+      "fecha_consulta": "2027-01-01",
       "source_origin": "api",
       "metrics": {
         "kpi": {
@@ -67267,8 +67267,8 @@
         }
       ],
       "last_observation": "Oct 26",
-      "last_updated": "2026-12-31",
-      "last_checked": "2026-12-31",
+      "last_updated": "2027-01-01",
+      "last_checked": "2027-01-01",
       "requiere_token": "INEGI",
       "serie_confirmada": true,
       "clasificacion": "principal",
@@ -67276,7 +67276,7 @@
       "origen_dato": "api",
       "fecha_publicacion": "16 de diciembre de 2026",
       "periodo_referencia": "Oct 26",
-      "fecha_consulta": "2026-12-31",
+      "fecha_consulta": "2027-01-01",
       "source_origin": "api",
       "metrics": {
         "kpi": {
@@ -68221,7 +68221,7 @@
     },
     "TIPOCAMBIO": {
       "key": "TIPOCAMBIO",
-      "nombre": "Tipo de cambio FIX",
+      "nombre": "Tipo de cambio FIX (pesos por dólar)",
       "descripcion": "Tipo de cambio de referencia (peso por dólar) determinado por el Banco de México, utilizado para solventar obligaciones denominadas en dólares.",
       "frecuencia": "Diaria",
       "unidad": "Pesos por dólar",
@@ -121231,8 +121231,8 @@
         }
       ],
       "last_observation": "2026-12-31",
-      "last_updated": "2026-12-31",
-      "last_checked": "2026-12-31",
+      "last_updated": "2027-01-01",
+      "last_checked": "2027-01-01",
       "requiere_token": "BANXICO",
       "serie_confirmada": true,
       "clasificacion": "complementario",
@@ -121240,7 +121240,7 @@
       "origen_dato": "api",
       "fecha_publicacion": null,
       "periodo_referencia": "2026-12-31",
-      "fecha_consulta": "2026-12-31",
+      "fecha_consulta": "2027-01-01",
       "source_origin": "api",
       "metrics": {
         "kpi": {
@@ -182520,8 +182520,8 @@
         }
       ],
       "last_observation": "2027-01-01",
-      "last_updated": "2026-12-31",
-      "last_checked": "2026-12-31",
+      "last_updated": "2027-01-01",
+      "last_checked": "2027-01-01",
       "requiere_token": "BANXICO",
       "serie_confirmada": true,
       "clasificacion": "complementario",
@@ -182529,7 +182529,7 @@
       "origen_dato": "api",
       "fecha_publicacion": null,
       "periodo_referencia": "2027-01-01",
-      "fecha_consulta": "2026-12-31",
+      "fecha_consulta": "2027-01-01",
       "source_origin": "api",
       "metrics": {
         "kpi": {
@@ -182616,9 +182616,9 @@
       "xlsx_disponible": true,
       "url_excel_individual": "downloads/indicadores/TASA/TASA_datos.xlsx",
       "xlsx_causa": null,
-      "nota_disponible": true,
-      "nota_causa": null,
-      "url_nota_individual": "downloads/indicadores/TASA/nota/TASA_nota.docx",
+      "nota_disponible": false,
+      "nota_causa": "Nota pendiente de actualización del membrete institucional.",
+      "url_nota_individual": null,
       "frecuencia_original": "Diaria",
       "fecha_ultima_observacion": "2027-01-01",
       "url_fuente_oficial": "https://www.banxico.org.mx/mercados/tasas-de-referencia.html",
@@ -184650,246 +184650,6 @@
       "calendario_publicaciones": [
         {
           "indicator": "TASA",
-          "program": "El objetivo para la Tasa de Interés Interbancaria a 1 día (tasa objetivo) disminuye en 50 puntos base",
-          "product": "Anuncio de la Decisión de Política Monetaria",
-          "publication_date": "2025-02-06",
-          "publication_date_display": "6 de febrero de 2025",
-          "reference_period": "6 de febrero de 2025",
-          "frequency": "Decisiones de política monetaria",
-          "status": "publicado",
-          "source": "Banco de México calendario",
-          "institution": "Banco de México",
-          "category": "Financiero",
-          "sigla": "TASA",
-          "type": "event",
-          "url": "https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/{8F4D3113-637F-2920-42DE-6A5866416A4F}.pdf",
-          "deliverables": [
-            {
-              "type": "comunicado",
-              "format": "pdf",
-              "url": "https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/{8F4D3113-637F-2920-42DE-6A5866416A4F}.pdf",
-              "label": "El objetivo para la Tasa de Interés Interbancaria a 1 día (tasa objetivo) disminuye en 50 puntos base",
-              "size": null
-            }
-          ],
-          "comentario": null,
-          "anio": 2025,
-          "mes": 2,
-          "fecha_iso": "2025-02-06",
-          "publication_confirmed": true
-        },
-        {
-          "indicator": "TASA",
-          "program": "El objetivo para la Tasa de Interés Interbancaria a 1 día (tasa objetivo) disminuye en 50 puntos base",
-          "product": "Anuncio de la Decisión de Política Monetaria",
-          "publication_date": "2025-03-27",
-          "publication_date_display": "27 de marzo de 2025",
-          "reference_period": "27 de marzo de 2025",
-          "frequency": "Decisiones de política monetaria",
-          "status": "publicado",
-          "source": "Banco de México calendario",
-          "institution": "Banco de México",
-          "category": "Financiero",
-          "sigla": "TASA",
-          "type": "event",
-          "url": "https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/{9842071D-B7B0-B46C-D052-117072FFFC84}.pdf",
-          "deliverables": [
-            {
-              "type": "comunicado",
-              "format": "pdf",
-              "url": "https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/{9842071D-B7B0-B46C-D052-117072FFFC84}.pdf",
-              "label": "El objetivo para la Tasa de Interés Interbancaria a 1 día (tasa objetivo) disminuye en 50 puntos base",
-              "size": null
-            }
-          ],
-          "comentario": null,
-          "anio": 2025,
-          "mes": 3,
-          "fecha_iso": "2025-03-27",
-          "publication_confirmed": true
-        },
-        {
-          "indicator": "TASA",
-          "program": "El objetivo para la Tasa de Interés Interbancaria a 1 día (tasa objetivo) disminuye en 50 puntos base",
-          "product": "Anuncio de la Decisión de Política Monetaria",
-          "publication_date": "2025-05-15",
-          "publication_date_display": "15 de mayo de 2025",
-          "reference_period": "15 de mayo de 2025",
-          "frequency": "Decisiones de política monetaria",
-          "status": "publicado",
-          "source": "Banco de México calendario",
-          "institution": "Banco de México",
-          "category": "Financiero",
-          "sigla": "TASA",
-          "type": "event",
-          "url": "https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/{FE43A06F-5ECA-8C1D-3E51-DCD1C8657282}.pdf",
-          "deliverables": [
-            {
-              "type": "comunicado",
-              "format": "pdf",
-              "url": "https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/{FE43A06F-5ECA-8C1D-3E51-DCD1C8657282}.pdf",
-              "label": "El objetivo para la Tasa de Interés Interbancaria a 1 día (tasa objetivo) disminuye en 50 puntos base",
-              "size": null
-            }
-          ],
-          "comentario": null,
-          "anio": 2025,
-          "mes": 5,
-          "fecha_iso": "2025-05-15",
-          "publication_confirmed": true
-        },
-        {
-          "indicator": "TASA",
-          "program": "El objetivo para la Tasa de Interés Interbancaria a 1 día (tasa objetivo) disminuye en 50 puntos base",
-          "product": "Anuncio de la Decisión de Política Monetaria",
-          "publication_date": "2025-06-26",
-          "publication_date_display": "26 de junio de 2025",
-          "reference_period": "26 de junio de 2025",
-          "frequency": "Decisiones de política monetaria",
-          "status": "publicado",
-          "source": "Banco de México calendario",
-          "institution": "Banco de México",
-          "category": "Financiero",
-          "sigla": "TASA",
-          "type": "event",
-          "url": "https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/{7774AEE4-AF2E-9A74-A34C-EDB53F483361}.pdf",
-          "deliverables": [
-            {
-              "type": "comunicado",
-              "format": "pdf",
-              "url": "https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/{7774AEE4-AF2E-9A74-A34C-EDB53F483361}.pdf",
-              "label": "El objetivo para la Tasa de Interés Interbancaria a 1 día (tasa objetivo) disminuye en 50 puntos base",
-              "size": null
-            }
-          ],
-          "comentario": null,
-          "anio": 2025,
-          "mes": 6,
-          "fecha_iso": "2025-06-26",
-          "publication_confirmed": true
-        },
-        {
-          "indicator": "TASA",
-          "program": "El objetivo para la Tasa de Interés Interbancaria a 1 día (tasa objetivo) disminuye en 25 puntos base",
-          "product": "Anuncio de la Decisión de Política Monetaria",
-          "publication_date": "2025-08-07",
-          "publication_date_display": "7 de agosto de 2025",
-          "reference_period": "7 de agosto de 2025",
-          "frequency": "Decisiones de política monetaria",
-          "status": "publicado",
-          "source": "Banco de México calendario",
-          "institution": "Banco de México",
-          "category": "Financiero",
-          "sigla": "TASA",
-          "type": "event",
-          "url": "https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/{2C71C5A0-BAB3-8C65-D666-AB9B5D82557E}.pdf",
-          "deliverables": [
-            {
-              "type": "comunicado",
-              "format": "pdf",
-              "url": "https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/{2C71C5A0-BAB3-8C65-D666-AB9B5D82557E}.pdf",
-              "label": "El objetivo para la Tasa de Interés Interbancaria a 1 día (tasa objetivo) disminuye en 25 puntos base",
-              "size": null
-            }
-          ],
-          "comentario": null,
-          "anio": 2025,
-          "mes": 8,
-          "fecha_iso": "2025-08-07",
-          "publication_confirmed": true
-        },
-        {
-          "indicator": "TASA",
-          "program": "El objetivo para la Tasa de Interés Interbancaria a 1 día (tasa objetivo) disminuye en 25 puntos base",
-          "product": "Anuncio de la Decisión de Política Monetaria",
-          "publication_date": "2025-09-25",
-          "publication_date_display": "25 de septiembre de 2025",
-          "reference_period": "25 de septiembre de 2025",
-          "frequency": "Decisiones de política monetaria",
-          "status": "publicado",
-          "source": "Banco de México calendario",
-          "institution": "Banco de México",
-          "category": "Financiero",
-          "sigla": "TASA",
-          "type": "event",
-          "url": "https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/{013E2D79-2677-5E71-FA22-DD8825AA7C45}.pdf",
-          "deliverables": [
-            {
-              "type": "comunicado",
-              "format": "pdf",
-              "url": "https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/{013E2D79-2677-5E71-FA22-DD8825AA7C45}.pdf",
-              "label": "El objetivo para la Tasa de Interés Interbancaria a 1 día (tasa objetivo) disminuye en 25 puntos base",
-              "size": null
-            }
-          ],
-          "comentario": null,
-          "anio": 2025,
-          "mes": 9,
-          "fecha_iso": "2025-09-25",
-          "publication_confirmed": true
-        },
-        {
-          "indicator": "TASA",
-          "program": "El objetivo para la Tasa de Interés Interbancaria a 1 día (tasa objetivo) disminuye en 25 puntos base",
-          "product": "Anuncio de la Decisión de Política Monetaria",
-          "publication_date": "2025-11-06",
-          "publication_date_display": "6 de noviembre de 2025",
-          "reference_period": "6 de noviembre de 2025",
-          "frequency": "Decisiones de política monetaria",
-          "status": "publicado",
-          "source": "Banco de México calendario",
-          "institution": "Banco de México",
-          "category": "Financiero",
-          "sigla": "TASA",
-          "type": "event",
-          "url": "https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/{EBE40A87-D410-9D84-25A1-935964853DED}.pdf",
-          "deliverables": [
-            {
-              "type": "comunicado",
-              "format": "pdf",
-              "url": "https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/{EBE40A87-D410-9D84-25A1-935964853DED}.pdf",
-              "label": "El objetivo para la Tasa de Interés Interbancaria a 1 día (tasa objetivo) disminuye en 25 puntos base",
-              "size": null
-            }
-          ],
-          "comentario": null,
-          "anio": 2025,
-          "mes": 11,
-          "fecha_iso": "2025-11-06",
-          "publication_confirmed": true
-        },
-        {
-          "indicator": "TASA",
-          "program": "El objetivo para la Tasa de Interés Interbancaria a 1 día (tasa objetivo) disminuye en 25 puntos base",
-          "product": "Anuncio de la Decisión de Política Monetaria",
-          "publication_date": "2025-12-18",
-          "publication_date_display": "18 de diciembre de 2025",
-          "reference_period": "18 de diciembre de 2025",
-          "frequency": "Decisiones de política monetaria",
-          "status": "publicado",
-          "source": "Banco de México calendario",
-          "institution": "Banco de México",
-          "category": "Financiero",
-          "sigla": "TASA",
-          "type": "event",
-          "url": "https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/{7EC38EB9-5F4D-5857-805D-2471209BFEBA}.pdf",
-          "deliverables": [
-            {
-              "type": "comunicado",
-              "format": "pdf",
-              "url": "https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/{7EC38EB9-5F4D-5857-805D-2471209BFEBA}.pdf",
-              "label": "El objetivo para la Tasa de Interés Interbancaria a 1 día (tasa objetivo) disminuye en 25 puntos base",
-              "size": null
-            }
-          ],
-          "comentario": null,
-          "anio": 2025,
-          "mes": 12,
-          "fecha_iso": "2025-12-18",
-          "publication_confirmed": true
-        },
-        {
-          "indicator": "TASA",
           "program": "El objetivo para la Tasa de Interés Interbancaria a 1 día (tasa objetivo) se mantiene sin cambio en 7.00 por ciento",
           "product": "Anuncio de la Decisión de Política Monetaria",
           "publication_date": "2026-02-05",
@@ -185321,14 +185081,15 @@
       },
       "boletin_label": "Comunicado",
       "nota": {
-        "available": true,
+        "available": false,
         "format": "docx",
         "automatic": false,
         "generated_from": "snapshot_oficial",
         "periodo": "2027-01-01",
-        "path": "downloads/indicadores/TASA/nota/TASA_nota.docx",
-        "status": "vigente",
-        "observed_through": "2026-12-31"
+        "path": null,
+        "status": "pendiente",
+        "observed_through": "2026-12-31",
+        "pending_reason": "membrete"
       }
     },
     "RESERVAS": {
@@ -199934,8 +199695,8 @@
         }
       ],
       "last_observation": "2026-12-24",
-      "last_updated": "2026-12-31",
-      "last_checked": "2026-12-31",
+      "last_updated": "2027-01-01",
+      "last_checked": "2027-01-01",
       "requiere_token": "BANXICO",
       "serie_confirmada": true,
       "clasificacion": "complementario",
@@ -199943,7 +199704,7 @@
       "origen_dato": "api",
       "fecha_publicacion": null,
       "periodo_referencia": "Semana al 24 Dic 26",
-      "fecha_consulta": "2026-12-31",
+      "fecha_consulta": "2027-01-01",
       "source_origin": "api",
       "metrics": {
         "kpi": {
@@ -206858,8 +206619,8 @@
         }
       ],
       "last_observation": "Nov 26",
-      "last_updated": "2026-12-31",
-      "last_checked": "2026-12-31",
+      "last_updated": "2027-01-01",
+      "last_checked": "2027-01-01",
       "requiere_token": "INEGI",
       "serie_confirmada": true,
       "clasificacion": "principal",
@@ -206867,7 +206628,7 @@
       "origen_dato": "api",
       "fecha_publicacion": "1 de diciembre de 2026",
       "periodo_referencia": "Nov 26",
-      "fecha_consulta": "2026-12-31",
+      "fecha_consulta": "2027-01-01",
       "metrics": {
         "kpi": {
           "assessment": "neutral",
@@ -226473,8 +226234,8 @@
         }
       ],
       "last_observation": "Nov 26",
-      "last_updated": "2026-12-31",
-      "last_checked": "2026-12-31",
+      "last_updated": "2027-01-01",
+      "last_checked": "2027-01-01",
       "requiere_token": "INEGI",
       "serie_confirmada": true,
       "clasificacion": "principal",
@@ -226482,7 +226243,7 @@
       "origen_dato": "api",
       "fecha_publicacion": "23 de diciembre de 2026",
       "periodo_referencia": "Nov 26",
-      "fecha_consulta": "2026-12-31",
+      "fecha_consulta": "2027-01-01",
       "metrics": {
         "kpi": {
           "ultimoRaw": 1257.874,
@@ -229984,8 +229745,8 @@
         }
       ],
       "last_observation": "Nov 26",
-      "last_updated": "2026-12-31",
-      "last_checked": "2026-12-31",
+      "last_updated": "2027-01-01",
+      "last_checked": "2027-01-01",
       "requiere_token": "INEGI",
       "serie_confirmada": true,
       "clasificacion": "principal",
@@ -230020,7 +229781,7 @@
       "origen_dato": "api",
       "fecha_publicacion": "9 de diciembre de 2026",
       "periodo_referencia": "Nov 26",
-      "fecha_consulta": "2026-12-31",
+      "fecha_consulta": "2027-01-01",
       "source_origin": "api",
       "metrics": {
         "kpi": {
@@ -243351,8 +243112,8 @@
         }
       ],
       "last_observation": "Sep 26",
-      "last_updated": "2026-12-31",
-      "last_checked": "2026-12-31",
+      "last_updated": "2027-01-01",
+      "last_checked": "2027-01-01",
       "requiere_token": "INEGI",
       "serie_confirmada": true,
       "clasificacion": "principal",
@@ -243387,7 +243148,7 @@
       "origen_dato": "api",
       "fecha_publicacion": "2026-12-03",
       "periodo_referencia": "Sep 26",
-      "fecha_consulta": "2026-12-31",
+      "fecha_consulta": "2027-01-01",
       "source_origin": "api",
       "metrics": {
         "kpi": {
@@ -245188,8 +244949,8 @@
         }
       ],
       "last_observation": "Nov 26",
-      "last_updated": "2026-12-31",
-      "last_checked": "2026-12-31",
+      "last_updated": "2027-01-01",
+      "last_checked": "2027-01-01",
       "requiere_token": null,
       "serie_confirmada": true,
       "clasificacion": "principal",
@@ -245198,7 +244959,7 @@
       "origen_dato": "api",
       "fecha_publicacion": "21 de diciembre de 2026",
       "periodo_referencia": "Nov 26",
-      "fecha_consulta": "2026-12-31",
+      "fecha_consulta": "2027-01-01",
       "source_origin": "api",
       "url_boletin_oficial": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imoam/imoam2026_12.pdf",
       "periodo_boletin": "Nov 26",
@@ -248830,8 +248591,8 @@
         }
       ],
       "last_observation": "Oct 26",
-      "last_updated": "2026-12-31",
-      "last_checked": "2026-12-31",
+      "last_updated": "2027-01-01",
+      "last_checked": "2027-01-01",
       "requiere_token": "BANXICO",
       "serie_confirmada": true,
       "clasificacion": "complementario",
@@ -248839,7 +248600,7 @@
       "origen_dato": "api",
       "fecha_publicacion": "1 de diciembre de 2026",
       "periodo_referencia": "Oct 26",
-      "fecha_consulta": "2026-12-31",
+      "fecha_consulta": "2027-01-01",
       "observations_mensual": [],
       "fecha_ultima_observacion": "Oct 26",
       "source_origin": "api",
