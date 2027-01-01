@@ -1630,7 +1630,7 @@ def apply_freshness_and_meta(payload: dict, log: dict, as_of: date | None = None
         ind["estado"] = info["estado"]
         ind["periodo_referencia_oficial"] = info["periodo_oficial"]
         ind["fecha_publicacion_oficial"] = info["fecha_publicacion_oficial"]
-        if key == "PIB":
+        if key in {"PIB", "IED"}:
             ind.pop("proximo", None)
         ind["proxima_publicacion"] = info["proxima_publicacion"] and {
             "fecha_publicacion": info["proxima_publicacion"],
