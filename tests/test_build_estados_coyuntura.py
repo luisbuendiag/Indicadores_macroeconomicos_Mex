@@ -3,6 +3,8 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from build_estados_coyuntura import build_edition, observation, rows  # noqa: E402
@@ -145,3 +147,58 @@ def test_etef_damaged_pdf_falls_back_to_published_snapshot(tmp_path, capsys):
     assert edition["nacional"] == json.loads(json.dumps(previous["nacional"]))
     log = capsys.readouterr().out
     assert "AVISO ETEF" in log and "_12.pdf" in log and "se conserva" in log
+    assert "_09.pdf" in log and "_06.pdf" not in log
+
+
+@pytest.mark.parametrize("key,month,period,row", [
+    ("ETEF", 3, "3T-2026", (100, 1.2, 3.1)),
+    ("ENOE", 2, "3T-2026", (990, 10, 62, 1, 0, 0, 0, 0, 0, 54, 0)),
+    ("IMSS", 1, "2026-11", (100, 99, 98, 1, 1, 2, 2)),
+])
+def test_truncated_bulletin_tries_the_next_official_source(key, month, period, row, monkeypatch, capsys):
+    from build_estados_coyuntura import EXTRACTORS
+
+    read = EXTRACTORS[key]
+    requests = []
+    now = datetime(2027, month, 1, tzinfo=timezone.utc)
+
+    def fetch(url, **kwargs):
+        requests.append(url)
+        return b"%PDF-1.4\n%" if len(requests) == 1 else b"%PDF-fixture"
+
+    def extract(pdf, catalog):
+        if pdf != b"%PDF-fixture":
+            return read(pdf, catalog)  # lector real ante un documento truncado
+        return period, {f"{i:02d}": row for i in range(33)}
+
+    monkeypatch.setitem(EXTRACTORS, key, extract)
+    # Una edición previa limita el intento a dos candidatos.
+    before = "2026-10" if key == "IMSS" else "2T-2026"
+    prior = {"indicadores": [{"periodo": before}], "nacional": {key: {}}, "entidades": []}
+    current = build_edition(key, CATALOG, now, prior, fetch=fetch)
+    assert len(requests) == 2 and requests[0] != requests[1]
+    assert current["indicadores"][0]["url_fuente"] == requests[1]
+    assert current["indicadores"][0]["periodo"] == period
+    assert len(current["entidades"]) == 32
+    log = capsys.readouterr().out
+    assert f"AVISO {key}" in log and requests[0] in log and "no se pudo leer" in log
+    assert "no se confirmó" not in log
+
+    # Si la segunda fuente coincide con el periodo vigente, describirlo sin impedir revisiones.
+    requests.clear()
+    repeat = build_edition(key, CATALOG, now, current, fetch=fetch)
+    assert repeat == current
+    log = capsys.readouterr().out
+    assert period in log and "no se confirmó" in log
+
+
+def test_extractor_bug_is_not_treated_as_an_unreadable_bulletin(monkeypatch):
+    from build_estados_coyuntura import EXTRACTORS
+
+    def fail(pdf, catalog):
+        raise TypeError("defecto del extractor")
+
+    monkeypatch.setitem(EXTRACTORS, "ETEF", fail)
+    with pytest.raises(TypeError, match="defecto del extractor"):
+        build_edition("ETEF", CATALOG, datetime(2026, 12, 28, tzinfo=timezone.utc),
+                      fetch=lambda *_a, **_kw: b"%PDF-fixture")
