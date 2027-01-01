@@ -4451,8 +4451,8 @@
     },
     {
       "clave": "IED",
-      "indicador": "Flujos de inversión extranjera directa",
-      "producto": "Flujos de inversión extranjera directa",
+      "indicador": "IED · Comunicado de acumulado nacional (enero–septiembre)",
+      "producto": "IED · Comunicado de acumulado nacional (enero–septiembre)",
       "institucion": "Secretaría de Economía",
       "frecuencia": "Trimestral",
       "regla_publicacion": null,
@@ -4465,6 +4465,7 @@
       "estatus": "publicado",
       "publication_verification": "fuera_de_alcance",
       "url_boletin": "https://www.gob.mx/se/prensa/mexico-alcanza-un-maximo-historico-de-inversion-extranjera-directa-ied-entre-enero-y-septiembre-de-2026-43-mil-090-millones-de-dolares?idiom=es",
+      "alcance": "acumulado_nacional",
       "comentario": "El comunicado no actualiza el archivo estructurado de flujos trimestrales ni el ranking estatal."
     },
     {

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2027-01-01T19:45:15+00:00",
+    "generated_at": "2027-01-01T20:23:50+00:00",
     "base_year": 2018,
     "default_window": "since_2018",
     "windows": [
@@ -10,7 +10,7 @@
       "max"
     ],
     "note": "Datos inicializados desde el dashboard legado; el pipeline los actualiza.",
-    "last_update_ct": "2027-01-01T13:45:15-06:00",
+    "last_update_ct": "2027-01-01T14:23:50-06:00",
     "periodo_referencia_reciente": {
       "period": "Nov 26",
       "period_long": "Nov 26"
@@ -33353,7 +33353,6 @@
       "ajuste_estacional": "No aplica",
       "grupo": "inversion",
       "publicacion": "Aproximadamente 45 días posteriores al cierre del trimestre",
-      "proximo": "Mediados de agosto",
       "notas": [
         "Cifras en millones de dólares"
       ],
@@ -34948,14 +34947,14 @@
           "Manufacturas concentró 44.6% de la IED acumulada."
         ]
       },
-      "periodo_referencia_oficial": "2° trimestre 2026",
-      "fecha_publicacion_oficial": "24 de agosto de 2026",
+      "periodo_referencia_oficial": "3° trimestre 2026",
+      "fecha_publicacion_oficial": "24 de noviembre de 2026",
       "proxima_publicacion": {
-        "fecha_publicacion": "24 de noviembre de 2026",
-        "periodo_referencia": "3° trimestre 2026",
-        "tipo": "oficial"
+        "fecha_publicacion": "Por anunciar",
+        "periodo_referencia": "4° trimestre 2026",
+        "tipo": "no_anunciada"
       },
-      "motivo_frescura": "El dashboard tiene 3T-26, que está adelantado al periodo esperado (2° trimestre 2026); se recomienda revisar el calendario.",
+      "motivo_frescura": "Acumulado nacional Ene-Sep 26 vigente según el comunicado de la Secretaría de Economía del 24 de noviembre de 2026. La comparación anual usa la cifra originalmente publicada. El flujo trimestral exclusivo y el ranking estatal se actualizan por separado con sus respectivas fuentes.",
       "url_boletin_oficial": "https://www.gob.mx/se/prensa/mexico-alcanza-un-maximo-historico-de-inversion-extranjera-directa-ied-entre-enero-y-septiembre-de-2026-43-mil-090-millones-de-dolares?idiom=es",
       "xlsx_disponible": true,
       "xlsx_causa": null,
@@ -34964,7 +34963,7 @@
       "nota_causa": null,
       "url_nota_individual": "downloads/indicadores/IED/nota/IED_nota.docx",
       "url_fuente_oficial": "https://www.gob.mx/se/acciones-y-programas/competitividad-y-normatividad-inversion-extranjera-directa",
-      "fecha_ultima_publicacion": "24 de agosto de 2026",
+      "fecha_ultima_publicacion": "24 de noviembre de 2026",
       "regla_publicacion": null,
       "windows": [
         {

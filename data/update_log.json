@@ -1,5 +1,5 @@
 {
-  "started_at": "2027-01-01T19:25:43+00:00",
+  "started_at": "2027-01-01T20:09:51+00:00",
   "mode": "online",
   "network_calls": true,
   "warnings": [
@@ -110,6 +110,7 @@
   "changes": [
     "PIBSEC: se reutilizó el histórico público validado de MacroMéxico",
     "IGAE: fuente normalizada a serie total 737121",
+    "TIPOCAMBIO: actualizado nombre",
     "TIPOCAMBIO: actualizado fuente",
     "TASA: actualizado descripcion",
     "TASA: actualizado fuente",
@@ -313,7 +314,7 @@
     "imoam: actualizado IMOAM (última obs Nov 26, sin cambio de periodo)",
     "banxico: actualizado REMESAS (última obs Oct 26, sin cambio de periodo)",
     "banxico: actualizado TIPOCAMBIO (última obs 2026-12-31, sin cambio de periodo)",
-    "banxico: actualizado TASA (última obs 2027-01-02, dato nuevo)",
+    "banxico: actualizado TASA (última obs 2027-01-02, sin cambio de periodo)",
     "banxico: actualizado RESERVAS (última obs 2026-12-24, sin cambio de periodo)",
     "inegi: actualizado SIC (última obs Oct 26, dato nuevo)",
     "inegi: actualizado SIC (última obs Oct 26, dato nuevo)",
@@ -519,7 +520,7 @@
     "frescura: IMOAM -> ACTUALIZADO",
     "frescura: REMESAS -> ACTUALIZADO",
     "métricas: data/metrics.json regenerado",
-    "meta: last_update_ct=2027-01-01T13:45:15-06:00",
+    "meta: last_update_ct=2027-01-01T14:23:50-06:00",
     "notas: 15 vigentes (0 provisionadas desde machote)"
   ],
   "consultas": [
@@ -2416,9 +2417,9 @@
       "observaciones": 6826,
       "ultima_observacion": "2027-01-02",
       "ultimo_valor": 6.25,
-      "observacion_previa": "2027-01-01",
+      "observacion_previa": "2027-01-02",
       "actualizacion_fuente": null,
-      "dato_nuevo": true,
+      "dato_nuevo": false,
       "resultado": "consulta válida"
     },
     {
@@ -3928,5 +3929,5 @@
     "pendientes": []
   },
   "result": "OK",
-  "finished_at": "2027-01-01T19:45:26+00:00"
+  "finished_at": "2027-01-01T20:23:57+00:00"
 }

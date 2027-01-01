@@ -1,5 +1,5 @@
 {
-  "corte": "2027-01-01T19:45:15+00:00",
+  "corte": "2027-01-01T20:23:50+00:00",
   "vigentes": {
     "PIB": "downloads/historial-se/SE_PIB_1be5f973c2a3d43bf844bfd5fc70a80208ced329dcc658d5bc38b4e098d73edd.pdf",
     "PIBSEC": "downloads/historial-se/SE_PIBSEC_572184a91e9269a6c3a988c99f8737535545fdfa0eb0dd0170455178d8bd01ce.pdf",
@@ -607,6 +607,16 @@
       "periodo": "3T-26",
       "publicacion": "24 de agosto de 2026",
       "edicion": "2027-01-01T08:33:22+00:00",
+      "pdf": "downloads/historial-se/SE_IED_5044ef2141450e74b81c2e16e8bf07454d36a81e844a40704cc58887514a1553.pdf",
+      "huella_pdf": "fdb0c7899b8c84e71498d11ab18d48aebcaadf5029d864772552c4785ed0f50e",
+      "fuente": "https://www.gob.mx/se/prensa/mexico-alcanza-un-maximo-historico-de-inversion-extranjera-directa-ied-entre-enero-y-septiembre-de-2026-43-mil-090-millones-de-dolares?idiom=es",
+      "huella_fuente": null
+    },
+    {
+      "clave": "IED",
+      "periodo": "3T-26",
+      "publicacion": "24 de noviembre de 2026",
+      "edicion": "2027-01-01T20:23:50+00:00",
       "pdf": "downloads/historial-se/SE_IED_5044ef2141450e74b81c2e16e8bf07454d36a81e844a40704cc58887514a1553.pdf",
       "huella_pdf": "fdb0c7899b8c84e71498d11ab18d48aebcaadf5029d864772552c4785ed0f50e",
       "fuente": "https://www.gob.mx/se/prensa/mexico-alcanza-un-maximo-historico-de-inversion-extranjera-directa-ied-entre-enero-y-septiembre-de-2026-43-mil-090-millones-de-dolares?idiom=es",

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T19:45:45+00:00",
+  "generated_at": "2027-01-01T20:24:14+00:00",
   "as_of": "2027-01-01",
   "fuente": "Calendario oficial de difusión",
   "sources": {
@@ -19,8 +19,8 @@
     },
     "Secretaría de Economía (manual)": {
       "status": "missing",
-      "count": 0,
-      "message": "No existe 2027_se.json; se usará regla manual de IED.",
+      "count": 5,
+      "message": "No existe 2027_se.json; se usará regla manual de IED. Respaldos consultados con eventos: 2026_se.json.",
       "consulted_at": null,
       "url": "https://www.gob.mx/se"
     }
@@ -1461,7 +1461,7 @@
       "reference_period": "4° trimestre 2025",
       "frequency": "Trimestral",
       "status": "publicado",
-      "source": "Secretaría de Economía",
+      "source": "Secretaría de Economía (manual)",
       "institution": "Secretaría de Economía",
       "category": "Inversión",
       "sigla": "IED",
@@ -1472,7 +1472,7 @@
           "type": "comunicado",
           "format": "pdf",
           "url": "https://ventanillaunica.economia.gob.mx/media/20260223_IED_4T%202025.pdf",
-          "label": "Boletín",
+          "label": "Comunicado",
           "size": null
         }
       ],
@@ -4211,7 +4211,7 @@
       "reference_period": "1° trimestre 2026",
       "frequency": "Trimestral",
       "status": "publicado",
-      "source": "Secretaría de Economía",
+      "source": "Secretaría de Economía (manual)",
       "institution": "Secretaría de Economía",
       "category": "Inversión",
       "sigla": "IED",
@@ -4220,9 +4220,9 @@
       "deliverables": [
         {
           "type": "comunicado",
-          "format": "pdf",
+          "format": "html",
           "url": "https://www.presidenta.gob.mx/boletines/inversion-extranjera-aumenta-10-4-por-ciento-en-primer-trimestre-2026-presidenta-sheinbaum",
-          "label": "Boletín",
+          "label": "Comunicado",
           "size": null
         }
       ],
@@ -6629,7 +6629,7 @@
       "reference_period": "2° trimestre 2026",
       "frequency": "Trimestral",
       "status": "publicado",
-      "source": "Secretaría de Economía",
+      "source": "Secretaría de Economía (manual)",
       "institution": "Secretaría de Economía",
       "category": "Inversión",
       "sigla": "IED",
@@ -6638,9 +6638,9 @@
       "deliverables": [
         {
           "type": "comunicado",
-          "format": "pdf",
+          "format": "html",
           "url": "https://www.gob.mx/se/acciones-y-programas/competitividad-y-normatividad-inversion-extranjera-directa",
-          "label": "Boletín",
+          "label": "Comunicado",
           "size": null
         }
       ],
@@ -9417,14 +9417,14 @@
     },
     {
       "indicator": "IED",
-      "program": "Flujos de inversión extranjera directa",
-      "product": "Flujos de inversión extranjera directa",
+      "program": "IED · Comunicado de acumulado nacional (enero–septiembre)",
+      "product": "IED · Comunicado de acumulado nacional (enero–septiembre)",
       "publication_date": "2026-11-24",
       "publication_date_display": "24 de noviembre de 2026",
       "reference_period": "3° trimestre 2026",
       "frequency": "Trimestral",
       "status": "publicado",
-      "source": "Secretaría de Economía",
+      "source": "Secretaría de Economía (manual)",
       "institution": "Secretaría de Economía",
       "category": "Inversión",
       "sigla": "IED",
@@ -9433,9 +9433,9 @@
       "deliverables": [
         {
           "type": "comunicado",
-          "format": "pdf",
+          "format": "html",
           "url": "https://www.gob.mx/se/prensa/mexico-alcanza-un-maximo-historico-de-inversion-extranjera-directa-ied-entre-enero-y-septiembre-de-2026-43-mil-090-millones-de-dolares?idiom=es",
-          "label": "Boletín",
+          "label": "Comunicado",
           "size": null
         }
       ],
@@ -9443,6 +9443,7 @@
       "anio": 2026,
       "mes": 11,
       "fecha_iso": "2026-11-24",
+      "alcance": "acumulado_nacional",
       "publication_verification": "fuera_de_alcance"
     },
     {
@@ -18702,7 +18703,7 @@
       "reference_period": "4° trimestre 2026",
       "frequency": "Trimestral",
       "status": "próximo",
-      "source": "Secretaría de Economía",
+      "source": "Secretaría de Economía (manual)",
       "institution": "Secretaría de Economía",
       "category": "Inversión",
       "sigla": "IED",
