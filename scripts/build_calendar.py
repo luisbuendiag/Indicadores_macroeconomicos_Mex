@@ -573,8 +573,11 @@ def _display_name(key: str, product: str | None) -> str:
 def _se_calendar(years: list[int], current_year: int) -> tuple[list[dict], dict]:
     """Conserva el alcance del comunicado al pasar de un calendario anual al siguiente."""
     dated, pending, reports = {}, {}, {}
+    sources = []
     for year in sorted(years):
         rows, reports[year] = calendar_se.fetch(year, SRC_DIR)
+        if rows:
+            sources.append(f"{year}_se.json")
         # Solo el último respaldo con información de cada indicador define su próxima fecha.
         for key in {row["indicator"] for row in rows}:
             pending.pop(key, None)
@@ -587,10 +590,10 @@ def _se_calendar(years: list[int], current_year: int) -> tuple[list[dict], dict]
     events = list(dated.values())
     events.extend(row for key, row in pending.items() if (key, row["period"]) not in dated)
     report = reports[current_year]
-    if len(events) != report["count"]:
-        sources = ", ".join(f"{year}_se.json" for year, info in reports.items() if info["count"])
+    if sources and sources != [f"{current_year}_se.json"]:
+        message = report.get("message", "")
         report = {**report, "count": len(events),
-                  "message": f'{report["message"]} Calendario combinado de {sources}.'}
+                  "message": f"{message} Respaldos consultados con eventos: {', '.join(sources)}.".strip()}
     return events, report
 
 
