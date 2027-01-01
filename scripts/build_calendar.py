@@ -570,11 +570,38 @@ def _display_name(key: str, product: str | None) -> str:
     return product or key
 
 
+def _se_calendar(years: list[int], current_year: int) -> tuple[list[dict], dict]:
+    """Conserva el alcance del comunicado al pasar de un calendario anual al siguiente."""
+    dated, pending, reports = {}, {}, {}
+    sources = []
+    for year in sorted(years):
+        rows, reports[year] = calendar_se.fetch(year, SRC_DIR)
+        if rows:
+            sources.append(f"{year}_se.json")
+        # Solo el último respaldo con información de cada indicador define su próxima fecha.
+        for key in {row["indicator"] for row in rows}:
+            pending.pop(key, None)
+        for row in rows:
+            key = row["indicator"]
+            if row.get("no_anunciada"):
+                pending[key] = row
+            else:
+                dated[key, row["period"]] = row
+    events = list(dated.values())
+    events.extend(row for key, row in pending.items() if (key, row["period"]) not in dated)
+    report = reports[current_year]
+    if sources and sources != [f"{current_year}_se.json"]:
+        message = report.get("message", "")
+        report = {**report, "count": len(events),
+                  "message": f"{message} Respaldos consultados con eventos: {', '.join(sources)}.".strip()}
+    return events, report
+
+
 def _load_fallback_events(years: list[int]) -> list[dict]:
     """Carga eventos desde los respaldos anuales en data/calendar_sources/."""
     events: list[dict] = []
     for year in years:
-        for suffix, source_name in ("", "INEGI Sala de Prensa"), ("_banxico", "Banco de México"), ("_se", "Secretaría de Economía"):
+        for suffix, source_name in ("", "INEGI Sala de Prensa"), ("_banxico", "Banco de México"):
             path = SRC_DIR / f"{year}{suffix}.json"
             if not path.exists():
                 continue
@@ -673,7 +700,7 @@ def _build_events(as_of: date, offline: bool) -> tuple[list[dict], list[dict], d
     # Fuentes principales
     inegi_events, inegi_status = calendar_inegi.fetch(target_years, CACHE_DIR, offline=offline)
     banxico_events, banxico_status = calendar_banxico.fetch(target_years, CACHE_DIR, offline=offline)
-    se_events, se_status = calendar_se.fetch(as_of.year, SRC_DIR)
+    se_events, se_status = _se_calendar(target_years, as_of.year)
 
     events: list[dict] = []
     events.extend(_map_inegi_events(inegi_events, cfg, warnings))
@@ -883,6 +910,7 @@ def _to_new_event(ev: dict, as_of: date) -> dict:
         "mes": d.month if d else None,
         "fecha_iso": d.isoformat() if d else None,
         **({"solo_agenda": True, "usar_para_frescura": False} if ev.get("solo_agenda") else {}),
+        **({"alcance": ev["alcance"]} if ev.get("alcance") else {}),
         **ev.get("verification", {}),
         **({"publication_confirmed": bool(ev.get("publication_evidence") and d and d <= as_of)}
            if ev.get("indicator") in {"TASA", "RESERVAS"} else {}),
