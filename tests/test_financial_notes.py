@@ -12,8 +12,27 @@ def test_notes_reconcile_with_snapshot_and_native_tables(key):
     f = F.facts(DATA[key])
     assert f['value'] == DATA[key]['metrics']['kpi']['ultimoRaw']
     assert len(f['table']) == 1 + min(6, len(f['series']))
-    ind=copy.deepcopy(DATA[key]);F.decorate(ind);assert ind['nota_disponible']
-    ind['last_observation']='invalid';F.decorate(ind);assert not ind['nota_disponible']
+    ind = copy.deepcopy(DATA[key])
+    saved = json.loads((ROOT / 'data/notas/financieras.json').read_bytes())[key]
+    if ind['last_observation'] != saved['period']:
+        # El dato puede avanzar durante la suspensión anual de la emisión.
+        # Conservar el documento anterior no autoriza ofrecerlo en la ficha nueva.
+        assert ind['nota'].get('pending_reason') == 'membrete'
+        assert ind['nota']['status'] == 'pendiente' and ind['nota']['available'] is False
+        assert ind['nota_disponible'] is False and ind['url_nota_individual'] is None
+        assert ind['nota']['path'] is None and ind['nota']['periodo'] == saved['period']
+        F.decorate(ind)
+        assert ind['nota_disponible'] is False and ind['url_nota_individual'] is None
+
+    # Comprobar siempre ambos casos del selector, incluso con la emisión retenida.
+    ind['last_observation'] = saved['period']
+    F.decorate(ind)
+    assert ind['nota_disponible'] and ind['nota']['status'] == 'vigente'
+    assert ind['url_nota_individual'] == f'downloads/indicadores/{key}/nota/{key}_nota.docx'
+    ind['last_observation'] = 'invalid'
+    F.decorate(ind)
+    assert not ind['nota_disponible'] and ind['url_nota_individual'] is None
+
 def test_ied_is_accumulated_not_quarter_flow():
     ind = DATA['IED']
     f = F.facts(ind)
