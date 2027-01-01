@@ -49,7 +49,10 @@ def calendar_bytes(payload):
     first = today - timedelta(days=92)
     selected = {}
     confirmed = {}
-    reserve_labels = {}
+    reserve_days = {}
+    reserve_primary = {}
+    reserve_dated = set()
+    reserve_pending = set()
     for event in payload["events"]:
         try:
             day = date.fromisoformat(event.get("publication_date") or "")
@@ -61,16 +64,32 @@ def calendar_bytes(payload):
                     for k in ("indicator", "product", "reference_period"))
         if not all(key):
             continue
+        eligible = (event.get("publication_confirmed") is True and day <= today
+                    and not event.get("solo_agenda"))
         if key[0] == "RESERVAS":
-            # Mantener cada cita y su UID al sustituir la agenda por el
-            # boletín, aunque el cierre se adelante por un día festivo.
-            from sources.calendar_banxico import reserves_uid_period
+            from sources import calendar_banxico as bx
             indicator, product, period = key
-            key = (indicator, product, reserves_uid_period(day))
-            reserve_labels[key] = period
+            # El viernes identifica la cita original. La evidencia corresponde
+            # solo a un día de difusión y un cierre, incluso en la misma semana.
+            week = (indicator, product, bx.reserves_uid_period(day))
+            key = (*week, day.isoformat(), period)
+            cutoff = bx.reserves_cutoff(period, day)
+            if cutoff:
+                reserve_dated.add((product, day))
+            else:
+                eligible = False
+            # Un cierre de otra semana no debe apropiarse de la cita original.
+            # Si hay dos difusiones, distinguir la segunda por su fecha civil.
+            friday = bx.reserves_uid_friday(day)
+            if period == bx.RESERVAS_SIN_CORTE:
+                reserve_pending.add(key)
+            if key in reserve_pending or (cutoff and cutoff.isocalendar()[:2] == friday.isocalendar()[:2]):
+                reserve_days[week] = min(day, reserve_days.get(week, day))
+                candidate = (cutoff or date.min, key)
+                if (week, day) not in reserve_primary or candidate > reserve_primary[week, day]:
+                    reserve_primary[week, day] = candidate
         selected[key] = day
-        if (event.get("publication_confirmed") is True and day <= today
-                and not event.get("solo_agenda")):
+        if eligible:
             confirmed[key, day] = _release_link(event)
     if not selected:
         return b""
@@ -78,9 +97,16 @@ def calendar_bytes(payload):
              "CALSCALE:GREGORIAN", "X-WR-CALNAME:Secretaría de Economía · Publicaciones",
              "X-WR-TIMEZONE:America/Mexico_City"]
     for key, day in sorted(selected.items(), key=lambda entry: (entry[1], entry[0])):
-        uid = sha256(json.dumps(key, ensure_ascii=False).encode()).hexdigest()
-        indicator, product, period = key
-        period = reserve_labels.get(key, period)
+        indicator, product, period = key[0], key[1], key[-1]
+        uid_key = key
+        if indicator == "RESERVAS":
+            if key in reserve_pending and (product, day) in reserve_dated:
+                continue
+            week = key[:3]
+            primary = reserve_primary.get((week, day))
+            if primary and primary[1] == key:
+                uid_key = week if day == reserve_days[week] else key[:4]
+        uid = sha256(json.dumps(uid_key, ensure_ascii=False).encode()).hexdigest()
         lines.extend(["BEGIN:VEVENT", f"UID:{uid}@luisbuendiag.github.io",
                       f"DTSTAMP:{today:%Y%m%d}T060000Z",
                       f"DTSTART;VALUE=DATE:{day:%Y%m%d}",

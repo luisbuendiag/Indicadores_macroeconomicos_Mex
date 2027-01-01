@@ -77,3 +77,72 @@ def test_agenda_without_cutoff_does_not_require_a_january_balance():
     items = [cal._to_legacy_item(e, day) for e in [earlier, event("05/01/2027")]]
     assert _expected_reserves(items, day, now, "Semanal")[0] == "2026-12"
     assert _expected_reserves(items[1:], day, now, "Semanal") == (None, None)
+
+
+def test_conflicting_dates_cannot_confirm_a_reserve_balance():
+    day = date(2026, 12, 29)
+    title = "Estado de cuenta al 24 de diciembre de 2026"
+    for link in ("Semana al 18 de diciembre de 2026", "Semana al 29 de diciembre de 2026"):
+        for first, second in ((title, link), (link, title)):
+            row = event("29/12/2026", first, second)
+            new = confirm(row, day, "2026-12-24")
+            old = cal._to_legacy_item(row, day)
+            assert new["reference_period"] == old["periodo_referencia"] == bx.RESERVAS_SIN_CORTE
+            assert new["status"] == old["estatus"] == "por_confirmar"
+            assert not new["publication_confirmed"]
+            assert not row["deliverables"]
+            assert "cierres distintos" in row["comentario"]
+            assert b"STATUS:TENTATIVE" in calendar_bytes(dict(as_of=day.isoformat(), events=[new]))
+    mixed = event("29/12/2026", title + " y al 18 de diciembre de 2026", title)
+    assert mixed["period"] == bx.RESERVAS_SIN_CORTE
+    assert confirm(event("29/12/2026", title, title), day, "2026-12-24")["publication_confirmed"]
+
+
+def test_ical_preserves_the_confirmed_week_and_its_own_link_in_any_order():
+    day = date(2026, 12, 29)
+    current = event("29/12/2026", "Estado de cuenta al 24 de diciembre de 2026")
+    earlier = event("29/12/2026", "Estado de cuenta al 18 de diciembre de 2026")
+    base = "https://www.banxico.org.mx/publicaciones-y-prensa/estado-de-cuenta-semanal/"
+    current["url"], earlier["url"] = base + "{abcd}.pdf", base + "{feed}.pdf"
+    pending = event("29/12/2026")
+    new, old, provisional = [confirm(row, day, "2026-12-24") for row in (current, earlier, pending)]
+    assert len(cal._dedup_events([earlier, pending, current])) == 2
+
+    def entries(*rows):
+        data = calendar_bytes(dict(as_of=day.isoformat(), events=rows)).decode().replace("\r\n ", "")
+        records = [dict(line.split(":", 1) for line in block.split("END:VEVENT")[0].splitlines() if line)
+                   for block in data.split("BEGIN:VEVENT")[1:]]
+        assert len(records) == len({r["UID"] for r in records}) == len({r["SUMMARY"] for r in records})
+        return {r["SUMMARY"]: r for r in records}
+
+    single = entries(new)
+    both = entries(new, old)
+    assert both == entries(provisional, old, new, old) == entries(old, new)
+    assert len(both) == 2
+    assert entries(old)["RESERVAS · 18 de diciembre de 2026"] == both["RESERVAS · 18 de diciembre de 2026"]
+    later = confirm(event("29/12/2026", "Semana al 28 de diciembre de 2026"), day, "2026-12-24")
+    assert entries(later, new)["RESERVAS · 24 de diciembre de 2026"] == single["RESERVAS · 24 de diciembre de 2026"]
+    latest = both["RESERVAS · 24 de diciembre de 2026"]
+    assert latest == next(iter(single.values()))
+    assert latest["UID"] == next(iter(entries(provisional).values()))["UID"]
+    assert latest["STATUS"] == "CONFIRMED" and latest["URL"].endswith("%7Babcd%7D.pdf")
+    previous = both["RESERVAS · 18 de diciembre de 2026"]
+    assert previous["STATUS"] == "TENTATIVE" and previous["URL"].endswith("#calendario")
+    verified = confirm(earlier, day, "2026-12-18")
+    updated = entries(verified, new)["RESERVAS · 18 de diciembre de 2026"]
+    assert updated["UID"] == previous["UID"] and updated["STATUS"] == "CONFIRMED"
+    assert updated["URL"].endswith("%7Bfeed%7D.pdf")
+
+
+def test_two_release_days_in_one_week_keep_distinct_uids_on_confirmation():
+    day = date(2026, 12, 30)
+
+    def identifiers(*rows):
+        data = calendar_bytes(dict(as_of=day.isoformat(), events=rows)).decode().replace("\r\n ", "")
+        return [line for line in data.splitlines() if line.startswith("UID:")]
+
+    first, second = [confirm(event(pub), day, "2026-12-24") for pub in ("29/12/2026", "30/12/2026")]
+    previous = identifiers(first, second)
+    assert len(set(previous)) == 2
+    explicit = confirm(event("29/12/2026", "Semana al 24 de diciembre de 2026"), day, "2026-12-24")
+    assert identifiers(second, explicit) == previous
