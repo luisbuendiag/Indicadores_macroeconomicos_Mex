@@ -1,6 +1,6 @@
 # Dashboard Institucional | PRD maestro
 
-Versión 1.2.2 · 31 de diciembre de 2026 · Secretaría de Economía · Directorio y calendario de reservas
+Versión 1.2.3 · 2 de enero de 2027 · Secretaría de Economía · Directorio y calendario de reservas
 Fuente de edición en GitHub
 https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/blob/main/docs/PRD.md
 
@@ -14,7 +14,7 @@ El sitio público de GitHub Pages ofrece datos y productos institucionales autor
 
 ## 2. Estado y criterios de éxito
 
-La rama dot/tablero-coordinacion mantiene el registro de trabajo mediante el PR #28. Al 30 de diciembre, 98 de los 103 tickets constan completos y cinco en revisión. El PR #28 permanece como referencia del tablero. Para comprobar una entrega se requiere evidencia de main y de la edición publicada pertinente. Los resultados históricos citados no sustituyen una prueba en vivo de la edición siguiente.
+La rama dot/tablero-coordinacion mantiene el registro de trabajo mediante el PR #28. Al 1 de enero, 102 de los 109 tickets constan completos, seis en revisión y uno bloqueado. El PR #28 permanece como referencia del tablero. Para comprobar una entrega se requiere evidencia de main y de la edición publicada pertinente. Los resultados históricos citados no sustituyen una prueba en vivo de la edición siguiente.
 
 Criterios de salida: ningún producto visible mezcla periodos o versiones, toda cifra tiene fuente y unidad, cada rezago está explicado y todos los enlaces ofrecidos abren la edición anunciada. Validar el objetivo de dos minutos pidiendo localizar el último cambio, una publicación pendiente y su nota desde el inicio. Medir el tiempo en escritorio y celular. La línea base de esa prueba sigue por documentar.
 
@@ -48,6 +48,7 @@ SE-15 · Programas de desarrollo social por entidad. INST-094 y 099. Conservar e
 Prueba: reconciliar 32 entidades y 1,419 programas en el total nacional. Morelos debe mantener sus 66 programas aunque falte el presupuesto. Verificar los 96 desgloses por ancho a 390 y 1440 px, con teclado y sin alterar el resto de las fichas. Evidencia de publicación y cotejo en INST-094 y 099, PR #91 y #96.
 
 SE-06 · IED nacional, estatal y por origen. INST-002, 018, 028, 035, 068 y 071. Mostrar 1T, 1S, 9M o año completo y comparar con igual acumulado del año anterior. Separar fecha del comunicado, disponibilidad del archivo estatal y corte efectivamente incorporado. Distinguir cifras originales y revisadas, flujos negativos y componentes. Conservar valores de origen para conciliar antes del redondeo. No restar acumulados de ediciones diferentes ni calcular tasas con base cero.
+INST-104. Usar la fecha y el alcance del comunicado oficial de IED al cambiar de año. En Pages se comprobó que el 24 de noviembre corresponde al acumulado a septiembre de 2026 y que el cuarto trimestre sigue por anunciar. El cotejo incluyó la ficha, las 32 entidades y la suscripción, con las cifras intactas.
 Prueba: para la edición de referencia de INST-068 reproducir 43,090.271 mdd en 9M26 frente a 40,905.614 mdd en 9M25. Verificar total, componentes, entidad, nota, Excel y comparador con el mismo corte. Si el archivo estatal tiene rezago, mantener su propio periodo y el aviso aunque el dato nacional sea nuevo.
 
 SE-07 · Nota de gira interna. INST-085. Generar borrador en Word y PDF con secciones respaldadas, fuentes y periodos por indicador. Conservar la separación entre cifras nacionales y estatales. Requiere revisión humana antes de circular.
@@ -66,6 +67,7 @@ Prueba: abrir el enlace de Estados Unidos, Canadá, Alemania y Japón de septiem
 SE-10 · Calendario institucional. INST-008, 012, 050, 051, 072 a 075, 078 y 089. Buscar por sigla y filtrar semana y disponibilidad de nota. Distinguir tentativo, programado, confirmado y reprogramado. Confirmar con publicación oficial, folio, fecha y documento verificable. Un evento informativo no activa una nueva descarga de datos. Conservar archivo por edición y suscripción iCal con UID estable, estado y fechas de Ciudad de México.
 Prueba: reprogramar un evento sin duplicar la suscripción. Comprobar IMOAM, decisión sin cambio de tasa y dos publicaciones el mismo día. El PR #86 registra PIB trimestral real de 3T 2027 para el 24 de noviembre junto con IGAE. Tratarlo como agenda futura sujeta a cambios. Para IMOAM conservar los doce eventos mensuales de 2026 sin duplicados. Para reservas exigir la serie SF43707, la semana exacta, un único saldo válido y una fecha de publicación ya alcanzada. Hacer coincidir los estados de agenda, ficha e iCal. INST-090 y 091, PR #89.
 Para reservas separar la fecha programada de difusión de la semana del saldo. Sin cierre explícito en el título o el enlace de la fuente, mostrar «Semana por confirmar». El viernes anterior solo sirve para conservar el identificador de iCal. Antes de marcar la publicación como confirmada exigir que el saldo corresponda a un cierre anterior a la difusión.
+INST-108. Si título y enlace discrepan sobre el cierre, conservar la fecha de difusión y dejar la semana por confirmar. Cierres distintos mantienen enlace, saldo y estado propios en iCal. Pages, JSON de agenda, iCal y Word mostraron el 29 de diciembre con cierre del 24 de diciembre y el 5 de enero con semana por confirmar. En la edición verificada del 1 de enero se conservaron las 343 citas y sus identificadores.
 Prueba: simular una difusión de fin de año sin semana explícita. Conservar la cita y su UID sin asignar un saldo por deducción. Rechazar cierres posteriores o iguales a la difusión, registros duplicados y saldos ausentes. Al confirmar el cierre, actualizar esa misma cita. INST-070, PR #102.
 
 SE-11 · Notas y libros. INST-021, 022, 057, 076 a 078 y 087. Mantener Word editable y PDF de las notas, Excel general e individuales, panorama y calendario exportables. Incluir periodo y versión de contenido en nombres institucionales. Regenerar solo los productos afectados. Preservar encabezado y pie SE, Noto Sans, unidad, fuentes, paginación y gráficas legibles. El texto ejecutivo debe expresar el dato y su comparación con neutralidad.
@@ -82,21 +84,24 @@ SE-12 · Fuentes y revisión. INST-010, 011, 020 a 022, 044 y 059. Priorizar INE
 Prueba: simular un año incompleto del BIE y una revisión de IOAE. Impedir mezcla de ediciones y falsos rezagos. Ante fallo crítico detener el despliegue, conservar la edición válida y documentar recuperación. PR #29, #70, #75 y #77.
 
 SE-13 · Operación. INST-003, 006, 016, 036 y 056. El workflow update-data.yml programa de lunes a viernes 01:17, 07:17, 09:17 y 13:17 de Ciudad de México al corte. Distinguir fuente pendiente, dato rezagado y falla de proceso. Para FIX aplicar días hábiles bancarios. Con más de 60 minutos de retraso y sin ejecución activa, aplicar la recuperación autorizada por corte. Respetar máximo de dos recuperaciones y 90 minutos por corrida.
+INST-105. Cada integración en main debe generar una sola publicación automática ordinaria. La recuperación manual y la activada por vigilancia siguen disponibles desde main. Antes de recuperar, comprobar los metadatos del paquete y que main conserve la misma revisión. Se verificó un solo despliegue tras la integración y se probaron los casos de recuperación en simulación.
 Prueba: verificar que una ejecución activa impida duplicación. Confirmar el resultado en Pages cotejando periodo, edición y una descarga. No confundir ejecución satisfactoria con disponibilidad pública.
 
 SE-14 · Paridad. INST-034 y 060. Para nuevas funciones compartidas, exigir evidencia de PR o commit probado en MacroMéxico antes de adaptar. Evaluar utilidad institucional, probar con bases SE y conservar enlaces. Transferir selectivamente la función, nunca el repositorio, permisos, colores comerciales o automatizaciones. Las correcciones específicas del tablero se verifican con sus propias fuentes. PR #59.
 
-## 8. Cinco cierres pendientes
+## 8. Seguimiento y pendientes
 
 INST-038 · Cotejar el siguiente RAIAVL mensual completo y documentar la primera consulta automática efectiva en origen. Mantener edición manual hasta entonces.
 
 INST-060 · Completar INST-038 para cerrar la auditoría de paridad. El PR #88 se cerró sin fusionar porque el PR #90 ya incluyó la corrección del SIC. El cotejo publicado conserva la diferencia de −0.001409 puntos en la serie y la presenta como 0.00 en tono neutro. La edición 8836235b del 25 de diciembre permitió verificar 20 juegos de Word, PDF y Excel, 96 productos estatales y 413 mundiales. Los pilotos comerciales quedan fuera del conteo.
 
-INST-070 · El tablero registra el cotejo en Pages de la edición 3196ef35. Las 103 semanas confirmadas coinciden con SF43707 y los 53 cierres futuros muestran «Semana por confirmar», incluidos los del 29 de diciembre y 5 de enero. Se conservaron los 348 identificadores de iCal. Sigue pendiente cotejar el primer saldo de 2027 con la última observación semanal válida de diciembre. Ante una semana sin saldo, conservar la base anterior.
+INST-070 · Tras el cotejo en Pages de INST-108, sigue pendiente verificar el primer saldo de 2027 contra la última observación semanal válida de diciembre. Ante una semana sin saldo, conservar la base anterior.
 
 INST-071 · Mantener deshabilitado el aviso trimestral de IED hasta probar archivo nuevo, repetido, vacío y enlace roto. Exigir autorización para activarlo y emitir como máximo un aviso técnico por corte.
 
 INST-073 · Cotejar el próximo comunicado efectivo de Banxico. Conservar los PDF históricos y probar anuncio futuro, decisión sin cambio, repetición y caída de fuente.
+
+INST-106 e INST-107 · Al 1 de enero se verificaron 19 notas vigentes. TASA quedó sin descarga vigente y conserva la nota del 31 de diciembre en el archivo histórico. La serie se sigue actualizando. Para reanudar la emisión, se requiere el Word oficial de 2027 de la Subsecretaría, su autorización de uso y la validación del encabezado, pie, año y huella. Probar la nota retenida y las demás afectadas, preservando el acceso a las ediciones históricas.
 
 ## 9. Evidencia y mantenimiento
 
@@ -116,6 +121,12 @@ https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/pull/101
 https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/pull/102
 https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/actions/runs/51901252343
 https://luisbuendiag.github.io/Indicadores_macroeconomicos_Mex/#panorama
+
+Historial v1.2.3 · 2 de enero de 2027. Se registran las verificaciones de IED, recuperación de Pages, agenda de reservas y vigencia de las notas tras integrar los PR #104, #105 y #106. La emisión de TASA queda pendiente por INST-106. La comprobación del primer saldo de reservas de 2027 sigue abierta.
+https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/pull/104
+https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/pull/105
+https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/pull/106
+https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/actions/runs/53195497270
 
 Historial v1.2.2 · 31 de diciembre de 2026. Se incorpora en SE-05 la corrección de lectura y presentación de ETEF y el cierre de INST-103 tras el cotejo del 30 de diciembre en Pages, edición d704d814.
 https://github.com/luisbuendiag/Indicadores_macroeconomicos_Mex/pull/103
