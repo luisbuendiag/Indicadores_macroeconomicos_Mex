@@ -1,20 +1,20 @@
 {
-  "generated_at": "2027-01-01T21:58:45+00:00",
-  "as_of": "2027-01-01",
+  "generated_at": "2027-01-02T18:47:16+00:00",
+  "as_of": "2027-01-02",
   "fuente": "Calendario oficial de difusión",
   "sources": {
     "INEGI Sala de Prensa": {
       "status": "ok",
       "count": 1294,
       "message": "1294 eventos consultados del INEGI",
-      "consulted_at": "2027-01-01",
+      "consulted_at": "2027-01-02",
       "url": "https://www.inegi.org.mx/app/saladeprensa/calendario/"
     },
     "Banco de México calendario": {
       "status": "ok",
       "count": 144,
       "message": "Faltaron 12 meses: 2028-01, 2028-02, 2028-03, 2028-04, 2028-05.",
-      "consulted_at": "2027-01-01",
+      "consulted_at": "2027-01-02",
       "url": "https://www.banxico.org.mx/publicaciones-y-prensa/calendario-de-publicaciones-banco-de-mexico/"
     },
     "Secretaría de Economía (manual)": {
