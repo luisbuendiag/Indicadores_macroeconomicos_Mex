@@ -8,6 +8,12 @@ from pathlib import Path
 import json
 
 import pdfplumber
+from pdfminer.pdftypes import PDFException
+
+try:
+    from pdfplumber.utils.exceptions import PdfminerException
+except ModuleNotFoundError:  # pdfplumber 0.11.4 propaga el error original de pdfminer.
+    PdfminerException = PDFException
 
 from build_estados_itaee import MESES, TRIMESTRES, _plano
 from build_estados_remesas import http_get_bytes
@@ -180,6 +186,7 @@ EXTRACTORS = {"ETEF": extract_etef, "ENOE": extract_enoe, "IMSS": extract_imss}
 def build_edition(key, catalog, now, previous=None, *, fetch=http_get_bytes):
     items = []
     last_error = None
+    unreadable = False
     # Use a short lookback for the current edition. Fill the first ETEF trend from
     # previous quarterly reports, then maintain it as each new edition arrives.
     for index, url in enumerate(candidates(key, now.date())):
@@ -197,8 +204,9 @@ def build_edition(key, catalog, now, previous=None, *, fetch=http_get_bytes):
         except Exception as error:
             # Solo hay aviso si llegó un PDF. Una edición futura puede no existir aún.
             print(f"AVISO {key} estatal: no se pudo leer {url} ({type(error).__name__}): {error}")
-            if not isinstance(error, (OSError, ValueError)):
-                raise  # optional_edition conserva la edición publicada ante errores del lector PDF.
+            if not isinstance(error, (OSError, ValueError, PDFException, PdfminerException)):
+                raise
+            unreadable = True
             last_error = error
             continue
         items.append((period, url, values))
@@ -216,6 +224,9 @@ def build_edition(key, catalog, now, previous=None, *, fetch=http_get_bytes):
         if period_key(period) < period_key(previous_period):
             print(f"AVISO {key} estatal: se conserva {previous_period}. Última fuente legible: {period}")
             return previous
+        if unreadable and period == previous_period:
+            print(f"AVISO {key} estatal: la fuente legible corresponde a {period}. "
+                  "Tras el error de lectura no se confirmó un periodo nuevo.")
 
     name, source, measure, fmt, ranking = METADATA[key]
     national = observation(key, values["00"], values["00"])
